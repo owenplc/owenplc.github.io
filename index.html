@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Элементы ОВЕН — библиотека оборудования</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="elements.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="identity">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#c3332b"/>
+          <path d="M5 19h6l4-9 6 16 4-9h6" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <strong>ОВЕН</strong><span>Библиотека элементов</span>
+      </div>
+      <nav aria-label="Справочные материалы">
+        <button id="shared" aria-haspopup="dialog">Общие блоки</button>
+        <a href="https://owen.ru/catalog" class="external">Каталог ОВЕН</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Перечень элементов</h1>
+      <p>Модели и серии оборудования ОВЕН для инженерных схем</p>
+    </div>
+    <noscript>Для поиска и отображения перечня включите JavaScript. <a href="elements.js">Данные каталога</a></noscript>
+    <div class="layout">
+      <aside>
+        <h2>Разделы</h2>
+        <div id="sections" role="group" aria-label="Раздел оборудования"></div>
+        <label id="compact" for="mobile">Раздел<select id="mobile"></select></label>
+        <div class="note">
+          <strong>Как читать перечень</strong>
+          <p>Модель ведёт на сайт ОВЕН. Внутри строки можно раскрыть исполнения и перейти к доступным схемам.</p>
+          <p>Графика относится к указанной марке.</p>
+        </div>
+      </aside>
+      <section class="results" aria-label="Перечень моделей">
+        <div class="tools">
+          <label class="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
+            </svg>
+            <input id="q" type="search" aria-label="Поиск по модели, назначению или имени XML" placeholder="Модель, назначение или имя XML" autocomplete="off">
+          </label>
+          <select id="display" aria-label="Наличие графики">
+            <option value="all">Все позиции</option>
+            <option value="published">Есть схема на pravtru</option>
+            <option value="draft">Есть локальный XML</option>
+            <option value="none">Без связанного XML</option>
+          </select>
+        </div>
+        <div class="summary">
+          <h2 id="current"></h2>
+          <span id="count" role="status"></span>
+          <button type="button" class="reset" hidden>Сбросить</button>
+        </div>
+        <div id="list"></div>
+        <div id="empty" hidden>
+          <strong>Совпадений нет</strong>
+          <p>Сократите обозначение или проверьте фильтры.</p>
+          <button type="button" class="reset">Показать весь перечень</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>Срез каталога от 27.12.2026</span>
+    <a class="external" href="https://pravtru.github.io/El.htm">Элементы pravtru</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <h2 id="dialog-title">Общие блоки и составные части</h2>
+    <p>Графику и XML предоставляет <a class="external" href="https://pravtru.github.io/Blok.htm">библиотека pravtru</a>.</p>
+    <div id="components"></div>
+    <p>Обозначения видов схем</p>
+    <dl>
+      <dt>SA</dt><dd>Автоматизация</dd>
+      <dt>SP</dt><dd>Принципиальная схема</dd>
+      <dt>SV</dt><dd>Внешние соединения</dd>
+      <dt>PL</dt><dd>План</dd>
+    </dl>
+  </dialog>
+</body>
+</html>
