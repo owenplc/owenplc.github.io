@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Реле для установок обратного осмоса и контроля уровня ОВЕН ПР200-х8">
+ <TYPE>прибор</TYPE>
+ <SNAME>Реле для установок обратного осмоса и контроля уровня</SNAME>
+ <FAMILY>ПР200-х8</FAMILY>
+ <MARK>ПР200-220.28.1.0</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pr200_x8</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПР200-220.28.1.0">
+  <opt value="ПР200-220.28.1.0" name="ПР200-220.28.1.0"/>
+  <opt value="ПР200-220.28.2.0" name="ПР200-220.28.2.0"/>
+  <opt value="ПР200-24.8.1.0" name="ПР200-24.8.1.0"/>
+  <opt value="ПР200-24.8.2.0" name="ПР200-24.8.2.0"/>
+ </var>
+</El>

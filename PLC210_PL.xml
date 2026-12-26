@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроллер с резервированием, среда «Полигон» ОВЕН ПЛК210-PL">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроллер с резервированием, среда «Полигон»</SNAME>
+ <FAMILY>ПЛК210-PL</FAMILY>
+ <MARK>ПЛК210-11-PL-BASE</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk210_polygon</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПЛК210-11-PL-BASE">
+  <opt value="ПЛК210-11-PL-BASE" name="ПЛК210-11-PL-BASE"/>
+  <opt value="ПЛК210-11-PL-BASE104" name="ПЛК210-11-PL-BASE104"/>
+  <opt value="ПЛК210-11-PL-BASE104-R" name="ПЛК210-11-PL-BASE104-R"/>
+  <opt value="ПЛК210-11-PL-BASE850" name="ПЛК210-11-PL-BASE850"/>
+  <opt value="ПЛК210-11-PL-BASE850-R" name="ПЛК210-11-PL-BASE850-R"/>
+  <opt value="ПЛК210-11-PL-BASE-R" name="ПЛК210-11-PL-BASE-R"/>
+  <opt value="ПЛК210-12-PL-BASE" name="ПЛК210-12-PL-BASE"/>
+  <opt value="ПЛК210-12-PL-BASE104" name="ПЛК210-12-PL-BASE104"/>
+  <opt value="ПЛК210-12-PL-BASE104-R" name="ПЛК210-12-PL-BASE104-R"/>
+  <opt value="ПЛК210-12-PL-BASE850" name="ПЛК210-12-PL-BASE850"/>
+  <opt value="ПЛК210-12-PL-BASE850-R" name="ПЛК210-12-PL-BASE850-R"/>
+  <opt value="ПЛК210-12-PL-BASE-R" name="ПЛК210-12-PL-BASE-R"/>
+  <opt value="ПЛК210-13-PL-BASE" name="ПЛК210-13-PL-BASE"/>
+  <opt value="ПЛК210-13-PL-BASE104" name="ПЛК210-13-PL-BASE104"/>
+  <opt value="ПЛК210-13-PL-BASE104-R" name="ПЛК210-13-PL-BASE104-R"/>
+  <opt value="ПЛК210-13-PL-BASE850" name="ПЛК210-13-PL-BASE850"/>
+  <opt value="ПЛК210-13-PL-BASE850-R" name="ПЛК210-13-PL-BASE850-R"/>
+  <opt value="ПЛК210-13-PL-BASE-R" name="ПЛК210-13-PL-BASE-R"/>
+  <opt value="ПЛК210-14-PL-BASE" name="ПЛК210-14-PL-BASE"/>
+  <opt value="ПЛК210-14-PL-BASE104" name="ПЛК210-14-PL-BASE104"/>
+  <opt value="ПЛК210-14-PL-BASE104-R" name="ПЛК210-14-PL-BASE104-R"/>
+  <opt value="ПЛК210-14-PL-BASE850" name="ПЛК210-14-PL-BASE850"/>
+  <opt value="ПЛК210-14-PL-BASE850-R" name="ПЛК210-14-PL-BASE850-R"/>
+  <opt value="ПЛК210-14-PL-BASE-R" name="ПЛК210-14-PL-BASE-R"/>
+ </var>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Резервируемый контроллер со средой СРВК ОВЕН ПЛК210-KR">
+ <TYPE>прибор</TYPE>
+ <SNAME>Резервируемый контроллер со средой СРВК</SNAME>
+ <FAMILY>ПЛК210-KR</FAMILY>
+ <MARK>ПЛК210-KR</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk210_kr</SOURCE>
+</El>

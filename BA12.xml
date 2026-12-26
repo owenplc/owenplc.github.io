@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Аккумуляторный блок для ИБП ОВЕН БА12">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Аккумуляторный блок для ИБП</SNAME>
+ <FAMILY>БА12</FAMILY>
+ <MARK>БА12</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ba12_ba24</SOURCE>
+</El>

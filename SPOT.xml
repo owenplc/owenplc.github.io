@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Панель оператора теплопункта или котельной ОВЕН СПОТ">
+ <TYPE>прибор</TYPE>
+ <SNAME>Панель оператора теплопункта или котельной</SNAME>
+ <FAMILY>СПОТ</FAMILY>
+ <MARK>СПОТ-07.К</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/spot</SOURCE>
+ <var id="MARK" name="Исполнение" default="СПОТ-07.К">
+  <opt value="СПОТ-07.К" name="СПОТ-07.К"/>
+  <opt value="СПОТ-10.К" name="СПОТ-10.К"/>
+  <opt value="СПОТ-07.Т" name="СПОТ-07.Т"/>
+  <opt value="СПОТ-10.Т" name="СПОТ-10.Т"/>
+ </var>
+</El>

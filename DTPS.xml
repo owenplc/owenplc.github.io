@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Платинородиевая термопара типа S ОВЕН ДТПS" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Платинородиевая термопара типа S</SNAME>
+ <FAMILY>ДТПS</FAMILY>
+ <MARK>ДТПS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/termoelektricheskie_preobrazovateli_termopari_visokotemperaturnie_platinovie_dtps021</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПS021</ALIAS>
+ <ALIAS>ДТПS145</ALIAS>
+ <ALIAS>ДТПS155</ALIAS>
+ <ALIAS>ДТПS165</ALIAS>
+ <ALIAS>ДТПS245</ALIAS>
+ <ALIAS>ДТПS255</ALIAS>
+ <FUNC>TE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

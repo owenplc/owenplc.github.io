@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль Ethernet · дискретные выходы ОВЕН МУ210-402">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль Ethernet · дискретные выходы</SNAME>
+ <FAMILY>МУ210-402</FAMILY>
+ <MARK>МУ210-402</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_diskretnogo_vivoda_ethernet</SOURCE>
+</El>

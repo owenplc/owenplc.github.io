@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразование протокола Modbus ОВЕН МКОН">
+ <TYPE>прибор</TYPE>
+ <SNAME>Преобразование протокола Modbus</SNAME>
+ <FAMILY>МКОН</FAMILY>
+ <MARK>МКОН-230</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/mkon</SOURCE>
+ <var id="MARK" name="Исполнение" default="МКОН-230">
+  <opt value="МКОН-230" name="МКОН-230"/>
+  <opt value="МКОН-24" name="МКОН-24"/>
+  <opt value="МКОН-230.WIFI" name="МКОН-230.WIFI"/>
+  <opt value="МКОН-24.WIFI" name="МКОН-24.WIFI"/>
+ </var>
+</El>

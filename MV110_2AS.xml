@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль RS-485 · быстрые аналоговые входы ОВЕН МВ110-2АС">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль RS-485 · быстрые аналоговые входы</SNAME>
+ <FAMILY>МВ110-2АС</FAMILY>
+ <MARK>МВ110-2АС</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроль тяги, напора и перепада с функцией управления ОВЕН ПД150И">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроль тяги, напора и перепада с функцией управления</SNAME>
+ <FAMILY>ПД150И</FAMILY>
+ <MARK>ПД150И</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/datchik_avariynoy_avtomatiki_asu_kotlov_kotelnyh_PD150i</SOURCE>
+</El>

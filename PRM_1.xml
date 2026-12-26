@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль расширения реле на 8 дискретных входов и 8 выходов ОВЕН ПРМ-1" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль расширения реле на 8 дискретных входов и 8 выходов</SNAME>
+ <FAMILY>ПРМ-1</FAMILY>
+ <MARK>ПРМ-220.1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/prm1</SOURCE>
+ <MANUAL>https://docs.owen.ru/product/prm/doc/rukovodstvo-po-ekspluatacii-prm-1</MANUAL>
+ <!-- Контакты по разделу «Подключение» руководства ОВЕН. Выбор марки задаёт питание модуля. -->
+ <var id="MARK" name="Модификация ПРМ" default="ПРМ-220.1" device="true">
+  <opt value="ПРМ-220.1" name="ПРМ-220.1" data-supply="220"/>
+  <opt value="ПРМ-24.1" name="ПРМ-24.1" data-supply="24"/>
+ </var>
+ <var id="POS" name="Позиционное обозначение" default="A1" type="s"/>
+ <var id="pins" name="Видимые клеммы через пробел (* — все)" default="*"/>
+ <var id="device_layout" name="Компоновка корпуса" default="standard">
+  <opt value="standard" name="Обычная"/>
+  <opt value="compact" name="Компактная"/>
+ </var>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SP" viewBox="-1 -7 107 160">
+  <Device pos="{POS}" mark="{MARK}" pins="{pins}" layout="{device_layout}">
+   <Group block="P230" side="L" title="Питание 230 В" IF="supply=220">
+    <Pin n="1" label="~230 В" requires="2"/>
+    <Pin n="2" label="~230 В" requires="1"/>
+   </Group>
+   <Group block="P24" side="L" title="Питание 24 В" IF="supply=24">
+    <Pin n="1" label="0 В" requires="2"/>
+    <Pin n="2" label="+24 В" requires="1"/>
+   </Group>
+   <Group block="DI" side="L" title="Дискретные входы 1–8">
+    <Pin n="3" label="COM DI1–DI4"/>
+    <Pin n="4" label="DI1" requires="3"/>
+    <Pin n="5" label="DI2" requires="3"/>
+    <Pin n="6" label="DI3" requires="3"/>
+    <Pin n="7" label="DI4" requires="3"/>
+    <Pin n="8" label="COM DI5–DI8"/>
+    <Pin n="9" label="DI5" requires="8"/>
+    <Pin n="10" label="DI6" requires="8"/>
+    <Pin n="11" label="DI7" requires="8"/>
+    <Pin n="12" label="DI8" requires="8"/>
+   </Group>
+   <Group block="DR" side="R" title="Дискретные выходы">
+    <Pin n="13" label="DO1" requires="14"/>
+    <Pin n="14" label="COM DO1–DO2"/>
+    <Pin n="15" label="DO2" requires="14"/>
+    <Pin n="16" label="DO3" requires="17"/>
+    <Pin n="17" label="COM DO3–DO4"/>
+    <Pin n="18" label="DO4" requires="17"/>
+    <Pin n="19" label="DO5" requires="20"/>
+    <Pin n="20" label="COM DO5–DO6"/>
+    <Pin n="21" label="DO6" requires="20"/>
+    <Pin n="22" label="DO7" requires="23"/>
+    <Pin n="23" label="COM DO7–DO8"/>
+    <Pin n="24" label="DO8" requires="23"/>
+   </Group>
+  </Device>
+ </svg>
+</El>

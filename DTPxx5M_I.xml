@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термопара с выходом 4–20 мА ОВЕН ДТПХхх5М.И" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термопара с выходом 4–20 мА</SNAME>
+ <FAMILY>ДТПХхх5М.И</FAMILY>
+ <MARK>ДТПХхх5М.И</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/termosoprotivleniya_termopari_s_npt_dts_i_dtp_i</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПХ015М.И</ALIAS>
+ <ALIAS>ДТПХ025М.И</ALIAS>
+ <ALIAS>ДТПХ035М.И</ALIAS>
+ <ALIAS>ДТПХ045М.И</ALIAS>
+ <ALIAS>ДТПХ055М.И</ALIAS>
+ <ALIAS>ДТПХ065М.И</ALIAS>
+ <ALIAS>ДТПХ075М.И</ALIAS>
+ <ALIAS>ДТПХ085М.И</ALIAS>
+ <ALIAS>ДТПХ095М.И</ALIAS>
+ <ALIAS>ДТПХ105М.И</ALIAS>
+ <ALIAS>ДТПХ115М.И</ALIAS>
+ <ALIAS>ДТПХ125М.И</ALIAS>
+ <ALIAS>ДТПХ135М.И</ALIAS>
+ <ALIAS>ДТПХ145М.И</ALIAS>
+ <ALIAS>ДТПХ155М.И</ALIAS>
+ <ALIAS>ДТПХ165М.И</ALIAS>
+ <ALIAS>ДТПХ185М.И</ALIAS>
+ <ALIAS>ДТПХ195М.И</ALIAS>
+ <ALIAS>ДТПХ205М.И</ALIAS>
+ <ALIAS>ДТПХ215М.И</ALIAS>
+ <ALIAS>ДТПХ225М.И</ALIAS>
+ <ALIAS>ДТПХ245М.И</ALIAS>
+ <ALIAS>ДТПХ255М.И</ALIAS>
+ <ALIAS>ДТПХ265М.И</ALIAS>
+ <ALIAS>ДТПХ275М.И</ALIAS>
+ <ALIAS>ДТПХ285М.И</ALIAS>
+ <ALIAS>ДТПХ295М.И</ALIAS>
+ <ALIAS>ДТПХ315М.И</ALIAS>
+ <ALIAS>ДТПХ365М.И</ALIAS>
+ <ALIAS>ДТПХ415М.И</ALIAS>
+ <FUNC>TT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

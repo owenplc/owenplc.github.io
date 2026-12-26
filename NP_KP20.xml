@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь USB и UART для настройки НПТ ОВЕН НП-КП20">
+ <TYPE>прибор</TYPE>
+ <SNAME>Преобразователь USB и UART для настройки НПТ</SNAME>
+ <FAMILY>НП-КП20</FAMILY>
+ <MARK>НП-КП20</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/np_kp20</SOURCE>
+</El>

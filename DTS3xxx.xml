@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Датчик температуры для отопления, вентиляции и кондиционирования ОВЕН ДТС3ххх" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Датчик температуры для отопления, вентиляции и кондиционирования</SNAME>
+ <FAMILY>ДТС3ххх</FAMILY>
+ <MARK>ДТС3ххх</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/datchiki_temperaturi_dlya_ventilation_heating_conditioning_dts3xxx</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТС3014</ALIAS>
+ <ALIAS>ДТС3224</ALIAS>
+ <ALIAS>ДТС3222</ALIAS>
+ <ALIAS>ДТС3044</ALIAS>
+ <ALIAS>ДТС3042</ALIAS>
+ <ALIAS>ДТС3032</ALIAS>
+ <ALIAS>ДТС3125</ALIAS>
+ <ALIAS>ДТС3105</ALIAS>
+ <ALIAS>ДТС3125Л</ALIAS>
+ <FUNC>TE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

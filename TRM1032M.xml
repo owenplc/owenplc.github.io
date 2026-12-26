@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Управление несколькими контурами отопления и ГВС ОВЕН ТРМ1032М">
+ <TYPE>прибор</TYPE>
+ <SNAME>Управление несколькими контурами отопления и ГВС</SNAME>
+ <FAMILY>ТРМ1032М</FAMILY>
+ <MARK>ТРМ1032М</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm1032</SOURCE>
+</El>

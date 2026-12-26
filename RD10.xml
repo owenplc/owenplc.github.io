@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Делитель напряжения ОВЕН РД10">
+ <TYPE>прибор</TYPE>
+ <SNAME>Делитель напряжения</SNAME>
+ <FAMILY>РД10</FAMILY>
+ <MARK>РД10-01</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/rd10</SOURCE>
+ <var id="MARK" name="Исполнение" default="РД10-01">
+  <opt value="РД10-01" name="РД10-01"/>
+  <opt value="РД10-02" name="РД10-02"/>
+ </var>
+</El>

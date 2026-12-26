@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Канальное измерение влажности и температуры ОВЕН ПВТ101">
+ <TYPE>прибор</TYPE>
+ <SNAME>Канальное измерение влажности и температуры</SNAME>
+ <FAMILY>ПВТ101</FAMILY>
+ <MARK>ПВТ101-К.170.И</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pvt101</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПВТ101-К.170.И">
+  <opt value="ПВТ101-К.170.И" name="ПВТ101-К.170.И"/>
+  <opt value="ПВТ101-К.170.У" name="ПВТ101-К.170.У"/>
+  <opt value="ПВТ101-К.270.И" name="ПВТ101-К.270.И"/>
+  <opt value="ПВТ101-К.270.У" name="ПВТ101-К.270.У"/>
+  <opt value="ПВТ101-К.370.И" name="ПВТ101-К.370.И"/>
+  <opt value="ПВТ101-К.370.У" name="ПВТ101-К.370.У"/>
+ </var>
+</El>

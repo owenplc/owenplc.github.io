@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Календарный таймер на 2 канала ОВЕН УТ1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Календарный таймер на 2 канала</SNAME>
+ <FAMILY>УТ1</FAMILY>
+ <MARK>УТ1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ut1</SOURCE>
+</El>

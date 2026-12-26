@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Согласование кондуктометрических датчиков, 4 уровня ОВЕН БКК1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Согласование кондуктометрических датчиков, 4 уровня</SNAME>
+ <FAMILY>БКК1</FAMILY>
+ <MARK>БКК1-220</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/bkk1</SOURCE>
+ <var id="MARK" name="Исполнение" default="БКК1-220">
+  <opt value="БКК1-220" name="БКК1-220"/>
+  <opt value="БКК1-24" name="БКК1-24"/>
+ </var>
+</El>

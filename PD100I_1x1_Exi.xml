@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Искробезопасный преобразователь давления ОВЕН ПД100И-1х1-Exi" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Искробезопасный преобразователь давления</SNAME>
+ <FAMILY>ПД100И-1х1-Exi</FAMILY>
+ <MARK>ПД100И-1х1-Exi</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/datchik_davleniya_exi_pd100i_1x1</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПД100И-111-Exi</ALIAS>
+ <ALIAS>ПД100И-141-Exi</ALIAS>
+ <ALIAS>ПД100И-171-Exi</ALIAS>
+ <ALIAS>ПД100И-181-Exi</ALIAS>
+ <FUNC>PT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">PT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение давления с местной индикацией ОВЕН ПД100И · 1х5-2 Exd">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение давления с местной индикацией</SNAME>
+ <FAMILY>ПД100И · 1х5-2 Exd</FAMILY>
+ <MARK>ПД100И · 1х5-2 Exd</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pd100i_modeli_115_125_175_185_2_exd</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПД100И-115-2-Exd</ALIAS>
+ <ALIAS>ПД100И-145-2-Exd</ALIAS>
+ <ALIAS>ПД100И-175-2-Exd</ALIAS>
+ <ALIAS>ПД100И-185-2-Exd</ALIAS>
+</El>

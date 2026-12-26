@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь давления в полевом корпусе ОВЕН ПД100 · 1х5" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Преобразователь давления в полевом корпусе</SNAME>
+ <FAMILY>ПД100 · 1х5</FAMILY>
+ <MARK>ПД100 · 1х5</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/preobrazovateli_dlya_slozhnih_uslovij_v_polevom_korpuse</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПД100-115</ALIAS>
+ <ALIAS>ПД100-145</ALIAS>
+ <ALIAS>ПД100-175</ALIAS>
+ <ALIAS>ПД100-185</ALIAS>
+ <FUNC>PT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">PT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроллер с MasterSCADA 4D ОВЕН ПЛК210-MS4">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроллер с MasterSCADA 4D</SNAME>
+ <FAMILY>ПЛК210-MS4</FAMILY>
+ <MARK>ПЛК210-MS4</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk210_ms4</SOURCE>
+</El>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Приёмопередатчики для оптических линий ОВЕН SFP">
+ <TYPE>прибор</TYPE>
+ <SNAME>Приёмопередатчики для оптических линий</SNAME>
+ <FAMILY>SFP</FAMILY>
+ <MARK>SFP-1S-10-A-LC</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sfp_moduli</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>SFP-1S</ALIAS>
+ <ALIAS>SFP-2S</ALIAS>
+ <ALIAS>SFP-2М</ALIAS>
+ <var id="MARK" name="Исполнение" default="SFP-1S-10-A-LC">
+  <opt value="SFP-1S-10-A-LC" name="SFP-1S-10-A-LC"/>
+  <opt value="SFP-1S-10-A-SC" name="SFP-1S-10-A-SC"/>
+  <opt value="SFP-1S-10-B-LC" name="SFP-1S-10-B-LC"/>
+  <opt value="SFP-1S-10-B-SC" name="SFP-1S-10-B-SC"/>
+  <opt value="SFP-1S-20-A-LC" name="SFP-1S-20-A-LC"/>
+  <opt value="SFP-1S-20-A-SC" name="SFP-1S-20-A-SC"/>
+  <opt value="SFP-1S-20-B-LC" name="SFP-1S-20-B-LC"/>
+  <opt value="SFP-1S-20-B-SC" name="SFP-1S-20-B-SC"/>
+  <opt value="SFP-1S-3-A-LC" name="SFP-1S-3-A-LC"/>
+  <opt value="SFP-1S-3-A-SC" name="SFP-1S-3-A-SC"/>
+  <opt value="SFP-1S-3-B-LC" name="SFP-1S-3-B-LC"/>
+  <opt value="SFP-1S-3-B-SC" name="SFP-1S-3-B-SC"/>
+  <opt value="SFP-1S-40-A-LC" name="SFP-1S-40-A-LC"/>
+  <opt value="SFP-1S-40-A-SC" name="SFP-1S-40-A-SC"/>
+  <opt value="SFP-1S-40-B-LC" name="SFP-1S-40-B-LC"/>
+  <opt value="SFP-1S-40-B-SC" name="SFP-1S-40-B-SC"/>
+  <opt value="SFP-2S-10-G-LC" name="SFP-2S-10-G-LC"/>
+  <opt value="SFP-2S-20-G-LC" name="SFP-2S-20-G-LC"/>
+  <opt value="SFP-2S-2-G-LC" name="SFP-2S-2-G-LC"/>
+  <opt value="SFP-2S-40-G-LC" name="SFP-2S-40-G-LC"/>
+  <opt value="SFP-2М-0,5-F-LC" name="SFP-2М-0,5-F-LC"/>
+  <opt value="SFP-2М-2-G-LC" name="SFP-2М-2-G-LC"/>
+ </var>
+</El>

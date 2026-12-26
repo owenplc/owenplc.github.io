@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измеритель на два канала, RS-485 ОВЕН 2ТРМ0">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измеритель на два канала, RS-485</SNAME>
+ <FAMILY>2ТРМ0</FAMILY>
+ <MARK>2ТРМ0</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/2trm0</SOURCE>
+</El>

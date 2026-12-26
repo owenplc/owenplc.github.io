@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Автоматика одноконтурного чиллера ОВЕН ВЬЮГА-1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Автоматика одноконтурного чиллера</SNAME>
+ <FAMILY>ВЬЮГА-1</FAMILY>
+ <MARK>ВЬЮГА-1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/vuga1</SOURCE>
+</El>

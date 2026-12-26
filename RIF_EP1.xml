@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроллер электропроводности и минерализации ОВЕН РИФ-ЭП1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроллер электропроводности и минерализации</SNAME>
+ <FAMILY>РИФ-ЭП1</FAMILY>
+ <MARK>РИФ-ЭП1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/rif_ep1</SOURCE>
+</El>

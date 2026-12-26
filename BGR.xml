@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Гальваническая развязка ОВЕН БГР">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Гальваническая развязка</SNAME>
+ <FAMILY>БГР</FAMILY>
+ <MARK>БГР</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/bgr</SOURCE>
+</El>

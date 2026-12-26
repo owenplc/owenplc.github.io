@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Двухканальный счётчик с архивом ОВЕН СИ130">
+ <TYPE>прибор</TYPE>
+ <SNAME>Двухканальный счётчик с архивом</SNAME>
+ <FAMILY>СИ130</FAMILY>
+ <MARK>СИ130</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/si130</SOURCE>
+</El>

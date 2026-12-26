@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Регулирование по двум каналам с погодной коррекцией ОВЕН 2ТРМ1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Регулирование по двум каналам с погодной коррекцией</SNAME>
+ <FAMILY>2ТРМ1</FAMILY>
+ <MARK>2ТРМ1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/2trm1</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроль влажности и температуры в тяжёлых условиях ОВЕН ПВТ100-Т">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроль влажности и температуры в тяжёлых условиях</SNAME>
+ <FAMILY>ПВТ100-Т</FAMILY>
+ <MARK>ПВТ100-Т</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pvt100_t</SOURCE>
+</El>

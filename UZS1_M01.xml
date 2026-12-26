@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Задатчик тока или напряжения ОВЕН УЗС1 [М01]">
+ <TYPE>прибор</TYPE>
+ <SNAME>Задатчик тока или напряжения</SNAME>
+ <FAMILY>УЗС1 [М01]</FAMILY>
+ <MARK>УЗС1 [М01]</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/uzs1_m01</SOURCE>
+</El>

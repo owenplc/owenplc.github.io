@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Универсальный импульсный счётчик ОВЕН СИ8">
+ <TYPE>прибор</TYPE>
+ <SNAME>Универсальный импульсный счётчик</SNAME>
+ <FAMILY>СИ8</FAMILY>
+ <MARK>СИ8</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/si8</SOURCE>
+</El>

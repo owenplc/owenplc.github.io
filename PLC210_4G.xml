@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПЛК для распределённых систем с сотовой связью ОВЕН ПЛК210-4G">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПЛК для распределённых систем с сотовой связью</SNAME>
+ <FAMILY>ПЛК210-4G</FAMILY>
+ <MARK>ПЛК210-4G-CS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk210_4g</SOURCE>
+</El>

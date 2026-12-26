@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Тахометр с RS-485 ОВЕН ТХ01-RS">
+ <TYPE>прибор</TYPE>
+ <SNAME>Тахометр с RS-485</SNAME>
+ <FAMILY>ТХ01-RS</FAMILY>
+ <MARK>ТХ01-RS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/tx01rs</SOURCE>
+</El>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Проволочная термопара с кабелем и искрозащитой ОВЕН ДТПХхх4 · проволочные Ex ia" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Проволочная термопара с кабелем и искрозащитой</SNAME>
+ <FAMILY>ДТПХхх4 · проволочные Ex ia</FAMILY>
+ <MARK>ДТПХхх4 · проволочные Ex ia</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/termoelektricheskie_preobrazovateli_dtplhk_eh_i_dtpkha_eh_vo_vzrivozashishennom_ispolnenii</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПХ014</ALIAS>
+ <ALIAS>ДТПХ024</ALIAS>
+ <ALIAS>ДТПХ034</ALIAS>
+ <ALIAS>ДТПХ044</ALIAS>
+ <ALIAS>ДТПХ054</ALIAS>
+ <ALIAS>ДТПХ064</ALIAS>
+ <ALIAS>ДТПХ074</ALIAS>
+ <ALIAS>ДТПХ084</ALIAS>
+ <ALIAS>ДТПХ094</ALIAS>
+ <ALIAS>ДТПХ104</ALIAS>
+ <ALIAS>ДТПХ114</ALIAS>
+ <ALIAS>ДТПХ124</ALIAS>
+ <ALIAS>ДТПХ134</ALIAS>
+ <ALIAS>ДТПХ144</ALIAS>
+ <ALIAS>ДТПХ154</ALIAS>
+ <ALIAS>ДТПХ194</ALIAS>
+ <ALIAS>ДТПХ204</ALIAS>
+ <ALIAS>ДТПХ534</ALIAS>
+ <ALIAS>ДТПХ554</ALIAS>
+ <ALIAS>ДТПХ564</ALIAS>
+ <ALIAS>ДТПХ574</ALIAS>
+ <ALIAS>ДТПХ584</ALIAS>
+ <ALIAS>ДТПХ594</ALIAS>
+ <ALIAS>ДТПХ644</ALIAS>
+ <FUNC>TE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

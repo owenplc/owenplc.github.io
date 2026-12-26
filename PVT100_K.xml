@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение влажности и температуры в воздуховоде ОВЕН ПВТ100-К">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение влажности и температуры в воздуховоде</SNAME>
+ <FAMILY>ПВТ100-К</FAMILY>
+ <MARK>ПВТ100-К</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pvt100_k</SOURCE>
+</El>

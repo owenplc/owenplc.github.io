@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение содержания хлора и озона ОВЕН КОРАЛЛ-ХЛ">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение содержания хлора и озона</SNAME>
+ <FAMILY>КОРАЛЛ-ХЛ</FAMILY>
+ <MARK>КОРАЛЛ-ХЛ</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/korall_hl</SOURCE>
+</El>

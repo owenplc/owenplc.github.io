@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Пассивный барьер искрозащиты ОВЕН ИСКРА">
+ <TYPE>прибор</TYPE>
+ <SNAME>Пассивный барьер искрозащиты</SNAME>
+ <FAMILY>ИСКРА</FAMILY>
+ <MARK>ИСКРА-АТ.03</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/iskra</SOURCE>
+ <var id="MARK" name="Исполнение" default="ИСКРА-АТ.03">
+  <opt value="ИСКРА-АТ.03" name="ИСКРА-АТ.03"/>
+  <opt value="ИСКРА-СК1.03" name="ИСКРА-СК1.03"/>
+  <opt value="ИСКРА-СК2.03" name="ИСКРА-СК2.03"/>
+  <opt value="ИСКРА-СК3.03" name="ИСКРА-СК3.03"/>
+  <opt value="ИСКРА-ТП.03" name="ИСКРА-ТП.03"/>
+  <opt value="ИСКРА-ТС.03" name="ИСКРА-ТС.03"/>
+ </var>
+</El>

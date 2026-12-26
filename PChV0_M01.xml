@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь частоты малой мощности ОВЕН ПЧВ0 [М01]" xml:base="https://pravtru.github.io/">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Преобразователь частоты малой мощности</SNAME>
+ <FAMILY>ПЧВ0 [М01]</FAMILY>
+ <MARK>ПЧВ0-1К5-А</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pchv0_m01</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПЧВ0-1К5-А">
+  <opt value="ПЧВ0-1К5-А" name="ПЧВ0-1К5-А"/>
+  <opt value="ПЧВ0-1К5-В" name="ПЧВ0-1К5-В"/>
+  <opt value="ПЧВ0-2К2-А" name="ПЧВ0-2К2-А"/>
+  <opt value="ПЧВ0-2К2-В" name="ПЧВ0-2К2-В"/>
+  <opt value="ПЧВ0-4К0-В" name="ПЧВ0-4К0-В"/>
+  <opt value="ПЧВ0-5К5-В" name="ПЧВ0-5К5-В"/>
+  <opt value="ПЧВ0-7К5-В" name="ПЧВ0-7К5-В"/>
+  <opt value="ПЧВ0-К40-А" name="ПЧВ0-К40-А"/>
+  <opt value="ПЧВ0-К75-А" name="ПЧВ0-К75-А"/>
+  <opt value="ПЧВ0-К75-В" name="ПЧВ0-К75-В"/>
+ </var>
+ <FUNC>SY</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">SY</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

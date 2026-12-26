@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроллер насосов с RS-485 и USB ОВЕН САУ-У2">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроллер насосов с RS-485 и USB</SNAME>
+ <FAMILY>САУ-У2</FAMILY>
+ <MARK>САУ-У2</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sau_u2</SOURCE>
+</El>

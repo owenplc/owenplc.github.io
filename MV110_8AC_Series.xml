@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль RS-485 · быстрые аналоговые входы ОВЕН МВ110-8АС">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль RS-485 · быстрые аналоговые входы</SNAME>
+ <FAMILY>МВ110-8АС</FAMILY>
+ <MARK>МВ110-220.8АС</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485</SOURCE>
+ <var id="MARK" name="Исполнение" default="МВ110-220.8АС">
+  <opt value="МВ110-220.8АС" name="МВ110-220.8АС"/>
+  <opt value="МВ110-24.8АС" name="МВ110-24.8АС"/>
+ </var>
+</El>

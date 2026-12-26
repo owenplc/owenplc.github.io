@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Шлюз RS-485 для OwenCloud через сотовую сеть ОВЕН ПМ210">
+ <TYPE>прибор</TYPE>
+ <SNAME>Шлюз RS-485 для OwenCloud через сотовую сеть</SNAME>
+ <FAMILY>ПМ210</FAMILY>
+ <MARK>ПМ210-230</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pm210</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПМ210-230">
+  <opt value="ПМ210-230" name="ПМ210-230"/>
+  <opt value="ПМ210-24" name="ПМ210-24"/>
+  <opt value="ПМ210-230.4G" name="ПМ210-230.4G"/>
+ </var>
+</El>

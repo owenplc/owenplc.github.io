@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль RS-485 · дискретные входы и релейные выходы ОВЕН МК110-4К.4Р">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль RS-485 · дискретные входы и релейные выходы</SNAME>
+ <FAMILY>МК110-4К.4Р</FAMILY>
+ <MARK>МК110-220.4К.4Р</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485</SOURCE>
+</El>

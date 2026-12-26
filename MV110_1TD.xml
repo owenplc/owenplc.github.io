@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль RS-485 · входы для тензодатчиков ОВЕН МВ110-1ТД">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль RS-485 · входы для тензодатчиков</SNAME>
+ <FAMILY>МВ110-1ТД</FAMILY>
+ <MARK>МВ110-224.1ТД</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_analogovogo_vvoda_signalov_tenzodatchikov</SOURCE>
+</El>

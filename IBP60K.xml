@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Резервируемое питание ответственных нагрузок ОВЕН ИБП60К">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Резервируемое питание ответственных нагрузок</SNAME>
+ <FAMILY>ИБП60К</FAMILY>
+ <MARK>ИБП60К</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ibp60k_ibp120k</SOURCE>
+</El>

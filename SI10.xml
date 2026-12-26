@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Подсчёт импульсов ОВЕН СИ10">
+ <TYPE>прибор</TYPE>
+ <SNAME>Подсчёт импульсов</SNAME>
+ <FAMILY>СИ10</FAMILY>
+ <MARK>СИ10</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/si10</SOURCE>
+</El>

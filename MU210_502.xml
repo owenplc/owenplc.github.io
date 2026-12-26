@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль Ethernet · аналоговые выходы ОВЕН МУ210-502">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль Ethernet · аналоговые выходы</SNAME>
+ <FAMILY>МУ210-502</FAMILY>
+ <MARK>МУ210-502</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_analogovogo_vivoda_ethernet_mu210</SOURCE>
+</El>

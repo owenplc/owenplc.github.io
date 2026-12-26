@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Индикация сигнала преобразователя давления ОВЕН ИТП-10">
+ <TYPE>прибор</TYPE>
+ <SNAME>Индикация сигнала преобразователя давления</SNAME>
+ <FAMILY>ИТП-10</FAMILY>
+ <MARK>ИТП-10</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/itp_10</SOURCE>
+</El>

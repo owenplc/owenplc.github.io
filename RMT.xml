@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Моторный дроссель ОВЕН РМТ">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Моторный дроссель</SNAME>
+ <FAMILY>РМТ</FAMILY>
+ <MARK>РМТ-002-А</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/motornie_drosseli</SOURCE>
+ <var id="MARK" name="Исполнение" default="РМТ-002-А">
+  <opt value="РМТ-002-А" name="РМТ-002-А"/>
+  <opt value="РМТ-004-А" name="РМТ-004-А"/>
+  <opt value="РМТ-006-А" name="РМТ-006-А"/>
+  <opt value="РМТ-008-А" name="РМТ-008-А"/>
+  <opt value="РМТ-010-А" name="РМТ-010-А"/>
+  <opt value="РМТ-015-А" name="РМТ-015-А"/>
+  <opt value="РМТ-025-А" name="РМТ-025-А"/>
+  <opt value="РМТ-030-А" name="РМТ-030-А"/>
+  <opt value="РМТ-040-А" name="РМТ-040-А"/>
+  <opt value="РМТ-050-А" name="РМТ-050-А"/>
+  <opt value="РМТ-060-А" name="РМТ-060-А"/>
+  <opt value="РМТ-080-А" name="РМТ-080-А"/>
+  <opt value="РМТ-090-А" name="РМТ-090-А"/>
+  <opt value="РМТ-120-А" name="РМТ-120-А"/>
+  <opt value="РМТ-150-А" name="РМТ-150-А"/>
+  <opt value="РМТ-200-А" name="РМТ-200-А"/>
+ </var>
+</El>

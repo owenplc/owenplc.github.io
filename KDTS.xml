@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Парные термометры для учёта тепла ОВЕН КДТС">
+ <TYPE>прибор</TYPE>
+ <SNAME>Парные термометры для учёта тепла</SNAME>
+ <FAMILY>КДТС</FAMILY>
+ <MARK>КДТС</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/komplekti_termometrov_soprotivleniya_kdts</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>КДТС014</ALIAS>
+ <ALIAS>КДТС035</ALIAS>
+ <ALIAS>КДТС045</ALIAS>
+ <ALIAS>КДТС054</ALIAS>
+ <ALIAS>КДТС105</ALIAS>
+ <ALIAS>КДТС145</ALIAS>
+</El>

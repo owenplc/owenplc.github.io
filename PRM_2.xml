@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль расширения на 4 аналоговых входа и 4 дискретных выхода ОВЕН ПРМ-2" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль расширения на 4 аналоговых входа и 4 дискретных выхода</SNAME>
+ <FAMILY>ПРМ-2</FAMILY>
+ <MARK>ПРМ-220.2</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/prm2</SOURCE>
+ <MANUAL>https://docs.owen.ru/product/prm/doc/rukovodstvo-po-ekspluatacii-prm-2</MANUAL>
+ <!-- Контакты по разделу «Подключение» руководства ОВЕН. Выбор марки задаёт питание модуля. -->
+ <var id="MARK" name="Модификация ПРМ" default="ПРМ-220.2" device="true">
+  <opt value="ПРМ-220.2" name="ПРМ-220.2" data-supply="220"/>
+  <opt value="ПРМ-24.2" name="ПРМ-24.2" data-supply="24"/>
+ </var>
+ <var id="POS" name="Позиционное обозначение" default="A1" type="s"/>
+ <var id="pins" name="Видимые клеммы через пробел (* — все)" default="*"/>
+ <var id="device_layout" name="Компоновка корпуса" default="standard">
+  <opt value="standard" name="Обычная"/>
+  <opt value="compact" name="Компактная"/>
+ </var>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SP" viewBox="-1 -7 107 160">
+  <Device pos="{POS}" mark="{MARK}" pins="{pins}" layout="{device_layout}">
+   <Group block="P230" side="L" title="Питание 230 В" IF="supply=220">
+    <Pin n="1" label="~230 В" requires="2"/>
+    <Pin n="2" label="~230 В" requires="1"/>
+   </Group>
+   <Group block="P24" side="L" title="Питание 24 В" IF="supply=24">
+    <Pin n="1" label="0 В" requires="2"/>
+    <Pin n="2" label="+24 В" requires="1"/>
+   </Group>
+   <Group block="AI" side="L" title="Универсальные входы">
+    <Pin n="35" label="I AI1" requires="37"/>
+    <Pin n="36" label="U AI1" requires="37"/>
+    <Pin n="37" label="COM AI1–AI2"/>
+    <Pin n="38" label="U AI2" requires="37"/>
+    <Pin n="39" label="I AI2" requires="37"/>
+    <Pin n="40" label="I AI3" requires="42"/>
+    <Pin n="41" label="U AI3" requires="42"/>
+    <Pin n="42" label="COM AI3–AI4"/>
+    <Pin n="43" label="U AI4" requires="42"/>
+    <Pin n="44" label="I AI4" requires="42"/>
+   </Group>
+   <Group block="DR" side="R" title="Дискретные выходы">
+    <Pin n="23" label="DO1" requires="24"/>
+    <Pin n="24" label="DO1" requires="23"/>
+    <Pin n="25" label="DO2" requires="26"/>
+    <Pin n="26" label="DO2" requires="25"/>
+    <Pin n="27" label="DO3" requires="28"/>
+    <Pin n="28" label="DO3" requires="27"/>
+    <Pin n="29" label="DO4" requires="30"/>
+    <Pin n="30" label="DO4" requires="29"/>
+   </Group>
+  </Device>
+ </svg>
+</El>

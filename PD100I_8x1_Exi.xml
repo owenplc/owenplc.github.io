@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение низкого давления газа ОВЕН ПД100И · 8х1 Exi" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение низкого давления газа</SNAME>
+ <FAMILY>ПД100И · 8х1 Exi</FAMILY>
+ <MARK>ПД100И · 8х1 Exi</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pd100i_modeli_811_871_881_exia_datchik_davleniya_dlya_gazoraspredelitel_nih_sistem</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПД100И-811-Exi</ALIAS>
+ <ALIAS>ПД100И-871-Exi</ALIAS>
+ <ALIAS>ПД100И-881-Exi</ALIAS>
+ <FUNC>PT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">PT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

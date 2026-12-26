@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Нормирующий преобразователь для установки в головку датчика ОВЕН НПТ-3.Ex">
+ <TYPE>прибор</TYPE>
+ <SNAME>Нормирующий преобразователь для установки в головку датчика</SNAME>
+ <FAMILY>НПТ-3.Ex</FAMILY>
+ <MARK>НПТ-3.Ex</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/npt</SOURCE>
+</El>

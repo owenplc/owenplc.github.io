@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Трёхцветный индикатор Modbus, RS-485 ОВЕН СМИ2-М">
+ <TYPE>прибор</TYPE>
+ <SNAME>Трёхцветный индикатор Modbus, RS-485</SNAME>
+ <FAMILY>СМИ2-М</FAMILY>
+ <MARK>СМИ2-М</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/smi2_m</SOURCE>
+</El>

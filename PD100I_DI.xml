@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь давления ОВЕН ПД100И-ДИ1,0-111-0,5" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <FAMILY>ПД100И · 1х1</FAMILY>
+ <SNAME>Преобразователь давления</SNAME>
+ <MARK>ПД100И-ДИ1,0-111-0,5</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pd100i_datchik_davleniya_s_uvelichennim_mezhpoverochnim_intervalom_dlya_teploschetchikov</SOURCE>
+ <ALIAS>ПД100И-ДИ1,0-111-0,5</ALIAS>
+ <PRM>0…1,0 МПа, 4–20 мА</PRM>
+ <PIN>-</PIN>
+ <PIN>+</PIN>
+ <var id="POS" name="Позиционное обозначение" type="s" default="A1"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SP" viewBox="-1 -7 22.1 18">
+  <Bl0 Name="Font"/>
+  <Bl Name="Dev">
+   <Pr bid="1" width="20.1" height="10"/>
+   <Pr bid="2" x="4.3" y="-2">{POS}</Pr>
+  </Bl>
+  <Bl Name="Trm" transform="translate(15.1 2.5)">
+   <Pr bid="1" width="5"/>
+   <Pr bid="2" x="2.5">-</Pr>
+   <Pr bid="4" PIN="-" cx="5"/>
+  </Bl>
+  <Bl Name="Trm" transform="translate(15.1 7.5)">
+   <Pr bid="1" width="5"/>
+   <Pr bid="2" x="2.5">+</Pr>
+   <Pr bid="4" PIN="+" cx="5"/>
+  </Bl>
+ </svg>
+</El>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термометр сопротивления с кабелем ОВЕН ДТСхх4" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термометр сопротивления с кабелем</SNAME>
+ <FAMILY>ДТСхх4</FAMILY>
+ <MARK>ДТСхх4</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtshh4_termosoprotivleniya_s_kabel_nim_vivodom</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТС014</ALIAS>
+ <ALIAS>ДТС024</ALIAS>
+ <ALIAS>ДТС034</ALIAS>
+ <ALIAS>ДТС044</ALIAS>
+ <ALIAS>ДТС054</ALIAS>
+ <ALIAS>ДТС064</ALIAS>
+ <ALIAS>ДТС074</ALIAS>
+ <ALIAS>ДТС084</ALIAS>
+ <ALIAS>ДТС094</ALIAS>
+ <ALIAS>ДТС104</ALIAS>
+ <ALIAS>ДТС114</ALIAS>
+ <ALIAS>ДТС124</ALIAS>
+ <ALIAS>ДТС134</ALIAS>
+ <ALIAS>ДТС144</ALIAS>
+ <ALIAS>ДТС164</ALIAS>
+ <ALIAS>ДТС174</ALIAS>
+ <ALIAS>ДТС184</ALIAS>
+ <ALIAS>ДТС194</ALIAS>
+ <ALIAS>ДТС204</ALIAS>
+ <ALIAS>ДТС214</ALIAS>
+ <ALIAS>ДТС224</ALIAS>
+ <ALIAS>ДТС294</ALIAS>
+ <ALIAS>ДТС314</ALIAS>
+ <ALIAS>ДТС324</ALIAS>
+ <ALIAS>ДТС414</ALIAS>
+ <ALIAS>ДТС654</ALIAS>
+ <FUNC>TE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроллер вентиляционной установки ОВЕН ТРМ1033">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроллер вентиляционной установки</SNAME>
+ <FAMILY>ТРМ1033</FAMILY>
+ <MARK>ТРМ1033</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm1033</SOURCE>
+</El>

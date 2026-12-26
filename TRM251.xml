@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПИД-регулятор с пошаговым заданием ОВЕН ТРМ251">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПИД-регулятор с пошаговым заданием</SNAME>
+ <FAMILY>ТРМ251</FAMILY>
+ <MARK>ТРМ251</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm251</SOURCE>
+</El>

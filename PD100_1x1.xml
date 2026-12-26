@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Избыточное давление в системах ЖКХ ОВЕН ПД100 · 1х1" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Избыточное давление в системах ЖКХ</SNAME>
+ <FAMILY>ПД100 · 1х1</FAMILY>
+ <MARK>ПД100 · 1х1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/datchik_preobrazovatel_izbitochnogo_davleniya_PD100_dlya_nasosov_kotelnykh_vodosnabzheniya</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПД100-111</ALIAS>
+ <ALIAS>ПД100-171</ALIAS>
+ <ALIAS>ПД100-181</ALIAS>
+ <FUNC>PT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">PT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Кондуктометрический контроль уровня ОВЕН ДС" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Кондуктометрический контроль уровня</SNAME>
+ <FAMILY>ДС</FAMILY>
+ <MARK>ДС.П</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/universalnye_kondyktometricheskie_datchiki</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДС.П</ALIAS>
+ <ALIAS>ДС.П.3</ALIAS>
+ <ALIAS>ДС.ПВТ</ALIAS>
+ <ALIAS>ДС.ПВТ.4</ALIAS>
+ <var id="MARK" name="Исполнение" default="ДС.П">
+  <opt value="ДС.П" name="ДС.П"/>
+  <opt value="ДС.П.G1/2" name="ДС.П.G1/2"/>
+  <opt value="ДС.П.3" name="ДС.П.3"/>
+  <opt value="ДС.ПВТ.4" name="ДС.ПВТ.4"/>
+  <opt value="ДС.ПВТ.G1/2" name="ДС.ПВТ.G1/2"/>
+  <opt value="ДС.ПВТ.G3/8" name="ДС.ПВТ.G3/8"/>
+  <opt value="ДС.ПВТ.М18Х1,5" name="ДС.ПВТ.М18Х1,5"/>
+  <opt value="ДС.ПВТ.М20Х1,5" name="ДС.ПВТ.М20Х1,5"/>
+  <opt value="ДС.ПВТ.М27Х1,5" name="ДС.ПВТ.М27Х1,5"/>
+ </var>
+ <FUNC>LE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">LE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

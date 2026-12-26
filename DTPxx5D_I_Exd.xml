@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термопара во взрывозащищённой оболочке, 4–20 мА ОВЕН ДТПХхх5Д.И Ex d" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термопара во взрывозащищённой оболочке, 4–20 мА</SNAME>
+ <FAMILY>ДТПХхх5Д.И Ex d</FAMILY>
+ <MARK>ДТПХхх5Д.И Ex d</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtphhh5exd_termopari_s_vihodnim_signalom_420ma</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПХ015Д.И</ALIAS>
+ <ALIAS>ДТПХ025Д.И</ALIAS>
+ <ALIAS>ДТПХ035Д.И</ALIAS>
+ <ALIAS>ДТПХ045Д.И</ALIAS>
+ <ALIAS>ДТПХ055Д.И</ALIAS>
+ <ALIAS>ДТПХ065Д.И</ALIAS>
+ <ALIAS>ДТПХ075Д.И</ALIAS>
+ <ALIAS>ДТПХ095Д.И</ALIAS>
+ <ALIAS>ДТПХ105Д.И</ALIAS>
+ <ALIAS>ДТПХ195Д.И</ALIAS>
+ <ALIAS>ДТПХ205Д.И</ALIAS>
+ <ALIAS>ДТПХ265Д.И</ALIAS>
+ <ALIAS>ДТПХ275Д.И</ALIAS>
+ <ALIAS>ДТПХ285Д.И</ALIAS>
+ <ALIAS>ДТПХ295Д.И</ALIAS>
+ <ALIAS>ДТПХ365Д.И</ALIAS>
+ <FUNC>TT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

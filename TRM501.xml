@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Терморегулятор с цифровым таймером ОВЕН ТРМ501">
+ <TYPE>прибор</TYPE>
+ <SNAME>Терморегулятор с цифровым таймером</SNAME>
+ <FAMILY>ТРМ501</FAMILY>
+ <MARK>ТРМ501</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm501</SOURCE>
+</El>

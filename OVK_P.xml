@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Одноплатный регулятор инженерных систем ОВЕН ОВК-П">
+ <TYPE>прибор</TYPE>
+ <SNAME>Одноплатный регулятор инженерных систем</SNAME>
+ <FAMILY>ОВК-П</FAMILY>
+ <MARK>ОВК-П-230</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ovk_p</SOURCE>
+ <var id="MARK" name="Исполнение" default="ОВК-П-230">
+  <opt value="ОВК-П-230" name="ОВК-П-230"/>
+  <opt value="ОВК-П-24" name="ОВК-П-24"/>
+ </var>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Двухпозиционное регулирование, 6 каналов ОВЕН ТРМ136">
+ <TYPE>прибор</TYPE>
+ <SNAME>Двухпозиционное регулирование, 6 каналов</SNAME>
+ <FAMILY>ТРМ136</FAMILY>
+ <MARK>ТРМ136</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm136</SOURCE>
+</El>

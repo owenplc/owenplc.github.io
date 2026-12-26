@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение температуры по RS-485 ОВЕН ДТСхх5М.RS" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение температуры по RS-485</SNAME>
+ <FAMILY>ДТСхх5М.RS</FAMILY>
+ <MARK>ДТСхх5М.RS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtsxx5m_rs</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТС015М.RS</ALIAS>
+ <ALIAS>ДТС025М.RS</ALIAS>
+ <ALIAS>ДТС035М.RS</ALIAS>
+ <ALIAS>ДТС045М.RS</ALIAS>
+ <ALIAS>ДТС055М.RS</ALIAS>
+ <ALIAS>ДТС065М.RS</ALIAS>
+ <ALIAS>ДТС075М.RS</ALIAS>
+ <ALIAS>ДТС085М.RS</ALIAS>
+ <ALIAS>ДТС095М.RS</ALIAS>
+ <ALIAS>ДТС105М.RS</ALIAS>
+ <ALIAS>ДТС145М.RS</ALIAS>
+ <ALIAS>ДТС325М.RS</ALIAS>
+ <ALIAS>ДТС335М.RS</ALIAS>
+ <ALIAS>ДТС405М.RS</ALIAS>
+ <ALIAS>ДТС435М.RS</ALIAS>
+ <ALIAS>ДТС505М.RS</ALIAS>
+ <ALIAS>ДТС515М.RS</ALIAS>
+ <FUNC>TT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

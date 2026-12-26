@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Настраиваемая автоматика вентиляции ОВЕН АЙРА360">
+ <TYPE>прибор</TYPE>
+ <SNAME>Настраиваемая автоматика вентиляции</SNAME>
+ <FAMILY>АЙРА360</FAMILY>
+ <MARK>АЙРА360-24.01</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ayra360</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь сигнала термометра с разъёмом DIN ОВЕН НПТ-5">
+ <TYPE>прибор</TYPE>
+ <SNAME>Преобразователь сигнала термометра с разъёмом DIN</SNAME>
+ <FAMILY>НПТ-5</FAMILY>
+ <MARK>НПТ-5</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/npt5</SOURCE>
+</El>

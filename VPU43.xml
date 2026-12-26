@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Выносная панель вентиляционной установки ОВЕН ВПУ43">
+ <TYPE>прибор</TYPE>
+ <SNAME>Выносная панель вентиляционной установки</SNAME>
+ <FAMILY>ВПУ43</FAMILY>
+ <MARK>ВПУ43-24.01</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/vpu43</SOURCE>
+</El>

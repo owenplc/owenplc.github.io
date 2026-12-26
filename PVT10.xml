@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение влажности и температуры в помещении ОВЕН ПВТ10">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение влажности и температуры в помещении</SNAME>
+ <FAMILY>ПВТ10</FAMILY>
+ <MARK>ПВТ10-Н2.3.И</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pvt10</SOURCE>
+</El>

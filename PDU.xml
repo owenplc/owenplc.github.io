@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Поплавковая сигнализация уровня, кабельный вывод ОВЕН ПДУ" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Поплавковая сигнализация уровня, кабельный вывод</SNAME>
+ <FAMILY>ПДУ</FAMILY>
+ <MARK>ПДУ</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/datchiki_urovnya_poplavkovie_pdu</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПДУ-1</ALIAS>
+ <ALIAS>ПДУ-2</ALIAS>
+ <ALIAS>ПДУ-3</ALIAS>
+ <FUNC>LS</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">LS</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

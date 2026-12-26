@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Индикатор с диаграммой ОВЕН ИТП-15">
+ <TYPE>прибор</TYPE>
+ <SNAME>Индикатор с диаграммой</SNAME>
+ <FAMILY>ИТП-15</FAMILY>
+ <MARK>ИТП-15</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/itp15</SOURCE>
+</El>

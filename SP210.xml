@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сенсорная панель оператора ОВЕН СП210">
+ <TYPE>прибор</TYPE>
+ <SNAME>Сенсорная панель оператора</SNAME>
+ <FAMILY>СП210</FAMILY>
+ <MARK>СП210-05-Б</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sp210</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>СП210-05</ALIAS>
+ <ALIAS>СП210-07</ALIAS>
+ <ALIAS>СП210-10</ALIAS>
+ <ALIAS>СП210-15</ALIAS>
+ <var id="MARK" name="Исполнение" default="СП210-05-Б">
+  <opt value="СП210-05-Б" name="СП210-05-Б"/>
+  <opt value="СП210-05-Р" name="СП210-05-Р"/>
+  <opt value="СП210-07-Б" name="СП210-07-Б"/>
+  <opt value="СП210-07-Р" name="СП210-07-Р"/>
+  <opt value="СП210-10-Р" name="СП210-10-Р"/>
+  <opt value="СП210-15-Р" name="СП210-15-Р"/>
+ </var>
+</El>

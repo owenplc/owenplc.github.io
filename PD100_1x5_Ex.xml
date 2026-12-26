@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение давления в полевом корпусе ОВЕН ПД100 · 1х5 Ex" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение давления в полевом корпусе</SNAME>
+ <FAMILY>ПД100 · 1х5 Ex</FAMILY>
+ <MARK>ПД100 · 1х5 Ex</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/datchik_preobrazovatel_davleniya_vo_vzrivozashishennom_ispolnenii_PD100_1x5_EXD_EX</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПД100-115-Ex</ALIAS>
+ <ALIAS>ПД100-145-Ex</ALIAS>
+ <ALIAS>ПД100-175-Ex</ALIAS>
+ <ALIAS>ПД100-185-Ex</ALIAS>
+ <FUNC>PT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">PT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

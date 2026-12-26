@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Блок согласования кондуктометрических датчиков ОВЕН БКК1-220" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <FAMILY>БКК1</FAMILY>
+ <SNAME>Блок согласования кондуктометрических датчиков</SNAME>
+ <MARK>БКК1-220</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/bkk1</SOURCE>
+ <ALIAS>БКК1-220</ALIAS>
+ <PIN>ОБЩ</PIN>
+ <PIN>1</PIN>
+ <PIN>2</PIN>
+ <PIN>3</PIN>
+ <PIN>4</PIN>
+ <PIN>К1</PIN>
+ <PIN>К2</PIN>
+ <PIN>К3</PIN>
+ <PIN>К4</PIN>
+ <var id="POS" name="Позиционное обозначение" type="s" default="A1"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SP" viewBox="-9 -7 44 45">
+  <Bl0 Name="Font"/>
+  <text font-size="3.5" x="13.0" y="-2" text-anchor="middle" class="text">{POS}</text>
+  <rect x="0" y="0" width="26" height="31" fill="none" stroke="#000000" stroke-width="0.3"/>
+  <text font-size="2.5" x="13.0" y="35" text-anchor="middle" class="text">БКК1-220</text>
+  <line x1="-6" y1="5" x2="0" y2="5" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="-6" cy="5" r="0.8" PIN="К1" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="1.5" y="5.9" class="text">К1</text>
+  <line x1="-6" y1="10" x2="0" y2="10" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="-6" cy="10" r="0.8" PIN="К2" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="1.5" y="10.9" class="text">К2</text>
+  <line x1="-6" y1="15" x2="0" y2="15" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="-6" cy="15" r="0.8" PIN="К3" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="1.5" y="15.9" class="text">К3</text>
+  <line x1="-6" y1="20" x2="0" y2="20" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="-6" cy="20" r="0.8" PIN="К4" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="1.5" y="20.9" class="text">К4</text>
+  <line x1="26" y1="5" x2="32" y2="5" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="32" cy="5" r="0.8" PIN="ОБЩ" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="24.5" y="5.9" text-anchor="end" class="text">ОБЩ</text>
+  <line x1="26" y1="10" x2="32" y2="10" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="32" cy="10" r="0.8" PIN="1" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="24.5" y="10.9" text-anchor="end" class="text">1</text>
+  <line x1="26" y1="15" x2="32" y2="15" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="32" cy="15" r="0.8" PIN="2" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="24.5" y="15.9" text-anchor="end" class="text">2</text>
+  <line x1="26" y1="20" x2="32" y2="20" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="32" cy="20" r="0.8" PIN="3" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="24.5" y="20.9" text-anchor="end" class="text">3</text>
+  <line x1="26" y1="25" x2="32" y2="25" stroke="#000000" stroke-width="0.2"/>
+  <circle cx="32" cy="25" r="0.8" PIN="4" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text font-size="2.5" x="24.5" y="25.9" text-anchor="end" class="text">4</text>
+ </svg>
+</El>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПЛК для промышленной автоматики ОВЕН ПЛК200">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПЛК для промышленной автоматики</SNAME>
+ <FAMILY>ПЛК200</FAMILY>
+ <MARK>ПЛК200-01-CS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk200</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПЛК200-01-CS">
+  <opt value="ПЛК200-01-CS" name="ПЛК200-01-CS"/>
+  <opt value="ПЛК200-02-CS" name="ПЛК200-02-CS"/>
+  <opt value="ПЛК200-03-CS" name="ПЛК200-03-CS"/>
+  <opt value="ПЛК200-04-CS" name="ПЛК200-04-CS"/>
+ </var>
+</El>

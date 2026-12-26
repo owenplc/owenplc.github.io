@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термопара для измерения температуры поверхности ОВЕН ДТПХхх1 · проволочные" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термопара для измерения температуры поверхности</SNAME>
+ <FAMILY>ДТПХхх1 · проволочные</FAMILY>
+ <MARK>ДТПХхх1 · проволочные</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtphhh1_termopari_poverhnostnie</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПХ011</ALIAS>
+ <ALIAS>ДТПХ021</ALIAS>
+ <ALIAS>ДТПХ031</ALIAS>
+ <FUNC>TE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

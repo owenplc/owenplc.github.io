@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение содержания аммония ОВЕН КОРАЛЛ-А">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение содержания аммония</SNAME>
+ <FAMILY>КОРАЛЛ-А</FAMILY>
+ <MARK>КОРАЛЛ-А</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/korall_a</SOURCE>
+</El>

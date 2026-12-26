@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПИД-регулирование, 8 каналов, USB ОВЕН ТРМ138 [М02]">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПИД-регулирование, 8 каналов, USB</SNAME>
+ <FAMILY>ТРМ138 [М02]</FAMILY>
+ <MARK>ТРМ138 [М02]</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm138_new</SOURCE>
+</El>

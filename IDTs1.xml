@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измеритель с крупными цифрами ОВЕН ИДЦ1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измеритель с крупными цифрами</SNAME>
+ <FAMILY>ИДЦ1</FAMILY>
+ <MARK>ИДЦ1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/idtc1</SOURCE>
+</El>

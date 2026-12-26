@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Управление пастеризатором или сырной ванной ОВЕН КМУ1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Управление пастеризатором или сырной ванной</SNAME>
+ <FAMILY>КМУ1</FAMILY>
+ <MARK>КМУ1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/kmu1</SOURCE>
+</El>

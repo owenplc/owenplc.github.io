@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение перепада давления с местной индикацией ОВЕН ПД100И-155-2">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение перепада давления с местной индикацией</SNAME>
+ <FAMILY>ПД100И-155-2</FAMILY>
+ <MARK>ПД100И-155-2</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pd100i_155_2_zhk_indikaciya</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сигнализация по угарному газу ОВЕН ДЗ-1-СО">
+ <TYPE>прибор</TYPE>
+ <SNAME>Сигнализация по угарному газу</SNAME>
+ <FAMILY>ДЗ-1-СО</FAMILY>
+ <MARK>ДЗ-1-СО</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sensor_CO</SOURCE>
+</El>

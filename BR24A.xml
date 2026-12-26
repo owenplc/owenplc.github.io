@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Резервирование питания ОВЕН БР24А">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Резервирование питания</SNAME>
+ <FAMILY>БР24А</FAMILY>
+ <MARK>БР24А</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/br24k</SOURCE>
+</El>

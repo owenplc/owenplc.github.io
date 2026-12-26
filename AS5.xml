@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Повторитель RS-485 ОВЕН АС5">
+ <TYPE>прибор</TYPE>
+ <SNAME>Повторитель RS-485</SNAME>
+ <FAMILY>АС5</FAMILY>
+ <MARK>АС5</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/owen_as5</SOURCE>
+</El>

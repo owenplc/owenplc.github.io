@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Мультиметр с сигнализацией и RS-485 ОВЕН КМС-Ф1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Мультиметр с сигнализацией и RS-485</SNAME>
+ <FAMILY>КМС-Ф1</FAMILY>
+ <MARK>КМС-Ф1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/kms_f1</SOURCE>
+</El>

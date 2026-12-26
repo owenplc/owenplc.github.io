@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модем HART для подключения к USB ОВЕН АС6-М">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модем HART для подключения к USB</SNAME>
+ <FAMILY>АС6-М</FAMILY>
+ <MARK>АС6-М</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ac6_m</SOURCE>
+</El>

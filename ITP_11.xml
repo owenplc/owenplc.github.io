@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение тока петли 4–20 мА ОВЕН ИТП-11">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение тока петли 4–20 мА</SNAME>
+ <FAMILY>ИТП-11</FAMILY>
+ <MARK>ИТП-11</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/itp</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль Ethernet · измерение параметров трёхфазной сети ОВЕН МЭ210-701">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль Ethernet · измерение параметров трёхфазной сети</SNAME>
+ <FAMILY>МЭ210-701</FAMILY>
+ <MARK>МЭ210-701</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/me210_701</SOURCE>
+</El>

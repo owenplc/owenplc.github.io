@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Интерфейсная плата RS-485 для реле ОВЕН ПР-ИП485">
+ <TYPE>прибор</TYPE>
+ <SNAME>Интерфейсная плата RS-485 для реле</SNAME>
+ <FAMILY>ПР-ИП485</FAMILY>
+ <MARK>ПР-ИП485</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pr_ip485</SOURCE>
+</El>

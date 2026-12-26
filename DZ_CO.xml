@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроль угарного газа на парковках с RS-485 ОВЕН ДЗ-СО">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроль угарного газа на парковках с RS-485</SNAME>
+ <FAMILY>ДЗ-СО</FAMILY>
+ <MARK>ДЗ-СО</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dz_so</SOURCE>
+</El>

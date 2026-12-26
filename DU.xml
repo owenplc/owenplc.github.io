@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Электродные датчики открытых резервуаров ОВЕН ДУ" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Электродные датчики открытых резервуаров</SNAME>
+ <FAMILY>ДУ</FAMILY>
+ <MARK>ДУ.3-0,5</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dy_konduktometricheskie_datchiki_dlya_rezervuarov</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДУ.3</ALIAS>
+ <ALIAS>ДУ.4</ALIAS>
+ <ALIAS>ДУ.5</ALIAS>
+ <var id="MARK" name="Исполнение" default="ДУ.3-0,5">
+  <opt value="ДУ.3-0,5" name="ДУ.3-0,5"/>
+  <opt value="ДУ.3-1" name="ДУ.3-1"/>
+  <opt value="ДУ.3-1,95" name="ДУ.3-1,95"/>
+  <opt value="ДУ.3-2,5" name="ДУ.3-2,5"/>
+  <opt value="ДУ.3-3" name="ДУ.3-3"/>
+  <opt value="ДУ.3-3,5" name="ДУ.3-3,5"/>
+  <opt value="ДУ.3-4" name="ДУ.3-4"/>
+  <opt value="ДУ.4-0,5" name="ДУ.4-0,5"/>
+  <opt value="ДУ.4-1" name="ДУ.4-1"/>
+  <opt value="ДУ.4-1,95" name="ДУ.4-1,95"/>
+  <opt value="ДУ.4-2,5" name="ДУ.4-2,5"/>
+  <opt value="ДУ.4-3" name="ДУ.4-3"/>
+  <opt value="ДУ.4-3,5" name="ДУ.4-3,5"/>
+  <opt value="ДУ.4-4" name="ДУ.4-4"/>
+  <opt value="ДУ.5-0,5" name="ДУ.5-0,5"/>
+  <opt value="ДУ.5-1" name="ДУ.5-1"/>
+  <opt value="ДУ.5-1,95" name="ДУ.5-1,95"/>
+  <opt value="ДУ.5-2,5" name="ДУ.5-2,5"/>
+  <opt value="ДУ.5-3" name="ДУ.5-3"/>
+  <opt value="ДУ.5-3,5" name="ДУ.5-3,5"/>
+  <opt value="ДУ.5-4" name="ДУ.5-4"/>
+ </var>
+ <FUNC>LE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">LE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

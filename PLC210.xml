@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПЛК с сетевыми интерфейсами ОВЕН ПЛК210">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПЛК с сетевыми интерфейсами</SNAME>
+ <FAMILY>ПЛК210</FAMILY>
+ <MARK>ПЛК210-01-CS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk210</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПЛК210-01-CS">
+  <opt value="ПЛК210-01-CS" name="ПЛК210-01-CS"/>
+  <opt value="ПЛК210-02-CS" name="ПЛК210-02-CS"/>
+  <opt value="ПЛК210-03-CS" name="ПЛК210-03-CS"/>
+  <opt value="ПЛК210-04-CS" name="ПЛК210-04-CS"/>
+  <opt value="ПЛК210-11-CS" name="ПЛК210-11-CS"/>
+  <opt value="ПЛК210-12-CS" name="ПЛК210-12-CS"/>
+  <opt value="ПЛК210-13-CS" name="ПЛК210-13-CS"/>
+  <opt value="ПЛК210-14-CS" name="ПЛК210-14-CS"/>
+ </var>
+</El>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь RS-232 и RS-485 ОВЕН АС3-М">
+ <TYPE>прибор</TYPE>
+ <SNAME>Преобразователь RS-232 и RS-485</SNAME>
+ <FAMILY>АС3-М</FAMILY>
+ <MARK>АС3-М-024</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/as3_m</SOURCE>
+ <var id="MARK" name="Исполнение" default="АС3-М-024">
+  <opt value="АС3-М-024" name="АС3-М-024"/>
+  <opt value="АС3-М-220" name="АС3-М-220"/>
+ </var>
+</El>

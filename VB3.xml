@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Оптический бесконтактный датчик ОВЕН ВБ3">
+ <TYPE>прибор</TYPE>
+ <SNAME>Оптический бесконтактный датчик</SNAME>
+ <FAMILY>ВБ3</FAMILY>
+ <MARK>ВБ3</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/datchiki_opticheskie</SOURCE>
+</El>

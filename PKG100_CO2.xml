@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроль концентрации углекислого газа ОВЕН ПКГ100-СО2">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроль концентрации углекислого газа</SNAME>
+ <FAMILY>ПКГ100-СО2</FAMILY>
+ <MARK>ПКГ100-СО2</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pkg100_co2</SOURCE>
+</El>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термометр сопротивления, искрозащита, 4–20 мА ОВЕН ДТСхх5Е.И Ex ia" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термометр сопротивления, искрозащита, 4–20 мА</SNAME>
+ <FAMILY>ДТСхх5Е.И Ex ia</FAMILY>
+ <MARK>ДТСхх5Е.И Ex ia</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtshh5exia_termosoprotivleniya_s_vihodnim_signalom_420_ma</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТС015Е.И</ALIAS>
+ <ALIAS>ДТС025Е.И</ALIAS>
+ <ALIAS>ДТС035Е.И</ALIAS>
+ <ALIAS>ДТС045Е.И</ALIAS>
+ <ALIAS>ДТС055Е.И</ALIAS>
+ <ALIAS>ДТС065Е.И</ALIAS>
+ <ALIAS>ДТС075Е.И</ALIAS>
+ <ALIAS>ДТС085Е.И</ALIAS>
+ <ALIAS>ДТС095Е.И</ALIAS>
+ <ALIAS>ДТС105Е.И</ALIAS>
+ <ALIAS>ДТС145Е.И</ALIAS>
+ <FUNC>TT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

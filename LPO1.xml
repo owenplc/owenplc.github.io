@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Локальная панель управления ПЧВ ОВЕН ЛПО1">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Локальная панель управления ПЧВ</SNAME>
+ <FAMILY>ЛПО1</FAMILY>
+ <MARK>ЛПО1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/lpo</SOURCE>
+</El>

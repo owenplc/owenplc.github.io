@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение мутности и содержания взвеси ОВЕН КОРАЛЛ-МТ2">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение мутности и содержания взвеси</SNAME>
+ <FAMILY>КОРАЛЛ-МТ2</FAMILY>
+ <MARK>КОРАЛЛ-МТ2</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/korall_mt</SOURCE>
+</El>

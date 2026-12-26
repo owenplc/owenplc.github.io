@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Активный барьер искрозащиты ОВЕН НПТ-1К.Ex">
+ <TYPE>прибор</TYPE>
+ <SNAME>Активный барьер искрозащиты</SNAME>
+ <FAMILY>НПТ-1К.Ex</FAMILY>
+ <MARK>НПТ-1К.Ex</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/npt_1k_ex</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Амперметр ОВЕН ИТС-Ф1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Амперметр</SNAME>
+ <FAMILY>ИТС-Ф1</FAMILY>
+ <MARK>ИТС-Ф1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/izmeriteli_parametrov_elektricheskoj_seti</SOURCE>
+</El>

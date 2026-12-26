@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь давления ОВЕН ПД100И-ДИ1,0-171-0,5" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <FAMILY>ПД100И · 1х1</FAMILY>
+ <SNAME>Преобразователь давления</SNAME>
+ <MARK>ПД100И-ДИ1,0-171-0,5</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pd100i_datchik_davleniya_s_uvelichennim_mezhpoverochnim_intervalom_dlya_teploschetchikov</SOURCE>
+ <MANUAL>https://owen.ru/downloads/kr_pd100i.pdf</MANUAL>
+ <FUNC>PT</FUNC>
+ <PRM>0…1,0 МПа, выход 4…20 мА</PRM>
+ <PIN>1</PIN>
+ <PIN>2</PIN>
+ <PIN>PE</PIN>
+ <var id="POS" name="Позиционное обозначение" type="s" default="1a"/>
+ <var id="LNK_1" name="Цепь на выводе 1" type="s" default=""/>
+ <var id="LNK_2" name="Цепь на выводе 2" type="s" default=""/>
+ <var id="LNK_PE" name="Цепь на выводе PE" type="s" default=""/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <g id="sa_body">
+   <Bl Name="PriborSA">
+    <Pr bid="body" data-pribor-fixed="true"/>
+    <Pr bid="2">PT</Pr>
+    <Pr bid="3">{POS}</Pr>
+   </Bl>
+  </g>
+  <text id="sa_address" x="0" y="0" display="none" font-size="3.65" class="text">Давление</text>
+  <text id="sa_signal" x="0" y="0" display="none" font-size="3.65" class="text">4…20 мА</text>
+ </svg>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SP" viewBox="-1 -7 24 24">
+  <text x="10" y="-2" font-size="5.11" text-anchor="middle" class="text">{POS}</text>
+  <rect x="0" y="0" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <rect x="15" y="0" width="5" height="5" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text x="17.5" y="3.75" font-size="3.65" text-anchor="middle" class="text">1</text>
+  <circle cx="20" cy="2.5" r="0" PIN="1"/>
+  <rect x="15" y="5" width="5" height="5" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text x="17.5" y="8.75" font-size="3.65" text-anchor="middle" class="text">2</text>
+  <circle cx="20" cy="7.5" r="0" PIN="2"/>
+  <rect x="15" y="10" width="5" height="5" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text x="17.5" y="13.75" font-size="3.65" text-anchor="middle" class="text">PE</text>
+  <circle cx="20" cy="12.5" r="0" PIN="PE"/>
+ </svg>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SV" viewBox="-1 -7 40 36">
+  <text x="10" y="-2" font-size="5.11" text-anchor="middle" class="text">{POS}</text>
+  <rect x="0" y="0" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <rect x="15" y="0" width="5" height="5" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text x="17.5" y="3.75" font-size="3.65" text-anchor="middle" class="text">1</text>
+  <path d="M 20 2.5 H 36 V 27" fill="none" stroke="#000000" stroke-width="0.2"/>
+  <rect x="15" y="5" width="5" height="5" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text x="17.5" y="8.75" font-size="3.65" text-anchor="middle" class="text">2</text>
+  <path d="M 20 7.5 H 31 V 27" fill="none" stroke="#000000" stroke-width="0.2"/>
+  <rect x="15" y="10" width="5" height="5" fill="#FFFFFF" stroke="#000000" stroke-width="0.2"/>
+  <text x="17.5" y="13.75" font-size="3.65" text-anchor="middle" class="text">PE</text>
+  <path d="M 20 12.5 H 26 V 27" fill="none" stroke="#000000" stroke-width="0.2"/>
+  <text transform="translate(35.2 21) rotate(-90)" font-size="3.65" text-anchor="middle" class="text">{LNK_1}</text>
+  <text transform="translate(30.2 21) rotate(-90)" font-size="3.65" text-anchor="middle" class="text">{LNK_2}</text>
+  <text transform="translate(25.2 21) rotate(-90)" font-size="3.65" text-anchor="middle" class="text">{LNK_PE}</text>
+  <circle cx="36" cy="27" r="0" PIN="1"/>
+  <circle cx="31" cy="27" r="0" PIN="2"/>
+  <circle cx="26" cy="27" r="0" PIN="PE"/>
+ </svg>
+</El>

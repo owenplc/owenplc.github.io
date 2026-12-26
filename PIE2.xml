@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Плата Modbus TCP для ПЧВ3 ОВЕН ПИЭ2">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Плата Modbus TCP для ПЧВ3</SNAME>
+ <FAMILY>ПИЭ2</FAMILY>
+ <MARK>ПИЭ2</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/platy_rasshireniya_dlya_pchv3_m01</SOURCE>
+</El>

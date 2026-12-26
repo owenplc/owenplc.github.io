@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Регулятор отопления и ГВС с транзисторными выходами ОВЕН ТРМ1032">
+ <TYPE>прибор</TYPE>
+ <SNAME>Регулятор отопления и ГВС с транзисторными выходами</SNAME>
+ <FAMILY>ТРМ1032</FAMILY>
+ <MARK>ТРМ1032</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm1032_old</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроль уровня по проводимости ОВЕН КУ1411">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроль уровня по проводимости</SNAME>
+ <FAMILY>КУ1411</FAMILY>
+ <MARK>КУ1411</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ku1411</SOURCE>
+</El>

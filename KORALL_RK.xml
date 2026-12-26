@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение растворённого кислорода ОВЕН КОРАЛЛ-РК">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение растворённого кислорода</SNAME>
+ <FAMILY>КОРАЛЛ-РК</FAMILY>
+ <MARK>КОРАЛЛ-РК</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/korall_rk</SOURCE>
+</El>

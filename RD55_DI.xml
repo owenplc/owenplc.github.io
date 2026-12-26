@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроль избыточного давления ОВЕН РД55-ДИ" xml:base="https://pravtru.github.io/">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Контроль избыточного давления</SNAME>
+ <FAMILY>РД55-ДИ</FAMILY>
+ <MARK>РД55-ДИ0,3-1,65-1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/rd55_di_rele_izbytochnogo_davleniya_dlya_nasosov</SOURCE>
+ <var id="MARK" name="Исполнение" default="РД55-ДИ0,3-1,65-1">
+  <opt value="РД55-ДИ0,3-1,65-1" name="РД55-ДИ0,3-1,65-1"/>
+  <opt value="РД55-ДИ0,3-1,65-2" name="РД55-ДИ0,3-1,65-2"/>
+  <opt value="РД55-ДИ0,75-2,0-1" name="РД55-ДИ0,75-2,0-1"/>
+  <opt value="РД55-ДИ0,75-2,0-2" name="РД55-ДИ0,75-2,0-2"/>
+  <opt value="РД55-ДИ1,4-2,0-1" name="РД55-ДИ1,4-2,0-1"/>
+  <opt value="РД55-ДИ1,4-2,0-2" name="РД55-ДИ1,4-2,0-2"/>
+ </var>
+ <FUNC>PS</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">PS</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

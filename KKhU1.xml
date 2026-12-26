@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Управление холодильной установкой ОВЕН КХУ1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Управление холодильной установкой</SNAME>
+ <FAMILY>КХУ1</FAMILY>
+ <MARK>КХУ1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/khu1</SOURCE>
+</El>

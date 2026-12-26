@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Индикация перепада давления ОВЕН ПД100И-155-2-Exd">
+ <TYPE>прибор</TYPE>
+ <SNAME>Индикация перепада давления</SNAME>
+ <FAMILY>ПД100И-155-2-Exd</FAMILY>
+ <MARK>ПД100И-155-2-Exd</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pd100i_155_2_zhk_indikaciya_exd</SOURCE>
+</El>

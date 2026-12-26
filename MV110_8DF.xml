@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль RS-485 · дискретные входы ОВЕН МВ110-8ДФ">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль RS-485 · дискретные входы</SNAME>
+ <FAMILY>МВ110-8ДФ</FAMILY>
+ <MARK>МВ110-224.8ДФ</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485</SOURCE>
+</El>

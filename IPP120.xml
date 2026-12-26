@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Программируемая операторская панель ОВЕН ИПП120">
+ <TYPE>прибор</TYPE>
+ <SNAME>Программируемая операторская панель</SNAME>
+ <FAMILY>ИПП120</FAMILY>
+ <MARK>ИПП120</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ipp120</SOURCE>
+</El>

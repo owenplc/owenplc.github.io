@@ -1,0 +1,35 @@
+body { background: #f6f8fb; color: #17283d; overflow-wrap: anywhere; font: 15px/1.45 "Segoe UI", Arial, sans-serif }
+.container { max-width: 1180px; padding-block: 24px }
+nav, .params { display: flex; flex-wrap: wrap; gap: 12px 20px }
+nav { margin-bottom: 20px }
+a, summary { color: #12569e; text-decoration: none }
+a:hover { text-decoration: underline }
+#file { font-family: Consolas, monospace }
+h1 { font-size: 1.65rem; margin-bottom: 24px }
+h2 { font-size: 1.25rem }
+h3 { font-size: 1rem; margin: 18px 0 12px }
+section { background: white; border: 1px solid #dce3eb; border-radius: 9px; margin-bottom: 18px; padding: 20px; scroll-margin-top: 12px }
+.params label { width: min(320px, 100%) }
+.form-control { margin-top: 6px; border: 1px solid #b6c4d2; font-size: 15px; color: inherit }
+select.form-control { appearance: auto; cursor: pointer }
+.table-wrap { overflow: auto; margin-top: 12px }
+table { min-width: 450px }
+section:not(.device-ref) .table { font-size: 14px; --bs-table-border-color: #dce3eb; --bs-table-color: #17283d }
+section:not(.device-ref) .table :is(th, td) { padding: 6px 12px }
+section:not(.device-ref) th { background-color: #edf2f7 }
+#general .table td:first-child { width: 20%; font-family: Consolas, monospace; color: #596c7f }
+.drawing { margin-top: 20px }
+.drawing svg { width: 100%; max-height: 75vh; display: block; margin: auto }
+#SA .drawing svg, #PL .drawing svg { max-height: 220px }
+pre { white-space: pre-wrap; font-size: .8rem; margin-top: 12px }
+details { margin-top: 14px }
+footer { color: #596c7f; font-size: .9rem }
+/* Убираем пустые виды и ссылки на них после каждой смены исполнения. */
+section:has(> .graphics + p.empty),
+body:has(#SA > .graphics + p.empty) a[href="#SA"],
+body:has(#SP > .graphics + p.empty) a[href="#SP"],
+body:has(#SV > .graphics + p.empty) a[href="#SV"],
+body:has(#PL > .graphics + p.empty) a[href="#PL"],
+section:has(> .table-wrap) > p.empty,
+section > h3:has(+ p.empty), section > h3 + p.empty,
+.view > h3 { display: none }

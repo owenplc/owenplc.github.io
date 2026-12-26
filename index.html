@@ -37,8 +37,8 @@
         <label id="compact" for="mobile">Раздел<select id="mobile"></select></label>
         <div class="note">
           <strong>Как читать перечень</strong>
-          <p>Модель ведёт на сайт ОВЕН. Внутри строки можно раскрыть исполнения и перейти к доступным схемам.</p>
-          <p>Графика относится к указанной марке.</p>
+          <p>Модель ведёт на сайт ОВЕН. Имя файла открывает XML элемента.</p>
+          <p>Схема относится к указанному исполнению. Перед подключением сверьте клеммы с руководством прибора.</p>
         </div>
       </aside>
       <section class="results" aria-label="Перечень моделей">
@@ -49,11 +49,14 @@
             </svg>
             <input id="q" type="search" aria-label="Поиск по модели, назначению или имени XML" placeholder="Модель, назначение или имя XML" autocomplete="off">
           </label>
-          <select id="display" aria-label="Наличие графики">
+          <select id="display" aria-label="Вид схемы">
             <option value="all">Все позиции</option>
-            <option value="published">Есть схема на pravtru</option>
-            <option value="draft">Есть локальный XML</option>
-            <option value="none">Без связанного XML</option>
+            <option value="graphic">Со схемами</option>
+            <option value="SA">SA · Автоматизация</option>
+            <option value="SP">SP · Принципиальная</option>
+            <option value="SV">SV · Соединения</option>
+            <option value="PL">PL · План</option>
+            <option value="spec">Только спецификация</option>
           </select>
         </div>
         <div class="summary">

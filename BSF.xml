@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сетевой фильтр ОВЕН БСФ">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Сетевой фильтр</SNAME>
+ <FAMILY>БСФ</FAMILY>
+ <MARK>БСФ</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/bsf</SOURCE>
+</El>

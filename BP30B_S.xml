@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Блок питания для тяжёлых условий ОВЕН БП30Б-С">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Блок питания для тяжёлых условий</SNAME>
+ <FAMILY>БП30Б-С</FAMILY>
+ <MARK>БП30Б-С</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/bloki_pitaniya_dlya_tyazhelih_uslovij_ekspluatatcii</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сбор и архивирование данных по RS-485 ОВЕН МСД-200">
+ <TYPE>прибор</TYPE>
+ <SNAME>Сбор и архивирование данных по RS-485</SNAME>
+ <FAMILY>МСД-200</FAMILY>
+ <MARK>МСД-200</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/msd200</SOURCE>
+</El>

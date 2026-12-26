@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроллер для измерения нескольких параметров жидкости ОВЕН РИФ-У1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроллер для измерения нескольких параметров жидкости</SNAME>
+ <FAMILY>РИФ-У1</FAMILY>
+ <MARK>РИФ-У1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/rif_u1</SOURCE>
+</El>

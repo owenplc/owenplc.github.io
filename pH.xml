@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Электрод для измерения pH и температуры ОВЕН pH-хххх">
+ <TYPE>прибор</TYPE>
+ <SNAME>Электрод для измерения pH и температуры</SNAME>
+ <FAMILY>pH-хххх</FAMILY>
+ <MARK>pH-хххх</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pH_sensors_electrodes</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>pH-5013A</ALIAS>
+ <ALIAS>pH-5018</ALIAS>
+ <ALIAS>pH-5019</ALIAS>
+ <ALIAS>pH-5022</ALIAS>
+ <ALIAS>pH-7001</ALIAS>
+</El>

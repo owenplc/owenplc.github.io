@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Реле перепада давления для насосных систем ОВЕН РД55-ДД">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Реле перепада давления для насосных систем</SNAME>
+ <FAMILY>РД55-ДД</FAMILY>
+ <MARK>РД55-ДД0,2-1,65-1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/rd55_dd_differencialnoe_rele_davleniya_dlya_nasosov</SOURCE>
+ <var id="MARK" name="Исполнение" default="РД55-ДД0,2-1,65-1">
+  <opt value="РД55-ДД0,2-1,65-1" name="РД55-ДД0,2-1,65-1"/>
+  <opt value="РД55-ДД0,2-1,65-2" name="РД55-ДД0,2-1,65-2"/>
+  <opt value="РД55-ДД0,35-1,65-1" name="РД55-ДД0,35-1,65-1"/>
+  <opt value="РД55-ДД0,35-1,65-2" name="РД55-ДД0,35-1,65-2"/>
+  <opt value="РД55-ДД0,35-3,3-2" name="РД55-ДД0,35-3,3-2"/>
+  <opt value="РД55-ДД0,6-1,65-1" name="РД55-ДД0,6-1,65-1"/>
+  <opt value="РД55-ДД0,6-1,65-2" name="РД55-ДД0,6-1,65-2"/>
+  <opt value="РД55-ДД0,6-3,3-2" name="РД55-ДД0,6-3,3-2"/>
+ </var>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Мультиметр ОВЕН ИМС-Ф1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Мультиметр</SNAME>
+ <FAMILY>ИМС-Ф1</FAMILY>
+ <MARK>ИМС-Ф1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/izmeriteli_parametrov_elektricheskoj_seti</SOURCE>
+</El>

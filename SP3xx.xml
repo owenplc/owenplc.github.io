@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сенсорная панель с Modbus ОВЕН СП3хх">
+ <TYPE>прибор</TYPE>
+ <SNAME>Сенсорная панель с Modbus</SNAME>
+ <FAMILY>СП3хх</FAMILY>
+ <MARK>СП307-Б</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sp3xx</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>СП307</ALIAS>
+ <ALIAS>СП310</ALIAS>
+ <ALIAS>СП315</ALIAS>
+ <var id="MARK" name="Исполнение" default="СП307-Б">
+  <opt value="СП307-Б" name="СП307-Б"/>
+  <opt value="СП307-Р" name="СП307-Р"/>
+  <opt value="СП310-Б" name="СП310-Б"/>
+  <opt value="СП310-Р" name="СП310-Р"/>
+  <opt value="СП315-Р" name="СП315-Р"/>
+ </var>
+</El>

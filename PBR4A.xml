@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Бесконтактный пускатель электропривода ОВЕН ПБР4А">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Бесконтактный пускатель электропривода</SNAME>
+ <FAMILY>ПБР4А</FAMILY>
+ <MARK>ПБР4А</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pbr4a</SOURCE>
+</El>

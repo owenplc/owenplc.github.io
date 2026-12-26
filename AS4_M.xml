@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Преобразователь USB и RS-485 с развязкой ОВЕН АС4-М">
+ <TYPE>прибор</TYPE>
+ <SNAME>Преобразователь USB и RS-485 с развязкой</SNAME>
+ <FAMILY>АС4-М</FAMILY>
+ <MARK>АС4-М</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/as4m</SOURCE>
+</El>

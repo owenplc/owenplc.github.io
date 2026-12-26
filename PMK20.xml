@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Комнатный датчик влажности, температуры и CO₂ ОВЕН ПМК20">
+ <TYPE>прибор</TYPE>
+ <SNAME>Комнатный датчик влажности, температуры и CO₂</SNAME>
+ <FAMILY>ПМК20</FAMILY>
+ <MARK>ПМК20-RS.0</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pmk20</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПМК20-RS.0">
+  <opt value="ПМК20-RS.0" name="ПМК20-RS.0"/>
+  <opt value="ПМК20-RS.0.Д" name="ПМК20-RS.0.Д"/>
+  <opt value="ПМК20-RS.1" name="ПМК20-RS.1"/>
+  <opt value="ПМК20-RS.1.Д" name="ПМК20-RS.1.Д"/>
+ </var>
+</El>

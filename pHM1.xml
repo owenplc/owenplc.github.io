@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измеритель кислотности ОВЕН pHM1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измеритель кислотности</SNAME>
+ <FAMILY>pHM1</FAMILY>
+ <MARK>pHM1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/phm1</SOURCE>
+</El>

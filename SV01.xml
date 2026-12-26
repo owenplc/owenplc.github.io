@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Учёт времени работы ОВЕН СВ01">
+ <TYPE>прибор</TYPE>
+ <SNAME>Учёт времени работы</SNAME>
+ <FAMILY>СВ01</FAMILY>
+ <MARK>СВ01</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sv01</SOURCE>
+</El>

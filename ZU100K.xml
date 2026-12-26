@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Зарядное устройство с Ethernet ОВЕН ЗУ100К">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Зарядное устройство с Ethernet</SNAME>
+ <FAMILY>ЗУ100К</FAMILY>
+ <MARK>ЗУ100К-12</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/zu120k</SOURCE>
+</El>

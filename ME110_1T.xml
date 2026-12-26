@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль RS-485 · измерение параметров электросети ОВЕН МЭ110-1Т">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль RS-485 · измерение параметров электросети</SNAME>
+ <FAMILY>МЭ110-1Т</FAMILY>
+ <MARK>МЭ110-224.1Т</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti</SOURCE>
+</El>

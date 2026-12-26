@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Управление тиристорами и симисторами ОВЕН БУСТ3">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Управление тиристорами и симисторами</SNAME>
+ <FAMILY>БУСТ3</FAMILY>
+ <MARK>БУСТ3</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/bust3</SOURCE>
+</El>

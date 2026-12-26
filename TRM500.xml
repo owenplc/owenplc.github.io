@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Терморегулятор с силовым реле ОВЕН ТРМ500">
+ <TYPE>прибор</TYPE>
+ <SNAME>Терморегулятор с силовым реле</SNAME>
+ <FAMILY>ТРМ500</FAMILY>
+ <MARK>ТРМ500</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm500</SOURCE>
+</El>

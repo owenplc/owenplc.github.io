@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Контроль органических загрязнений по ХПК, БПК и ООУ ОВЕН КОРАЛЛ-О">
+ <TYPE>прибор</TYPE>
+ <SNAME>Контроль органических загрязнений по ХПК, БПК и ООУ</SNAME>
+ <FAMILY>КОРАЛЛ-О</FAMILY>
+ <MARK>КОРАЛЛ-О</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/korall_o</SOURCE>
+</El>

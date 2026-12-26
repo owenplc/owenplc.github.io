@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сенсорный панельный контроллер ОВЕН СПК210">
+ <TYPE>прибор</TYPE>
+ <SNAME>Сенсорный панельный контроллер</SNAME>
+ <FAMILY>СПК210</FAMILY>
+ <MARK>СПК210-07-CS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/spk210</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>СПК210-07</ALIAS>
+ <ALIAS>СПК210-10</ALIAS>
+ <ALIAS>СПК210-15</ALIAS>
+ <var id="MARK" name="Исполнение" default="СПК210-07-CS">
+  <opt value="СПК210-07-CS" name="СПК210-07-CS"/>
+  <opt value="СПК210-10-CS" name="СПК210-10-CS"/>
+  <opt value="СПК210-15-CS" name="СПК210-15-CS"/>
+ </var>
+</El>

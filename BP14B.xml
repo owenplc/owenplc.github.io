@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Блок питания · питание датчиков ОВЕН БП14Б">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Блок питания · питание датчиков</SNAME>
+ <FAMILY>БП14Б</FAMILY>
+ <MARK>БП14Б</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/bloki_pitaniya_dlya_datchikov</SOURCE>
+</El>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Регулирование температуры по таймеру ОВЕН ТВР1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Регулирование температуры по таймеру</SNAME>
+ <FAMILY>ТВР1</FAMILY>
+ <MARK>ТВР1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/tvr1</SOURCE>
+</El>

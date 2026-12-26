@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термисторы PTC для защиты от перегрева ОВЕН ДРТС">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термисторы PTC для защиты от перегрева</SNAME>
+ <FAMILY>ДРТС</FAMILY>
+ <MARK>ДРТС</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dpts</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>3ДРТС</ALIAS>
+ <ALIAS>6ДРТС</ALIAS>
+</El>

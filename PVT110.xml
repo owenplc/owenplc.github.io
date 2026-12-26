@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Промышленное измерение влажности и температуры воздуха ОВЕН ПВТ110">
+ <TYPE>прибор</TYPE>
+ <SNAME>Промышленное измерение влажности и температуры воздуха</SNAME>
+ <FAMILY>ПВТ110</FAMILY>
+ <MARK>ПВТ110-Н4.RS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pvt110</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПВТ110-Н4.RS">
+  <opt value="ПВТ110-Н4.RS" name="ПВТ110-Н4.RS"/>
+  <opt value="ПВТ110-Н4.А" name="ПВТ110-Н4.А"/>
+  <opt value="ПВТ110-Н5.RS" name="ПВТ110-Н5.RS"/>
+  <opt value="ПВТ110-Н5.А" name="ПВТ110-Н5.А"/>
+ </var>
+</El>

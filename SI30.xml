@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Подсчёт импульсов энкодера, RS-485 ОВЕН СИ30">
+ <TYPE>прибор</TYPE>
+ <SNAME>Подсчёт импульсов энкодера, RS-485</SNAME>
+ <FAMILY>СИ30</FAMILY>
+ <MARK>СИ30</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/si30</SOURCE>
+</El>

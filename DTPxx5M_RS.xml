@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термопара с RS-485 ОВЕН ДТПХхх5М.RS" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термопара с RS-485</SNAME>
+ <FAMILY>ДТПХхх5М.RS</FAMILY>
+ <MARK>ДТПХхх5М.RS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtpxx5m_rs</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПХ015М.RS</ALIAS>
+ <ALIAS>ДТПХ025М.RS</ALIAS>
+ <ALIAS>ДТПХ035М.RS</ALIAS>
+ <ALIAS>ДТПХ045М.RS</ALIAS>
+ <ALIAS>ДТПХ055М.RS</ALIAS>
+ <ALIAS>ДТПХ065М.RS</ALIAS>
+ <ALIAS>ДТПХ075М.RS</ALIAS>
+ <ALIAS>ДТПХ085М.RS</ALIAS>
+ <ALIAS>ДТПХ095М.RS</ALIAS>
+ <ALIAS>ДТПХ105М.RS</ALIAS>
+ <ALIAS>ДТПХ185М.RS</ALIAS>
+ <ALIAS>ДТПХ195М.RS</ALIAS>
+ <ALIAS>ДТПХ205М.RS</ALIAS>
+ <ALIAS>ДТПХ215М.RS</ALIAS>
+ <ALIAS>ДТПХ265М.RS</ALIAS>
+ <ALIAS>ДТПХ275М.RS</ALIAS>
+ <ALIAS>ДТПХ285М.RS</ALIAS>
+ <ALIAS>ДТПХ295М.RS</ALIAS>
+ <ALIAS>ДТПХ365М.RS</ALIAS>
+ <FUNC>TT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

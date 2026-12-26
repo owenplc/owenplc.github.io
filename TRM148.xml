@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПИД-регулятор на 8 каналов ОВЕН ТРМ148">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПИД-регулятор на 8 каналов</SNAME>
+ <FAMILY>ТРМ148</FAMILY>
+ <MARK>ТРМ148</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm148</SOURCE>
+</El>

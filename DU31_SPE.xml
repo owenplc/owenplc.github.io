@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Ёмкостный уровнемер с интерфейсом SPE ОВЕН ДУ31-SPE" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Ёмкостный уровнемер с интерфейсом SPE</SNAME>
+ <FAMILY>ДУ31-SPE</FAMILY>
+ <MARK>ДУ31-SPE</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/du31_spe</SOURCE>
+ <FUNC>LT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">LT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

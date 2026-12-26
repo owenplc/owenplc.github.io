@@ -22,7 +22,7 @@ const components = {
   AI: 'Аналоговые входы', AO: 'Аналоговые выходы',
   R485: 'Интерфейс RS-485', Eth: 'Группа Ethernet', EthP: 'Порт Ethernet',
   PriborSA: 'Прибор на схеме автоматизации', NO: 'Замыкающий контакт',
-  PrQ: 'Выходной контакт реле', Font: 'Шрифт и стили'
+  PrQ: 'Выходной контакт реле', Post_SA3: 'Пост управления', Font: 'Шрифт и стили'
 };
 for (const [file, name] of Object.entries(components)) {
   const row = node('div');
@@ -46,12 +46,17 @@ let selected = catalog.some(g => g.id === params.get('section')) ? params.get('s
 q.value = params.get('q') || '';
 if ([...display.options].some(o => o.value === params.get('display'))) display.value = params.get('display');
 
-const figures = {
-  all: () => true,
-  published: row => !!row.graphic,
-  draft: row => !!row.drafts,
-  none: row => !row.graphic && !row.drafts
-};
+// При открытии с диска браузер запрещает fetch соседних файлов.
+const fromDisk = location.protocol === 'file:';
+const publicCopies = new Set(['PR200', 'PR205', 'Modul_MK110', 'BKK1_220', 'DS1', 'RD55', 'PD100_DI']);
+function matchesView(item) {
+  const filter = display.value;
+  const drawings = item.xml.filter(x => x.views);
+  if (filter === 'all') return true;
+  if (filter === 'spec') return !drawings.length;
+  if (filter === 'graphic') return !!drawings.length;
+  return drawings.some(x => x.views.includes(filter));
+}
 const all = {id: '', title: 'Все разделы'};
 const filters = [all, ...catalog].map(group => {
   const button = node('button');
@@ -100,22 +105,22 @@ function itemRow(item) {
     about.append(details);
   }
   const sources = node('td', '', 'sources');
-  if (item.graphic) {
-    const {file, mark, views} = item.graphic;
-    const preview = link('Схема ↗', view(file), 'preview');
-    preview.title = mark;
-    sources.append(preview, link('XML', xml(file)), node('small', mark),
-      node('small', views.join(' · ')));
-  }
-  if (item.drafts) {
-    const local = disclosure('Локальный XML');
-    local.append(node('small', 'В рабочей копии pravtru.github.io'));
-    for (const [name, mark] of Object.entries(item.drafts)) {
-      local.append(node('code', name + '.xml'), node('small', mark));
+  for (const {file, mark, views} of item.xml) {
+    const entry = node('div');
+    entry.append(link(file + '.xml', file + '.xml', 'filename'));
+    if (mark) entry.append(node('small', mark));
+    if (!fromDisk) {
+      const preview = link(views ? 'Схемы' : 'Спецификация', 'View.html?name=' + file, 'preview');
+      entry.append(preview);
+      for (const tip of views || []) {
+        entry.append(link(tip, preview.href + '#' + tip, 'tip'));
+      }
+    } else if (views) {
+      if (publicCopies.has(file)) entry.append(link('Схема ↗', view(file), 'preview'));
+      entry.append(node('span', views.join(' · '), 'tip'));
     }
-    sources.append(local);
+    sources.append(entry);
   }
-  if (!sources.childNodes.length) sources.append(node('span', '—', 'dash'));
   row.append(model, about, sources);
   return row;
 }
@@ -124,7 +129,7 @@ const entries = [];
 const table = node('table');
 table.setAttribute('aria-label', 'Элементы оборудования ОВЕН');
 const heading = table.createTHead().insertRow();
-for (const label of ['Модель или серия', 'Назначение', 'Графика']) {
+for (const label of ['Модель или серия', 'Назначение', 'XML и схемы']) {
   const th = node('th', label);
   th.scope = 'col';
   heading.append(th);
@@ -143,7 +148,7 @@ for (const group of catalog) {
       body.append(row);
       const words = [group.title, section.title, item.model, item.name, item.models,
         ...Object.keys(item.links || {}), ...(item.variants || []),
-        item.graphic?.file, item.graphic?.mark, ...Object.entries(item.drafts || {}).flat()];
+        ...item.xml.flatMap(x => [x.file, x.mark])];
       const index = words.filter(Boolean).map(normalize).join(' ');
       const variants = [...row.querySelectorAll('.variants > *')].map(element => ({
         element, code: normalize(element.textContent)
@@ -157,12 +162,11 @@ for (const group of catalog) {
 function update() {
   const terms = q.value.trim().replace(/\.xml$/i, '').split(/\s+/).map(normalize).filter(Boolean);
   const mark = normalize(q.value);
-  const accept = figures[display.value];
   const counts = Object.fromEntries(filters.map(({group}) => [group.id, 0]));
   for (const {group, body, rows} of entries) {
     let count = 0;
     for (const {row, item, index, variants} of rows) {
-      const matches = accept(item) && terms.every(t => index.includes(t));
+      const matches = matchesView(item) && terms.every(t => index.includes(t));
       row.hidden = !matches;
       if (!matches) continue;
       count++;

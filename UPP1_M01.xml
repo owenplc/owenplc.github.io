@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Плавный пуск электродвигателя ОВЕН УПП1 [М01]">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Плавный пуск электродвигателя</SNAME>
+ <FAMILY>УПП1 [М01]</FAMILY>
+ <MARK>УПП1-11К-В</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/upp1_ustroistvo_plavnogo_puska</SOURCE>
+ <var id="MARK" name="Исполнение" default="УПП1-11К-В">
+  <opt value="УПП1-11К-В" name="УПП1-11К-В"/>
+  <opt value="УПП1-15К-В" name="УПП1-15К-В"/>
+  <opt value="УПП1-18К-В" name="УПП1-18К-В"/>
+  <opt value="УПП1-22К-В" name="УПП1-22К-В"/>
+  <opt value="УПП1-30К-В" name="УПП1-30К-В"/>
+  <opt value="УПП1-37К-В" name="УПП1-37К-В"/>
+  <opt value="УПП1-45К-В" name="УПП1-45К-В"/>
+  <opt value="УПП1-55К-В" name="УПП1-55К-В"/>
+  <opt value="УПП1-5К5-В" name="УПП1-5К5-В"/>
+  <opt value="УПП1-7К5-В" name="УПП1-7К5-В"/>
+ </var>
+</El>

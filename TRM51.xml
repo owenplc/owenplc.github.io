@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Регулирование и запись режимов термообработки ОВЕН ТРМ51">
+ <TYPE>прибор</TYPE>
+ <SNAME>Регулирование и запись режимов термообработки</SNAME>
+ <FAMILY>ТРМ51</FAMILY>
+ <MARK>ТРМ51</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm51</SOURCE>
+</El>

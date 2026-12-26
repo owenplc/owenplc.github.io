@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Двухпозиционное регулирование, 8 каналов ОВЕН ТРМ138">
+ <TYPE>прибор</TYPE>
+ <SNAME>Двухпозиционное регулирование, 8 каналов</SNAME>
+ <FAMILY>ТРМ138</FAMILY>
+ <MARK>ТРМ138</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm138</SOURCE>
+</El>

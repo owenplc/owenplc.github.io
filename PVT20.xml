@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Комнатный датчик влажности и температуры ОВЕН ПВТ20">
+ <TYPE>прибор</TYPE>
+ <SNAME>Комнатный датчик влажности и температуры</SNAME>
+ <FAMILY>ПВТ20</FAMILY>
+ <MARK>ПВТ20-RS.0</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pvt20</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПВТ20-RS.0">
+  <opt value="ПВТ20-RS.0" name="ПВТ20-RS.0"/>
+  <opt value="ПВТ20-RS.0.Д" name="ПВТ20-RS.0.Д"/>
+  <opt value="ПВТ20-RS.1" name="ПВТ20-RS.1"/>
+  <opt value="ПВТ20-RS.1.Д" name="ПВТ20-RS.1.Д"/>
+  <opt value="ПВТ20-И.0" name="ПВТ20-И.0"/>
+  <opt value="ПВТ20-И.0.Д" name="ПВТ20-И.0.Д"/>
+  <opt value="ПВТ20-И.1" name="ПВТ20-И.1"/>
+  <opt value="ПВТ20-И.1.Д" name="ПВТ20-И.1.Д"/>
+  <opt value="ПВТ20-У.0" name="ПВТ20-У.0"/>
+  <opt value="ПВТ20-У.0.Д" name="ПВТ20-У.0.Д"/>
+  <opt value="ПВТ20-У.1" name="ПВТ20-У.1"/>
+  <opt value="ПВТ20-У.1.Д" name="ПВТ20-У.1.Д"/>
+ </var>
+</El>

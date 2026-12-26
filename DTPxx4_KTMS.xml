@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термопара с кабелем или вилкой ОВЕН ДТПХхх4 · КТМС" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термопара с кабелем или вилкой</SNAME>
+ <FAMILY>ДТПХхх4 · КТМС</FAMILY>
+ <MARK>ДТПХхх4 · КТМС</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtp_termopari_na_osnove_ktms</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПХ174</ALIAS>
+ <ALIAS>ДТПХ184</ALIAS>
+ <ALIAS>ДТПХ234</ALIAS>
+ <ALIAS>ДТПХ284</ALIAS>
+ <ALIAS>ДТПХ334</ALIAS>
+ <ALIAS>ДТПХ344</ALIAS>
+ <ALIAS>ДТПХ364</ALIAS>
+ <ALIAS>ДТПХ374</ALIAS>
+ <ALIAS>ДТПХ384</ALIAS>
+ <ALIAS>ДТПХ394</ALIAS>
+ <ALIAS>ДТПХ444</ALIAS>
+ <ALIAS>ДТПХ454</ALIAS>
+ <ALIAS>ДТПХ464</ALIAS>
+ <ALIAS>ДТПХ724</ALIAS>
+ <FUNC>TE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

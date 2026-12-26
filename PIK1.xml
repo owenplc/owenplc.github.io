@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Плата CANopen для ПЧВ3 ОВЕН ПИК1">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Плата CANopen для ПЧВ3</SNAME>
+ <FAMILY>ПИК1</FAMILY>
+ <MARK>ПИК1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/platy_rasshireniya_dlya_pchv3_m01</SOURCE>
+</El>

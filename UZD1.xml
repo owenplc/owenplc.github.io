@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Защита электродвигателя ОВЕН УЗД1">
+ <TYPE>электроаппарат</TYPE>
+ <SNAME>Защита электродвигателя</SNAME>
+ <FAMILY>УЗД1</FAMILY>
+ <MARK>УЗД1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/uzd1</SOURCE>
+</El>

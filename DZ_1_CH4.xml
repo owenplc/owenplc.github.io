@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сигнализация по метану ОВЕН ДЗ-1-СН4">
+ <TYPE>прибор</TYPE>
+ <SNAME>Сигнализация по метану</SNAME>
+ <FAMILY>ДЗ-1-СН4</FAMILY>
+ <MARK>ДЗ-1-СН4</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sensor_CH4</SOURCE>
+</El>

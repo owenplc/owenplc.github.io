@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модем GSM/GPRS ОВЕН ПМ01">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модем GSM/GPRS</SNAME>
+ <FAMILY>ПМ01</FAMILY>
+ <MARK>ПМ01-220.АВ</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pm01</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПМ01-220.АВ">
+  <opt value="ПМ01-220.АВ" name="ПМ01-220.АВ"/>
+  <opt value="ПМ01-24.АВ" name="ПМ01-24.АВ"/>
+ </var>
+</El>

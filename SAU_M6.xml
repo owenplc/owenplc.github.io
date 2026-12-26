@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Сигнализация по трём уровням жидкости ОВЕН САУ-М6">
+ <TYPE>прибор</TYPE>
+ <SNAME>Сигнализация по трём уровням жидкости</SNAME>
+ <FAMILY>САУ-М6</FAMILY>
+ <MARK>САУ-М6</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/sau_m6</SOURCE>
+</El>

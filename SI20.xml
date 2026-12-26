@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Счётчик с пересчётом импульсов в измеряемую величину ОВЕН СИ20">
+ <TYPE>прибор</TYPE>
+ <SNAME>Счётчик с пересчётом импульсов в измеряемую величину</SNAME>
+ <FAMILY>СИ20</FAMILY>
+ <MARK>СИ20</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/si20</SOURCE>
+</El>

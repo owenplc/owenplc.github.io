@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Управление отоплением и ГВС ОВЕН ТРМ32">
+ <TYPE>прибор</TYPE>
+ <SNAME>Управление отоплением и ГВС</SNAME>
+ <FAMILY>ТРМ32</FAMILY>
+ <MARK>ТРМ32</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm32</SOURCE>
+</El>

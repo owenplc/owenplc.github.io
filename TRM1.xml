@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Одноканальное регулирование, RS-485 ОВЕН ТРМ1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Одноканальное регулирование, RS-485</SNAME>
+ <FAMILY>ТРМ1</FAMILY>
+ <MARK>ТРМ1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm1</SOURCE>
+</El>

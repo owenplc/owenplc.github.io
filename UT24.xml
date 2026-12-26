@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Цифровой таймер на 2 канала ОВЕН УТ24">
+ <TYPE>прибор</TYPE>
+ <SNAME>Цифровой таймер на 2 канала</SNAME>
+ <FAMILY>УТ24</FAMILY>
+ <MARK>УТ24</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ut24</SOURCE>
+</El>

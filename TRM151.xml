@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Программный ПИД-регулятор на 2 канала ОВЕН ТРМ151">
+ <TYPE>прибор</TYPE>
+ <SNAME>Программный ПИД-регулятор на 2 канала</SNAME>
+ <FAMILY>ТРМ151</FAMILY>
+ <MARK>ТРМ151</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm151</SOURCE>
+</El>

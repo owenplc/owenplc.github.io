@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Подвесной сигнализатор для сточных вод ОВЕН ПСУ-1" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Подвесной сигнализатор для сточных вод</SNAME>
+ <FAMILY>ПСУ-1</FAMILY>
+ <MARK>ПСУ-1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/psu_1</SOURCE>
+ <FUNC>LS</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">LS</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

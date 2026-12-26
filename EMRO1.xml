@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Электромагнитный учёт расхода жидкости ОВЕН ЭМРО1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Электромагнитный учёт расхода жидкости</SNAME>
+ <FAMILY>ЭМРО1</FAMILY>
+ <MARK>ЭМРО1</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/emro1</SOURCE>
+</El>

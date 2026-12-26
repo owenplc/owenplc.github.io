@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Измерение тяги, напора и перепада в вентиляции ОВЕН ПД150">
+ <TYPE>прибор</TYPE>
+ <SNAME>Измерение тяги, напора и перепада в вентиляции</SNAME>
+ <FAMILY>ПД150</FAMILY>
+ <MARK>ПД150</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/tyagonaporomer_tyagomer_perepadomer_PD150_dlya_ventsistem_kotelnyh</SOURCE>
+</El>

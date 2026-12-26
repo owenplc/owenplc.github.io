@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Изменение температуры и влажности по программе ОВЕН МПР51">
+ <TYPE>прибор</TYPE>
+ <SNAME>Изменение температуры и влажности по программе</SNAME>
+ <FAMILY>МПР51</FAMILY>
+ <MARK>МПР51</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/mpr51</SOURCE>
+</El>

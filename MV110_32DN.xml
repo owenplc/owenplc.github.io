@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Модуль RS-485 · дискретные входы ОВЕН МВ110-32ДН">
+ <TYPE>прибор</TYPE>
+ <SNAME>Модуль RS-485 · дискретные входы</SNAME>
+ <FAMILY>МВ110-32ДН</FAMILY>
+ <MARK>МВ110-220.32ДН</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485</SOURCE>
+ <var id="MARK" name="Исполнение" default="МВ110-220.32ДН">
+  <opt value="МВ110-220.32ДН" name="МВ110-220.32ДН"/>
+  <opt value="МВ110-24.32ДН" name="МВ110-24.32ДН"/>
+ </var>
+</El>

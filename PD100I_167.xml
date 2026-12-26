@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Погружной гидростатический уровнемер ОВЕН ПД100И · 167" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Погружной гидростатический уровнемер</SNAME>
+ <FAMILY>ПД100И · 167</FAMILY>
+ <MARK>ПД100И · 167</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/pd100i_model_167</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ПД100И-167</ALIAS>
+ <FUNC>LT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">LT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

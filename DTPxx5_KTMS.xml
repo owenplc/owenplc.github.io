@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Термопара с головкой ОВЕН ДТПХхх5 · КТМС" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Термопара с головкой</SNAME>
+ <FAMILY>ДТПХхх5 · КТМС</FAMILY>
+ <MARK>ДТПХхх5 · КТМС</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dtp_termopari_na_osnove_ktms_s_kommutatcionnoj_golovkoj</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТПХ275</ALIAS>
+ <ALIAS>ДТПХ285</ALIAS>
+ <ALIAS>ДТПХ295</ALIAS>
+ <ALIAS>ДТПХ365</ALIAS>
+ <FUNC>TE</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TE</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

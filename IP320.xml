@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Монохромная графическая панель Modbus ОВЕН ИП320">
+ <TYPE>прибор</TYPE>
+ <SNAME>Монохромная графическая панель Modbus</SNAME>
+ <FAMILY>ИП320</FAMILY>
+ <MARK>ИП320</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/ip320</SOURCE>
+</El>

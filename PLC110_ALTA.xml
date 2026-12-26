@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПЛК для среды AltaIDE ОВЕН ПЛК110-ALTA">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПЛК для среды AltaIDE</SNAME>
+ <FAMILY>ПЛК110-ALTA</FAMILY>
+ <MARK>ПЛК110-ALTA</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk110_alta</SOURCE>
+</El>

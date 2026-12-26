@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Тонкий нормирующий преобразователь ОВЕН НПТ-1К">
+ <TYPE>прибор</TYPE>
+ <SNAME>Тонкий нормирующий преобразователь</SNAME>
+ <FAMILY>НПТ-1К</FAMILY>
+ <MARK>НПТ-1К</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/npt_1k</SOURCE>
+</El>

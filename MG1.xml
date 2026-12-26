@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Автоматика горения ОВЕН МГ1">
+ <TYPE>прибор</TYPE>
+ <SNAME>Автоматика горения</SNAME>
+ <FAMILY>МГ1</FAMILY>
+ <MARK>МГ1-RS</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/mg1</SOURCE>
+ <var id="MARK" name="Исполнение" default="МГ1-RS">
+  <opt value="МГ1-RS" name="МГ1-RS"/>
+  <opt value="МГ1-RS.БК" name="МГ1-RS.БК"/>
+ </var>
+</El>

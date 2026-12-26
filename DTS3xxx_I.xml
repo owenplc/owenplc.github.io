@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Настенный датчик ОВК, 4–20 мА ОВЕН ДТС3ххх.И" xml:base="https://pravtru.github.io/">
+ <TYPE>прибор</TYPE>
+ <SNAME>Настенный датчик ОВК, 4–20 мА</SNAME>
+ <FAMILY>ДТС3ххх.И</FAMILY>
+ <MARK>ДТС3ххх.И</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/dts3xxx_i</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТС3125Л</ALIAS>
+ <ALIAS>ДТС3105</ALIAS>
+ <FUNC>TT</FUNC>
+ <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
+ <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
+  <Bl0 Name="Font"/>
+  <Bl Name="PriborSA">
+   <Pr bid="2">TT</Pr>
+   <Pr bid="3">{POS}</Pr>
+  </Bl>
+ </svg>
+</El>

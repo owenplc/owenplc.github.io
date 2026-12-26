@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Настенное измерение температуры воздуха ОВЕН ДТС125хх">
+ <TYPE>прибор</TYPE>
+ <SNAME>Настенное измерение температуры воздуха</SNAME>
+ <FAMILY>ДТС125хх</FAMILY>
+ <MARK>ДТС125хх</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/termopreobrazovatel_soprotivleniya_dlya_izmereniya_temperaturi_vozduha_datchik_temperaturi_vozduha</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>ДТС125Л</ALIAS>
+ <ALIAS>ДТС125М.И</ALIAS>
+ <ALIAS>ДТС125М.RS</ALIAS>
+</El>

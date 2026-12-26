@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Панельный контроллер с Ethernet ОВЕН СПК1хх [М01]">
+ <TYPE>прибор</TYPE>
+ <SNAME>Панельный контроллер с Ethernet</SNAME>
+ <FAMILY>СПК1хх [М01]</FAMILY>
+ <MARK>СПК1хх [М01]</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/spk1xx</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>СПК107</ALIAS>
+ <ALIAS>СПК110</ALIAS>
+</El>

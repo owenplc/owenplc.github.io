@@ -59,7 +59,7 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align:
 td, th { padding: 13px 18px; vertical-align: top; overflow-wrap: anywhere }
 thead { position: sticky; top: 0; z-index: 1; background: white; box-shadow: 0 1px var(--rule) }
 thead th:first-child { width: 24% }
-thead th:last-child { width: 23% }
+thead th:last-child { width: 27% }
 tbody tr { border-top: 1px solid #e6ebf0 }
 tbody tr:hover { background: #f8fbfe }
 th[scope=rowgroup] { background: #edf2f7; color: #354d65; font-size: 14px; font-weight: 650; padding-block: 10px }
@@ -67,14 +67,14 @@ th[scope=row] { font-weight: 600; font-size: 15px }
 .model { color: #124e8b }
 .options-link { display: block; width: fit-content; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--muted) }
 .match { background: #fff0bc; color: #4b3905; outline: 2px solid #fff0bc }
-.preview { color: #08684d; font-weight: 600; margin-right: 12px }
+.sources div + div { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule) }
+.filename { display: block; width: fit-content; font: 13px/1.5 Consolas, monospace }
+.preview, .tip { display: inline-block; margin: 3px 8px 0 0; font-size: 13px }
+.preview { color: #08684d; font-weight: 600 }
+.tip { color: var(--muted) }
 small { display: block; font-size: 13px; margin-top: 3px; color: var(--muted) }
-.dash { color: #a4b1bf }
 summary { font-size: 13px; width: fit-content }
 td:not(.sources) details { margin-top: 4px }
-.sources details { margin-top: 2px }
-.sources summary { color: var(--muted) }
-code { display: block; font-size: 12px; margin-top: 7px }
 .variants { display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 9px 0; font-size: 13px; color: #465e73 }
 footer { margin-top: 40px; padding: 22px 0 36px; border-top: 1px solid var(--rule); color: var(--muted); flex-wrap: wrap; gap: 22px; font-size: 13px }
 footer a:last-child { margin-left: auto }
@@ -111,7 +111,7 @@ dd { margin: 0 }
   .search { flex: none }
   .summary h2 { font-size: 19px }
   table, tbody, tr, td, th { display: block }
-  thead, .dash, .sources:has(.dash) { display: none }
+  thead { display: none }
   td, th { padding: 0 14px }
   tbody tr:has(td) { padding: 12px 0 }
   td { margin-top: 4px }

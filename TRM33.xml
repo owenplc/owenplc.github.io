@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Управление вентиляцией ОВЕН ТРМ33">
+ <TYPE>прибор</TYPE>
+ <SNAME>Управление вентиляцией</SNAME>
+ <FAMILY>ТРМ33</FAMILY>
+ <MARK>ТРМ33</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm33</SOURCE>
+</El>

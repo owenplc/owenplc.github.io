@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПИД-регулятор с RS-485 ОВЕН ТРМ10">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПИД-регулятор с RS-485</SNAME>
+ <FAMILY>ТРМ10</FAMILY>
+ <MARK>ТРМ10</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/trm10</SOURCE>
+</El>

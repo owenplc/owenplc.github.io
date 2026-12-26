@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="ПЛК со встроенными каналами ввода и вывода ОВЕН ПЛК160 [М02]">
+ <TYPE>прибор</TYPE>
+ <SNAME>ПЛК со встроенными каналами ввода и вывода</SNAME>
+ <FAMILY>ПЛК160 [М02]</FAMILY>
+ <MARK>ПЛК160-220.А-М</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/plk160</SOURCE>
+ <var id="MARK" name="Исполнение" default="ПЛК160-220.А-М">
+  <opt value="ПЛК160-220.А-М" name="ПЛК160-220.А-М"/>
+  <opt value="ПЛК160-220.И-М" name="ПЛК160-220.И-М"/>
+  <opt value="ПЛК160-220.У-М" name="ПЛК160-220.У-М"/>
+  <opt value="ПЛК160-24.А-М" name="ПЛК160-24.А-М"/>
+  <opt value="ПЛК160-24.И-М" name="ПЛК160-24.И-М"/>
+  <opt value="ПЛК160-24.У-М" name="ПЛК160-24.У-М"/>
+ </var>
+</El>

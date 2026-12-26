@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<El Name="Антенны сотовой связи ОВЕН АНТ">
+ <TYPE>прибор</TYPE>
+ <SNAME>Антенны сотовой связи</SNAME>
+ <FAMILY>АНТ</FAMILY>
+ <MARK>АНТ</MARK>
+ <MAKER>ОВЕН</MAKER>
+ <UNIT>шт</UNIT>
+ <SOURCE>https://owen.ru/product/antenni_gsm</SOURCE>
+ <!-- Базовые обозначения. Полную марку задают при выборе исполнения. -->
+ <ALIAS>АНТ-1</ALIAS>
+ <ALIAS>АНТ-2</ALIAS>
+ <ALIAS>АНТ-3</ALIAS>
+ <ALIAS>АНТ-4</ALIAS>
+ <ALIAS>АНТ-5</ALIAS>
+</El>
