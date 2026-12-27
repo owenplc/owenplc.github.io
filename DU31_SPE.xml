@@ -8,6 +8,42 @@
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/du31_spe</SOURCE>
  <FUNC>LT</FUNC>
+ <PROTOCOL name="Modbus TCP" interface="SPE" source="https://owen.ru/uploads/629/re_duz1_1-ru-124032-1.7.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="15C1" name="При 100 %, мм" access="RW" scale="INT32" page="57"/>
+  <REGISTER address="15C3" name="При 0 %, мм" access="RW" scale="INT32" page="57"/>
+  <REGISTER address="15C5" name="Для значения выхода 100 %" access="RW" scale="INT16" page="57"/>
+  <REGISTER address="15C6" name="Для значения выхода 0 %" access="RW" scale="INT16" page="57"/>
+  <REGISTER address="15C7" name="Режим работы" access="RW" scale="UINT8" page="57"/>
+  <REGISTER address="0C38" name="Состояние" access="R" scale="UINT8" page="57"/>
+  <REGISTER address="0C58" name="Режим работы" access="RW" scale="UINT8" page="57"/>
+  <REGISTER address="0BD8" name="Безопасное значение выхода" access="RW" scale="UINT16" page="57"/>
+  <REGISTER address="0209" name="Скорость COM-порта" access="RW" scale="UINT8" page="57"/>
+  <REGISTER address="020A" name="Размер данных" access="RW" scale="UINT8" page="57"/>
+  <REGISTER address="020B" name="Кол. стоп-битов" access="RW" scale="UINT8" page="57"/>
+  <REGISTER address="020C" name="Контроль четности" access="RW" scale="UINT8" page="58"/>
+  <REGISTER address="020E" name="Modbus адрес" access="RW" scale="UINT8" page="58"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/uploads/629/re_duz1_1-ru-124032-1.7.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="SPE" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x15C1" name="При 100 %, мм" range="INT32" default="—" access="RW" page="57"/>
+   <PARAM code="0x15C3" name="При 0 %, мм" range="INT32" default="—" access="RW" page="57"/>
+   <PARAM code="0x15C5" name="Для значения выхода 100 %" range="INT16" default="—" access="RW" page="57"/>
+   <PARAM code="0x15C6" name="Для значения выхода 0 %" range="INT16" default="—" access="RW" page="57"/>
+   <PARAM code="0x15C7" name="Режим работы" range="UINT8" default="—" access="RW" page="57"/>
+   <PARAM code="0x0C58" name="Режим работы" range="UINT8" default="—" access="RW" page="57"/>
+   <PARAM code="0x0BD8" name="Безопасное значение выхода" range="UINT16" default="—" access="RW" page="57"/>
+   <PARAM code="0x0209" name="Скорость COM-порта" range="UINT8" default="—" access="RW" page="57"/>
+   <PARAM code="0x020A" name="Размер данных" range="UINT8" default="—" access="RW" page="57"/>
+   <PARAM code="0x020B" name="Кол. стоп-битов" range="UINT8" default="—" access="RW" page="57"/>
+   <PARAM code="0x020C" name="Контроль четности" range="UINT8" default="—" access="RW" page="58"/>
+   <PARAM code="0x020E" name="Modbus адрес" range="UINT8" default="—" access="RW" page="58"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
   <Bl0 Name="Font"/>

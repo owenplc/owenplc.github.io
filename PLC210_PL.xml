@@ -7,6 +7,16 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/plk210_polygon</SOURCE>
+ <PROTOCOL name="Modbus RTU / TCP" interface="RS-485, Ethernet" source="https://owen.ru/product/plk210_polygon/specifications">
+  <NOTE name="Применимость">Роли портов и адреса переменных определяются прикладным проектом. Для сверки используйте конфигурацию устройства и таблицу переменных проекта.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/plk210_polygon/specifications">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / TCP" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="ПЛК210-11-PL-BASE">
   <opt value="ПЛК210-11-PL-BASE" name="ПЛК210-11-PL-BASE"/>
   <opt value="ПЛК210-11-PL-BASE104" name="ПЛК210-11-PL-BASE104"/>

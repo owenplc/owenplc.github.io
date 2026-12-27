@@ -1,10 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление холодильной установкой ОВЕН КХУ1">
  <TYPE>прибор</TYPE>
- <SNAME>Управление холодильной установкой</SNAME>
+ <SNAME>Контроллер холодильной установки</SNAME>
  <FAMILY>КХУ1</FAMILY>
  <MARK>КХУ1</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/khu1</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/khu1/776">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0200" name="Температура наружного воздуха" access="R" scale="real · –99,9…99,9" code="Тнар"/>
+  <REGISTER address="0202" name="Дополнительный датчик температуры" access="R" scale="real · –99,9…99,9" code="Тдоп"/>
+  <REGISTER address="0204" name="Давление (температура) всасывания" access="R" scale="real · –99,9…159" code="Ро (То)"/>
+  <REGISTER address="0206" name="Давление (температура) конденсации" access="R" scale="real · –99,9…159" code="Рс (Тс)"/>
+  <REGISTER address="0100" name="Битовая маска состояния дискретных входов" access="R" scale="word" code="-"/>
+  <REGISTER address="0208" name="Битовая маска состояния дискретных входов и выходов модуля ПРМ-1" access="R" scale="word" code="–"/>
+  <REGISTER address="0000" name="Битовая маска состояния дискретных выходов контроллера" access="R" scale="word" code="–"/>
+  <REGISTER address="0A00" name="Выход АО1 – управление ПЧ ведущего компрессора" access="R" scale="real · 0....1" code="-"/>
+  <REGISTER address="0A02" name="Выход АО2 – управление ПЧ 1-й ступени конденсатора" access="R" scale="real · 0…1" code="-"/>
+  <REGISTER address="0209" name="Уставка регулируемой величины, бар\°С" access="RW" scale="real · -80…80" code="Уставка"/>
+  <REGISTER address="020B" name="Нейтральная зона регулируемой величины, бар\°С" access="RW" scale="real · 0…50" code="НЗ"/>
+  <REGISTER address="020D" name="Порог отключения последнего компрессора при откачке" access="RW" scale="real · -80…50" code="Порог"/>
+  <REGISTER address="020F" name="Величина смещения уставки регулируемой величины в ночное время или по наличию сигнала на дискретном входе, бар\°С" access="RW" scale="real · -25…25" code="Велич.Смещ"/>
+  <REGISTER address="0211" name="Пропорциональный коэффициент ПИ-регулятора компрессоров" access="RW" scale="real · 0,1...9999" code="ПИ Кп"/>
+  <REGISTER address="0213" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="word · 0…1000" code="ПИ Ти"/>
+  <REGISTER address="0214" name="Уставка регулируемой величины, бар\°С" access="RW" scale="real · -25…90" code="Уставка"/>
+  <REGISTER address="0216" name="Разница между уставкой «плавающей» конденсации и температурой наружного воздуха, °С" access="RW" scale="real · 1…20" code="Дельта"/>
+  <REGISTER address="0218" name="Действующее значение уставки регулируемой величины с учетом «плавающей» конденсации, бар\°С" access="R" scale="real · -25…90" code="–"/>
+  <REGISTER address="021A" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="real · 0,1...9999" code="ПИ Кп"/>
+  <REGISTER address="021C" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="word · 0…1000" code="ПИ Ти"/>
+  <REGISTER address="021D" name="Время задержки включения ведущего компрессора, в секундах" access="RW" scale="word · 0…3600" code="ЗадержВкл"/>
+  <REGISTER address="021E" name="Время задержки отключения ведущего компрессора, в секундах" access="RW" scale="word · 0…600" code="ЗадержОткл"/>
+  <REGISTER address="021F" name="Время задержки на повторное включение ведущего компрессора, в минутах" access="RW" scale="word · 1…60" code="Повтор вкл"/>
+  <REGISTER address="0220" name="Время задержки включения опорных компрессоров, в секундах" access="RW" scale="word · 0…3600" code="ЗадержВкл"/>
+  <REGISTER address="0221" name="Время задержки отключения опорных компрессоров, в секундах" access="RW" scale="word · 0…600" code="ЗадержОткл"/>
+  <REGISTER address="0222" name="Время задержки на повторное включение опорных компрессоров, в минутах" access="RW" scale="word · 1…60" code="Повтор вкл"/>
+  <REGISTER address="0223" name="Время задержки включения разгрузочных устройств, в секундах" access="RW" scale="word · 1…600" code="ЗадержВкл"/>
+  <REGISTER address="0224" name="Время задержки отключения разгрузочных устройств, в секундах" access="RW" scale="word · 1…600" code="ЗадержОткл"/>
+  <REGISTER address="0225" name="Время задержки включения ступеней конденсатора, в секундах" access="RW" scale="word · 1…250" code="ЗадержВкл"/>
+  <REGISTER address="0226" name="Время задержки отключения ступеней конденсатора, в секундах" access="RW" scale="word · 1…250" code="ЗадержОткл"/>
+  <REGISTER address="0227" name="Максимальное допустимое значение давления (температуры) всасывания, бар\°С" access="RW" scale="real · -30…159" code="Po max (To max)"/>
+  <REGISTER address="0229" name="Дифференциал снятия аварии по высокому давлению\температуре всасывания, бар\°С" access="RW" scale="real · 0…50" code="Дифф-л"/>
+  <REGISTER address="022B" name="Задержка срабатывания аварии по высокому давлению\температуре всасывания, в секундах" access="RW" scale="word · 1…600" code="Задержка"/>
+  <REGISTER address="022C" name="Минимальное допустимое значение температуры\давления всасывания, бар\°С" access="RW" scale="real · -130…159" code="Po min (To min)"/>
+  <REGISTER address="022E" name="Дифференциал снятия аварии по низкому давлению\температуре всасывания, бар\°С" access="RW" scale="real · 0…50" code="Дифф-л"/>
+  <REGISTER address="0230" name="Задержка срабатывания аварии по низкому давлению\температуре всасывания, в секундах" access="RW" scale="word · 1..600" code="Задержка"/>
+  <REGISTER address="0231" name="Максимальное допустимое значение температуры\давления конденсации, бар\°С" access="RW" scale="real · -30…159" code="Pc Max (Tc Max)"/>
+  <REGISTER address="0233" name="Дифференциал снятия аварии по высокому давлению (температуре) конденсации, бар\°С" access="RW" scale="real · 0…50" code="Дифф-л"/>
+  <REGISTER address="0235" name="Порог срабатывания выходного реле контроллера по функции “Независимый термостат”, °С" access="RW" scale="real · –50…250" code="Порог"/>
+  <REGISTER address="0237" name="Гистерезис срабатывания выходного реле контроллера по функции “Независимый термостат”, °С" access="RW" scale="real · 0…20" code="Дельта"/>
+  <REGISTER address="023D" name="Битовая маска аварий, часть 1 – общие аварии" access="R" scale="word" code="–"/>
+  <REGISTER address="023E" name="Битовая маска аварий, часть 2 – аварии ИМ" access="R" scale="word" code="–"/>
+  <REGISTER address="023B" name="Текущая производительность контура всасывания, %" access="R" scale="word · 0…100" code="Произ-ть"/>
+  <REGISTER address="023C" name="Текущая производительность контура конденсации, %" access="R" scale="word · 0…100" code="Произ-ть"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/khu1/776">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="Уставка" name="Уставка регулируемой величины, бар\°С" range="real · -80…80" default="—" access="RW">HEX 0209</PARAM>
+   <PARAM code="НЗ" name="Нейтральная зона регулируемой величины, бар\°С" range="real · 0…50" default="—" access="RW">HEX 020B</PARAM>
+   <PARAM code="Порог" name="Порог отключения последнего компрессора при откачке" range="real · -80…50" default="—" access="RW">HEX 020D</PARAM>
+   <PARAM code="Велич.Смещ" name="Величина смещения уставки регулируемой величины в ночное время или по наличию сигнала на дискретном входе, бар\°С" range="real · -25…25" default="—" access="RW">HEX 020F</PARAM>
+   <PARAM code="ПИ Кп" name="Пропорциональный коэффициент ПИ-регулятора компрессоров" range="real · 0,1...9999" default="—" access="RW">HEX 0211</PARAM>
+   <PARAM code="ПИ Ти" name="Время интегрирования ПИ-регулятора, в секундах" range="word · 0…1000" default="—" access="RW">HEX 0213</PARAM>
+   <PARAM code="Уставка" name="Уставка регулируемой величины, бар\°С" range="real · -25…90" default="—" access="RW">HEX 0214</PARAM>
+   <PARAM code="Дельта" name="Разница между уставкой «плавающей» конденсации и температурой наружного воздуха, °С" range="real · 1…20" default="—" access="RW">HEX 0216</PARAM>
+   <PARAM code="ПИ Кп" name="Пропорциональный коэффициент ПИ-регулятора" range="real · 0,1...9999" default="—" access="RW">HEX 021A</PARAM>
+   <PARAM code="ПИ Ти" name="Время интегрирования ПИ-регулятора, в секундах" range="word · 0…1000" default="—" access="RW">HEX 021C</PARAM>
+   <PARAM code="ЗадержВкл" name="Время задержки включения ведущего компрессора, в секундах" range="word · 0…3600" default="—" access="RW">HEX 021D</PARAM>
+   <PARAM code="ЗадержОткл" name="Время задержки отключения ведущего компрессора, в секундах" range="word · 0…600" default="—" access="RW">HEX 021E</PARAM>
+   <PARAM code="Повтор вкл" name="Время задержки на повторное включение ведущего компрессора, в минутах" range="word · 1…60" default="—" access="RW">HEX 021F</PARAM>
+   <PARAM code="ЗадержВкл" name="Время задержки включения опорных компрессоров, в секундах" range="word · 0…3600" default="—" access="RW">HEX 0220</PARAM>
+   <PARAM code="ЗадержОткл" name="Время задержки отключения опорных компрессоров, в секундах" range="word · 0…600" default="—" access="RW">HEX 0221</PARAM>
+   <PARAM code="Повтор вкл" name="Время задержки на повторное включение опорных компрессоров, в минутах" range="word · 1…60" default="—" access="RW">HEX 0222</PARAM>
+   <PARAM code="ЗадержВкл" name="Время задержки включения разгрузочных устройств, в секундах" range="word · 1…600" default="—" access="RW">HEX 0223</PARAM>
+   <PARAM code="ЗадержОткл" name="Время задержки отключения разгрузочных устройств, в секундах" range="word · 1…600" default="—" access="RW">HEX 0224</PARAM>
+   <PARAM code="ЗадержВкл" name="Время задержки включения ступеней конденсатора, в секундах" range="word · 1…250" default="—" access="RW">HEX 0225</PARAM>
+   <PARAM code="ЗадержОткл" name="Время задержки отключения ступеней конденсатора, в секундах" range="word · 1…250" default="—" access="RW">HEX 0226</PARAM>
+   <PARAM code="Po max (To max)" name="Максимальное допустимое значение давления (температуры) всасывания, бар\°С" range="real · -30…159" default="—" access="RW">HEX 0227</PARAM>
+   <PARAM code="Дифф-л" name="Дифференциал снятия аварии по высокому давлению\температуре всасывания, бар\°С" range="real · 0…50" default="—" access="RW">HEX 0229</PARAM>
+   <PARAM code="Задержка" name="Задержка срабатывания аварии по высокому давлению\температуре всасывания, в секундах" range="word · 1…600" default="—" access="RW">HEX 022B</PARAM>
+   <PARAM code="Po min (To min)" name="Минимальное допустимое значение температуры\давления всасывания, бар\°С" range="real · -130…159" default="—" access="RW">HEX 022C</PARAM>
+   <PARAM code="Дифф-л" name="Дифференциал снятия аварии по низкому давлению\температуре всасывания, бар\°С" range="real · 0…50" default="—" access="RW">HEX 022E</PARAM>
+   <PARAM code="Задержка" name="Задержка срабатывания аварии по низкому давлению\температуре всасывания, в секундах" range="word · 1..600" default="—" access="RW">HEX 0230</PARAM>
+   <PARAM code="Pc Max (Tc Max)" name="Максимальное допустимое значение температуры\давления конденсации, бар\°С" range="real · -30…159" default="—" access="RW">HEX 0231</PARAM>
+   <PARAM code="Дифф-л" name="Дифференциал снятия аварии по высокому давлению (температуре) конденсации, бар\°С" range="real · 0…50" default="—" access="RW">HEX 0233</PARAM>
+   <PARAM code="Порог" name="Порог срабатывания выходного реле контроллера по функции “Независимый термостат”, °С" range="real · –50…250" default="—" access="RW">HEX 0235</PARAM>
+   <PARAM code="Дельта" name="Гистерезис срабатывания выходного реле контроллера по функции “Независимый термостат”, °С" range="real · 0…20" default="—" access="RW">HEX 0237</PARAM>
+  </GROUP>
+ </PARAMETERS>
 </El>

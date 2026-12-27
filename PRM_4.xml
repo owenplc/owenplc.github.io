@@ -9,6 +9,95 @@
  <SOURCE>https://owen.ru/product/prm4</SOURCE>
  <MANUAL>https://docs.owen.ru/product/prm/doc/1223</MANUAL>
  <!-- Контакты по разделу «Подключение» руководства ОВЕН. Выбор марки задаёт питание модуля. -->
+ <PROTOCOL name="Modbus через головное устройство" interface="Внутренняя шина ПРМ" source="https://docs.owen.ru/product/prm/doc/1223">
+  <NOTE name="Применимость">Регистры приведены по слотам расширения. Модуль работает на внутренней шине реле. Отдельный сетевой адрес RS-485 ему не назначается.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="1B88" name="Статус" access="R" scale="Enum 2" model="ПРМ-220.4">ПРМ-220.4, Слот 1</REGISTER>
+  <REGISTER address="1B89" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-220.4">ПРМ-220.4, Слот 1</REGISTER>
+  <REGISTER address="1B78" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-220.4">Слот 1 · Дискретные входы</REGISTER>
+  <REGISTER address="1BBA" name="Статус" access="R" scale="Enum 2" model="ПРМ-220.4">ПРМ-220.4, Слот 2</REGISTER>
+  <REGISTER address="1BBB" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-220.4">ПРМ-220.4, Слот 2</REGISTER>
+  <REGISTER address="1BAA" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-220.4">Слот 2 · Дискретные входы</REGISTER>
+  <REGISTER address="1B24" name="Статус" access="R" scale="Enum 2" model="ПРМ-24.4">ПРМ-24.4, Слот 1</REGISTER>
+  <REGISTER address="1B25" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-24.4">ПРМ-24.4, Слот 1</REGISTER>
+  <REGISTER address="1B14" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-24.4">Слот 1 · Дискретные входы</REGISTER>
+  <REGISTER address="1AF4" name="Вход 1" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AF5" name="Вход 2" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AF6" name="Вход 3" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AF7" name="Вход 4" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AF8" name="Вход 5" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AF9" name="Вход 6" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AFA" name="Вход 7" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AFB" name="Вход 8" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AFC" name="Вход 9" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AFD" name="Вход 10" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AFE" name="Вход 11" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1AFF" name="Вход 12" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B00" name="Вход 13" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B01" name="Вход 14" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B02" name="Вход 15" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B03" name="Вход 16" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B56" name="Статус" access="R" scale="Enum 2" model="ПРМ-24.4">ПРМ-24.4, Слот 2</REGISTER>
+  <REGISTER address="1B57" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-24.4">ПРМ-24.4, Слот 2</REGISTER>
+  <REGISTER address="1B46" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-24.4">Слот 2 · Дискретные входы</REGISTER>
+  <REGISTER address="1B26" name="Вход 1" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B27" name="Вход 2" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B28" name="Вход 3" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B29" name="Вход 4" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B2A" name="Вход 5" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B2B" name="Вход 6" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B2C" name="Вход 7" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B2D" name="Вход 8" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B2E" name="Вход 9" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B2F" name="Вход 10" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B30" name="Вход 11" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B31" name="Вход 12" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B32" name="Вход 13" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B33" name="Вход 14" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B34" name="Вход 15" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1B35" name="Вход 16" access="RW" scale="Unsigned 8" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</REGISTER>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/prm/doc/1223">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Внутренняя шина ПРМ" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus через головное устройство" default="—" access="—"/>
+   <PARAM code="Слот" name="Место подключения к реле" range="1, 2" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x1AF4" name="Вход 1" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AF5" name="Вход 2" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AF6" name="Вход 3" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AF7" name="Вход 4" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AF8" name="Вход 5" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AF9" name="Вход 6" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AFA" name="Вход 7" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AFB" name="Вход 8" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AFC" name="Вход 9" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AFD" name="Вход 10" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AFE" name="Вход 11" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1AFF" name="Вход 12" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B00" name="Вход 13" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B01" name="Вход 14" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B02" name="Вход 15" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B03" name="Вход 16" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B26" name="Вход 1" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B27" name="Вход 2" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B28" name="Вход 3" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B29" name="Вход 4" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B2A" name="Вход 5" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B2B" name="Вход 6" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B2C" name="Вход 7" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B2D" name="Вход 8" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B2E" name="Вход 9" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B2F" name="Вход 10" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B30" name="Вход 11" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B31" name="Вход 12" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B32" name="Вход 13" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B33" name="Вход 14" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B34" name="Вход 15" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1B35" name="Вход 16" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.4">Слот 2 · Фильтр антидребезга</PARAM>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Модификация ПРМ" default="ПРМ-220.4" device="true">
   <opt value="ПРМ-220.4" name="ПРМ-220.4" data-supply="220"/>
   <opt value="ПРМ-24.4" name="ПРМ-24.4" data-supply="24"/>

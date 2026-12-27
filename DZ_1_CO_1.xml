@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Контроль угарного газа на парковках ОВЕН ДЗ-1-СО.1">
  <TYPE>прибор</TYPE>
- <SNAME>Контроль угарного газа на парковках</SNAME>
+ <SNAME>Сигнализатор угарного газа</SNAME>
  <FAMILY>ДЗ-1-СО.1</FAMILY>
  <MARK>ДЗ-1-СО.1</MARK>
  <MAKER>ОВЕН</MAKER>

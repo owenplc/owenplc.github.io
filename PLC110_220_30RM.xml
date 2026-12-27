@@ -9,6 +9,15 @@
  <SOURCE>https://owen.ru/product/plk110_m02</SOURCE>
  <!-- На схеме показана часть выводов контроллера. -->
  <ALIAS>ПЛК110-220.30.Р-М</ALIAS>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/product/plk110_m02/specifications">
+  <NOTE name="Применимость">Роли портов и адреса переменных определяются прикладным проектом. Для сверки используйте конфигурацию устройства и таблицу переменных проекта.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/plk110_m02/specifications">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="pins" name="Видимые клеммы через пробел (* — все)" default="*"/>
  <var id="device_layout" name="Компоновка корпуса" default="source">
   <opt value="source" name="По исходной схеме"/>

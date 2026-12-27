@@ -7,4 +7,63 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/450">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0033" name="Битовая маска значений входов" access="check" scale="Uint16 · 0...65535"/>
+  <REGISTER address="0040" name="Значение счетчика импульсов на входе 1" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0041" name="Значение счетчика импульсов на входе 2" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0042" name="Значение счетчика импульсов на входе 3" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0043" name="Значение счетчика импульсов на входе 4" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0044" name="Значение счетчика импульсов на входе 5" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0045" name="Значение счетчика импульсов на входе 6" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0046" name="Значение счетчика импульсов на входе 7" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0047" name="Значение счетчика импульсов на входе 8" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0048" name="Значение счетчика импульсов на входе 9" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0049" name="Значение счетчика импульсов на входе 10" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="004A" name="Значение счетчика импульсов на входе 11" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="004B" name="Значение счетчика импульсов на входе 12" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="004C" name="Значение счетчика импульсов на входе 13" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="004D" name="Значение счетчика импульсов на входе 14" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="004E" name="Значение счетчика импульсов на входе 15" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="004F" name="Значение счетчика импульсов на входе 16" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="00C8" name="Включение фильтра антидребезга на входе 1" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00C9" name="Включение фильтра антидребезга на входе 2" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00CA" name="Включение фильтра антидребезга на входе 3" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00CB" name="Включение фильтра антидребезга на входе 4" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00CC" name="Включение фильтра антидребезга на входе 5" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00CD" name="Включение фильтра антидребезга на входе 6" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00CE" name="Включение фильтра антидребезга на входе 7" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00CF" name="Включение фильтра антидребезга на входе 8" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00D1" name="Включение фильтра антидребезга на входе 10" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00D2" name="Включение фильтра антидребезга на входе 11" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00D3" name="Включение фильтра антидребезга на входе 12" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00D4" name="Включение фильтра антидребезга на входе 13" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00D5" name="Включение фильтра антидребезга на входе 14" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00D6" name="Включение фильтра антидребезга на входе 15" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="00D7" name="Включение фильтра антидребезга на входе 16" access="check" scale="Uint16 · 0 – выкл. 1 – вкл."/>
+  <REGISTER address="0209" name="Скорость обмена, кбит/с" access="check" scale="Uint16"/>
+  <REGISTER address="020A" name="Размер данных" access="check" scale="Uint16 · 0 – 7; 1 – 8"/>
+  <REGISTER address="020B" name="Количество стоп-бит" access="check" scale="Uint16 · 0 – 1 стоп-бит; 1 – 2 стоп-бита"/>
+  <REGISTER address="020C" name="Контроль четности" access="check" scale="Uint16"/>
+  <REGISTER address="020D" name="Задержка ответа" access="check" scale="Uint16 · 0…45 мс"/>
+  <REGISTER address="020F" name="Адрес прибора" access="check" scale="Uint16 · 1…255"/>
+  <REGISTER address="0211" name="Длина сетевого адреса" access="check" scale="Uint16 · 0 – 8; 1 – 11"/>
+  <REGISTER address="0030" name="Максимальный сетевой тайм-аут" access="check" scale="Uint16 · 0…600 с"/>
+  <REGISTER address="F000" name="Имя прибора" access="check" scale="String8"/>
+  <REGISTER address="F010" name="Версия прибора" access="check" scale="String8"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/450">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0033" name="Битовая маска значений входов" range="Uint16 · 0...65535" default="—" access="check"/>
+   <PARAM code="0x0209" name="Скорость обмена, кбит/с" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020C" name="Контроль четности" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020D" name="Задержка ответа" range="Uint16 · 0…45 мс" default="—" access="check"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

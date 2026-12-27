@@ -1,12 +1,362 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Каскад насосов с отдельным преобразователем на каждом приводе ОВЕН СУНА-124">
  <TYPE>прибор</TYPE>
- <SNAME>Каскад насосов с отдельным преобразователем на каждом приводе</SNAME>
+ <SNAME>Контроллер каскада насосов с индивидуальными преобразователями частоты</SNAME>
  <FAMILY>СУНА-124</FAMILY>
  <MARK>СУНА-124.230.03.ПЧ</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/suna_124</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_suna124.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="4000" name="Битовая маска входов" access="R" scale="Decimal" page="38" model="03.ПЧ"/>
+  <REGISTER address="4001" name="Битовая маска выходов" access="R" scale="Decimal" page="39" model="03.ПЧ"/>
+  <REGISTER address="4002" name="Давление после насосной группы (прямая вода), бар" access="R" scale="Decimal · от 0 до 9999" page="39" model="03.ПЧ"/>
+  <REGISTER address="4004" name="Давление до насосной группы (обратной воды), бар" access="R" scale="Decimal · от 0 до 9999" page="39" model="03.ПЧ"/>
+  <REGISTER address="4006" name="Время наработки насоса 1, ч" access="R" scale="Decimal · от 0 до 9999" page="39" model="03.ПЧ"/>
+  <REGISTER address="4007" name="Время наработки насоса 2, ч" access="R" scale="Decimal · от 0 до 9999" page="40" model="03.ПЧ"/>
+  <REGISTER address="4008" name="Время наработки насоса 3, ч" access="R" scale="Decimal · от 0 до 9999" page="40" model="03.ПЧ"/>
+  <REGISTER address="4009" name="Сброс наработки" access="RW" scale="Enum · 0 – Нет 1 – Насос 1 2 – Насос 2 3 – Насос 3 4 – Все насосы" page="40" model="03.ПЧ"/>
+  <REGISTER address="400F" name="Статус насоса 1" access="RW" scale="Enum · 0 – Отключен 1 – Основной 2 – Резерв" page="40" model="03.ПЧ"/>
+  <REGISTER address="4010" name="Статус насоса 2" access="RW" scale="Enum · 0 – Отключен 1 – Основной 2 – Резерв" page="40" model="03.ПЧ"/>
+  <REGISTER address="4011" name="Статус насоса 3" access="RW" scale="Enum · 0 – Отключен 1 – Основной 2 – Резерв" page="40" model="03.ПЧ"/>
+  <REGISTER address="4012" name="Тип сигнала на DI1" access="RW" scale="Enum" page="40" model="03.ПЧ"/>
+  <REGISTER address="4013" name="Тип сигнала на DI3" access="RW" scale="Enum" page="40" model="03.ПЧ"/>
+  <REGISTER address="4014" name="Тип сигнала на DI5" access="RW" scale="Enum" page="40" model="03.ПЧ"/>
+  <REGISTER address="4015" name="Период смены насосов по наработке, ч" access="RW" scale="Decimal · от 0,1 до 9000" page="40" model="03.ПЧ"/>
+  <REGISTER address="4017" name="Пауза переключения насосов при смене, с" access="RW" scale="Decimal · от 0 до 3600" page="40" model="03.ПЧ"/>
+  <REGISTER address="4018" name="Минимальное время нахождения насоса в выключенном состоянии, с" access="RW" scale="Decimal · от 1 до 3600" page="40" model="03.ПЧ"/>
+  <REGISTER address="4019" name="Коэффициент износа насоса 1" access="RW" scale="Decimal · от 0.8 до 1.2" page="40" model="03.ПЧ"/>
+  <REGISTER address="401B" name="Коэффициент износа насоса 2" access="RW" scale="Decimal · от 0.8 до 1.2" page="40" model="03.ПЧ"/>
+  <REGISTER address="401D" name="Коэффициент износа насоса 3" access="RW" scale="Decimal · от 0.8 до 1.2" page="40" model="03.ПЧ"/>
+  <REGISTER address="401F" name="Задержка отключения насоса при работе на минимальной частоте, с" access="RW" scale="Decimal · от 0 до 3600" page="40" model="03.ПЧ"/>
+  <REGISTER address="4020" name="Частота, при которой ПЧ уходит в сон, Гц" access="RW" scale="Decimal · от 0,1 до 30" page="40" model="03.ПЧ"/>
+  <REGISTER address="4022" name="Частота, при которой ПЧ выходит из режима Сон, Гц" access="RW" scale="Decimal · от 0,1 до 50" page="40" model="03.ПЧ"/>
+  <REGISTER address="4024" name="Минимальный порог давления для аварийного запуска насосов, бар" access="RW" scale="Decimal · от 0 до 100" page="41" model="03.ПЧ"/>
+  <REGISTER address="4026" name="Источник сигнала PDS" access="RW" scale="Enum" page="41" model="03.ПЧ"/>
+  <REGISTER address="4027" name="Время ожидания сигнала с датчика перепада при включении насоса, с" access="RW" scale="Decimal · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="4028" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" access="RW" scale="Decimal · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="4029" name="Перезапуск насосов при аварии" access="RW" scale="Enum · 0 – Нет 1 – Да" page="41" model="03.ПЧ"/>
+  <REGISTER address="402A" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" access="RW" scale="Decimal · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="402B" name="Время залипания PDS, с" access="RW" scale="Enum · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="402C" name="Тип датчика ДСХ" access="RW" scale="Enum · 0 – Дискр 1 – Робр 2 – Дискр+Робр" page="41" model="03.ПЧ"/>
+  <REGISTER address="402D" name="Допустимое время пропадания сигнала от датчика сухого хода, с" access="RW" scale="Enum · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="402E" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" access="RW" scale="Decimal · от 0 до 10000" page="41" model="03.ПЧ"/>
+  <REGISTER address="402F" name="Аварийное давление минимальное" access="RW" scale="Decimal · от 0 до 200" page="41" model="03.ПЧ"/>
+  <REGISTER address="4030" name="Количество перезапуск при аварии насосов" access="RW" scale="Decimal · от 0 до 5" page="41" model="03.ПЧ"/>
+  <REGISTER address="4031" name="Аварийное давление" access="RW" scale="Decimal · от 0 до 200" page="41" model="03.ПЧ"/>
+  <REGISTER address="4032" name="Допустимое время пропадания сигнала от реле максимального давления, с" access="RW" scale="Decimal · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="4033" name="Задержка возвращения системы в работу при нормализации давления, с" access="RW" scale="Decimal · от 0 до 10000" page="41" model="03.ПЧ"/>
+  <REGISTER address="4034" name="Длительность тестового прогона насосов, с" access="RW" scale="Decimal · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="4035" name="Время простоя насосов, дни" access="RW" scale="Decimal · от 0 до 365" page="41" model="03.ПЧ"/>
+  <REGISTER address="4036" name="Время фильтра дискретных входов, с" access="RW" scale="Decimal · от 1,5 до 5" page="41" model="03.ПЧ"/>
+  <REGISTER address="4038" name="Дистанционное управление" access="R" scale="Enum · 0 – Всегда 1 – По разрешению" page="41" model="03.ПЧ"/>
+  <REGISTER address="4039" name="Номинальное значение тока перегрузки" access="RW" scale="Decimal · от 0 до 99.9" page="41" model="03.ПЧ"/>
+  <REGISTER address="403B" name="Порог превышения тока (в % от Iном.перегр)." access="RW" scale="Decimal · от 0 до 100" page="41" model="03.ПЧ"/>
+  <REGISTER address="403C" name="Задержка срабатывания сигнализации при превышении порогового значения тока, с" access="RW" scale="Decimal · от 0 до 3600" page="41" model="03.ПЧ"/>
+  <REGISTER address="403D" name="Верхняя граница измерения датчика давления Рпр, (бар)" access="RW" scale="Decimal · от 0 до 200" page="42" model="03.ПЧ"/>
+  <REGISTER address="403F" name="Нижняя граница измерения датчика давления Рпр, (бар)" access="RW" scale="Decimal · от 0 до 200" page="42" model="03.ПЧ"/>
+  <REGISTER address="4041" name="Верхняя граница измерения датчика давления Робр, (бар)" access="RW" scale="Decimal · от 0 до 200" page="42" model="03.ПЧ"/>
+  <REGISTER address="4043" name="Нижняя граница измерения датчика давления Робр, (бар)" access="RW" scale="Decimal · от 0 до 200" page="42" model="03.ПЧ"/>
+  <REGISTER address="4045" name="Текущее состояние системы" access="RW" scale="Enum · 0 – Стоп 1 – Тест 2 – Работа 3 – Авария" page="42" model="03.ПЧ"/>
+  <REGISTER address="4046" name="Перейти в режим &quot;Старт&quot;" access="RW" scale="Enum · 0 – Стоп 1 – Старт" page="42" model="03.ПЧ"/>
+  <REGISTER address="4047" name="Перейти в режим &quot;Стоп&quot;" access="RW" scale="Enum · 0 – Старт 1 – Стоп" page="42" model="03.ПЧ"/>
+  <REGISTER address="4048" name="Сброс аварий" access="RW" scale="Enum · 0 – Нет 1 – Да" page="42" model="03.ПЧ"/>
+  <REGISTER address="4049" name="Включение тестового прогона насосов" access="RW" scale="Enum · 0 – Нет 1 – Да" page="42" model="03.ПЧ"/>
+  <REGISTER address="404A" name="Режим теста входов/выходов" access="R" scale="Enum · 0 – Выкл 1 – Вкл" page="42" model="03.ПЧ"/>
+  <REGISTER address="404B" name="Интервал перезапусков при аварии насосов, с" access="RW" scale="Decimal · от 600 до 3600" page="42" model="03.ПЧ"/>
+  <REGISTER address="404C" name="Таймаут связи с ПЧ по интерфейсу RS-485, с" access="RW" scale="Decimal · от 1 до 3600" page="42" model="03.ПЧ"/>
+  <REGISTER address="404D" name="Сброс аварии ПЧ" access="RW" scale="Enum · 0 – Ручн 1 – Авто" page="42" model="03.ПЧ"/>
+  <REGISTER address="4051" name="Битовая маска состояния команд" access="R" scale="Decimal" page="42" model="03.ПЧ"/>
+  <REGISTER address="4056" name="Код состояния насоса 1" access="R" scale="Enum" page="42" model="03.ПЧ"/>
+  <REGISTER address="4057" name="Код состояния насоса 2" access="R" scale="Enum" page="43" model="03.ПЧ"/>
+  <REGISTER address="4058" name="Код состояния насоса 3" access="R" scale="Enum" page="43" model="03.ПЧ"/>
+  <REGISTER address="4059" name="Текущая мощность ПЧ 1" access="R" scale="Decimal · от 0 до 100" page="43" model="03.ПЧ"/>
+  <REGISTER address="405B" name="Текущая мощность ПЧ 2" access="R" scale="Decimal · от 0 до 100" page="43" model="03.ПЧ"/>
+  <REGISTER address="405D" name="Текущая мощность ПЧ 3" access="R" scale="Decimal · от 0 до 100" page="43" model="03.ПЧ"/>
+  <REGISTER address="405F" name="Зона нечувствительности" access="RW" scale="Decimal · от 0 до 9" page="43" model="03.ПЧ"/>
+  <REGISTER address="4061" name="Пропорциональный коэффициент ПИД-регулятора" access="RW" scale="Decimal · от 0 до 9999" page="43" model="03.ПЧ"/>
+  <REGISTER address="4063" name="Время интегрирования ПИД-регулятора, в секундах" access="RW" scale="Decimal · от 0 до 9999" page="43" model="03.ПЧ"/>
+  <REGISTER address="4064" name="Время дифференцирования ПИД-регулятора, в секундах" access="RW" scale="Decimal · от 0 до 9999" page="43" model="03.ПЧ"/>
+  <REGISTER address="4065" name="Уставка регулирвоания, бар" access="RW" scale="Decimal · от 0 до 200" page="43" model="03.ПЧ"/>
+  <REGISTER address="4067" name="Максимальная частота, при достижении которой подключается следующий насос, Гц" access="RW" scale="Decimal · от 10 до 50" page="43" model="03.ПЧ"/>
+  <REGISTER address="4069" name="Минимальная частота, при достижении которой отключается насос, Гц" access="R" scale="Decimal · от 10 до 50" page="43" model="03.ПЧ"/>
+  <REGISTER address="406B" name="Фиксированная частота, на которую переводятся ПЧ при разгоне соседнего пч, Гц" access="RW" scale="Decimal · от 10 до 50" page="43" model="03.ПЧ"/>
+  <REGISTER address="406D" name="Время разгона ПЧ подключаемого насоса от &quot;f. мин&quot; до частоты подключения, с" access="RW" scale="Decimal · от 0 до 3600" page="43" model="03.ПЧ"/>
+  <REGISTER address="406F" name="Выбор регулируемой величины" access="RW" scale="Enum · 0 – Рпр 1 – Рпр-Робр" page="43" model="03.ПЧ"/>
+  <REGISTER address="4070" name="Продолжительность работы насоса на максимальной частоте (fmax) для достижения уставки давления" access="RW" scale="Decimal · от 0 до 3600" page="43" model="03.ПЧ"/>
+  <REGISTER address="4071" name="Продолжительность работы насоса на фиксированной частоте (fфикс) для достижения уставки давления" access="RW" scale="Decimal · от 0 до 3600" page="43" model="03.ПЧ"/>
+  <REGISTER address="4072" name="Время замедления ПЧ отключамого насоса от &quot;f. фикс&quot; до минимальной частоты, с" access="RW" scale="Decimal · от 0 до 3600" page="43" model="03.ПЧ"/>
+  <REGISTER address="4073" name="Тип управления ПЧ" access="RW" scale="Enum · 0 – АО 1 – RS" page="44" model="03.ПЧ"/>
+  <REGISTER address="4074" name="Тип управления каскадом" access="RW" scale="Enum · 0 – Плавный 1 – Ступенчатый" page="44" model="03.ПЧ"/>
+  <REGISTER address="4075" name="Частота двигателя насоса, на которой будет осуществляться прогон, Гц" access="RW" scale="Decimal · от 0 до 50" page="44" model="03.ПЧ"/>
+  <REGISTER address="4076" name="Минимальное количество одновременно работающих насосов" access="RW" scale="Decimal · от 1 до 2" page="44" model="03.ПЧ"/>
+  <REGISTER address="4077" name="Максимальное количество одновременно работающих насосов" access="R" scale="Decimal · от 2 до 3" page="44" model="03.ПЧ"/>
+  <REGISTER address="407E" name="Битовая маска аварий 1" access="R" scale="Decimal · от 0 до 1" page="44" model="03.ПЧ"/>
+  <REGISTER address="407F" name="Битовая маска аварий 2" access="R" scale="Decimal" page="45" model="03.ПЧ"/>
+  <REGISTER address="4000" name="Битовая маска входов 1" access="R" scale="Decimal" page="45" model="04.ПЧ"/>
+  <REGISTER address="4001" name="Битовая маска входов 2" access="R" scale="Decimal" page="46" model="04.ПЧ"/>
+  <REGISTER address="4002" name="Битовая маска выходов" access="R" scale="Decimal" page="46" model="04.ПЧ"/>
+  <REGISTER address="4003" name="Давление после насосной группы (прямая вода), бар" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4005" name="Давление до насосной группы (обратной воды), бар" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4007" name="Аналоговый датчик давления насоса №1" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4009" name="Аналоговый датчик давления насоса №2" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="400B" name="Аналоговый датчик давления насоса №3" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="400D" name="Аналоговый датчик давления насоса №4" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4015" name="Время наработки насоса 1, ч" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4016" name="Время наработки насоса 2, ч" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4017" name="Время наработки насоса 3, ч" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4018" name="Время наработки насоса 4, ч" access="R" scale="Decimal · от 0 до 9999" page="47" model="04.ПЧ"/>
+  <REGISTER address="4019" name="Статус насоса 1" access="RW" scale="Enum · 0 – Отключен 1 – Основной 2 – Резерв" page="47" model="04.ПЧ"/>
+  <REGISTER address="401A" name="Статус насоса 2" access="RW" scale="Enum · 0 – Отключен 1 – Основной 2 – Резерв" page="47" model="04.ПЧ"/>
+  <REGISTER address="401B" name="Статус насоса 3" access="RW" scale="Enum · 0 – Отключен 1 – Основной 2 – Резерв" page="47" model="04.ПЧ"/>
+  <REGISTER address="401C" name="Статус насоса 4" access="R" scale="Enum · 0 – Отключен 1 – Основной 2 – Резерв" page="47" model="04.ПЧ"/>
+  <REGISTER address="401D" name="Тип сигнала на DI1" access="RW" scale="Enum" page="48" model="04.ПЧ"/>
+  <REGISTER address="401E" name="Тип сигнала на DI2" access="RW" scale="Enum" page="48" model="04.ПЧ"/>
+  <REGISTER address="401F" name="Тип сигнала на DI4" access="RW" scale="Enum" page="48" model="04.ПЧ"/>
+  <REGISTER address="4020" name="Тип сигнала на DI5" access="RW" scale="Enum" page="48" model="04.ПЧ"/>
+  <REGISTER address="4022" name="Тип сигнала на DI8" access="RW" scale="Enum" page="48" model="04.ПЧ"/>
+  <REGISTER address="4023" name="Тип сигнала на DI10" access="RW" scale="Enum" page="48" model="04.ПЧ"/>
+  <REGISTER address="4024" name="Тип сигнала на DI11" access="RW" scale="Enum" page="49" model="04.ПЧ"/>
+  <REGISTER address="4025" name="Верхняя граница измерения датчика давления Рпр, (бар)" access="RW" scale="Decimal · от 0 до 200" page="49" model="04.ПЧ"/>
+  <REGISTER address="402D" name="Верхняя граница измерения датчика давления Н1, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="402F" name="Нижняя граница измерения датчика давления Н1, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="4031" name="Верхняя граница измерения датчика давления Н2, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="4033" name="Нижняя граница измерения датчика давления Н2, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="4035" name="Верхняя граница измерения датчика давления Н3, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="4037" name="Нижняя граница измерения датчика давления Н3, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="4039" name="Верхняя граница измерения датчика давления Н4, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="403B" name="Нижняя граница измерения датчика давления Н4, (бар)" access="RW" scale="Decimal · от 0 до 100" page="49" model="04.ПЧ"/>
+  <REGISTER address="403D" name="Период смены насосов по наработке, ч" access="RW" scale="Decimal · от 0,1 до 9000" page="49" model="04.ПЧ"/>
+  <REGISTER address="403F" name="Пауза переключения насосов при смене, с" access="RW" scale="Decimal · от 0 до 3600" page="49" model="04.ПЧ"/>
+  <REGISTER address="4040" name="Минимальное время нахождения насоса в выключенном состоянии, с" access="RW" scale="Decimal · от 1 до 3600" page="49" model="04.ПЧ"/>
+  <REGISTER address="4041" name="Коэффициент износа насоса 1" access="RW" scale="Decimal · от 0.8 до 1.2" page="49" model="04.ПЧ"/>
+  <REGISTER address="4043" name="Коэффициент износа насоса 2" access="RW" scale="Decimal · от 0.8 до 1.2" page="49" model="04.ПЧ"/>
+  <REGISTER address="4045" name="Коэффициент износа насоса 3" access="RW" scale="Decimal · от 0.8 до 1.2" page="49" model="04.ПЧ"/>
+  <REGISTER address="4047" name="Коэффициент износа насоса 4" access="RW" scale="Decimal · от 0.8 до 1.2" page="49" model="04.ПЧ"/>
+  <REGISTER address="4049" name="Задержка отключения насоса-мастера при работе на минимальной частоте, с" access="RW" scale="Decimal · от 0 до 3600" page="49" model="04.ПЧ"/>
+  <REGISTER address="404A" name="Мощность, при которой ПЧ уходит в сон, %" access="RW" scale="Decimal · от 0,1 до 30" page="50" model="04.ПЧ"/>
+  <REGISTER address="404C" name="Мощность, при которой ПЧ выходит из режима Сон, %" access="RW" scale="Decimal · от 0,1 до 50" page="50" model="04.ПЧ"/>
+  <REGISTER address="404E" name="Минимальный порог давления для аварийного запуска насосов, бар" access="RW" scale="Decimal · от 0 до 100" page="50" model="04.ПЧ"/>
+  <REGISTER address="4050" name="Сброс наработки" access="RW" scale="Enum" page="50" model="04.ПЧ"/>
+  <REGISTER address="4056" name="Источник сигнала PDS" access="RW" scale="Enum" page="50" model="04.ПЧ"/>
+  <REGISTER address="4057" name="Тип датчика PDS" access="RW" scale="Enum · 0 – Дискр 1 – Рпр-Рх 2 – Дискр+(Рпр-Рх)" page="50" model="04.ПЧ"/>
+  <REGISTER address="4058" name="Время ожидания сигнала с датчика перепада при включении насоса, с" access="RW" scale="Decimal · от 0 до 3600" page="50" model="04.ПЧ"/>
+  <REGISTER address="4059" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" access="RW" scale="Decimal · от 0 до 3600" page="50" model="04.ПЧ"/>
+  <REGISTER address="405A" name="Минимальный перепад давления на насосе для подтверждения его успешной работы" access="RW" scale="Decimal · от 0 до 100" page="50" model="04.ПЧ"/>
+  <REGISTER address="405C" name="Перезапуск насосов при аварии" access="RW" scale="Enum · 0 – Нет 1 – Есть" page="50" model="04.ПЧ"/>
+  <REGISTER address="405D" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" access="RW" scale="Decimal · от 0 до 3600" page="50" model="04.ПЧ"/>
+  <REGISTER address="405E" name="Время залипания PDS, с" access="RW" scale="Decimal · от 0 до 3600" page="50" model="04.ПЧ"/>
+  <REGISTER address="405F" name="Тип датчика ДСХ" access="RW" scale="Enum · 0 – Дискр 1 – Рх 2 – Дискр+Рх" page="50" model="04.ПЧ"/>
+  <REGISTER address="4060" name="Допустимое время пропадания сигнала от датчика сухого хода, с" access="RW" scale="Decimal · от 0 до 3600" page="50" model="04.ПЧ"/>
+  <REGISTER address="4061" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" access="RW" scale="Decimal · от 0 до 10000" page="50" model="04.ПЧ"/>
+  <REGISTER address="4062" name="Аварийное давление минимальное, бар" access="RW" scale="Decimal · от 0 до 200" page="50" model="04.ПЧ"/>
+  <REGISTER address="4063" name="Аврийное давление, бар" access="RW" scale="Decimal · от 0 до 200" page="50" model="04.ПЧ"/>
+  <REGISTER address="4064" name="Допустимое время пропадания сигнала от реле максимального давления, с" access="RW" scale="Decimal · от 0 до 3600" page="50" model="04.ПЧ"/>
+  <REGISTER address="4065" name="Задержка возвращения системы в работу при нормализации давления, с" access="RW" scale="Decimal · от 0 до 10000" page="50" model="04.ПЧ"/>
+  <REGISTER address="4066" name="Длительность тестового прогона насосов, с" access="RW" scale="Decimal · от 0 до 3600" page="51" model="04.ПЧ"/>
+  <REGISTER address="4068" name="Время простоя насосов, дни" access="RW" scale="Decimal · от 0 до 365" page="51" model="04.ПЧ"/>
+  <REGISTER address="406A" name="Время фильтра дискретных входов" access="RW" scale="Decimal · от 1,5 до 5" page="51" model="04.ПЧ"/>
+  <REGISTER address="406C" name="Дистанционное управление" access="R" scale="Enum · 0 – Всегда 1 – По разрешению" page="51" model="04.ПЧ"/>
+  <REGISTER address="406D" name="Сброс аварии ПЧ" access="RW" scale="Enum · 0 – Ручной 1 – Авто" page="51" model="04.ПЧ"/>
+  <REGISTER address="406E" name="Частота двигателя насоса, на которой будет осуществляться прогон, Гц" access="RW" scale="Decimal · от 0 до 50" page="51" model="04.ПЧ"/>
+  <REGISTER address="406F" name="Количество перезапуск при аварии насосов" access="RW" scale="Decimal · от 0 до 5" page="51" model="04.ПЧ"/>
+  <REGISTER address="4070" name="Интервал перезапусков при аварии насосов, с" access="RW" scale="Decimal · от 0 до 3600" page="51" model="04.ПЧ"/>
+  <REGISTER address="4071" name="Тип аварии ДСХ, когда тип датчика выбран &quot;Рх&quot; или &quot;Дискр+Рх&quot;" access="RW" scale="Enum · 0 – Общая 1 – Индивидуальная" page="51" model="04.ПЧ"/>
+  <REGISTER address="4072" name="Таймаут связи с ПЧ по интерфейсу RS-485, с" access="RW" scale="Decimal · от 1 до 3600" page="51" model="04.ПЧ"/>
+  <REGISTER address="4077" name="Текущее состояние системы" access="RW" scale="Enum · 0 – Стоп 1 – Тест 2 – Работа 3 – Авария" page="51" model="04.ПЧ"/>
+  <REGISTER address="4078" name="Перейти в режим &quot;Старт&quot;" access="RW" scale="Enum · 0 – Стоп 1 – Старт" page="51" model="04.ПЧ"/>
+  <REGISTER address="4079" name="Перейти в режим &quot;Стоп&quot;" access="RW" scale="Enum · 0 – Старт 1 – Стоп" page="51" model="04.ПЧ"/>
+  <REGISTER address="407A" name="Сброс аварий" access="RW" scale="Enum · 0 – Нет 1 – Да" page="51" model="04.ПЧ"/>
+  <REGISTER address="407B" name="Включение тестового прогона насосов" access="RW" scale="Enum · 0 – Нет 1 – Да" page="51" model="04.ПЧ"/>
+  <REGISTER address="407C" name="Режим теста входов/выходов" access="R" scale="Enum · 0 – Выкл 1 – Вкл" page="51" model="04.ПЧ"/>
+  <REGISTER address="407E" name="Битовая маска состояния команд" access="R" scale="Decimal" page="51" model="04.ПЧ"/>
+  <REGISTER address="407F" name="Код состояния насоса 1" access="R" scale="Enum" page="51" model="04.ПЧ"/>
+  <REGISTER address="4080" name="Код состояния насоса 2" access="R" scale="Enum" page="52" model="04.ПЧ"/>
+  <REGISTER address="4081" name="Код состояния насоса 3" access="R" scale="Enum" page="52" model="04.ПЧ"/>
+  <REGISTER address="4082" name="Код состояния насоса 4" access="R" scale="Enum" page="52" model="04.ПЧ"/>
+  <REGISTER address="4083" name="Текущая мощность ПЧ 1" access="R" scale="Decimal · от 0 до 100" page="52" model="04.ПЧ"/>
+  <REGISTER address="4085" name="Текущая мощность ПЧ 2" access="R" scale="Decimal · от 0 до 100" page="52" model="04.ПЧ"/>
+  <REGISTER address="4087" name="Текущая мощность ПЧ 3" access="R" scale="Decimal · от 0 до 100" page="52" model="04.ПЧ"/>
+  <REGISTER address="4089" name="Текущая мощность ПЧ 4" access="R" scale="Decimal · от 0 до 100" page="52" model="04.ПЧ"/>
+  <REGISTER address="408B" name="Зона нечувствительности" access="RW" scale="Decimal · от 0 до 9" page="52" model="04.ПЧ"/>
+  <REGISTER address="408D" name="Пропорциональный коэффициент ПИД-регулятора" access="RW" scale="Decimal · от 0 до 9999" page="52" model="04.ПЧ"/>
+  <REGISTER address="408F" name="Время интегрирования ПИД-регулятора, с" access="RW" scale="Decimal · от 0 до 9999" page="52" model="04.ПЧ"/>
+  <REGISTER address="4090" name="Время дифференцирования ПИД-регулятора, с" access="RW" scale="Decimal · от 0 до 9999" page="52" model="04.ПЧ"/>
+  <REGISTER address="4091" name="Уставка регулирвоания, бар" access="RW" scale="Decimal · от 0 до 200" page="52" model="04.ПЧ"/>
+  <REGISTER address="4093" name="Максимальная частота, при достижении которой подключается следующий насос, Гц" access="RW" scale="Decimal · от 10 до 50" page="52" model="04.ПЧ"/>
+  <REGISTER address="4095" name="Минимальная частота, при достижении которой отключается насос, Гц" access="RW" scale="Decimal · от 10 до 50" page="52" model="04.ПЧ"/>
+  <REGISTER address="4097" name="Фиксированная частота, на которую переводятся ПЧ при разгоне соседнего пч, Гц" access="RW" scale="Decimal · от 10 до 50" page="52" model="04.ПЧ"/>
+  <REGISTER address="4099" name="Время разгона ПЧ подключаемого насоса от &quot;f. мин&quot; до частоты подключения, с" access="RW" scale="Decimal · от 0 до 3600" page="52" model="04.ПЧ"/>
+  <REGISTER address="409B" name="Выбор регулируемой величины" access="RW" scale="Enum · 0 – Рпр 1 – Рпр-Робр" page="52" model="04.ПЧ"/>
+  <REGISTER address="409D" name="Продолжительность работы насоса на максимальной частоте (fmax) для достижения уставки давления" access="RW" scale="Decimal · от 0 до 3600" page="52" model="04.ПЧ"/>
+  <REGISTER address="409E" name="Продолжительность работы насоса на фиксированной частоте (fфикс) для достижения уставки давления" access="RW" scale="Decimal · от 0 до 3600" page="53" model="04.ПЧ"/>
+  <REGISTER address="409F" name="Время замедления ПЧ отключамого насоса от &quot;f. фикс&quot; до минимальной частоты, с" access="RW" scale="Decimal · от 0 до 3600" page="53" model="04.ПЧ"/>
+  <REGISTER address="40A0" name="Тип управления ПЧ" access="RW" scale="Enum · 0 – АО 1 – RS" page="53" model="04.ПЧ"/>
+  <REGISTER address="40A1" name="Тип управления каскадом" access="RW" scale="Enum · 0 – Плавный 1 – Ступенчатый" page="53" model="04.ПЧ"/>
+  <REGISTER address="40A2" name="Минимальное количество одновременно работающих насосов" access="RW" scale="Decimal · от 1 до 3" page="53" model="04.ПЧ"/>
+  <REGISTER address="40A3" name="Максимальное количество одновременно работающих насосов" access="RW" scale="Decimal · от 3 до 4" page="53" model="04.ПЧ"/>
+  <REGISTER address="40A4" name="Номинальное значение тока перегрузки" access="RW" scale="Decimal · от 0 до 99.9" page="53" model="04.ПЧ"/>
+  <REGISTER address="40A5" name="Порог превышения тока (в % от Iном.перегр)." access="RW" scale="Decimal · от 0 до 100" page="53" model="04.ПЧ"/>
+  <REGISTER address="40A7" name="Задержка срабатывания сигнализации при превышении порогового значения тока, с" access="RW" scale="Decimal · от 0 до 3600" page="53" model="04.ПЧ"/>
+  <REGISTER address="40B0" name="Битовая маска аварий 1" access="R" scale="Decimal · от 0 до 1" page="53" model="04.ПЧ"/>
+  <REGISTER address="40B1" name="Битовая маска аварий 2" access="R" scale="Decimal · от 0 до 1" page="54" model="04.ПЧ"/>
+  <REGISTER address="40B2" name="Битовая маска аварий 3" access="R" scale="Decimal · от 0 до 1" page="55" model="04.ПЧ"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_suna124.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x4009" name="Сброс наработки" range="Enum · 0 – Нет 1 – Насос 1 2 – Насос 2 3 – Насос 3 4 – Все насосы" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x400F" name="Статус насоса 1" range="Enum · 0 – Отключен 1 – Основной 2 – Резерв" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4010" name="Статус насоса 2" range="Enum · 0 – Отключен 1 – Основной 2 – Резерв" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4011" name="Статус насоса 3" range="Enum · 0 – Отключен 1 – Основной 2 – Резерв" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4012" name="Тип сигнала на DI1" range="Enum" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4013" name="Тип сигнала на DI3" range="Enum" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4014" name="Тип сигнала на DI5" range="Enum" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4015" name="Период смены насосов по наработке, ч" range="Decimal · от 0,1 до 9000" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4017" name="Пауза переключения насосов при смене, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4018" name="Минимальное время нахождения насоса в выключенном состоянии, с" range="Decimal · от 1 до 3600" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4019" name="Коэффициент износа насоса 1" range="Decimal · от 0.8 до 1.2" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x401B" name="Коэффициент износа насоса 2" range="Decimal · от 0.8 до 1.2" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x401D" name="Коэффициент износа насоса 3" range="Decimal · от 0.8 до 1.2" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x401F" name="Задержка отключения насоса при работе на минимальной частоте, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4020" name="Частота, при которой ПЧ уходит в сон, Гц" range="Decimal · от 0,1 до 30" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4022" name="Частота, при которой ПЧ выходит из режима Сон, Гц" range="Decimal · от 0,1 до 50" default="—" access="RW" page="40" model="03.ПЧ"/>
+   <PARAM code="0x4024" name="Минимальный порог давления для аварийного запуска насосов, бар" range="Decimal · от 0 до 100" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4026" name="Источник сигнала PDS" range="Enum" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4027" name="Время ожидания сигнала с датчика перепада при включении насоса, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4028" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4029" name="Перезапуск насосов при аварии" range="Enum · 0 – Нет 1 – Да" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x402A" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x402B" name="Время залипания PDS, с" range="Enum · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x402C" name="Тип датчика ДСХ" range="Enum · 0 – Дискр 1 – Робр 2 – Дискр+Робр" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x402D" name="Допустимое время пропадания сигнала от датчика сухого хода, с" range="Enum · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x402E" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" range="Decimal · от 0 до 10000" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x402F" name="Аварийное давление минимальное" range="Decimal · от 0 до 200" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4030" name="Количество перезапуск при аварии насосов" range="Decimal · от 0 до 5" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4031" name="Аварийное давление" range="Decimal · от 0 до 200" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4032" name="Допустимое время пропадания сигнала от реле максимального давления, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4033" name="Задержка возвращения системы в работу при нормализации давления, с" range="Decimal · от 0 до 10000" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4034" name="Длительность тестового прогона насосов, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4035" name="Время простоя насосов, дни" range="Decimal · от 0 до 365" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4036" name="Время фильтра дискретных входов, с" range="Decimal · от 1,5 до 5" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x4039" name="Номинальное значение тока перегрузки" range="Decimal · от 0 до 99.9" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x403B" name="Порог превышения тока (в % от Iном.перегр)." range="Decimal · от 0 до 100" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x403C" name="Задержка срабатывания сигнализации при превышении порогового значения тока, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="41" model="03.ПЧ"/>
+   <PARAM code="0x403D" name="Верхняя граница измерения датчика давления Рпр, (бар)" range="Decimal · от 0 до 200" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x403F" name="Нижняя граница измерения датчика давления Рпр, (бар)" range="Decimal · от 0 до 200" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x4041" name="Верхняя граница измерения датчика давления Робр, (бар)" range="Decimal · от 0 до 200" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x4043" name="Нижняя граница измерения датчика давления Робр, (бар)" range="Decimal · от 0 до 200" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x4045" name="Текущее состояние системы" range="Enum · 0 – Стоп 1 – Тест 2 – Работа 3 – Авария" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x4046" name="Перейти в режим &quot;Старт&quot;" range="Enum · 0 – Стоп 1 – Старт" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x4047" name="Перейти в режим &quot;Стоп&quot;" range="Enum · 0 – Старт 1 – Стоп" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x4048" name="Сброс аварий" range="Enum · 0 – Нет 1 – Да" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x4049" name="Включение тестового прогона насосов" range="Enum · 0 – Нет 1 – Да" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x404B" name="Интервал перезапусков при аварии насосов, с" range="Decimal · от 600 до 3600" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x404C" name="Таймаут связи с ПЧ по интерфейсу RS-485, с" range="Decimal · от 1 до 3600" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x404D" name="Сброс аварии ПЧ" range="Enum · 0 – Ручн 1 – Авто" default="—" access="RW" page="42" model="03.ПЧ"/>
+   <PARAM code="0x405F" name="Зона нечувствительности" range="Decimal · от 0 до 9" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4061" name="Пропорциональный коэффициент ПИД-регулятора" range="Decimal · от 0 до 9999" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4063" name="Время интегрирования ПИД-регулятора, в секундах" range="Decimal · от 0 до 9999" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4064" name="Время дифференцирования ПИД-регулятора, в секундах" range="Decimal · от 0 до 9999" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4065" name="Уставка регулирвоания, бар" range="Decimal · от 0 до 200" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4067" name="Максимальная частота, при достижении которой подключается следующий насос, Гц" range="Decimal · от 10 до 50" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x406B" name="Фиксированная частота, на которую переводятся ПЧ при разгоне соседнего пч, Гц" range="Decimal · от 10 до 50" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x406D" name="Время разгона ПЧ подключаемого насоса от &quot;f. мин&quot; до частоты подключения, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x406F" name="Выбор регулируемой величины" range="Enum · 0 – Рпр 1 – Рпр-Робр" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4070" name="Продолжительность работы насоса на максимальной частоте (fmax) для достижения уставки давления" range="Decimal · от 0 до 3600" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4071" name="Продолжительность работы насоса на фиксированной частоте (fфикс) для достижения уставки давления" range="Decimal · от 0 до 3600" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4072" name="Время замедления ПЧ отключамого насоса от &quot;f. фикс&quot; до минимальной частоты, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="43" model="03.ПЧ"/>
+   <PARAM code="0x4073" name="Тип управления ПЧ" range="Enum · 0 – АО 1 – RS" default="—" access="RW" page="44" model="03.ПЧ"/>
+   <PARAM code="0x4074" name="Тип управления каскадом" range="Enum · 0 – Плавный 1 – Ступенчатый" default="—" access="RW" page="44" model="03.ПЧ"/>
+   <PARAM code="0x4075" name="Частота двигателя насоса, на которой будет осуществляться прогон, Гц" range="Decimal · от 0 до 50" default="—" access="RW" page="44" model="03.ПЧ"/>
+   <PARAM code="0x4076" name="Минимальное количество одновременно работающих насосов" range="Decimal · от 1 до 2" default="—" access="RW" page="44" model="03.ПЧ"/>
+   <PARAM code="0x4019" name="Статус насоса 1" range="Enum · 0 – Отключен 1 – Основной 2 – Резерв" default="—" access="RW" page="47" model="04.ПЧ"/>
+   <PARAM code="0x401A" name="Статус насоса 2" range="Enum · 0 – Отключен 1 – Основной 2 – Резерв" default="—" access="RW" page="47" model="04.ПЧ"/>
+   <PARAM code="0x401B" name="Статус насоса 3" range="Enum · 0 – Отключен 1 – Основной 2 – Резерв" default="—" access="RW" page="47" model="04.ПЧ"/>
+   <PARAM code="0x401D" name="Тип сигнала на DI1" range="Enum" default="—" access="RW" page="48" model="04.ПЧ"/>
+   <PARAM code="0x401E" name="Тип сигнала на DI2" range="Enum" default="—" access="RW" page="48" model="04.ПЧ"/>
+   <PARAM code="0x401F" name="Тип сигнала на DI4" range="Enum" default="—" access="RW" page="48" model="04.ПЧ"/>
+   <PARAM code="0x4020" name="Тип сигнала на DI5" range="Enum" default="—" access="RW" page="48" model="04.ПЧ"/>
+   <PARAM code="0x4022" name="Тип сигнала на DI8" range="Enum" default="—" access="RW" page="48" model="04.ПЧ"/>
+   <PARAM code="0x4023" name="Тип сигнала на DI10" range="Enum" default="—" access="RW" page="48" model="04.ПЧ"/>
+   <PARAM code="0x4024" name="Тип сигнала на DI11" range="Enum" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4025" name="Верхняя граница измерения датчика давления Рпр, (бар)" range="Decimal · от 0 до 200" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x402D" name="Верхняя граница измерения датчика давления Н1, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x402F" name="Нижняя граница измерения датчика давления Н1, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4031" name="Верхняя граница измерения датчика давления Н2, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4033" name="Нижняя граница измерения датчика давления Н2, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4035" name="Верхняя граница измерения датчика давления Н3, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4037" name="Нижняя граница измерения датчика давления Н3, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4039" name="Верхняя граница измерения датчика давления Н4, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x403B" name="Нижняя граница измерения датчика давления Н4, (бар)" range="Decimal · от 0 до 100" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x403D" name="Период смены насосов по наработке, ч" range="Decimal · от 0,1 до 9000" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x403F" name="Пауза переключения насосов при смене, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4040" name="Минимальное время нахождения насоса в выключенном состоянии, с" range="Decimal · от 1 до 3600" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4041" name="Коэффициент износа насоса 1" range="Decimal · от 0.8 до 1.2" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4043" name="Коэффициент износа насоса 2" range="Decimal · от 0.8 до 1.2" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4045" name="Коэффициент износа насоса 3" range="Decimal · от 0.8 до 1.2" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4047" name="Коэффициент износа насоса 4" range="Decimal · от 0.8 до 1.2" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x4049" name="Задержка отключения насоса-мастера при работе на минимальной частоте, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="49" model="04.ПЧ"/>
+   <PARAM code="0x404A" name="Мощность, при которой ПЧ уходит в сон, %" range="Decimal · от 0,1 до 30" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x404C" name="Мощность, при которой ПЧ выходит из режима Сон, %" range="Decimal · от 0,1 до 50" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x404E" name="Минимальный порог давления для аварийного запуска насосов, бар" range="Decimal · от 0 до 100" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4050" name="Сброс наработки" range="Enum" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4056" name="Источник сигнала PDS" range="Enum" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4057" name="Тип датчика PDS" range="Enum · 0 – Дискр 1 – Рпр-Рх 2 – Дискр+(Рпр-Рх)" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4058" name="Время ожидания сигнала с датчика перепада при включении насоса, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4059" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x405A" name="Минимальный перепад давления на насосе для подтверждения его успешной работы" range="Decimal · от 0 до 100" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x405C" name="Перезапуск насосов при аварии" range="Enum · 0 – Нет 1 – Есть" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x405D" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x405E" name="Время залипания PDS, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x405F" name="Тип датчика ДСХ" range="Enum · 0 – Дискр 1 – Рх 2 – Дискр+Рх" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4060" name="Допустимое время пропадания сигнала от датчика сухого хода, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4061" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" range="Decimal · от 0 до 10000" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4062" name="Аварийное давление минимальное, бар" range="Decimal · от 0 до 200" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4063" name="Аврийное давление, бар" range="Decimal · от 0 до 200" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4064" name="Допустимое время пропадания сигнала от реле максимального давления, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4065" name="Задержка возвращения системы в работу при нормализации давления, с" range="Decimal · от 0 до 10000" default="—" access="RW" page="50" model="04.ПЧ"/>
+   <PARAM code="0x4066" name="Длительность тестового прогона насосов, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x4068" name="Время простоя насосов, дни" range="Decimal · от 0 до 365" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x406A" name="Время фильтра дискретных входов" range="Decimal · от 1,5 до 5" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x406D" name="Сброс аварии ПЧ" range="Enum · 0 – Ручной 1 – Авто" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x406E" name="Частота двигателя насоса, на которой будет осуществляться прогон, Гц" range="Decimal · от 0 до 50" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x406F" name="Количество перезапуск при аварии насосов" range="Decimal · от 0 до 5" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x4070" name="Интервал перезапусков при аварии насосов, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x4071" name="Тип аварии ДСХ, когда тип датчика выбран &quot;Рх&quot; или &quot;Дискр+Рх&quot;" range="Enum · 0 – Общая 1 – Индивидуальная" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x4072" name="Таймаут связи с ПЧ по интерфейсу RS-485, с" range="Decimal · от 1 до 3600" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x4077" name="Текущее состояние системы" range="Enum · 0 – Стоп 1 – Тест 2 – Работа 3 – Авария" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x4078" name="Перейти в режим &quot;Старт&quot;" range="Enum · 0 – Стоп 1 – Старт" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x4079" name="Перейти в режим &quot;Стоп&quot;" range="Enum · 0 – Старт 1 – Стоп" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x407A" name="Сброс аварий" range="Enum · 0 – Нет 1 – Да" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x407B" name="Включение тестового прогона насосов" range="Enum · 0 – Нет 1 – Да" default="—" access="RW" page="51" model="04.ПЧ"/>
+   <PARAM code="0x408B" name="Зона нечувствительности" range="Decimal · от 0 до 9" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x408D" name="Пропорциональный коэффициент ПИД-регулятора" range="Decimal · от 0 до 9999" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x408F" name="Время интегрирования ПИД-регулятора, с" range="Decimal · от 0 до 9999" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x4090" name="Время дифференцирования ПИД-регулятора, с" range="Decimal · от 0 до 9999" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x4091" name="Уставка регулирвоания, бар" range="Decimal · от 0 до 200" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x4093" name="Максимальная частота, при достижении которой подключается следующий насос, Гц" range="Decimal · от 10 до 50" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x4095" name="Минимальная частота, при достижении которой отключается насос, Гц" range="Decimal · от 10 до 50" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x4097" name="Фиксированная частота, на которую переводятся ПЧ при разгоне соседнего пч, Гц" range="Decimal · от 10 до 50" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x4099" name="Время разгона ПЧ подключаемого насоса от &quot;f. мин&quot; до частоты подключения, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x409B" name="Выбор регулируемой величины" range="Enum · 0 – Рпр 1 – Рпр-Робр" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x409D" name="Продолжительность работы насоса на максимальной частоте (fmax) для достижения уставки давления" range="Decimal · от 0 до 3600" default="—" access="RW" page="52" model="04.ПЧ"/>
+   <PARAM code="0x409E" name="Продолжительность работы насоса на фиксированной частоте (fфикс) для достижения уставки давления" range="Decimal · от 0 до 3600" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x409F" name="Время замедления ПЧ отключамого насоса от &quot;f. фикс&quot; до минимальной частоты, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x40A0" name="Тип управления ПЧ" range="Enum · 0 – АО 1 – RS" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x40A1" name="Тип управления каскадом" range="Enum · 0 – Плавный 1 – Ступенчатый" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x40A2" name="Минимальное количество одновременно работающих насосов" range="Decimal · от 1 до 3" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x40A3" name="Максимальное количество одновременно работающих насосов" range="Decimal · от 3 до 4" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x40A4" name="Номинальное значение тока перегрузки" range="Decimal · от 0 до 99.9" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x40A5" name="Порог превышения тока (в % от Iном.перегр)." range="Decimal · от 0 до 100" default="—" access="RW" page="53" model="04.ПЧ"/>
+   <PARAM code="0x40A7" name="Задержка срабатывания сигнализации при превышении порогового значения тока, с" range="Decimal · от 0 до 3600" default="—" access="RW" page="53" model="04.ПЧ"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="СУНА-124.230.03.ПЧ">
   <opt value="СУНА-124.230.03.ПЧ" name="СУНА-124.230.03.ПЧ"/>
   <opt value="СУНА-124.230.04.ПЧ" name="СУНА-124.230.04.ПЧ"/>

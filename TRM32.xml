@@ -1,10 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление отоплением и ГВС ОВЕН ТРМ32">
  <TYPE>прибор</TYPE>
- <SNAME>Управление отоплением и ГВС</SNAME>
+ <SNAME>Регулятор отопления и ГВС</SNAME>
  <FAMILY>ТРМ32</FAMILY>
  <MARK>ТРМ32</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm32</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_trm32_shh7.pdf">
+  <NOTE name="Исполнение">Режимы RTU и ASCII приведены по карточке ОВЕН. Сверьте доступность нужного режима с руководством вашей версии прибора.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0145" name="Причина последнего старта программы прибора exit" access="R" scale="Word 16" page="48"/>
+  <REGISTER address="039B" name="Код последней сетевой ошибки n.Err" access="R" scale="Byte" page="48"/>
+  <REGISTER address="03AF" name="Скорость обмена BPS" access="check" scale="—" page="49"/>
+  <REGISTER address="03B0" name="Тип контроля четности PrtY" access="check" scale="—" page="49"/>
+  <REGISTER address="03B1" name="Количество стоп-бит Sbit" access="check" scale="—" page="49"/>
+  <REGISTER address="03B5" name="Задержка передачи квитанции rS.dL" access="check" scale="—" page="49"/>
+  <REGISTER address="03B2" name="Адрес прибора Addr" access="check" scale="—" page="49"/>
+  <REGISTER address="0478" name="Запись изменений в EEPROM и перестройка UART Aply" access="check" scale="—" page="49"/>
+  <REGISTER address="0000" name="Параметры группы U PrmU U- 01" access="check" scale="—" page="49"/>
+  <REGISTER address="0001" name="Параметры группы U PrmU U- 02" access="check" scale="—" page="49"/>
+  <REGISTER address="0002" name="Параметры группы U PrmU U- 03" access="check" scale="—" page="49"/>
+  <REGISTER address="0003" name="Параметры группы U PrmU U- 04" access="check" scale="—" page="49"/>
+  <REGISTER address="0004" name="Параметры группы U PrmU U- 05" access="check" scale="—" page="49"/>
+  <REGISTER address="0005" name="Параметры группы U PrmU U- 06" access="check" scale="—" page="49"/>
+  <REGISTER address="0006" name="Параметры группы U PrmU U- 07" access="check" scale="—" page="49"/>
+  <REGISTER address="0007" name="Параметры группы U PrmU U- 08" access="check" scale="—" page="49"/>
+  <REGISTER address="0008" name="Параметры группы U PrmU U- 09" access="check" scale="—" page="49"/>
+  <REGISTER address="0009" name="Параметры группы U PrmU U- 10" access="check" scale="—" page="49"/>
+  <REGISTER address="000A" name="Параметры группы U PrmU U- 11" access="check" scale="—" page="50"/>
+  <REGISTER address="000B" name="Параметры группы U PrmU U- 12" access="check" scale="—" page="50"/>
+  <REGISTER address="000C" name="Параметры группы U PrmU U- 13" access="check" scale="—" page="50"/>
+  <REGISTER address="0100" name="Параметры группы P PrmP P- 01" access="check" scale="—" page="50"/>
+  <REGISTER address="0101" name="Параметры группы P PrmP P- 02" access="check" scale="—" page="50"/>
+  <REGISTER address="0102" name="Параметры группы P PrmP P- 03" access="check" scale="—" page="50"/>
+  <REGISTER address="0103" name="Параметры группы P PrmP P- 04" access="check" scale="—" page="50"/>
+  <REGISTER address="0104" name="Параметры группы P PrmP P- 05" access="check" scale="—" page="50"/>
+  <REGISTER address="0105" name="Параметры группы P PrmP P- 06" access="check" scale="—" page="50"/>
+  <REGISTER address="0106" name="Параметры группы P PrmP P- 07" access="check" scale="—" page="50"/>
+  <REGISTER address="0200" name="Параметры группы F PrmF F- 01" access="check" scale="—" page="50"/>
+  <REGISTER address="0201" name="Параметры группы F PrmF F- 02" access="check" scale="—" page="50"/>
+  <REGISTER address="0202" name="Параметры группы F PrmF F- 03" access="check" scale="—" page="50"/>
+  <REGISTER address="0203" name="Параметры группы F PrmF F- 04" access="check" scale="—" page="50"/>
+  <REGISTER address="0204" name="Параметры группы F PrmF F- 05" access="check" scale="—" page="50"/>
+  <REGISTER address="0205" name="Параметры группы F PrmF F- 06" access="check" scale="—" page="50"/>
+  <REGISTER address="0206" name="Параметры группы F PrmF F- 07" access="check" scale="—" page="51"/>
+  <REGISTER address="0207" name="Параметры группы F PrmF F- 08" access="check" scale="—" page="51"/>
+  <REGISTER address="0208" name="Параметры группы F PrmF F- 09" access="check" scale="—" page="51"/>
+  <REGISTER address="0209" name="Параметры группы F PrmF F- 10" access="check" scale="—" page="51"/>
+  <REGISTER address="020A" name="Параметры группы F PrmF F- 11" access="check" scale="—" page="51"/>
+  <REGISTER address="020B" name="Параметры группы F PrmF F- 12" access="check" scale="—" page="51"/>
+  <REGISTER address="020C" name="Параметры группы F PrmF F- 13" access="check" scale="—" page="51"/>
+  <REGISTER address="0300" name="Параметры группы A PrmA A- 01" access="check" scale="—" page="51"/>
+  <REGISTER address="0301" name="Параметры группы A PrmA A- 02" access="check" scale="—" page="51"/>
+  <REGISTER address="0302" name="Параметры группы A PrmA A- 03" access="check" scale="—" page="51"/>
+  <REGISTER address="0303" name="Параметры группы A PrmA A- 04" access="check" scale="—" page="51"/>
+  <REGISTER address="0304" name="Параметры группы A PrmA A- 05" access="check" scale="—" page="51"/>
+  <REGISTER address="0305" name="Параметры группы A PrmA A- 06" access="check" scale="—" page="51"/>
+  <REGISTER address="0306" name="Параметры группы A PrmA A- 07" access="check" scale="—" page="51"/>
+  <REGISTER address="02AA" name="Измеренное значение температуры наружного воздуха" access="check" scale="—" page="51"/>
+  <REGISTER address="02B0" name="Измеренное значение температуры обратной воды" access="check" scale="—" page="52"/>
+  <REGISTER address="02B6" name="Измеренное значение температуры отопления" access="check" scale="—" page="52"/>
+  <REGISTER address="02BC" name="Измеренное значение температуры ГВС" access="check" scale="—" page="52"/>
+  <REGISTER address="02C2" name="Уставка «Максимальная температура обратной воды»" access="check" scale="—" page="52"/>
+  <REGISTER address="02C6" name="Уставка «Температура отопления»" access="check" scale="—" page="52"/>
+  <REGISTER address="02CA" name="Уставка «Температура ГВС»" access="check" scale="—" page="52"/>
+  <REGISTER address="0080" name="Температура наружного воздуха" access="check" scale="—" page="52"/>
+  <REGISTER address="0082" name="Температура обратной воды" access="check" scale="—" page="52"/>
+  <REGISTER address="0084" name="Температура отопления" access="check" scale="—" page="52"/>
+  <REGISTER address="0086" name="Температура ГВС" access="check" scale="—" page="52"/>
+  <REGISTER address="0088" name="Рассчитанная уставка температуры обратной воды отопления" access="check" scale="—" page="52"/>
+  <REGISTER address="008A" name="Рассчитанная уставка отопления" access="check" scale="—" page="52"/>
+  <REGISTER address="008C" name="Уставка температуры горячего водоснабжения" access="check" scale="—" page="52"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_trm32_shh7.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x03AF" name="Скорость обмена BPS" range="—" default="—" access="check" page="49"/>
+   <PARAM code="0x03B0" name="Тип контроля четности PrtY" range="—" default="—" access="check" page="49"/>
+   <PARAM code="0x03B5" name="Задержка передачи квитанции rS.dL" range="—" default="—" access="check" page="49"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

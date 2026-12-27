@@ -7,6 +7,129 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/469">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Коэффициент заполнения ШИМ на выходе 1" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0001" name="Коэффициент заполнения ШИМ на выходе 2" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0002" name="Коэффициент заполнения ШИМ на выходе 3" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0003" name="Коэффициент заполнения ШИМ на выходе 4" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0004" name="Коэффициент заполнения ШИМ на выходе 5" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0005" name="Коэффициент заполнения ШИМ на выходе 6" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0006" name="Коэффициент заполнения ШИМ на выходе 7" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0007" name="Коэффициент заполнения ШИМ на выходе 8" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0008" name="Коэффициент заполнения ШИМ на выходе 9" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0009" name="Коэффициент заполнения ШИМ на выходе 10" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="000A" name="Коэффициент заполнения ШИМ на выходе 11" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="000B" name="Коэффициент заполнения ШИМ на выходе 12" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="000C" name="Коэффициент заполнения ШИМ на выходе 13" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="000D" name="Коэффициент заполнения ШИМ на выходе 14" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="000E" name="Коэффициент заполнения ШИМ на выходе 15" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="000F" name="Коэффициент заполнения ШИМ на выходе 16" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0010" name="Коэффициент заполнения ШИМ на выходе 17" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0011" name="Коэффициент заполнения ШИМ на выходе 18" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0012" name="Коэффициент заполнения ШИМ на выходе 19" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0013" name="Коэффициент заполнения ШИМ на выходе 20" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0014" name="Коэффициент заполнения ШИМ на выходе 21" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0015" name="Коэффициент заполнения ШИМ на выходе 22" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0016" name="Коэффициент заполнения ШИМ на выходе 23" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0017" name="Коэффициент заполнения ШИМ на выходе 24" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0018" name="Коэффициент заполнения ШИМ на выходе 25" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0019" name="Коэффициент заполнения ШИМ на выходе 26" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="001A" name="Коэффициент заполнения ШИМ на выходе 27" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="001B" name="Коэффициент заполнения ШИМ на выходе 28" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="001C" name="Коэффициент заполнения ШИМ на выходе 29" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="001D" name="Коэффициент заполнения ШИМ на выходе 30" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="001E" name="Коэффициент заполнения ШИМ на выходе 31" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="001F" name="Коэффициент заполнения ШИМ на выходе 32" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0020" name="Безопасное состояние выхода 1" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0021" name="Безопасное состояние выхода 2" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0022" name="Безопасное состояние выхода 3" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0023" name="Безопасное состояние выхода 4" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0024" name="Безопасное состояние выхода 5" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0025" name="Безопасное состояние выхода 6" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0026" name="Безопасное состояние выхода 7" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0027" name="Безопасное состояние выхода 8" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0028" name="Безопасное состояние выхода 9" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0029" name="Безопасное состояние выхода 10" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="002A" name="Безопасное состояние выхода 11" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="002B" name="Безопасное состояние выхода 12" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="002C" name="Безопасное состояние выхода 13" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="002D" name="Безопасное состояние выхода 14" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="002E" name="Безопасное состояние выхода 15" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="002F" name="Безопасное состояние выхода 16" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0030" name="Безопасное состояние выхода 17" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0031" name="Безопасное состояние выхода 18" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0032" name="Безопасное состояние выхода 19" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0033" name="Безопасное состояние выхода 20" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0034" name="Безопасное состояние выхода 21" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0035" name="Безопасное состояние выхода 22" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0036" name="Безопасное состояние выхода 23" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0037" name="Безопасное состояние выхода 24" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0038" name="Безопасное состояние выхода 25" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0039" name="Безопасное состояние выхода 26" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="003A" name="Безопасное состояние выхода 27" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="003B" name="Безопасное состояние выхода 28" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="003C" name="Безопасное состояние выхода 29" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="003D" name="Безопасное состояние выхода 30" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="003E" name="Безопасное состояние выхода 31" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="003F" name="Безопасное состояние выхода 32" access="check" scale="Uint16 · 0…1000 (0,1 %)"/>
+  <REGISTER address="0040" name="Период ШИМ на выходе 1" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0041" name="Период ШИМ на выходе 2" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0042" name="Период ШИМ на выходе 3" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0043" name="Период ШИМ на выходе 4" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0044" name="Период ШИМ на выходе 5" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0045" name="Период ШИМ на выходе 6" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0046" name="Период ШИМ на выходе 7" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0047" name="Период ШИМ на выходе 8" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0048" name="Период ШИМ на выходе 9" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0049" name="Период ШИМ на выходе 10" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="004A" name="Период ШИМ на выходе 11" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="004B" name="Период ШИМ на выходе 12" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="004C" name="Период ШИМ на выходе 13" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="004D" name="Период ШИМ на выходе 14" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="004E" name="Период ШИМ на выходе 15" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="004F" name="Период ШИМ на выходе 16" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0050" name="Период ШИМ на выходе 17" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0051" name="Период ШИМ на выходе 18" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0052" name="Период ШИМ на выходе 19" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0053" name="Период ШИМ на выходе 20" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0054" name="Период ШИМ на выходе 21" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0055" name="Период ШИМ на выходе 22" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0056" name="Период ШИМ на выходе 23" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0057" name="Период ШИМ на выходе 24" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0058" name="Период ШИМ на выходе 25" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0059" name="Период ШИМ на выходе 26" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="005A" name="Период ШИМ на выходе 27" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="005B" name="Период ШИМ на выходе 28" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="005C" name="Период ШИМ на выходе 29" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="005D" name="Период ШИМ на выходе 30" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="005E" name="Период ШИМ на выходе 31" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="005F" name="Период ШИМ на выходе 32" access="check" scale="Uint16 · 1…900 с"/>
+  <REGISTER address="0BB9" name="Порядок регистров для битовой маски значений выходов" access="check" scale="Uint16 · 0 - младшим словом вперед; 1 - старшим словом вперед"/>
+  <REGISTER address="0209" name="Скорость обмена, кбит/с" access="check" scale="Uint16"/>
+  <REGISTER address="020A" name="Размер данных" access="check" scale="Uint16 · 0 – 7; 1 – 8"/>
+  <REGISTER address="020B" name="Количество стоп-бит" access="check" scale="Uint16 · 0 – 1 стоп-бит ; 1 – 2 стоп-бита"/>
+  <REGISTER address="020C" name="Контроль четности" access="check" scale="Uint16"/>
+  <REGISTER address="020D" name="Задержка ответа" access="check" scale="Uint16 · 0…45 мс"/>
+  <REGISTER address="020F" name="Адрес прибора" access="check" scale="Uint16 · 1…255"/>
+  <REGISTER address="0211" name="Длина сетевого адреса" access="check" scale="Uint16 · 0 – 8; 1 – 11"/>
+  <REGISTER address="0060" name="Максимальный сетевой тайм-аут" access="check" scale="Uint16 · 0…600 с"/>
+  <REGISTER address="F000" name="Имя прибора" access="check" scale="String8"/>
+  <REGISTER address="F010" name="Версия прибора" access="check" scale="String8"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/469">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0BB9" name="Порядок регистров для битовой маски значений выходов" range="Uint16 · 0 - младшим словом вперед; 1 - старшим словом вперед" default="—" access="check"/>
+   <PARAM code="0x0209" name="Скорость обмена, кбит/с" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020C" name="Контроль четности" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020D" name="Задержка ответа" range="Uint16 · 0…45 мс" default="—" access="check"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="МУ110-220.32Р">
   <opt value="МУ110-220.32Р" name="МУ110-220.32Р"/>
   <opt value="МУ110-24.32Р" name="МУ110-24.32Р"/>

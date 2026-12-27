@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Изменение температуры и влажности по программе ОВЕН МПР51">
  <TYPE>прибор</TYPE>
- <SNAME>Изменение температуры и влажности по программе</SNAME>
+ <SNAME>Измеритель-регулятор температуры и влажности</SNAME>
  <FAMILY>МПР51</FAMILY>
  <MARK>МПР51</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/mpr51</SOURCE>
+ <PROTOCOL name="Modbus" interface="RS-485" source="https://docs.owen.ru/product/mpr51/16">
+  <NOTE name="Применимость">Приведены измеряемые величины в формате Float32.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0080" name="Температура продукта" access="R" scale="Float32"/>
+  <REGISTER address="0082" name="Температура сухого термометра" access="R" scale="Float32"/>
+  <REGISTER address="0084" name="Температура влажного термометра" access="R" scale="Float32"/>
+  <REGISTER address="0086" name="Влажность" access="R" scale="Float32"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/mpr51/16">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

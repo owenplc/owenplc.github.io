@@ -7,4 +7,81 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti/470">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Имя прибора" access="R" scale="Char[8] · MЭ110-1М"/>
+  <REGISTER address="0004" name="Версия прошивки" access="R" scale="Char[4]"/>
+  <REGISTER address="0006" name="Скорость обмена" access="RW" scale="Unsigned char"/>
+  <REGISTER address="0007" name="Длина слова данных" access="RW" scale="Unsigned char · 7 или 8"/>
+  <REGISTER address="0008" name="Тип контроля четности слова данных" access="RW" scale="Unsigned char · 0 – контроля нет; 1 – четность; 2 – нечетность"/>
+  <REGISTER address="0009" name="Количество стоп-битов в посылке" access="RW" scale="Unsigned char · 0 – 1 стоп-бит; 1 – 2 стоп-бита"/>
+  <REGISTER address="000A" name="Задержка ответа по RS-485" access="RW" scale="Unsigned char · от 0 до 255 мс"/>
+  <REGISTER address="000B" name="Сетевой тайм-аут" access="RW" scale="Unsigned short · от 0 до 600 с"/>
+  <REGISTER address="000C" name="Базовый адрес прибора" access="RW" scale="Unsigned short · от 1 до 247"/>
+  <REGISTER address="000D" name="Тип протокола" access="RW" scale="Unsigned char · 0 – Modbus ASCII; 1 – Modbus RTU; 2 – ОВЕН; 3 – DCON"/>
+  <REGISTER address="000E" name="Длина сетевого адреса" access="RW" scale="Unsigned char · 8 – 8 бит; 11 – 11 бит"/>
+  <REGISTER address="000F" name="Код последней сетевой ошибки" access="R" scale="Unsigned char"/>
+  <REGISTER address="0010" name="Байт статуса" access="R" scale="Unsigned char"/>
+  <REGISTER address="0011" name="Режим работы" access="RW" scale="Unsigned short"/>
+  <REGISTER address="0012" name="Положение десятичной точки в целом значении коэффициента трансформации напряжения" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="0013" name="Целое значение коэффициента трансформации напряжения со смещением точки" access="RW" scale="Unsigned long · от 1 до 9 999 999"/>
+  <REGISTER address="0015" name="Положение десятичной точки в целом значении коэффициента трансформации тока" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="0016" name="Целое значение коэффициента трансформации тока со смещением точки" access="RW" scale="Unsigned long · от 1 до 9 999 999"/>
+  <REGISTER address="0018" name="Положение десятичной точки в целом значении измеренного напряжения" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="0019" name="Целое значение напряжения со смещением точки" access="R" scale="Unsigned long · от 0 до 999 999"/>
+  <REGISTER address="001B" name="Положение десятичной точки в целом значение измеренного тока" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="001C" name="Целое значение измеренного тока со смещением точки" access="R" scale="Unsigned long · от 0 до 999 999"/>
+  <REGISTER address="001E" name="Положение десятичной точки в целом значение измеренной полной мощности" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="001F" name="Целое значение измеренной полной мощности со смещением точки" access="R" scale="Unsigned long · от 0 до 999 999"/>
+  <REGISTER address="0021" name="Положение десятичной точки в целом значении измеренной активной мощности" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="0022" name="Целое значение измеренной активной мощности со смещением точки" access="R" scale="Unsigned long · от 0 до 999 999"/>
+  <REGISTER address="0024" name="Положение десятичной точки в целом значении измеренной реактивной мощности" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="0025" name="Целое значение измеренной реактивной мощности со смещением точки" access="R" scale="Unsigned long · от 0 до 999 999"/>
+  <REGISTER address="0027" name="Положение десятичной точки в целом значении измеренного коэффициента мощности" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="0028" name="Целое значение измеренного коэффициента мощности со смещением точки" access="R" scale="Unsigned long · от 0 до 999 999"/>
+  <REGISTER address="002A" name="Положение десятичной точки в целом значении измеренной частоты сети" access="RW" scale="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)"/>
+  <REGISTER address="002B" name="Целое значение измеренной частоты сети со смещением десятичной точки" access="R" scale="Unsigned long · от 0 до 999 999"/>
+  <REGISTER address="002D" name="Значение коэффициента трансформации напряжения с плавающей точкой" access="RW" scale="Float · от 0,001 до 9999,000"/>
+  <REGISTER address="002F" name="Значение коэффициента трансформации тока по входам с плавающей точкой" access="RW" scale="Float · от 0,001 до 9999,000"/>
+  <REGISTER address="0031" name="Значение измеренного напряжения с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="0033" name="Значение измеренного тока с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="0035" name="Значение измеренной полной мощности с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="0037" name="Значение измеренной активной мощности с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="0039" name="Значение измеренной реактивной мощности с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="003B" name="Значение измеренного коэффициента мощности с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="003D" name="Значение измеренной частоты сети с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="003F" name="Запись изменений в энергонезависимую память и переход на новые сетевые настройки Aply" access="check" scale="Unsigned char · Для применения и сохранения параметров нужно записать 0x81"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti/470">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0006" name="Скорость обмена" range="Unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0007" name="Длина слова данных" range="Unsigned char · 7 или 8" default="—" access="RW"/>
+   <PARAM code="0x0008" name="Тип контроля четности слова данных" range="Unsigned char · 0 – контроля нет; 1 – четность; 2 – нечетность" default="—" access="RW"/>
+   <PARAM code="0x0009" name="Количество стоп-битов в посылке" range="Unsigned char · 0 – 1 стоп-бит; 1 – 2 стоп-бита" default="—" access="RW"/>
+   <PARAM code="0x000A" name="Задержка ответа по RS-485" range="Unsigned char · от 0 до 255 мс" default="—" access="RW"/>
+   <PARAM code="0x000B" name="Сетевой тайм-аут" range="Unsigned short · от 0 до 600 с" default="—" access="RW"/>
+   <PARAM code="0x000C" name="Базовый адрес прибора" range="Unsigned short · от 1 до 247" default="—" access="RW"/>
+   <PARAM code="0x000D" name="Тип протокола" range="Unsigned char · 0 – Modbus ASCII; 1 – Modbus RTU; 2 – ОВЕН; 3 – DCON" default="—" access="RW"/>
+   <PARAM code="0x000E" name="Длина сетевого адреса" range="Unsigned char · 8 – 8 бит; 11 – 11 бит" default="—" access="RW"/>
+   <PARAM code="0x0011" name="Режим работы" range="Unsigned short" default="—" access="RW"/>
+   <PARAM code="0x0012" name="Положение десятичной точки в целом значении коэффициента трансформации напряжения" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x0013" name="Целое значение коэффициента трансформации напряжения со смещением точки" range="Unsigned long · от 1 до 9 999 999" default="—" access="RW"/>
+   <PARAM code="0x0015" name="Положение десятичной точки в целом значении коэффициента трансформации тока" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x0016" name="Целое значение коэффициента трансформации тока со смещением точки" range="Unsigned long · от 1 до 9 999 999" default="—" access="RW"/>
+   <PARAM code="0x0018" name="Положение десятичной точки в целом значении измеренного напряжения" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x001B" name="Положение десятичной точки в целом значение измеренного тока" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x001E" name="Положение десятичной точки в целом значение измеренной полной мощности" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x0021" name="Положение десятичной точки в целом значении измеренной активной мощности" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x0024" name="Положение десятичной точки в целом значении измеренной реактивной мощности" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x0027" name="Положение десятичной точки в целом значении измеренного коэффициента мощности" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x002A" name="Положение десятичной точки в целом значении измеренной частоты сети" range="Unsigned char · 0 (- - - -); 1 (- - -.-); 2 (- -.- -); 3 (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x002D" name="Значение коэффициента трансформации напряжения с плавающей точкой" range="Float · от 0,001 до 9999,000" default="—" access="RW"/>
+   <PARAM code="0x002F" name="Значение коэффициента трансформации тока по входам с плавающей точкой" range="Float · от 0,001 до 9999,000" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

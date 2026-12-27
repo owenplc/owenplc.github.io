@@ -1,10 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение влажности и температуры в воздуховоде ОВЕН ПВТ100-К">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение влажности и температуры в воздуховоде</SNAME>
+ <SNAME>Канальный преобразователь влажности и температуры</SNAME>
  <FAMILY>ПВТ100-К</FAMILY>
  <MARK>ПВТ100-К</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pvt100_k</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_pvt100.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0001" name="Название прибора" access="R" scale="—" page="12"/>
+  <REGISTER address="0004" name="Сетевой адрес прибора" access="RW" scale="1…16…247" page="12"/>
+  <REGISTER address="0005" name="Скорость обмена, бит/с" access="RW" scale="1200, 2400, 4800, 9600, 19200, 38400, 57600" page="12"/>
+  <REGISTER address="0006" name="Задержка ответа прибора, мс" access="RW" scale="10…255" page="12"/>
+  <REGISTER address="0007" name="Контроль четности, количество стоп-бит" access="RW" scale="—" page="12"/>
+  <REGISTER address="0010" name="Версия ПО" access="R" scale="—" page="12"/>
+  <REGISTER address="0011" name="Программная перезагрузка прибора" access="RW" scale="Записать число 42330" page="12"/>
+  <REGISTER address="00FF" name="Состояние прибора" access="RW" scale="—" page="12"/>
+  <REGISTER address="0102" name="Измеренное значение температуры, °С × 100" access="R" scale="–4000…+12000 (–40,00… +120,00 °С)" page="12"/>
+  <REGISTER address="0103" name="Измеренное значение влажности, %RH × 100" access="R" scale="0…+10000 (0…100,00 %RH)" page="12"/>
+  <REGISTER address="0104" name="Расчетное значение точки росы, °С × 100" access="R" scale="–8000…+10000 (–80,00… +100,00 °С)" page="12"/>
+  <REGISTER address="0119" name="Расчетное значение абсолютной влажности, г/м3 × 100" access="R" scale="0...+32767 (0...327,67 г/м3)" page="12"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pvt100.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+   <PARAM code="Скорость" name="Скорость обмена, бит/с" range="1200…57600" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0004" name="Сетевой адрес прибора" range="1…16…247" default="—" access="RW" page="12"/>
+   <PARAM code="0x0005" name="Скорость обмена, бит/с" range="1200, 2400, 4800, 9600, 19200, 38400, 57600" default="—" access="RW" page="12"/>
+   <PARAM code="0x0006" name="Задержка ответа прибора, мс" range="10…255" default="—" access="RW" page="12"/>
+   <PARAM code="0x0007" name="Контроль четности, количество стоп-бит" range="—" default="—" access="RW" page="12"/>
+   <PARAM code="0x0011" name="Программная перезагрузка прибора" range="Записать число 42330" default="—" access="RW" page="12"/>
+   <PARAM code="0x00FF" name="Состояние прибора" range="—" default="—" access="RW" page="12"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

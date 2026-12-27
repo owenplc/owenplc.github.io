@@ -11,6 +11,16 @@
  <ALIAS>СП307</ALIAS>
  <ALIAS>СП310</ALIAS>
  <ALIAS>СП315</ALIAS>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_sp3xx.pdf">
+  <NOTE name="Применимость">Роли портов и адреса переменных определяются прикладным проектом. Для сверки используйте конфигурацию устройства и таблицу переменных проекта.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_sp3xx.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="СП307-Б">
   <opt value="СП307-Б" name="СП307-Б"/>
   <opt value="СП307-Р" name="СП307-Р"/>

@@ -7,4 +7,54 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/bp30mc</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://owen.ru/downloads/re_bp30ms.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 3 · 0 – Выкл; 1 – Вкл; 2 – Разовая установка кнопкой." page="28"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="28"/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="RW" scale="Enum 5" page="28"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования" access="RW" scale="Enum 2 · 0 – Заблокировано; 1 – Разрешено." page="28"/>
+  <REGISTER address="02BE" name="Управление и запись значений" access="RW" scale="Enum 2 · 0 – Заблокировано; 1 – Разрешено." page="28"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus" access="RW" scale="Enum 4" page="28"/>
+  <REGISTER address="0660" name="Контроль БП" access="RW" scale="Enum 3 · 0 – Выкл; 1 – Авто; 2 – Стенд." page="29"/>
+  <REGISTER address="0658" name="Время старта" access="check" scale="Unsigned 16 · 0…3600 с" page="29"/>
+  <REGISTER address="0659" name="Время перезапуска" access="RW" scale="Unsigned 16 · 0...30 (секунды)" page="29"/>
+  <REGISTER address="065A" name="Время включения" access="RW" scale="Unsigned 16 · 20…100...5000 мс" page="30"/>
+  <REGISTER address="065B" name="Время работы КЗ" access="RW" scale="Unsigned 16 · 0...30 (секунды)" page="30"/>
+  <REGISTER address="0667" name="Скорость нарастания уставки" access="RW" scale="Float 32 · 0…30...100 В/c" page="30"/>
+  <REGISTER address="0654" name="Настройка выходного напряжения" access="RW" scale="Float 32 · 5,0…28,0...60,0 В" page="30"/>
+  <REGISTER address="0662" name="Сброс аварий" access="RW" scale="Enum 2 · 0 – Нет 1 – Да" page="31"/>
+  <REGISTER address="0663" name="Выход в аварию по перегрузу" access="RW" scale="Enum 2 · 0 – Нет; 1 – Да." page="31"/>
+  <REGISTER address="0669" name="Ток – 0 ms" access="R" scale="Float 32 · 0…15 А" page="31"/>
+  <REGISTER address="066B" name="Ток – 10 ms" access="R" scale="Float 32 · 0…15 А" page="31"/>
+  <REGISTER address="066D" name="Ток – 20 ms" access="R" scale="Float 32 · 0…15 А" page="31"/>
+  <REGISTER address="064B" name="Напряжение" access="R" scale="Float 32 · 0…60 В" page="31"/>
+  <REGISTER address="0642" name="Ток" access="R" scale="Float 32 · 0…15 А" page="31"/>
+  <REGISTER address="0644" name="Мощность" access="R" scale="Float 32 · 0…300 Вт" page="31"/>
+  <REGISTER address="0646" name="Потребление" access="R" scale="Unsigned 32" page="31"/>
+  <REGISTER address="064F" name="Температура прибора" access="R" scale="Float 32 · –50...150 °C" page="32"/>
+  <REGISTER address="064A" name="Статус" access="R" scale="Enum 10" page="32"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_bp30ms.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 3 · 0 – Выкл; 1 – Вкл; 2 – Разовая установка кнопкой." default="—" access="RW" page="28"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="28"/>
+   <PARAM code="0x0024" name="Статус подключения к OwenCloud" range="Enum 5" default="—" access="RW" page="28"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования" range="Enum 2 · 0 – Заблокировано; 1 – Разрешено." default="—" access="RW" page="28"/>
+   <PARAM code="0x02BE" name="Управление и запись значений" range="Enum 2 · 0 – Заблокировано; 1 – Разрешено." default="—" access="RW" page="28"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus" range="Enum 4" default="—" access="RW" page="28"/>
+   <PARAM code="0x0660" name="Контроль БП" range="Enum 3 · 0 – Выкл; 1 – Авто; 2 – Стенд." default="—" access="RW" page="29"/>
+   <PARAM code="0x0659" name="Время перезапуска" range="Unsigned 16 · 0...30 (секунды)" default="—" access="RW" page="29"/>
+   <PARAM code="0x065A" name="Время включения" range="Unsigned 16 · 20…100...5000 мс" default="—" access="RW" page="30"/>
+   <PARAM code="0x065B" name="Время работы КЗ" range="Unsigned 16 · 0...30 (секунды)" default="—" access="RW" page="30"/>
+   <PARAM code="0x0667" name="Скорость нарастания уставки" range="Float 32 · 0…30...100 В/c" default="—" access="RW" page="30"/>
+   <PARAM code="0x0654" name="Настройка выходного напряжения" range="Float 32 · 5,0…28,0...60,0 В" default="—" access="RW" page="30"/>
+   <PARAM code="0x0662" name="Сброс аварий" range="Enum 2 · 0 – Нет 1 – Да" default="—" access="RW" page="31"/>
+   <PARAM code="0x0663" name="Выход в аварию по перегрузу" range="Enum 2 · 0 – Нет; 1 – Да." default="—" access="RW" page="31"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

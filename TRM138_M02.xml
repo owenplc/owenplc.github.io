@@ -1,10 +1,867 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="ПИД-регулирование, 8 каналов, USB ОВЕН ТРМ138 [М02]">
  <TYPE>прибор</TYPE>
- <SNAME>ПИД-регулирование, 8 каналов, USB</SNAME>
+ <SNAME>ПИД-регулятор восьмиканальный</SNAME>
  <FAMILY>ТРМ138 [М02]</FAMILY>
  <MARK>ТРМ138 [М02]</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm138_new</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_trm138_s_usb.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0050" name="Режим работы группы 1" access="RW" scale="ENUM · 0 — Stop 1 — Run 2 – Man" page="69" code="CTR.1"/>
+  <REGISTER address="0051" name="Режим работы группы 2" access="RW" scale="ENUM" page="69" code="CTR.2"/>
+  <REGISTER address="0052" name="Режим работы группы 3" access="RW" scale="ENUM" page="69" code="CTR.3"/>
+  <REGISTER address="0053" name="Режим работы группы 4" access="RW" scale="ENUM" page="69" code="CTR.4"/>
+  <REGISTER address="0054" name="Режим работы группы 5" access="RW" scale="ENUM" page="69" code="CTR.5"/>
+  <REGISTER address="0055" name="Режим работы группы 6" access="RW" scale="ENUM" page="69" code="CTR.6"/>
+  <REGISTER address="0056" name="Режим работы группы 7" access="RW" scale="ENUM" page="69" code="CTR.7"/>
+  <REGISTER address="0057" name="Режим работы группы 8" access="RW" scale="ENUM" page="69" code="CTR.8"/>
+  <REGISTER address="1000" name="Измеренное значение на канале 1" access="R" scale="FLOAT_A · -1999...9999" page="69" code="IN"/>
+  <REGISTER address="1100" name="Измеренное значение на канале 2" access="check" scale="—" page="69"/>
+  <REGISTER address="1200" name="Измеренное значение на канале 3" access="check" scale="—" page="69"/>
+  <REGISTER address="1300" name="Измеренное значение на канале 4" access="check" scale="—" page="69"/>
+  <REGISTER address="1400" name="Измеренное значение на канале 5" access="check" scale="—" page="69"/>
+  <REGISTER address="1500" name="Измеренное значение на канале 6" access="check" scale="—" page="69"/>
+  <REGISTER address="1600" name="Измеренное значение на канале 7" access="check" scale="—" page="69"/>
+  <REGISTER address="1700" name="Измеренное значение на канале 8" access="check" scale="—" page="69"/>
+  <REGISTER address="1002" name="Код ошибки на канале 1" access="R" scale="BIT_ARRAY" page="70" code="ERR"/>
+  <REGISTER address="1102" name="Код ошибки на канале 2" access="check" scale="—" page="70"/>
+  <REGISTER address="1202" name="Код ошибки на канале 3" access="check" scale="—" page="70"/>
+  <REGISTER address="1302" name="Код ошибки на канале 4" access="check" scale="—" page="70"/>
+  <REGISTER address="1402" name="Код ошибки на канале 5" access="check" scale="—" page="70"/>
+  <REGISTER address="1502" name="Код ошибки на канале 6" access="check" scale="—" page="70"/>
+  <REGISTER address="1602" name="Код ошибки на канале 7" access="check" scale="—" page="70"/>
+  <REGISTER address="1702" name="Код ошибки на канале 8" access="check" scale="—" page="70"/>
+  <REGISTER address="0040" name="Значение на ВУ 1" access="RW" scale="FLOAT_1 · 0...100" page="71" code="OUT.1"/>
+  <REGISTER address="0042" name="Значение на ВУ 2" access="RW" scale="FLOAT_1" page="71" code="OUT.2"/>
+  <REGISTER address="0044" name="Значение на ВУ 3" access="RW" scale="FLOAT_1" page="71" code="OUT.3"/>
+  <REGISTER address="0046" name="Значение на ВУ 4" access="RW" scale="FLOAT_1" page="71" code="OUT.4"/>
+  <REGISTER address="0048" name="Значение на ВУ 5" access="RW" scale="FLOAT_1" page="71" code="OUT.5"/>
+  <REGISTER address="004A" name="Значение на ВУ 6" access="RW" scale="FLOAT_1" page="71" code="OUT.6"/>
+  <REGISTER address="004C" name="Значение на ВУ 7" access="RW" scale="FLOAT_1" page="71" code="OUT.7"/>
+  <REGISTER address="004E" name="Значение на ВУ 8" access="RW" scale="FLOAT_1" page="71" code="OUT.8"/>
+  <REGISTER address="1008" name="Тип датчика" access="RW" scale="ENUM" page="72" code="TYPE"/>
+  <REGISTER address="1009" name="Приоритет опроса датчиков канала 1" access="RW" scale="ENUM · Имя Номер бита V.HIG 0 HIGH 1 NORM 2 LOW 3 V.LOW 4" page="76" code="PRRT"/>
+  <REGISTER address="1109" name="Приоритет опроса датчиков канала 2" access="check" scale="—" page="76"/>
+  <REGISTER address="1209" name="Приоритет опроса датчиков канала 3" access="check" scale="—" page="76"/>
+  <REGISTER address="1309" name="Приоритет опроса датчиков канала 4" access="check" scale="—" page="76"/>
+  <REGISTER address="1409" name="Приоритет опроса датчиков канала 5" access="check" scale="—" page="76"/>
+  <REGISTER address="1509" name="Приоритет опроса датчиков канала 6" access="check" scale="—" page="76"/>
+  <REGISTER address="1609" name="Приоритет опроса датчиков канала 7" access="check" scale="—" page="76"/>
+  <REGISTER address="1709" name="Приоритет опроса датчиков канала 8" access="check" scale="—" page="76"/>
+  <REGISTER address="1010" name="Полоса фильтра канала 1" access="RW" scale="FLOAT_A · 0...Delta Sens _" page="76" code="FIL.B"/>
+  <REGISTER address="1110" name="Полоса фильтра канала 2" access="check" scale="—" page="76"/>
+  <REGISTER address="1210" name="Полоса фильтра канала 3" access="check" scale="—" page="76"/>
+  <REGISTER address="1310" name="Полоса фильтра канала 4" access="check" scale="—" page="76"/>
+  <REGISTER address="1410" name="Полоса фильтра канала 5" access="check" scale="—" page="76"/>
+  <REGISTER address="1510" name="Полоса фильтра канала 6" access="check" scale="—" page="76"/>
+  <REGISTER address="1610" name="Полоса фильтра канала 7" access="check" scale="—" page="76"/>
+  <REGISTER address="1710" name="Полоса фильтра канала 8" access="check" scale="—" page="76"/>
+  <REGISTER address="1012" name="Постоянная времени фильтра канала 1" access="RW" scale="INT16 · 0...999" page="76" code="FIL.T"/>
+  <REGISTER address="1112" name="Постоянная времени фильтра канала 2" access="check" scale="—" page="76"/>
+  <REGISTER address="1212" name="Постоянная времени фильтра канала 3" access="check" scale="—" page="76"/>
+  <REGISTER address="1312" name="Постоянная времени фильтра канала 4" access="check" scale="—" page="76"/>
+  <REGISTER address="1412" name="Постоянная времени фильтра канала 5" access="check" scale="—" page="76"/>
+  <REGISTER address="1512" name="Постоянная времени фильтра канала 6" access="check" scale="—" page="77"/>
+  <REGISTER address="1612" name="Постоянная времени фильтра канала 7" access="check" scale="—" page="77"/>
+  <REGISTER address="1712" name="Постоянная времени фильтра канала 8" access="check" scale="—" page="77"/>
+  <REGISTER address="1013" name="Компенсация сопротивления барьера искрозащиты для ТС канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="77" code="BARR"/>
+  <REGISTER address="1113" name="Компенсация сопротивления барьера искрозащиты для ТС канала 2" access="check" scale="—" page="77"/>
+  <REGISTER address="1213" name="Компенсация сопротивления барьера искрозащиты для ТС канала 3" access="check" scale="—" page="77"/>
+  <REGISTER address="1313" name="Компенсация сопротивления барьера искрозащиты для ТС канала 4" access="check" scale="—" page="77"/>
+  <REGISTER address="1413" name="Компенсация сопротивления барьера искрозащиты для ТС канала 5" access="check" scale="—" page="77"/>
+  <REGISTER address="1513" name="Компенсация сопротивления барьера искрозащиты для ТС канала 6" access="check" scale="—" page="77"/>
+  <REGISTER address="1613" name="Компенсация сопротивления барьера искрозащиты для ТС канала 7" access="check" scale="—" page="77"/>
+  <REGISTER address="1713" name="Компенсация сопротивления барьера искрозащиты для ТС канала 8" access="check" scale="—" page="77"/>
+  <REGISTER address="1020" name="Полоса фильтра канала 1" access="RW" scale="FLOAT_A · 0...Delta Sens _" page="77" code="FIL.B"/>
+  <REGISTER address="1120" name="Полоса фильтра канала 2" access="check" scale="—" page="77"/>
+  <REGISTER address="1220" name="Полоса фильтра канала 3" access="check" scale="—" page="77"/>
+  <REGISTER address="1320" name="Полоса фильтра канала 4" access="check" scale="—" page="77"/>
+  <REGISTER address="1420" name="Полоса фильтра канала 5" access="check" scale="—" page="77"/>
+  <REGISTER address="1520" name="Полоса фильтра канала 6" access="check" scale="—" page="77"/>
+  <REGISTER address="1620" name="Полоса фильтра канала 7" access="check" scale="—" page="77"/>
+  <REGISTER address="1720" name="Полоса фильтра канала 8" access="check" scale="—" page="77"/>
+  <REGISTER address="1022" name="Постоянная времени фильтра канала 1" access="RW" scale="INT16 · 0...999" page="77" code="FIL.T"/>
+  <REGISTER address="1122" name="Постоянная времени фильтра канала 2" access="check" scale="—" page="77"/>
+  <REGISTER address="1222" name="Постоянная времени фильтра канала 3" access="check" scale="—" page="77"/>
+  <REGISTER address="1322" name="Постоянная времени фильтра канала 4" access="check" scale="—" page="78"/>
+  <REGISTER address="1422" name="Постоянная времени фильтра канала 5" access="check" scale="—" page="78"/>
+  <REGISTER address="1522" name="Постоянная времени фильтра канала 6" access="check" scale="—" page="78"/>
+  <REGISTER address="1622" name="Постоянная времени фильтра канала 7" access="check" scale="—" page="78"/>
+  <REGISTER address="1722" name="Постоянная времени фильтра канала 8" access="check" scale="—" page="78"/>
+  <REGISTER address="1030" name="Полоса фильтра канала 1" access="RW" scale="FLOAT_A · 0...Delta Sens _" page="78" code="FIL.B"/>
+  <REGISTER address="1130" name="Полоса фильтра канала 2" access="check" scale="—" page="78"/>
+  <REGISTER address="1230" name="Полоса фильтра канала 3" access="check" scale="—" page="78"/>
+  <REGISTER address="1330" name="Полоса фильтра канала 4" access="check" scale="—" page="78"/>
+  <REGISTER address="1430" name="Полоса фильтра канала 5" access="check" scale="—" page="78"/>
+  <REGISTER address="1530" name="Полоса фильтра канала 6" access="check" scale="—" page="78"/>
+  <REGISTER address="1630" name="Полоса фильтра канала 7" access="check" scale="—" page="78"/>
+  <REGISTER address="1730" name="Полоса фильтра канала 8" access="check" scale="—" page="78"/>
+  <REGISTER address="1032" name="Постоянная времени фильтра канала 1" access="RW" scale="INT16 · 0...999" page="78" code="FIL.T"/>
+  <REGISTER address="1132" name="Постоянная времени фильтра канала 2" access="check" scale="—" page="78"/>
+  <REGISTER address="1232" name="Постоянная времени фильтра канала 3" access="check" scale="—" page="78"/>
+  <REGISTER address="1332" name="Постоянная времени фильтра канала 4" access="check" scale="—" page="78"/>
+  <REGISTER address="1432" name="Постоянная времени фильтра канала 5" access="check" scale="—" page="78"/>
+  <REGISTER address="1532" name="Постоянная времени фильтра канала 6" access="check" scale="—" page="78"/>
+  <REGISTER address="1632" name="Постоянная времени фильтра канала 7" access="check" scale="—" page="78"/>
+  <REGISTER address="1732" name="Постоянная времени фильтра канала 8" access="check" scale="—" page="78"/>
+  <REGISTER address="1040" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 1" access="RW" scale="FLOAT_A · -1999...9999" page="78" code="IND.L"/>
+  <REGISTER address="1140" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 2" access="check" scale="—" page="78"/>
+  <REGISTER address="1240" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 3" access="check" scale="—" page="78"/>
+  <REGISTER address="1340" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 4" access="check" scale="—" page="79"/>
+  <REGISTER address="1440" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 5" access="check" scale="—" page="79"/>
+  <REGISTER address="1540" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 6" access="check" scale="—" page="79"/>
+  <REGISTER address="1640" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 7" access="check" scale="—" page="79"/>
+  <REGISTER address="1740" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 8" access="check" scale="—" page="79"/>
+  <REGISTER address="1042" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 1" access="RW" scale="FLOAT_A · -1999...9999" page="79" code="IND.H"/>
+  <REGISTER address="1142" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 2" access="check" scale="—" page="79"/>
+  <REGISTER address="1242" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 3" access="check" scale="—" page="79"/>
+  <REGISTER address="1342" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 4" access="check" scale="—" page="79"/>
+  <REGISTER address="1442" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 5" access="check" scale="—" page="79"/>
+  <REGISTER address="1542" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 6" access="check" scale="—" page="79"/>
+  <REGISTER address="1642" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 7" access="check" scale="—" page="79"/>
+  <REGISTER address="1742" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 8" access="check" scale="—" page="79"/>
+  <REGISTER address="1044" name="Полоса фильтра канала 1" access="RW" scale="FLOAT_A · 0...Delta Sens _" page="79" code="FIL.B"/>
+  <REGISTER address="1144" name="Полоса фильтра канала 2" access="check" scale="—" page="79"/>
+  <REGISTER address="1244" name="Полоса фильтра канала 3" access="check" scale="—" page="79"/>
+  <REGISTER address="1344" name="Полоса фильтра канала 4" access="check" scale="—" page="79"/>
+  <REGISTER address="1444" name="Полоса фильтра канала 5" access="check" scale="—" page="79"/>
+  <REGISTER address="1544" name="Полоса фильтра канала 6" access="check" scale="—" page="80"/>
+  <REGISTER address="1644" name="Полоса фильтра канала 7" access="check" scale="—" page="80"/>
+  <REGISTER address="1744" name="Полоса фильтра канала 8" access="check" scale="—" page="80"/>
+  <REGISTER address="1046" name="Постоянная времени фильтра канала 1" access="RW" scale="INT16 · 0...999" page="80" code="FIL.T"/>
+  <REGISTER address="1146" name="Постоянная времени фильтра канала 2" access="check" scale="—" page="80"/>
+  <REGISTER address="1246" name="Постоянная времени фильтра канала 3" access="check" scale="—" page="80"/>
+  <REGISTER address="1346" name="Постоянная времени фильтра канала 4" access="check" scale="—" page="80"/>
+  <REGISTER address="1446" name="Постоянная времени фильтра канала 5" access="check" scale="—" page="80"/>
+  <REGISTER address="1546" name="Постоянная времени фильтра канала 6" access="check" scale="—" page="80"/>
+  <REGISTER address="1646" name="Постоянная времени фильтра канала 7" access="check" scale="—" page="80"/>
+  <REGISTER address="1746" name="Постоянная времени фильтра канала 8" access="check" scale="—" page="80"/>
+  <REGISTER address="1047" name="Включение встроенного питания токовой петли канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="80" code="LOOP"/>
+  <REGISTER address="1147" name="Включение встроенного питания токовой петли канала 2" access="check" scale="—" page="80"/>
+  <REGISTER address="1247" name="Включение встроенного питания токовой петли канала 3" access="check" scale="—" page="80"/>
+  <REGISTER address="1347" name="Включение встроенного питания токовой петли канала 4" access="check" scale="—" page="80"/>
+  <REGISTER address="1447" name="Включение встроенного питания токовой петли канала 5" access="check" scale="—" page="80"/>
+  <REGISTER address="1547" name="Включение встроенного питания токовой петли канала 6" access="check" scale="—" page="80"/>
+  <REGISTER address="1647" name="Включение встроенного питания токовой петли канала 7" access="check" scale="—" page="80"/>
+  <REGISTER address="1747" name="Включение встроенного питания токовой петли канала 8" access="check" scale="—" page="80"/>
+  <REGISTER address="1050" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 1" access="RW" scale="FLOAT_A · -1999...9999" page="80" code="IND.L"/>
+  <REGISTER address="1150" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 2" access="check" scale="—" page="80"/>
+  <REGISTER address="1250" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 3" access="check" scale="—" page="80"/>
+  <REGISTER address="1350" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 4" access="check" scale="—" page="80"/>
+  <REGISTER address="1450" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 5" access="check" scale="—" page="80"/>
+  <REGISTER address="1550" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 6" access="check" scale="—" page="81"/>
+  <REGISTER address="1650" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 7" access="check" scale="—" page="81"/>
+  <REGISTER address="1750" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 8" access="check" scale="—" page="81"/>
+  <REGISTER address="1052" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 1" access="RW" scale="FLOAT_A · -1999...9999" page="81" code="IND.H"/>
+  <REGISTER address="1152" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 2" access="check" scale="—" page="81"/>
+  <REGISTER address="1252" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 3" access="check" scale="—" page="81"/>
+  <REGISTER address="1352" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 4" access="check" scale="—" page="81"/>
+  <REGISTER address="1452" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 5" access="check" scale="—" page="81"/>
+  <REGISTER address="1552" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 6" access="check" scale="—" page="81"/>
+  <REGISTER address="1652" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 7" access="check" scale="—" page="81"/>
+  <REGISTER address="1752" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 8" access="check" scale="—" page="81"/>
+  <REGISTER address="1054" name="Полоса фильтра канала 1" access="RW" scale="FLOAT_A · 0...Delta Sens _" page="81" code="FIL.B"/>
+  <REGISTER address="1154" name="Полоса фильтра канала 2" access="check" scale="—" page="81"/>
+  <REGISTER address="1254" name="Полоса фильтра канала 3" access="check" scale="—" page="81"/>
+  <REGISTER address="1354" name="Полоса фильтра канала 4" access="check" scale="—" page="81"/>
+  <REGISTER address="1454" name="Полоса фильтра канала 5" access="check" scale="—" page="81"/>
+  <REGISTER address="1554" name="Полоса фильтра канала 6" access="check" scale="—" page="81"/>
+  <REGISTER address="1654" name="Полоса фильтра канала 7" access="check" scale="—" page="81"/>
+  <REGISTER address="1754" name="Полоса фильтра канала 8" access="check" scale="—" page="81"/>
+  <REGISTER address="1056" name="Постоянная времени фильтра канала 1" access="RW" scale="INT16 · 0...999" page="82" code="FIL.T"/>
+  <REGISTER address="1156" name="Постоянная времени фильтра канала 2" access="check" scale="—" page="82"/>
+  <REGISTER address="1256" name="Постоянная времени фильтра канала 3" access="check" scale="—" page="82"/>
+  <REGISTER address="1356" name="Постоянная времени фильтра канала 4" access="check" scale="—" page="82"/>
+  <REGISTER address="1456" name="Постоянная времени фильтра канала 5" access="check" scale="—" page="82"/>
+  <REGISTER address="1556" name="Постоянная времени фильтра канала 6" access="check" scale="—" page="82"/>
+  <REGISTER address="1656" name="Постоянная времени фильтра канала 7" access="check" scale="—" page="82"/>
+  <REGISTER address="1756" name="Постоянная времени фильтра канала 8" access="check" scale="—" page="82"/>
+  <REGISTER address="1060" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 1" access="RW" scale="FLOAT_A · -1999...9999" page="82" code="IND.L"/>
+  <REGISTER address="1160" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 2" access="check" scale="—" page="82"/>
+  <REGISTER address="1260" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 3" access="check" scale="—" page="82"/>
+  <REGISTER address="1360" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 4" access="check" scale="—" page="82"/>
+  <REGISTER address="1460" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 5" access="check" scale="—" page="82"/>
+  <REGISTER address="1560" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 6" access="check" scale="—" page="82"/>
+  <REGISTER address="1660" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 7" access="check" scale="—" page="82"/>
+  <REGISTER address="1760" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 8" access="check" scale="—" page="82"/>
+  <REGISTER address="1062" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 1" access="RW" scale="FLOAT_A · -1999...9999" page="82" code="IND.H"/>
+  <REGISTER address="1162" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 2" access="check" scale="—" page="82"/>
+  <REGISTER address="1262" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 3" access="check" scale="—" page="82"/>
+  <REGISTER address="1362" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 4" access="check" scale="—" page="83"/>
+  <REGISTER address="1462" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 5" access="check" scale="—" page="83"/>
+  <REGISTER address="1562" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 6" access="check" scale="—" page="83"/>
+  <REGISTER address="1662" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 7" access="check" scale="—" page="83"/>
+  <REGISTER address="1762" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 8" access="check" scale="—" page="83"/>
+  <REGISTER address="1064" name="Полоса фильтра канала 1" access="RW" scale="FLOAT_A · 0...Delta Sens _" page="83" code="FIL.B"/>
+  <REGISTER address="1164" name="Полоса фильтра канала 2" access="check" scale="—" page="83"/>
+  <REGISTER address="1264" name="Полоса фильтра канала 3" access="check" scale="—" page="83"/>
+  <REGISTER address="1364" name="Полоса фильтра канала 4" access="check" scale="—" page="83"/>
+  <REGISTER address="1464" name="Полоса фильтра канала 5" access="check" scale="—" page="83"/>
+  <REGISTER address="1564" name="Полоса фильтра канала 6" access="check" scale="—" page="83"/>
+  <REGISTER address="1664" name="Полоса фильтра канала 7" access="check" scale="—" page="83"/>
+  <REGISTER address="1764" name="Полоса фильтра канала 8" access="check" scale="—" page="83"/>
+  <REGISTER address="1066" name="Постоянная времени фильтра канала 1" access="RW" scale="INT16 · 0...999" page="83" code="FIL.T"/>
+  <REGISTER address="1166" name="Постоянная времени фильтра канала 2" access="check" scale="—" page="83"/>
+  <REGISTER address="1266" name="Постоянная времени фильтра канала 3" access="check" scale="—" page="83"/>
+  <REGISTER address="1366" name="Постоянная времени фильтра канала 4" access="check" scale="—" page="83"/>
+  <REGISTER address="1466" name="Постоянная времени фильтра канала 5" access="check" scale="—" page="83"/>
+  <REGISTER address="1566" name="Постоянная времени фильтра канала 6" access="check" scale="—" page="83"/>
+  <REGISTER address="1666" name="Постоянная времени фильтра канала 7" access="check" scale="—" page="83"/>
+  <REGISTER address="1766" name="Постоянная времени фильтра канала 8" access="check" scale="—" page="83"/>
+  <REGISTER address="1070" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="84" code="CH.1"/>
+  <REGISTER address="1170" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 2" access="check" scale="—" page="84"/>
+  <REGISTER address="1270" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 3" access="check" scale="—" page="84"/>
+  <REGISTER address="1370" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 4" access="check" scale="—" page="84"/>
+  <REGISTER address="1470" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 5" access="check" scale="—" page="84"/>
+  <REGISTER address="1570" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 6" access="check" scale="—" page="84"/>
+  <REGISTER address="1670" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 7" access="check" scale="—" page="84"/>
+  <REGISTER address="1770" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 8" access="check" scale="—" page="84"/>
+  <REGISTER address="1071" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="84" code="CH.2"/>
+  <REGISTER address="1171" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 2" access="check" scale="—" page="84"/>
+  <REGISTER address="1271" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 3" access="check" scale="—" page="84"/>
+  <REGISTER address="1371" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 4" access="check" scale="—" page="85"/>
+  <REGISTER address="1471" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 5" access="check" scale="—" page="85"/>
+  <REGISTER address="1571" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 6" access="check" scale="—" page="85"/>
+  <REGISTER address="1671" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 7" access="check" scale="—" page="85"/>
+  <REGISTER address="1771" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 8" access="check" scale="—" page="85"/>
+  <REGISTER address="1072" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="85" code="CH.3"/>
+  <REGISTER address="1172" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 2" access="check" scale="—" page="85"/>
+  <REGISTER address="1272" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 3" access="check" scale="—" page="85"/>
+  <REGISTER address="1372" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 4" access="check" scale="—" page="85"/>
+  <REGISTER address="1472" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 5" access="check" scale="—" page="85"/>
+  <REGISTER address="1572" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 6" access="check" scale="—" page="85"/>
+  <REGISTER address="1672" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 7" access="check" scale="—" page="86"/>
+  <REGISTER address="1772" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 8" access="check" scale="—" page="86"/>
+  <REGISTER address="1073" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="86" code="CH.4"/>
+  <REGISTER address="1173" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 2" access="check" scale="—" page="86"/>
+  <REGISTER address="1273" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 3" access="check" scale="—" page="86"/>
+  <REGISTER address="1373" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 4" access="check" scale="—" page="86"/>
+  <REGISTER address="1473" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 5" access="check" scale="—" page="86"/>
+  <REGISTER address="1573" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 6" access="check" scale="—" page="86"/>
+  <REGISTER address="1673" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 7" access="check" scale="—" page="86"/>
+  <REGISTER address="1773" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 8" access="check" scale="—" page="86"/>
+  <REGISTER address="1074" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="87" code="CH.5"/>
+  <REGISTER address="1174" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 2" access="check" scale="—" page="87"/>
+  <REGISTER address="1274" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 3" access="check" scale="—" page="87"/>
+  <REGISTER address="1374" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 4" access="check" scale="—" page="87"/>
+  <REGISTER address="1474" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 5" access="check" scale="—" page="87"/>
+  <REGISTER address="1574" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 6" access="check" scale="—" page="87"/>
+  <REGISTER address="1674" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 7" access="check" scale="—" page="87"/>
+  <REGISTER address="1774" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 8" access="check" scale="—" page="87"/>
+  <REGISTER address="1075" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="87" code="CH.6"/>
+  <REGISTER address="1175" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 2" access="check" scale="—" page="87"/>
+  <REGISTER address="1275" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 3" access="check" scale="—" page="87"/>
+  <REGISTER address="1375" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 4" access="check" scale="—" page="88"/>
+  <REGISTER address="1475" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 5" access="check" scale="—" page="88"/>
+  <REGISTER address="1575" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 6" access="check" scale="—" page="88"/>
+  <REGISTER address="1675" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 7" access="check" scale="—" page="88"/>
+  <REGISTER address="1775" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 8" access="check" scale="—" page="88"/>
+  <REGISTER address="1076" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="88" code="CH.7"/>
+  <REGISTER address="1176" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 2" access="check" scale="—" page="88"/>
+  <REGISTER address="1276" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 3" access="check" scale="—" page="88"/>
+  <REGISTER address="1376" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 4" access="check" scale="—" page="88"/>
+  <REGISTER address="1476" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 5" access="check" scale="—" page="88"/>
+  <REGISTER address="1576" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 6" access="check" scale="—" page="88"/>
+  <REGISTER address="1676" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 7" access="check" scale="—" page="89"/>
+  <REGISTER address="1776" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 8" access="check" scale="—" page="89"/>
+  <REGISTER address="1077" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="89" code="CH.8"/>
+  <REGISTER address="1177" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 2" access="check" scale="—" page="89"/>
+  <REGISTER address="1277" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 3" access="check" scale="—" page="89"/>
+  <REGISTER address="1377" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 4" access="check" scale="—" page="89"/>
+  <REGISTER address="1477" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 5" access="check" scale="—" page="89"/>
+  <REGISTER address="1577" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 6" access="check" scale="—" page="89"/>
+  <REGISTER address="1677" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 7" access="check" scale="—" page="89"/>
+  <REGISTER address="1777" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 8" access="check" scale="—" page="89"/>
+  <REGISTER address="1080" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 1" access="RW" scale="FLOAT_A · 0 1 2" page="90" code="COR.A"/>
+  <REGISTER address="1180" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 2" access="check" scale="—" page="90"/>
+  <REGISTER address="1280" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 3" access="check" scale="—" page="90"/>
+  <REGISTER address="1380" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 4" access="check" scale="—" page="90"/>
+  <REGISTER address="1480" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 5" access="check" scale="—" page="90"/>
+  <REGISTER address="1580" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 6" access="check" scale="—" page="90"/>
+  <REGISTER address="1680" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 7" access="check" scale="—" page="90"/>
+  <REGISTER address="1780" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 8" access="check" scale="—" page="90"/>
+  <REGISTER address="1082" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 1" access="RW" scale="FLOAT_A" page="90" code="COR.B"/>
+  <REGISTER address="1182" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 2" access="check" scale="—" page="90"/>
+  <REGISTER address="1282" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 3" access="check" scale="—" page="90"/>
+  <REGISTER address="1382" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 4" access="check" scale="—" page="90"/>
+  <REGISTER address="1482" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 5" access="check" scale="—" page="90"/>
+  <REGISTER address="1582" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 6" access="check" scale="—" page="90"/>
+  <REGISTER address="1682" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 7" access="check" scale="—" page="90"/>
+  <REGISTER address="1782" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 8" access="check" scale="—" page="90"/>
+  <REGISTER address="2000" name="Вычисленное значение функции канала 1" access="R" scale="FLOAT_X · -1999...9999" page="91" code="FUN.V"/>
+  <REGISTER address="2100" name="Вычисленное значение функции канала 2" access="check" scale="—" page="91"/>
+  <REGISTER address="2200" name="Вычисленное значение функции канала 3" access="check" scale="—" page="91"/>
+  <REGISTER address="2300" name="Вычисленное значение функции канала 4" access="check" scale="—" page="91"/>
+  <REGISTER address="2400" name="Вычисленное значение функции канала 5" access="check" scale="—" page="91"/>
+  <REGISTER address="2500" name="Вычисленное значение функции канала 6" access="check" scale="—" page="91"/>
+  <REGISTER address="2600" name="Вычисленное значение функции канала 7" access="check" scale="—" page="91"/>
+  <REGISTER address="2700" name="Вычисленное значение функции канала 8" access="check" scale="—" page="91"/>
+  <REGISTER address="2002" name="Выходная мощность ЛУ канала 1" access="check" scale="FLOAT_1 · 0...100" page="91" code="OUT.P"/>
+  <REGISTER address="2102" name="Выходная мощность ЛУ канала 2" access="check" scale="—" page="91"/>
+  <REGISTER address="2202" name="Выходная мощность ЛУ канала 3" access="check" scale="—" page="91"/>
+  <REGISTER address="2302" name="Выходная мощность ЛУ канала 4" access="check" scale="—" page="91"/>
+  <REGISTER address="2402" name="Выходная мощность ЛУ канала 5" access="check" scale="—" page="91"/>
+  <REGISTER address="2502" name="Выходная мощность ЛУ канала 6" access="check" scale="—" page="91"/>
+  <REGISTER address="2602" name="Выходная мощность ЛУ канала 7" access="check" scale="—" page="91"/>
+  <REGISTER address="2702" name="Выходная мощность ЛУ канала 8" access="check" scale="—" page="91"/>
+  <REGISTER address="2004" name="Код ошибки на входе 1...8" access="R" scale="BIT_ARRAY" page="92" code="ERR"/>
+  <REGISTER address="2008" name="Тип ЛУ" access="RW" scale="ENUM" page="93" code="L.TYP"/>
+  <REGISTER address="2009" name="Вычисление значения по выбранной функции для канала 1...8" access="RW" scale="ENUM" page="95" code="FUN.T"/>
+  <REGISTER address="200A" name="Принадлежность каналу 1 логических устройств" access="RW" scale="ENUM" page="96" code="CHNL"/>
+  <REGISTER address="210A" name="Принадлежность каналу 2 логических устройств" access="check" scale="—" page="96"/>
+  <REGISTER address="220A" name="Принадлежность каналу 3 логических устройств" access="check" scale="—" page="96"/>
+  <REGISTER address="230A" name="Принадлежность каналу 4 логических устройств" access="check" scale="—" page="96"/>
+  <REGISTER address="240A" name="Принадлежность каналу 5 логических устройств" access="check" scale="—" page="96"/>
+  <REGISTER address="250A" name="Принадлежность каналу 6 логических устройств" access="check" scale="—" page="96"/>
+  <REGISTER address="260A" name="Принадлежность каналу 7 логических устройств" access="check" scale="—" page="96"/>
+  <REGISTER address="270A" name="Принадлежность каналу 8 логических устройств" access="check" scale="—" page="96"/>
+  <REGISTER address="200B" name="Положение десятичной точки канала 1" access="RW" scale="ENUM · Значение Номер бита 0 0 1 1 2 2 3 3 AUTO 4" page="96" code="DPT"/>
+  <REGISTER address="210B" name="Положение десятичной точки канала 2" access="check" scale="—" page="96"/>
+  <REGISTER address="220B" name="Положение десятичной точки канала 3" access="check" scale="—" page="96"/>
+  <REGISTER address="230B" name="Положение десятичной точки канала 4" access="check" scale="—" page="96"/>
+  <REGISTER address="240B" name="Положение десятичной точки канала 5" access="check" scale="—" page="96"/>
+  <REGISTER address="250B" name="Положение десятичной точки канала 6" access="check" scale="—" page="96"/>
+  <REGISTER address="260B" name="Положение десятичной точки канала 7" access="check" scale="—" page="96"/>
+  <REGISTER address="270B" name="Положение десятичной точки канала 8" access="check" scale="—" page="96"/>
+  <REGISTER address="2010" name="Выбор источника входных данных для вычисления функции логического устройства (см. раздел 7.5)" access="RW" scale="ENUM" page="97" code="IN.F.1"/>
+  <REGISTER address="2020" name="Коэффициент знака и веса для вычисления функции (см. раздел 7.5)" access="RW" scale="FLOAT_A · -1999...9999" page="99" code="CF.1"/>
+  <REGISTER address="2050" name="Уставка для канала 1" access="RW" scale="FLOAT_X · -1999...9999" page="101" code="SP"/>
+  <REGISTER address="2150" name="Уставка для канала 2" access="check" scale="—" page="101"/>
+  <REGISTER address="2250" name="Уставка для канала 3" access="check" scale="—" page="101"/>
+  <REGISTER address="2350" name="Уставка для канала 4" access="check" scale="—" page="101"/>
+  <REGISTER address="2450" name="Уставка для канала 5" access="check" scale="—" page="101"/>
+  <REGISTER address="2550" name="Уставка для канала 6" access="check" scale="—" page="101"/>
+  <REGISTER address="2650" name="Уставка для канала 7" access="check" scale="—" page="101"/>
+  <REGISTER address="2750" name="Уставка для канала 8" access="check" scale="—" page="101"/>
+  <REGISTER address="2052" name="Цифровой (дискретный) выход 1: зона нечувствительности при переключении состояния выхода. Аналоговый выход 1: полоса пропорциональности" access="RW" scale="FLOAT_X · 0...DeltaFun" page="101" code="HYST"/>
+  <REGISTER address="2152" name="Цифровой (дискретный) выход 2: зона нечувствительности при переключении состояния выхода. Аналоговый выход 2: полоса пропорциональности" access="check" scale="—" page="101"/>
+  <REGISTER address="2252" name="Цифровой (дискретный) выход 3: зона нечувствительности при переключении состояния выхода. Аналоговый выход 3: полоса пропорциональности" access="check" scale="—" page="101"/>
+  <REGISTER address="2352" name="Цифровой (дискретный) выход 4: зона нечувствительности при переключении состояния выхода. Аналоговый выход 4: полоса пропорциональности" access="check" scale="—" page="101"/>
+  <REGISTER address="2452" name="Цифровой (дискретный) выход 5: зона нечувствительности при переключении состояния выхода. Аналоговый выход 5: полоса пропорциональности" access="check" scale="—" page="101"/>
+  <REGISTER address="2552" name="Цифровой (дискретный) выход 6: зона нечувствительности при переключении состояния выхода. Аналоговый выход 6: полоса пропорциональности" access="check" scale="—" page="101"/>
+  <REGISTER address="2652" name="Цифровой (дискретный) выход 7: зона нечувствительности при переключении состояния выхода. Аналоговый выход 7: полоса пропорциональности" access="check" scale="—" page="102"/>
+  <REGISTER address="2752" name="Цифровой (дискретный) выход 8: зона нечувствительности при переключении состояния выхода. Аналоговый выход 8: полоса пропорциональности" access="check" scale="—" page="102"/>
+  <REGISTER address="2060" name="Тип сигнализации (см. раздел 7.5)" access="RW" scale="ENUM" page="102" code="A.TYP"/>
+  <REGISTER address="2061" name="Уставка 1" access="RW" scale="FLOAT_X · -1999...9999" page="102" code="SP"/>
+  <REGISTER address="2161" name="Уставка 2" access="check" scale="—" page="102"/>
+  <REGISTER address="2261" name="Уставка 3" access="check" scale="—" page="102"/>
+  <REGISTER address="2361" name="Уставка 4" access="check" scale="—" page="102"/>
+  <REGISTER address="2461" name="Уставка 5" access="check" scale="—" page="102"/>
+  <REGISTER address="2561" name="Уставка 6" access="check" scale="—" page="102"/>
+  <REGISTER address="2661" name="Уставка 7" access="check" scale="—" page="102"/>
+  <REGISTER address="2761" name="Уставка 8" access="check" scale="—" page="102"/>
+  <REGISTER address="2063" name="Порог срабатывания компаратора сигнализатора канала 1" access="RW" scale="FLOAT_X · 0...DeltaFun" page="102" code="A.BND"/>
+  <REGISTER address="2163" name="Порог срабатывания компаратора сигнализатора канала 2" access="check" scale="—" page="102"/>
+  <REGISTER address="2263" name="Порог срабатывания компаратора сигнализатора канала 3" access="check" scale="—" page="102"/>
+  <REGISTER address="2363" name="Порог срабатывания компаратора сигнализатора канала 4" access="check" scale="—" page="103"/>
+  <REGISTER address="2463" name="Порог срабатывания компаратора сигнализатора канала 5" access="check" scale="—" page="103"/>
+  <REGISTER address="2563" name="Порог срабатывания компаратора сигнализатора канала 6" access="check" scale="—" page="103"/>
+  <REGISTER address="2663" name="Порог срабатывания компаратора сигнализатора канала 7" access="check" scale="—" page="103"/>
+  <REGISTER address="2763" name="Порог срабатывания компаратора сигнализатора канала 8" access="check" scale="—" page="103"/>
+  <REGISTER address="2065" name="Цифровой (дискретный) выход 1: зона нечувствительности при переключении состояния выхода. Аналоговый выход 1: полоса пропорциональности" access="RW" scale="FLOAT_X · 0..DeltaFun" page="103" code="HYST"/>
+  <REGISTER address="2165" name="Цифровой (дискретный) выход 2: зона нечувствительности при переключении состояния выхода. Аналоговый выход 2: полоса пропорциональности" access="check" scale="—" page="103"/>
+  <REGISTER address="2265" name="Цифровой (дискретный) выход 3: зона нечувствительности при переключении состояния выхода. Аналоговый выход 3: полоса пропорциональности" access="check" scale="—" page="103"/>
+  <REGISTER address="2365" name="Цифровой (дискретный) выход 4: зона нечувствительности при переключении состояния выхода. Аналоговый выход 4: полоса пропорциональности" access="check" scale="—" page="103"/>
+  <REGISTER address="2465" name="Цифровой (дискретный) выход 5: зона нечувствительности при переключении состояния выхода. Аналоговый выход 5: полоса пропорциональности" access="check" scale="—" page="103"/>
+  <REGISTER address="2565" name="Цифровой (дискретный) выход 6: зона нечувствительности при переключении состояния выхода. Аналоговый выход 6: полоса пропорциональности" access="check" scale="—" page="103"/>
+  <REGISTER address="2665" name="Цифровой (дискретный) выход 7: зона нечувствительности при переключении состояния выхода. Аналоговый выход 7: полоса пропорциональности" access="check" scale="—" page="103"/>
+  <REGISTER address="2765" name="Цифровой (дискретный) выход 8: зона нечувствительности при переключении состояния выхода. Аналоговый выход 8: полоса пропорциональности" access="check" scale="—" page="103"/>
+  <REGISTER address="2067" name="Блокировка первого срабатывания компаратора 1" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="104" code="F.BLC"/>
+  <REGISTER address="2167" name="Блокировка первого срабатывания компаратора 2" access="check" scale="—" page="104"/>
+  <REGISTER address="2267" name="Блокировка первого срабатывания компаратора 3" access="check" scale="—" page="104"/>
+  <REGISTER address="2367" name="Блокировка первого срабатывания компаратора 4" access="check" scale="—" page="104"/>
+  <REGISTER address="2467" name="Блокировка первого срабатывания компаратора 5" access="check" scale="—" page="104"/>
+  <REGISTER address="2567" name="Блокировка первого срабатывания компаратора 6" access="check" scale="—" page="104"/>
+  <REGISTER address="2667" name="Блокировка первого срабатывания компаратора 7" access="check" scale="—" page="104"/>
+  <REGISTER address="2767" name="Блокировка первого срабатывания компаратора 8" access="check" scale="—" page="104"/>
+  <REGISTER address="2070" name="Уставка регулятора 1" access="RW" scale="FLOAT_X · -1999...9999" page="104" code="SP"/>
+  <REGISTER address="2170" name="Уставка регулятора 2" access="check" scale="—" page="104"/>
+  <REGISTER address="2270" name="Уставка регулятора 3" access="check" scale="—" page="104"/>
+  <REGISTER address="2370" name="Уставка регулятора 4" access="check" scale="—" page="104"/>
+  <REGISTER address="2470" name="Уставка регулятора 5" access="check" scale="—" page="104"/>
+  <REGISTER address="2570" name="Уставка регулятора 6" access="check" scale="—" page="104"/>
+  <REGISTER address="2670" name="Уставка регулятора 7" access="check" scale="—" page="104"/>
+  <REGISTER address="2770" name="Уставка регулятора 8" access="check" scale="—" page="104"/>
+  <REGISTER address="2072" name="Полоса пропорциональности ПИД-регулятора 1" access="RW" scale="FLOAT_X · 0.001...9999" page="104" code="PID.P"/>
+  <REGISTER address="2172" name="Полоса пропорциональности ПИД-регулятора 2" access="check" scale="—" page="104"/>
+  <REGISTER address="2272" name="Полоса пропорциональности ПИД-регулятора 3" access="check" scale="—" page="104"/>
+  <REGISTER address="2372" name="Полоса пропорциональности ПИД-регулятора 4" access="check" scale="—" page="104"/>
+  <REGISTER address="2472" name="Полоса пропорциональности ПИД-регулятора 5" access="check" scale="—" page="104"/>
+  <REGISTER address="2572" name="Полоса пропорциональности ПИД-регулятора 6" access="check" scale="—" page="104"/>
+  <REGISTER address="2672" name="Полоса пропорциональности ПИД-регулятора 7" access="check" scale="—" page="104"/>
+  <REGISTER address="2772" name="Полоса пропорциональности ПИД-регулятора 8" access="check" scale="—" page="104"/>
+  <REGISTER address="2074" name="Интегральная постоянная ПИД-регулятора 1" access="RW" scale="INT16 · 0...3999" page="104" code="PID.I"/>
+  <REGISTER address="2174" name="Интегральная постоянная ПИД-регулятора 2" access="check" scale="—" page="105"/>
+  <REGISTER address="2274" name="Интегральная постоянная ПИД-регулятора 3" access="check" scale="—" page="105"/>
+  <REGISTER address="2374" name="Интегральная постоянная ПИД-регулятора 4" access="check" scale="—" page="105"/>
+  <REGISTER address="2474" name="Интегральная постоянная ПИД-регулятора 5" access="check" scale="—" page="105"/>
+  <REGISTER address="2574" name="Интегральная постоянная ПИД-регулятора 6" access="check" scale="—" page="105"/>
+  <REGISTER address="2674" name="Интегральная постоянная ПИД-регулятора 7" access="check" scale="—" page="105"/>
+  <REGISTER address="2774" name="Интегральная постоянная ПИД-регулятора 8" access="check" scale="—" page="105"/>
+  <REGISTER address="2075" name="Дифференциальная постоянная ПИД-регулятора 1" access="RW" scale="INT16 · 0...3999" page="105" code="PID.D"/>
+  <REGISTER address="2175" name="Дифференциальная постоянная ПИД-регулятора 2" access="check" scale="—" page="105"/>
+  <REGISTER address="2275" name="Дифференциальная постоянная ПИД-регулятора 3" access="check" scale="—" page="105"/>
+  <REGISTER address="2375" name="Дифференциальная постоянная ПИД-регулятора 4" access="check" scale="—" page="105"/>
+  <REGISTER address="2475" name="Дифференциальная постоянная ПИД-регулятора 5" access="check" scale="—" page="105"/>
+  <REGISTER address="2575" name="Дифференциальная постоянная ПИД-регулятора 6" access="check" scale="—" page="105"/>
+  <REGISTER address="2675" name="Дифференциальная постоянная ПИД-регулятора 7" access="check" scale="—" page="105"/>
+  <REGISTER address="2775" name="Дифференциальная постоянная ПИД-регулятора 8" access="check" scale="—" page="105"/>
+  <REGISTER address="2076" name="Скорость изменения уставки 1" access="RW" scale="FLOAT_X · 0...9999" page="105" code="V.SP"/>
+  <REGISTER address="2176" name="Скорость изменения уставки 2" access="check" scale="—" page="105"/>
+  <REGISTER address="2276" name="Скорость изменения уставки 3" access="check" scale="—" page="105"/>
+  <REGISTER address="2376" name="Скорость изменения уставки 4" access="check" scale="—" page="105"/>
+  <REGISTER address="2476" name="Скорость изменения уставки 5" access="check" scale="—" page="105"/>
+  <REGISTER address="2576" name="Скорость изменения уставки 6" access="check" scale="—" page="105"/>
+  <REGISTER address="2676" name="Скорость изменения уставки 7" access="check" scale="—" page="105"/>
+  <REGISTER address="2776" name="Скорость изменения уставки 8" access="check" scale="—" page="105"/>
+  <REGISTER address="2078" name="Цифровой (дискретный) выход 1: зона нечувствительности при переключении состояния выхода. Аналоговый выход 1: полоса пропорциональности" access="RW" scale="FLOAT_X · 0...DeltaFun" page="105" code="HYST"/>
+  <REGISTER address="2178" name="Цифровой (дискретный) выход 2: зона нечувствительности при переключении состояния выхода. Аналоговый выход 2: полоса пропорциональности" access="check" scale="—" page="105"/>
+  <REGISTER address="2278" name="Цифровой (дискретный) выход 3: зона нечувствительности при переключении состояния выхода. Аналоговый выход 3: полоса пропорциональности" access="check" scale="—" page="106"/>
+  <REGISTER address="2378" name="Цифровой (дискретный) выход 4: зона нечувствительности при переключении состояния выхода. Аналоговый выход 4: полоса пропорциональности" access="check" scale="—" page="106"/>
+  <REGISTER address="2478" name="Цифровой (дискретный) выход 5: зона нечувствительности при переключении состояния выхода. Аналоговый выход 5: полоса пропорциональности" access="check" scale="—" page="106"/>
+  <REGISTER address="2578" name="Цифровой (дискретный) выход 6: зона нечувствительности при переключении состояния выхода. Аналоговый выход 6: полоса пропорциональности" access="check" scale="—" page="106"/>
+  <REGISTER address="2678" name="Цифровой (дискретный) выход 7: зона нечувствительности при переключении состояния выхода. Аналоговый выход 7: полоса пропорциональности" access="check" scale="—" page="106"/>
+  <REGISTER address="2778" name="Цифровой (дискретный) выход 8: зона нечувствительности при переключении состояния выхода. Аналоговый выход 8: полоса пропорциональности" access="check" scale="—" page="106"/>
+  <REGISTER address="207A" name="Минимальная выходная мощность канала 1" access="RW" scale="FLOAT_1 · 0...OL.H" page="106" code="OL.L"/>
+  <REGISTER address="217A" name="Минимальная выходная мощность канала 2" access="check" scale="—" page="106"/>
+  <REGISTER address="227A" name="Минимальная выходная мощность канала 3" access="check" scale="—" page="106"/>
+  <REGISTER address="237A" name="Минимальная выходная мощность канала 4" access="check" scale="—" page="106"/>
+  <REGISTER address="247A" name="Минимальная выходная мощность канала 5" access="check" scale="—" page="106"/>
+  <REGISTER address="257A" name="Минимальная выходная мощность канала 6" access="check" scale="—" page="106"/>
+  <REGISTER address="267A" name="Минимальная выходная мощность канала 7" access="check" scale="—" page="106"/>
+  <REGISTER address="277A" name="Минимальная выходная мощность канала 8" access="check" scale="—" page="106"/>
+  <REGISTER address="207C" name="Максимальная выходная мощность канала 1" access="RW" scale="FLOAT_1 · OL.L...100" page="106" code="OL.H"/>
+  <REGISTER address="217C" name="Максимальная выходная мощность канала 2" access="check" scale="—" page="106"/>
+  <REGISTER address="227C" name="Максимальная выходная мощность канала 3" access="check" scale="—" page="106"/>
+  <REGISTER address="237C" name="Максимальная выходная мощность канала 4" access="check" scale="—" page="106"/>
+  <REGISTER address="247C" name="Максимальная выходная мощность канала 5" access="check" scale="—" page="106"/>
+  <REGISTER address="257C" name="Максимальная выходная мощность канала 6" access="check" scale="—" page="107"/>
+  <REGISTER address="267C" name="Максимальная выходная мощность канала 7" access="check" scale="—" page="107"/>
+  <REGISTER address="277C" name="Максимальная выходная мощность канала 8" access="check" scale="—" page="107"/>
+  <REGISTER address="207E" name="Максимальная скорость изменения выходной мощности канала 1" access="RW" scale="FLOAT_1 · 0.2...100" page="107" code="OL.V"/>
+  <REGISTER address="217E" name="Максимальная скорость изменения выходной мощности канала 2" access="check" scale="—" page="107"/>
+  <REGISTER address="227E" name="Максимальная скорость изменения выходной мощности канала 3" access="check" scale="—" page="107"/>
+  <REGISTER address="237E" name="Максимальная скорость изменения выходной мощности канала 4" access="check" scale="—" page="107"/>
+  <REGISTER address="247E" name="Максимальная скорость изменения выходной мощности канала 5" access="check" scale="—" page="107"/>
+  <REGISTER address="257E" name="Максимальная скорость изменения выходной мощности канала 6" access="check" scale="—" page="107"/>
+  <REGISTER address="267E" name="Максимальная скорость изменения выходной мощности канала 7" access="check" scale="—" page="107"/>
+  <REGISTER address="277E" name="Максимальная скорость изменения выходной мощности канала 8" access="check" scale="—" page="107"/>
+  <REGISTER address="2080" name="Автонастройка ПИД-регулятора канала 1" access="RW" scale="ENUM" page="107" code="ANR"/>
+  <REGISTER address="2180" name="Автонастройка ПИД-регулятора канала 2" access="check" scale="—" page="107"/>
+  <REGISTER address="2280" name="Автонастройка ПИД-регулятора канала 3" access="check" scale="—" page="107"/>
+  <REGISTER address="2380" name="Автонастройка ПИД-регулятора канала 4" access="check" scale="—" page="107"/>
+  <REGISTER address="2480" name="Автонастройка ПИД-регулятора канала 5" access="check" scale="—" page="107"/>
+  <REGISTER address="2580" name="Автонастройка ПИД-регулятора канала 6" access="check" scale="—" page="107"/>
+  <REGISTER address="2680" name="Автонастройка ПИД-регулятора канала 7" access="check" scale="—" page="107"/>
+  <REGISTER address="2780" name="Автонастройка ПИД-регулятора канала 8" access="check" scale="—" page="107"/>
+  <REGISTER address="2090" name="Нижняя граница регистрации выхода 1" access="RW" scale="FLOAT_X · 0...100" page="107" code="OUT.L"/>
+  <REGISTER address="2190" name="Нижняя граница регистрации выхода 2" access="check" scale="—" page="107"/>
+  <REGISTER address="2290" name="Нижняя граница регистрации выхода 3" access="check" scale="—" page="107"/>
+  <REGISTER address="2390" name="Нижняя граница регистрации выхода 4" access="check" scale="—" page="108"/>
+  <REGISTER address="2490" name="Нижняя граница регистрации выхода 5" access="check" scale="—" page="108"/>
+  <REGISTER address="2590" name="Нижняя граница регистрации выхода 6" access="check" scale="—" page="108"/>
+  <REGISTER address="2690" name="Нижняя граница регистрациивыхода 7" access="check" scale="—" page="108"/>
+  <REGISTER address="2790" name="Нижняя граница регистрации выхода 8" access="check" scale="—" page="108"/>
+  <REGISTER address="2092" name="Верхняя граница регистрации выхода 1" access="RW" scale="FLOAT_X · 0...100" page="108" code="OUT.H"/>
+  <REGISTER address="2192" name="Верхняя граница регистрации выхода 2" access="check" scale="—" page="108"/>
+  <REGISTER address="2292" name="Верхняя граница регистрации выхода 3" access="check" scale="—" page="108"/>
+  <REGISTER address="2392" name="Верхняя граница регистрации выхода 4" access="check" scale="—" page="108"/>
+  <REGISTER address="2492" name="Верхняя граница регистрации выхода 5" access="check" scale="—" page="108"/>
+  <REGISTER address="2592" name="Верхняя граница регистрации выхода 6" access="check" scale="—" page="108"/>
+  <REGISTER address="2692" name="Верхняя граница регистрации выхода 7" access="check" scale="—" page="108"/>
+  <REGISTER address="2792" name="Верхняя граница регистрации выхода 8" access="check" scale="—" page="108"/>
+  <REGISTER address="20A4" name="Зона нечувствительности детектора обрыва контура 1" access="RW" scale="FLOAT_X · 0...9999" page="109" code="LBA.DB"/>
+  <REGISTER address="21A4" name="Зона нечувствительности детектора обрыва контура 2" access="check" scale="—" page="109"/>
+  <REGISTER address="22A4" name="Зона нечувствительности детектора обрыва контура 3" access="check" scale="—" page="109"/>
+  <REGISTER address="23A4" name="Зона нечувствительности детектора обрыва контура 4" access="check" scale="—" page="109"/>
+  <REGISTER address="24A4" name="Зона нечувствительности детектора обрыва контура 5" access="check" scale="—" page="109"/>
+  <REGISTER address="25A4" name="Зона нечувствительности детектора обрыва контура 6" access="check" scale="—" page="109"/>
+  <REGISTER address="26A4" name="Зона нечувствительности детектора обрыва контура 7" access="check" scale="—" page="109"/>
+  <REGISTER address="27A4" name="Зона нечувствительности детектора обрыва контура 8" access="check" scale="—" page="109"/>
+  <REGISTER address="20B0" name="Источник данных для графика уставки 1" access="RW" scale="ENUM" page="109" code="GRF.I"/>
+  <REGISTER address="21B0" name="Источник данных для графика уставки 2" access="check" scale="—" page="109"/>
+  <REGISTER address="22B0" name="Источник данных для графика уставки 3" access="check" scale="—" page="109"/>
+  <REGISTER address="23B0" name="Источник данных для графика уставки 4" access="check" scale="—" page="109"/>
+  <REGISTER address="24B0" name="Источник данных для графика уставки 5" access="check" scale="—" page="109"/>
+  <REGISTER address="25B0" name="Источник данных для графика уставки 6" access="check" scale="—" page="109"/>
+  <REGISTER address="26B0" name="Источник данных для графика уставки 7" access="check" scale="—" page="109"/>
+  <REGISTER address="27B0" name="Источник данных для графика уставки 8" access="check" scale="—" page="109"/>
+  <REGISTER address="20B2" name="Значение входа точка 1" access="RW" scale="FLOAT_X · –1999...9999" page="109" code="IN.G.1"/>
+  <REGISTER address="21B2" name="Значение входа точка 2" access="check" scale="—" page="109"/>
+  <REGISTER address="22B2" name="Значение входа точка 3" access="check" scale="—" page="110"/>
+  <REGISTER address="23B2" name="Значение входа точка 4" access="check" scale="—" page="110"/>
+  <REGISTER address="24B2" name="Значение входа точка 5" access="check" scale="—" page="110"/>
+  <REGISTER address="25B2" name="Значение входа точка 6" access="check" scale="—" page="110"/>
+  <REGISTER address="26B2" name="Значение входа точка 7" access="check" scale="—" page="110"/>
+  <REGISTER address="27B2" name="Значение входа точка 8" access="check" scale="—" page="110"/>
+  <REGISTER address="20B4" name="Значение уставки точка 1 канал 1" access="RW" scale="FLOAT_X · –1999...9999" page="110" code="SP.G.1"/>
+  <REGISTER address="21B4" name="Значение уставки точка 1 канал 2" access="check" scale="—" page="110"/>
+  <REGISTER address="22B4" name="Значение уставки точка 1 канал 3" access="check" scale="—" page="110"/>
+  <REGISTER address="23B4" name="Значение уставки точка 1 канал 4" access="check" scale="—" page="110"/>
+  <REGISTER address="24B4" name="Значение уставки точка 1 канал 5" access="check" scale="—" page="110"/>
+  <REGISTER address="25B4" name="Значение уставки точка 1 канал 6" access="check" scale="—" page="110"/>
+  <REGISTER address="26B4" name="Значение уставки точка 1 канал 7" access="check" scale="—" page="110"/>
+  <REGISTER address="27B4" name="Значение уставки точка 1 канал 8" access="check" scale="—" page="110"/>
+  <REGISTER address="20B6" name="Значение входа точка 2 канал 1" access="RW" scale="FLOAT_X · –1999...9999" page="110" code="IN.G.2"/>
+  <REGISTER address="21B6" name="Значение входа точка 2 канал 2" access="check" scale="—" page="110"/>
+  <REGISTER address="22B6" name="Значение входа точка 2 канал 3" access="check" scale="—" page="110"/>
+  <REGISTER address="23B6" name="Значение входа точка 2 канал 4" access="check" scale="—" page="110"/>
+  <REGISTER address="24B6" name="Значение входа точка 2 канал 5" access="check" scale="—" page="110"/>
+  <REGISTER address="25B6" name="Значение входа точка 2 канал 6" access="check" scale="—" page="110"/>
+  <REGISTER address="26B6" name="Значение входа точка 2 канал 7" access="check" scale="—" page="110"/>
+  <REGISTER address="27B6" name="Значение входа точка 2 канал 8" access="check" scale="—" page="110"/>
+  <REGISTER address="20B8" name="Значение уставки точка 2 канал 1" access="RW" scale="FLOAT_X · –1999...9999" page="110" code="SP.G.2"/>
+  <REGISTER address="21B8" name="Значение уставки точка 2 канал 2" access="check" scale="—" page="110"/>
+  <REGISTER address="22B8" name="Значение уставки точка 2 канал 3" access="check" scale="—" page="110"/>
+  <REGISTER address="23B8" name="Значение уставки точка 2 канал 4" access="check" scale="—" page="110"/>
+  <REGISTER address="24B8" name="Значение уставки точка 2 канал 5" access="check" scale="—" page="110"/>
+  <REGISTER address="25B8" name="Значение уставки точка 2 канал 6" access="check" scale="—" page="110"/>
+  <REGISTER address="26B8" name="Значение уставки точка 2 канал 7" access="check" scale="—" page="110"/>
+  <REGISTER address="27B8" name="Значение уставки точка 2 канал 8" access="check" scale="—" page="111"/>
+  <REGISTER address="20BA" name="Значение входа точка 3 канал 1" access="RW" scale="FLOAT_X · –1999...9999" page="111" code="IN.G.3"/>
+  <REGISTER address="21BA" name="Значение входа точка 3 канал 2" access="check" scale="—" page="111"/>
+  <REGISTER address="22BA" name="Значение входа точка 3 канал 3" access="check" scale="—" page="111"/>
+  <REGISTER address="23BA" name="Значение входа точка 3 канал 4" access="check" scale="—" page="111"/>
+  <REGISTER address="24BA" name="Значение входа точка 3 канал 5" access="check" scale="—" page="111"/>
+  <REGISTER address="25BA" name="Значение входа точка 3 канал 6" access="check" scale="—" page="111"/>
+  <REGISTER address="26BA" name="Значение входа точка 3 канал 7" access="check" scale="—" page="111"/>
+  <REGISTER address="27BA" name="Значение входа точка 3 канал 8" access="check" scale="—" page="111"/>
+  <REGISTER address="20BC" name="Значение уставки точка 3 канал 1" access="RW" scale="FLOAT_X · –1999...9999" page="111" code="SP.G.3"/>
+  <REGISTER address="21BC" name="Значение уставки точка 3 канал 2" access="check" scale="—" page="111"/>
+  <REGISTER address="22BC" name="Значение уставки точка 3 канал 3" access="check" scale="—" page="111"/>
+  <REGISTER address="23BC" name="Значение уставки точка 3 канал 4" access="check" scale="—" page="111"/>
+  <REGISTER address="24BC" name="Значение уставки точка 3 канал 5" access="check" scale="—" page="111"/>
+  <REGISTER address="25BC" name="Значение уставки точка 3 канал 6" access="check" scale="—" page="111"/>
+  <REGISTER address="26BC" name="Значение уставки точка 3 канал 7" access="check" scale="—" page="111"/>
+  <REGISTER address="27BC" name="Значение уставки точка 3 канал 8" access="check" scale="—" page="111"/>
+  <REGISTER address="20BE" name="Значение входа точка 4 канал 1" access="RW" scale="FLOAT_X · –1999...9999" page="111" code="IN.G.4"/>
+  <REGISTER address="21BE" name="Значение входа точка 4 канал 2" access="check" scale="—" page="111"/>
+  <REGISTER address="22BE" name="Значение входа точка 4 канал 3" access="check" scale="—" page="111"/>
+  <REGISTER address="23BE" name="Значение входа точка 4 канал 4" access="check" scale="—" page="111"/>
+  <REGISTER address="24BE" name="Значение входа точка 4 канал 5" access="check" scale="—" page="111"/>
+  <REGISTER address="25BE" name="Значение входа точка 4 канал 6" access="check" scale="—" page="111"/>
+  <REGISTER address="26BE" name="Значение входа точка 4 канал 7" access="check" scale="—" page="111"/>
+  <REGISTER address="27BE" name="Значение входа точка 4 канал 8" access="check" scale="—" page="111"/>
+  <REGISTER address="20C0" name="Значение уставки точка 4 канал 1" access="RW" scale="FLOAT_X · –1999...9999" page="111" code="SP.G.4"/>
+  <REGISTER address="21C0" name="Значение уставки точка 4 канал 2" access="check" scale="—" page="111"/>
+  <REGISTER address="22C0" name="Значение уставки точка 4 канал 3" access="check" scale="—" page="111"/>
+  <REGISTER address="23C0" name="Значение уставки точка 4 канал 4" access="check" scale="—" page="111"/>
+  <REGISTER address="24C0" name="Значение уставки точка 4 канал 5" access="check" scale="—" page="112"/>
+  <REGISTER address="25C0" name="Значение уставки точка 4 канал 6" access="check" scale="—" page="112"/>
+  <REGISTER address="26C0" name="Значение уставки точка 4 канал 7" access="check" scale="—" page="112"/>
+  <REGISTER address="27C0" name="Значение уставки точка 4 канал 8" access="check" scale="—" page="112"/>
+  <REGISTER address="3000" name="Период ШИМ канала 1" access="RW" scale="INT16 · 1...250" page="112" code="CNT.P"/>
+  <REGISTER address="3100" name="Период ШИМ канала 2" access="check" scale="—" page="112"/>
+  <REGISTER address="3200" name="Период ШИМ канала 3" access="check" scale="—" page="112"/>
+  <REGISTER address="3300" name="Период ШИМ канала 4" access="check" scale="—" page="112"/>
+  <REGISTER address="3400" name="Период ШИМ канала 5" access="check" scale="—" page="112"/>
+  <REGISTER address="3500" name="Период ШИМ канала 6" access="check" scale="—" page="112"/>
+  <REGISTER address="3600" name="Период ШИМ канала 7" access="check" scale="—" page="112"/>
+  <REGISTER address="3700" name="Период ШИМ канала 8" access="check" scale="—" page="112"/>
+  <REGISTER address="3005" name="Минимальная длительность ШИМ 1" access="RW" scale="FLOAT_1 · 0.02...9.99" page="112" code="DB.D"/>
+  <REGISTER address="3105" name="Минимальная длительность ШИМ 2" access="RW" scale="FLOAT_1" page="112"/>
+  <REGISTER address="3205" name="Минимальная длительность ШИМ 3" access="RW" scale="FLOAT_1" page="112"/>
+  <REGISTER address="3305" name="Минимальная длительность ШИМ 4" access="RW" scale="FLOAT_1" page="112"/>
+  <REGISTER address="3405" name="Минимальная длительность ШИМ 5" access="RW" scale="FLOAT_1" page="112"/>
+  <REGISTER address="3505" name="Минимальная длительность ШИМ 6" access="RW" scale="FLOAT_1" page="112"/>
+  <REGISTER address="3605" name="Минимальная длительность ШИМ 7" access="RW" scale="FLOAT_1" page="112"/>
+  <REGISTER address="3705" name="Минимальная длительность ШИМ 8" access="RW" scale="FLOAT_1" page="112"/>
+  <REGISTER address="3001" name="Задержка включения цифрового (дискретного) выхода 1" access="RW" scale="INT16 · 0...250" page="112" code="D.ON"/>
+  <REGISTER address="3101" name="Задержка включения цифрового (дискретного) выхода 2" access="check" scale="—" page="112"/>
+  <REGISTER address="3201" name="Задержка включения цифрового (дискретного) выхода 3" access="check" scale="—" page="112"/>
+  <REGISTER address="3301" name="Задержка включения цифрового (дискретного) выхода 4" access="check" scale="—" page="112"/>
+  <REGISTER address="3401" name="Задержка включения цифрового (дискретного) выхода 5" access="check" scale="—" page="112"/>
+  <REGISTER address="3501" name="Задержка включения цифрового (дискретного) выхода 6" access="check" scale="—" page="112"/>
+  <REGISTER address="3601" name="Задержка включения цифрового (дискретного) выхода 7" access="check" scale="—" page="112"/>
+  <REGISTER address="3701" name="Задержка включения цифрового (дискретного) выхода 8" access="check" scale="—" page="113"/>
+  <REGISTER address="3002" name="Задержка выключения цифрового (дискретного) выхода 1" access="RW" scale="INT16 · 0...250" page="113" code="D.OFF"/>
+  <REGISTER address="3102" name="Задержка выключения цифрового (дискретного) выхода 2" access="check" scale="—" page="113"/>
+  <REGISTER address="3202" name="Задержка выключения цифрового (дискретного) выхода 3" access="check" scale="—" page="113"/>
+  <REGISTER address="3302" name="Задержка выключения цифрового (дискретного) выхода 4" access="check" scale="—" page="113"/>
+  <REGISTER address="3402" name="Задержка выключения цифрового (дискретного) выхода 5" access="check" scale="—" page="113"/>
+  <REGISTER address="3502" name="Задержка выключения цифрового (дискретного) выхода 6" access="check" scale="—" page="113"/>
+  <REGISTER address="3602" name="Задержка выключения цифрового (дискретного) выхода 7" access="check" scale="—" page="113"/>
+  <REGISTER address="3702" name="Задержка выключения цифрового (дискретного) выхода 8" access="check" scale="—" page="113"/>
+  <REGISTER address="3003" name="Минимальное время удержания цифрового (дискретного) выхода 1 в состоянии включено" access="RW" scale="INT16 · 0...250" page="113" code="H.ON"/>
+  <REGISTER address="3103" name="Минимальное время удержания цифрового (дискретного) выхода 2 в состоянии включено" access="check" scale="—" page="113"/>
+  <REGISTER address="3203" name="Минимальное время удержания цифрового (дискретного) выхода 3 в состоянии включено" access="check" scale="—" page="113"/>
+  <REGISTER address="3303" name="Минимальное время удержания цифрового (дискретного) выхода 4 в состоянии включено" access="check" scale="—" page="113"/>
+  <REGISTER address="3403" name="Минимальное время удержания цифрового (дискретного) выхода 5 в состоянии включено" access="check" scale="—" page="113"/>
+  <REGISTER address="3503" name="Минимальное время удержания цифрового (дискретного) выхода 6 в состоянии включено" access="check" scale="—" page="113"/>
+  <REGISTER address="3603" name="Минимальное время удержания цифрового (дискретного) выхода 7 в состоянии включено" access="check" scale="—" page="113"/>
+  <REGISTER address="3703" name="Минимальное время удержания цифрового (дискретного) выхода 8 в состоянии включено" access="check" scale="—" page="113"/>
+  <REGISTER address="3004" name="Минимальное время удержания цифрового (дискретного) выхода 1 в состоянии выключено" access="RW" scale="INT16 · 0...250" page="113" code="H.OFF"/>
+  <REGISTER address="3104" name="Минимальное время удержания цифрового (дискретного) выхода 2 в состоянии выключено" access="check" scale="—" page="113"/>
+  <REGISTER address="3204" name="Минимальное время удержания цифрового (дискретного) выхода 3 в состоянии выключено" access="check" scale="—" page="113"/>
+  <REGISTER address="3304" name="Минимальное время удержания цифрового (дискретного) выхода 4 в состоянии выключено" access="check" scale="—" page="114"/>
+  <REGISTER address="3404" name="Минимальное время удержания цифрового (дискретного) выхода 5 в состоянии выключено" access="check" scale="—" page="114"/>
+  <REGISTER address="3504" name="Минимальное время удержания цифрового (дискретного) выхода 6 в состоянии выключено" access="check" scale="—" page="114"/>
+  <REGISTER address="3604" name="Минимальное время удержания цифрового (дискретного) выхода 7 в состоянии выключено" access="check" scale="—" page="114"/>
+  <REGISTER address="3704" name="Минимальное время удержания цифрового (дискретного) выхода 8 в состоянии выключено" access="check" scale="—" page="114"/>
+  <REGISTER address="3010" name="Минимальное изменение аналогового ВУ 1" access="RW" scale="FLOAT_1 · 0...100" page="114" code="DB.A"/>
+  <REGISTER address="3110" name="Минимальное изменение аналогового ВУ 2" access="check" scale="—" page="114"/>
+  <REGISTER address="3210" name="Минимальное изменение аналогового ВУ 3" access="check" scale="—" page="114"/>
+  <REGISTER address="3310" name="Минимальное изменение аналогового ВУ 4" access="check" scale="—" page="114"/>
+  <REGISTER address="3410" name="Минимальное изменение аналогового ВУ 5" access="check" scale="—" page="114"/>
+  <REGISTER address="3510" name="Минимальное изменение аналогового ВУ 6" access="check" scale="—" page="114"/>
+  <REGISTER address="3610" name="Минимальное изменение аналогового ВУ 7" access="check" scale="—" page="114"/>
+  <REGISTER address="3710" name="Минимальное изменение аналогового ВУ 8" access="check" scale="—" page="114"/>
+  <REGISTER address="3020" name="Минимальный ход задвижки канала 1" access="RW" scale="FLOAT_2 · 0,02...9,99" page="114" code="DB.D"/>
+  <REGISTER address="3120" name="Минимальный ход задвижки канала 2" access="check" scale="—" page="114"/>
+  <REGISTER address="3220" name="Минимальный ход задвижки канала 3" access="check" scale="—" page="114"/>
+  <REGISTER address="3320" name="Минимальный ход задвижки канала 4" access="check" scale="—" page="114"/>
+  <REGISTER address="3420" name="Минимальный ход задвижки канала 5" access="check" scale="—" page="114"/>
+  <REGISTER address="3520" name="Минимальный ход задвижки канала 6" access="check" scale="—" page="114"/>
+  <REGISTER address="3620" name="Минимальный ход задвижки канала 7" access="check" scale="—" page="114"/>
+  <REGISTER address="3720" name="Минимальный ход задвижки канала 8" access="check" scale="—" page="114"/>
+  <REGISTER address="3022" name="Время полного хода задвижки канала 1" access="RW" scale="INT16 · 5...999" page="114" code="V.MOT"/>
+  <REGISTER address="3122" name="Время полного хода задвижки канала 2" access="check" scale="—" page="114"/>
+  <REGISTER address="3222" name="Время полного хода задвижки канала 3" access="check" scale="—" page="114"/>
+  <REGISTER address="3322" name="Время полного хода задвижки канала 4" access="check" scale="—" page="115"/>
+  <REGISTER address="3023" name="Время выборки люфта задвижки канала 1" access="RW" scale="FLOAT_1 · 0...10" page="115" code="V.GAP"/>
+  <REGISTER address="3123" name="Время выборки люфта задвижки канала 2" access="check" scale="—" page="115"/>
+  <REGISTER address="3223" name="Время выборки люфта задвижки канала 3" access="check" scale="—" page="115"/>
+  <REGISTER address="3323" name="Время выборки люфта задвижки канала 4" access="check" scale="—" page="115"/>
+  <REGISTER address="3025" name="Минимальное время реверса канала 1" access="RW" scale="FLOAT_1 · 0.5...10" page="115" code="V.REV"/>
+  <REGISTER address="3125" name="Минимальное время реверса канала 2" access="check" scale="—" page="115"/>
+  <REGISTER address="3225" name="Минимальное время реверса канала 3" access="check" scale="—" page="115"/>
+  <REGISTER address="3325" name="Минимальное время реверса канала 4" access="check" scale="—" page="115"/>
+  <REGISTER address="3030" name="Безопасное состояние в аварийном режиме выхода 1" access="RW" scale="FLOAT_1" page="115" code="ERR.S"/>
+  <REGISTER address="3130" name="Безопасное состояние в аварийном режиме выхода 2" access="check" scale="—" page="115"/>
+  <REGISTER address="3230" name="Безопасное состояние в аварийном режиме выхода 3" access="check" scale="—" page="115"/>
+  <REGISTER address="3330" name="Безопасное состояние в аварийном режиме выхода 4" access="check" scale="—" page="115"/>
+  <REGISTER address="3430" name="Безопасное состояние в аварийном режиме выхода 5" access="check" scale="—" page="115"/>
+  <REGISTER address="3530" name="Безопасное состояние в аварийном режиме выхода 6" access="check" scale="—" page="115"/>
+  <REGISTER address="3630" name="Безопасное состояние в аварийном режиме выхода 7" access="check" scale="—" page="115"/>
+  <REGISTER address="3730" name="Безопасное состояние в аварийном режиме выхода 8" access="check" scale="—" page="115"/>
+  <REGISTER address="3032" name="Безопасное состояние выхода 1 в режиме STOP" access="RW" scale="FLOAT_1" page="115" code="STP.S"/>
+  <REGISTER address="3132" name="Безопасное состояние выхода 2 в режиме STOP" access="check" scale="—" page="115"/>
+  <REGISTER address="3232" name="Безопасное состояние выхода 3 в режиме STOP" access="check" scale="—" page="115"/>
+  <REGISTER address="3332" name="Безопасное состояние выхода 4 в режиме STOP" access="check" scale="—" page="115"/>
+  <REGISTER address="3432" name="Безопасное состояние выхода 5 в режиме STOP" access="check" scale="—" page="115"/>
+  <REGISTER address="3532" name="Безопасное состояние выхода 6 в режиме STOP" access="check" scale="—" page="115"/>
+  <REGISTER address="3632" name="Безопасное состояние выхода 7 в режиме STOP" access="check" scale="—" page="115"/>
+  <REGISTER address="3732" name="Безопасное состояние выхода 8 в режиме STOP" access="check" scale="—" page="115"/>
+  <REGISTER address="5000" name="Конфигурация отображаемых оперативных параметров" access="RW" scale="ENUM" page="116" code="SCR"/>
+  <REGISTER address="5001" name="Время автоматического возврата из меню в режим отображения оперативных параметров при отсутствии активности" access="RW" scale="ENUM · Значение Номер бита OFF 0 5 1 10 2 30 3 60 4" page="116" code="RET.T"/>
+  <REGISTER address="5002" name="Автоматическая смена экранов отображения оперативных параметров" access="RW" scale="ENUM · Значение Номер бита OFF 0 5 1 10 2 30 3 60 4 120 5" page="117" code="CHG.T"/>
+  <REGISTER address="0080" name="Регистр для внешнего управления параметром FUN.T канала 1" access="RW" scale="FLOAT" page="117" code="E.VAL.1"/>
+  <REGISTER address="0082" name="Регистр для внешнего управления параметром FUN.T канала 2" access="RW" scale="FLOAT" page="117" code="E.VAL.2"/>
+  <REGISTER address="0084" name="Регистр для внешнего управления параметром FUN.T канала 3" access="RW" scale="FLOAT" page="117" code="E.VAL.3"/>
+  <REGISTER address="0086" name="Регистр для внешнего управления параметром FUN.T канала 4" access="RW" scale="FLOAT" page="117" code="E.VAL.4"/>
+  <REGISTER address="0088" name="Регистр для внешнего управления параметром FUN.T канала 5" access="RW" scale="FLOAT" page="117" code="E.VAL.5"/>
+  <REGISTER address="008A" name="Регистр для внешнего управления параметром FUN.T канала 6" access="RW" scale="FLOAT" page="117" code="E.VAL.6"/>
+  <REGISTER address="008C" name="Регистр для внешнего управления параметром FUN.T канала 7" access="RW" scale="FLOAT" page="117" code="E.VAL.7"/>
+  <REGISTER address="008E" name="Регистр для внешнего управления параметром FUN.T канала 8" access="RW" scale="FLOAT" page="117" code="E.VAL.8"/>
+  <REGISTER address="0000" name="Функция на канале 1" access="R" scale="FLOAT_X" page="118" code="FUN.1"/>
+  <REGISTER address="0002" name="Функция на канале 2" access="R" scale="FLOAT_X" page="118" code="FUN.2"/>
+  <REGISTER address="0004" name="Функция на канале 3" access="R" scale="FLOAT_X" page="118" code="FUN.3"/>
+  <REGISTER address="0006" name="Функция на канале 4" access="R" scale="FLOAT_X" page="118" code="FUN.4"/>
+  <REGISTER address="0008" name="Функция на канале 5" access="R" scale="FLOAT_X" page="118" code="FUN.5"/>
+  <REGISTER address="000A" name="Функция на канале 6" access="R" scale="FLOAT_X" page="118" code="FUN.6"/>
+  <REGISTER address="000C" name="Функция на канале 7" access="R" scale="FLOAT_X" page="118" code="FUN.7"/>
+  <REGISTER address="000E" name="Функция на канале 8" access="R" scale="FLOAT_X" page="118" code="FUN.8"/>
+  <REGISTER address="0010" name="Измеренное значение на канале 1" access="R" scale="FLOAT_X" page="118" code="IN.1"/>
+  <REGISTER address="0012" name="Измеренное значение на канале 2" access="R" scale="FLOAT_X" page="118" code="IN.2"/>
+  <REGISTER address="0014" name="Измеренное значение на канале 3" access="R" scale="FLOAT_X" page="118" code="IN.3"/>
+  <REGISTER address="0016" name="Измеренное значение на канале 4" access="R" scale="FLOAT_X" page="118" code="IN.4"/>
+  <REGISTER address="0018" name="Измеренное значение на канале 5" access="R" scale="FLOAT_X" page="118" code="IN.5"/>
+  <REGISTER address="001A" name="Измеренное значение на канале 6" access="R" scale="FLOAT_X" page="118" code="IN.6"/>
+  <REGISTER address="001C" name="Измеренное значение на канале 7" access="R" scale="FLOAT_X" page="118" code="IN.7"/>
+  <REGISTER address="001E" name="Измеренное значение на канале 8" access="R" scale="FLOAT_X" page="118" code="IN.8"/>
+  <REGISTER address="0020" name="Уставка на канале 1" access="RW" scale="FLOAT_X · —1999...9999" page="118" code="SP.1"/>
+  <REGISTER address="0022" name="Уставка на канале 2" access="RW" scale="FLOAT_X" page="118" code="SP.2"/>
+  <REGISTER address="0024" name="Уставка на канале 3" access="RW" scale="FLOAT_X" page="118" code="SP.3"/>
+  <REGISTER address="0026" name="Уставка на канале 4" access="RW" scale="FLOAT_X" page="118" code="SP.4"/>
+  <REGISTER address="0028" name="Уставка на канале 5" access="RW" scale="FLOAT_X" page="118" code="SP.5"/>
+  <REGISTER address="002A" name="Уставка на канале 6" access="RW" scale="FLOAT_X" page="118" code="SP.6"/>
+  <REGISTER address="002C" name="Уставка на канале 7" access="RW" scale="FLOAT_X" page="118" code="SP.7"/>
+  <REGISTER address="002E" name="Уставка на канале 8" access="RW" scale="FLOAT_X" page="118" code="SP.8"/>
+  <REGISTER address="5100" name="Протокол обмена" access="RW" scale="ENUM · Значение Номер бита RTU 0 ASCI 1" page="119" code="PROT"/>
+  <REGISTER address="5101" name="Адрес прибора" access="RW" scale="INT16 · 1..247" page="119" code="ADDR"/>
+  <REGISTER address="5102" name="Скорость обмена данными" access="RW" scale="ENUM" page="119" code="BAUD"/>
+  <REGISTER address="5103" name="Формат посылки данных (см. раздел 7.9)" access="RW" scale="ENUM" page="119" code="DPS"/>
+  <REGISTER address="5104" name="Задержка ответа от прибора" access="RW" scale="ENUM · 0...20" page="119" code="IDLE"/>
+  <REGISTER address="5105" name="Порядок байт в регистре" access="RW" scale="ENUM · Значение Номер бита MSB 0 LSB 1" page="120" code="B.ORD"/>
+  <REGISTER address="5106" name="Регистр инициализации интерфейса RS–485" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="120" code="INIT"/>
+  <REGISTER address="6000" name="Выбор алгоритма работы (см. раздел 7.10) ПРИМЕЧАНИЕ В зависимости от модификации список доступных значений меняется" access="RW" scale="ENUM" page="120" code="PRES"/>
+  <REGISTER address="7101" name="Пароль доступа к меню SCRT. Если пароль не совпадает с PASS.IN, то чтение значения регистр выдает -1" access="RW" scale="INT · 0...9999" page="120" code="PASS"/>
+  <REGISTER address="7104" name="Датчик холодного спая" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="121" code="CJS.E"/>
+  <REGISTER address="7201" name="Возврат на заводские настройки. После применения заводских параметров прибор перезагружается" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="122" code="D.RST"/>
+  <REGISTER address="7202" name="Удаленная перезагрузка устройства" access="RW" scale="ENUM · Значение Номер бита OFF 0 ON 1" page="122" code="REST"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_trm138_s_usb.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="CTR.1" name="Режим работы группы 1" range="ENUM · 0 — Stop 1 — Run 2 – Man" default="—" access="RW" page="69">HEX 0050</PARAM>
+   <PARAM code="CTR.2" name="Режим работы группы 2" range="ENUM" default="—" access="RW" page="69">HEX 0051</PARAM>
+   <PARAM code="CTR.3" name="Режим работы группы 3" range="ENUM" default="—" access="RW" page="69">HEX 0052</PARAM>
+   <PARAM code="CTR.4" name="Режим работы группы 4" range="ENUM" default="—" access="RW" page="69">HEX 0053</PARAM>
+   <PARAM code="CTR.5" name="Режим работы группы 5" range="ENUM" default="—" access="RW" page="69">HEX 0054</PARAM>
+   <PARAM code="CTR.6" name="Режим работы группы 6" range="ENUM" default="—" access="RW" page="69">HEX 0055</PARAM>
+   <PARAM code="CTR.7" name="Режим работы группы 7" range="ENUM" default="—" access="RW" page="69">HEX 0056</PARAM>
+   <PARAM code="CTR.8" name="Режим работы группы 8" range="ENUM" default="—" access="RW" page="69">HEX 0057</PARAM>
+   <PARAM code="OUT.1" name="Значение на ВУ 1" range="FLOAT_1 · 0...100" default="—" access="RW" page="71">HEX 0040</PARAM>
+   <PARAM code="OUT.2" name="Значение на ВУ 2" range="FLOAT_1" default="—" access="RW" page="71">HEX 0042</PARAM>
+   <PARAM code="OUT.3" name="Значение на ВУ 3" range="FLOAT_1" default="—" access="RW" page="71">HEX 0044</PARAM>
+   <PARAM code="OUT.4" name="Значение на ВУ 4" range="FLOAT_1" default="—" access="RW" page="71">HEX 0046</PARAM>
+   <PARAM code="OUT.5" name="Значение на ВУ 5" range="FLOAT_1" default="—" access="RW" page="71">HEX 0048</PARAM>
+   <PARAM code="OUT.6" name="Значение на ВУ 6" range="FLOAT_1" default="—" access="RW" page="71">HEX 004A</PARAM>
+   <PARAM code="OUT.7" name="Значение на ВУ 7" range="FLOAT_1" default="—" access="RW" page="71">HEX 004C</PARAM>
+   <PARAM code="OUT.8" name="Значение на ВУ 8" range="FLOAT_1" default="—" access="RW" page="71">HEX 004E</PARAM>
+   <PARAM code="TYPE" name="Тип датчика" range="ENUM" default="—" access="RW" page="72">HEX 1008</PARAM>
+   <PARAM code="PRRT" name="Приоритет опроса датчиков канала 1" range="ENUM · Имя Номер бита V.HIG 0 HIGH 1 NORM 2 LOW 3 V.LOW 4" default="—" access="RW" page="76">HEX 1009</PARAM>
+   <PARAM code="FIL.B" name="Полоса фильтра канала 1" range="FLOAT_A · 0...Delta Sens _" default="—" access="RW" page="76">HEX 1010</PARAM>
+   <PARAM code="FIL.T" name="Постоянная времени фильтра канала 1" range="INT16 · 0...999" default="—" access="RW" page="76">HEX 1012</PARAM>
+   <PARAM code="BARR" name="Компенсация сопротивления барьера искрозащиты для ТС канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="77">HEX 1013</PARAM>
+   <PARAM code="FIL.B" name="Полоса фильтра канала 1" range="FLOAT_A · 0...Delta Sens _" default="—" access="RW" page="77">HEX 1020</PARAM>
+   <PARAM code="FIL.T" name="Постоянная времени фильтра канала 1" range="INT16 · 0...999" default="—" access="RW" page="77">HEX 1022</PARAM>
+   <PARAM code="FIL.B" name="Полоса фильтра канала 1" range="FLOAT_A · 0...Delta Sens _" default="—" access="RW" page="78">HEX 1030</PARAM>
+   <PARAM code="FIL.T" name="Постоянная времени фильтра канала 1" range="INT16 · 0...999" default="—" access="RW" page="78">HEX 1032</PARAM>
+   <PARAM code="IND.L" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 1" range="FLOAT_A · -1999...9999" default="—" access="RW" page="78">HEX 1040</PARAM>
+   <PARAM code="IND.H" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 1" range="FLOAT_A · -1999...9999" default="—" access="RW" page="79">HEX 1042</PARAM>
+   <PARAM code="FIL.B" name="Полоса фильтра канала 1" range="FLOAT_A · 0...Delta Sens _" default="—" access="RW" page="79">HEX 1044</PARAM>
+   <PARAM code="FIL.T" name="Постоянная времени фильтра канала 1" range="INT16 · 0...999" default="—" access="RW" page="80">HEX 1046</PARAM>
+   <PARAM code="LOOP" name="Включение встроенного питания токовой петли канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="80">HEX 1047</PARAM>
+   <PARAM code="IND.L" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 1" range="FLOAT_A · -1999...9999" default="—" access="RW" page="80">HEX 1050</PARAM>
+   <PARAM code="IND.H" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 1" range="FLOAT_A · -1999...9999" default="—" access="RW" page="81">HEX 1052</PARAM>
+   <PARAM code="FIL.B" name="Полоса фильтра канала 1" range="FLOAT_A · 0...Delta Sens _" default="—" access="RW" page="81">HEX 1054</PARAM>
+   <PARAM code="FIL.T" name="Постоянная времени фильтра канала 1" range="INT16 · 0...999" default="—" access="RW" page="82">HEX 1056</PARAM>
+   <PARAM code="IND.L" name="Нижний порог приведения значений тока и напряжения к значению физической величины канала 1" range="FLOAT_A · -1999...9999" default="—" access="RW" page="82">HEX 1060</PARAM>
+   <PARAM code="IND.H" name="Верхний порог приведения значений тока и напряжения к значению физической величины канала 1" range="FLOAT_A · -1999...9999" default="—" access="RW" page="82">HEX 1062</PARAM>
+   <PARAM code="FIL.B" name="Полоса фильтра канала 1" range="FLOAT_A · 0...Delta Sens _" default="—" access="RW" page="83">HEX 1064</PARAM>
+   <PARAM code="FIL.T" name="Постоянная времени фильтра канала 1" range="INT16 · 0...999" default="—" access="RW" page="83">HEX 1066</PARAM>
+   <PARAM code="CH.1" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.1 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="84">HEX 1070</PARAM>
+   <PARAM code="CH.2" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.2 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="84">HEX 1071</PARAM>
+   <PARAM code="CH.3" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.3 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="85">HEX 1072</PARAM>
+   <PARAM code="CH.4" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.4 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="86">HEX 1073</PARAM>
+   <PARAM code="CH.5" name="Разрешение воздействия цифровом (дискретном) входа на группу каналов логических устройств с номером LOG.5 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="87">HEX 1074</PARAM>
+   <PARAM code="CH.6" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.6 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="87">HEX 1075</PARAM>
+   <PARAM code="CH.7" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.7 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="88">HEX 1076</PARAM>
+   <PARAM code="CH.8" name="Разрешение воздействия входа в цифровом (дискретном) режиме на группу каналов логических устройств с номером LOG.8 канала 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="89">HEX 1077</PARAM>
+   <PARAM code="COR.A" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 1" range="FLOAT_A · 0 1 2" default="—" access="RW" page="90">HEX 1080</PARAM>
+   <PARAM code="COR.B" name="Параметр коррекции компенсации погрешности подключенных датчиков канала 1" range="FLOAT_A" default="—" access="RW" page="90">HEX 1082</PARAM>
+   <PARAM code="L.TYP" name="Тип ЛУ" range="ENUM" default="—" access="RW" page="93">HEX 2008</PARAM>
+   <PARAM code="FUN.T" name="Вычисление значения по выбранной функции для канала 1...8" range="ENUM" default="—" access="RW" page="95">HEX 2009</PARAM>
+   <PARAM code="CHNL" name="Принадлежность каналу 1 логических устройств" range="ENUM" default="—" access="RW" page="96">HEX 200A</PARAM>
+   <PARAM code="DPT" name="Положение десятичной точки канала 1" range="ENUM · Значение Номер бита 0 0 1 1 2 2 3 3 AUTO 4" default="—" access="RW" page="96">HEX 200B</PARAM>
+   <PARAM code="IN.F.1" name="Выбор источника входных данных для вычисления функции логического устройства (см. раздел 7.5)" range="ENUM" default="—" access="RW" page="97">HEX 2010</PARAM>
+   <PARAM code="CF.1" name="Коэффициент знака и веса для вычисления функции (см. раздел 7.5)" range="FLOAT_A · -1999...9999" default="—" access="RW" page="99">HEX 2020</PARAM>
+   <PARAM code="SP" name="Уставка для канала 1" range="FLOAT_X · -1999...9999" default="—" access="RW" page="101">HEX 2050</PARAM>
+   <PARAM code="HYST" name="Цифровой (дискретный) выход 1: зона нечувствительности при переключении состояния выхода. Аналоговый выход 1: полоса пропорциональности" range="FLOAT_X · 0...DeltaFun" default="—" access="RW" page="101">HEX 2052</PARAM>
+   <PARAM code="A.TYP" name="Тип сигнализации (см. раздел 7.5)" range="ENUM" default="—" access="RW" page="102">HEX 2060</PARAM>
+   <PARAM code="SP" name="Уставка 1" range="FLOAT_X · -1999...9999" default="—" access="RW" page="102">HEX 2061</PARAM>
+   <PARAM code="A.BND" name="Порог срабатывания компаратора сигнализатора канала 1" range="FLOAT_X · 0...DeltaFun" default="—" access="RW" page="102">HEX 2063</PARAM>
+   <PARAM code="HYST" name="Цифровой (дискретный) выход 1: зона нечувствительности при переключении состояния выхода. Аналоговый выход 1: полоса пропорциональности" range="FLOAT_X · 0..DeltaFun" default="—" access="RW" page="103">HEX 2065</PARAM>
+   <PARAM code="F.BLC" name="Блокировка первого срабатывания компаратора 1" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="104">HEX 2067</PARAM>
+   <PARAM code="SP" name="Уставка регулятора 1" range="FLOAT_X · -1999...9999" default="—" access="RW" page="104">HEX 2070</PARAM>
+   <PARAM code="PID.P" name="Полоса пропорциональности ПИД-регулятора 1" range="FLOAT_X · 0.001...9999" default="—" access="RW" page="104">HEX 2072</PARAM>
+   <PARAM code="PID.I" name="Интегральная постоянная ПИД-регулятора 1" range="INT16 · 0...3999" default="—" access="RW" page="104">HEX 2074</PARAM>
+   <PARAM code="PID.D" name="Дифференциальная постоянная ПИД-регулятора 1" range="INT16 · 0...3999" default="—" access="RW" page="105">HEX 2075</PARAM>
+   <PARAM code="V.SP" name="Скорость изменения уставки 1" range="FLOAT_X · 0...9999" default="—" access="RW" page="105">HEX 2076</PARAM>
+   <PARAM code="0x2176" name="Скорость изменения уставки 2" range="—" default="—" access="check" page="105"/>
+   <PARAM code="0x2276" name="Скорость изменения уставки 3" range="—" default="—" access="check" page="105"/>
+   <PARAM code="0x2376" name="Скорость изменения уставки 4" range="—" default="—" access="check" page="105"/>
+   <PARAM code="0x2476" name="Скорость изменения уставки 5" range="—" default="—" access="check" page="105"/>
+   <PARAM code="0x2576" name="Скорость изменения уставки 6" range="—" default="—" access="check" page="105"/>
+   <PARAM code="0x2676" name="Скорость изменения уставки 7" range="—" default="—" access="check" page="105"/>
+   <PARAM code="0x2776" name="Скорость изменения уставки 8" range="—" default="—" access="check" page="105"/>
+   <PARAM code="HYST" name="Цифровой (дискретный) выход 1: зона нечувствительности при переключении состояния выхода. Аналоговый выход 1: полоса пропорциональности" range="FLOAT_X · 0...DeltaFun" default="—" access="RW" page="105">HEX 2078</PARAM>
+   <PARAM code="OL.L" name="Минимальная выходная мощность канала 1" range="FLOAT_1 · 0...OL.H" default="—" access="RW" page="106">HEX 207A</PARAM>
+   <PARAM code="OL.H" name="Максимальная выходная мощность канала 1" range="FLOAT_1 · OL.L...100" default="—" access="RW" page="106">HEX 207C</PARAM>
+   <PARAM code="OL.V" name="Максимальная скорость изменения выходной мощности канала 1" range="FLOAT_1 · 0.2...100" default="—" access="RW" page="107">HEX 207E</PARAM>
+   <PARAM code="0x217E" name="Максимальная скорость изменения выходной мощности канала 2" range="—" default="—" access="check" page="107"/>
+   <PARAM code="0x227E" name="Максимальная скорость изменения выходной мощности канала 3" range="—" default="—" access="check" page="107"/>
+   <PARAM code="0x237E" name="Максимальная скорость изменения выходной мощности канала 4" range="—" default="—" access="check" page="107"/>
+   <PARAM code="0x247E" name="Максимальная скорость изменения выходной мощности канала 5" range="—" default="—" access="check" page="107"/>
+   <PARAM code="0x257E" name="Максимальная скорость изменения выходной мощности канала 6" range="—" default="—" access="check" page="107"/>
+   <PARAM code="0x267E" name="Максимальная скорость изменения выходной мощности канала 7" range="—" default="—" access="check" page="107"/>
+   <PARAM code="0x277E" name="Максимальная скорость изменения выходной мощности канала 8" range="—" default="—" access="check" page="107"/>
+   <PARAM code="ANR" name="Автонастройка ПИД-регулятора канала 1" range="ENUM" default="—" access="RW" page="107">HEX 2080</PARAM>
+   <PARAM code="OUT.L" name="Нижняя граница регистрации выхода 1" range="FLOAT_X · 0...100" default="—" access="RW" page="107">HEX 2090</PARAM>
+   <PARAM code="OUT.H" name="Верхняя граница регистрации выхода 1" range="FLOAT_X · 0...100" default="—" access="RW" page="108">HEX 2092</PARAM>
+   <PARAM code="LBA.DB" name="Зона нечувствительности детектора обрыва контура 1" range="FLOAT_X · 0...9999" default="—" access="RW" page="109">HEX 20A4</PARAM>
+   <PARAM code="GRF.I" name="Источник данных для графика уставки 1" range="ENUM" default="—" access="RW" page="109">HEX 20B0</PARAM>
+   <PARAM code="IN.G.1" name="Значение входа точка 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="109">HEX 20B2</PARAM>
+   <PARAM code="SP.G.1" name="Значение уставки точка 1 канал 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="110">HEX 20B4</PARAM>
+   <PARAM code="IN.G.2" name="Значение входа точка 2 канал 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="110">HEX 20B6</PARAM>
+   <PARAM code="SP.G.2" name="Значение уставки точка 2 канал 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="110">HEX 20B8</PARAM>
+   <PARAM code="IN.G.3" name="Значение входа точка 3 канал 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="111">HEX 20BA</PARAM>
+   <PARAM code="SP.G.3" name="Значение уставки точка 3 канал 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="111">HEX 20BC</PARAM>
+   <PARAM code="IN.G.4" name="Значение входа точка 4 канал 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="111">HEX 20BE</PARAM>
+   <PARAM code="SP.G.4" name="Значение уставки точка 4 канал 1" range="FLOAT_X · –1999...9999" default="—" access="RW" page="111">HEX 20C0</PARAM>
+   <PARAM code="CNT.P" name="Период ШИМ канала 1" range="INT16 · 1...250" default="—" access="RW" page="112">HEX 3000</PARAM>
+   <PARAM code="DB.D" name="Минимальная длительность ШИМ 1" range="FLOAT_1 · 0.02...9.99" default="—" access="RW" page="112">HEX 3005</PARAM>
+   <PARAM code="0x3105" name="Минимальная длительность ШИМ 2" range="FLOAT_1" default="—" access="RW" page="112"/>
+   <PARAM code="0x3205" name="Минимальная длительность ШИМ 3" range="FLOAT_1" default="—" access="RW" page="112"/>
+   <PARAM code="0x3305" name="Минимальная длительность ШИМ 4" range="FLOAT_1" default="—" access="RW" page="112"/>
+   <PARAM code="0x3405" name="Минимальная длительность ШИМ 5" range="FLOAT_1" default="—" access="RW" page="112"/>
+   <PARAM code="0x3505" name="Минимальная длительность ШИМ 6" range="FLOAT_1" default="—" access="RW" page="112"/>
+   <PARAM code="0x3605" name="Минимальная длительность ШИМ 7" range="FLOAT_1" default="—" access="RW" page="112"/>
+   <PARAM code="0x3705" name="Минимальная длительность ШИМ 8" range="FLOAT_1" default="—" access="RW" page="112"/>
+   <PARAM code="D.ON" name="Задержка включения цифрового (дискретного) выхода 1" range="INT16 · 0...250" default="—" access="RW" page="112">HEX 3001</PARAM>
+   <PARAM code="0x3101" name="Задержка включения цифрового (дискретного) выхода 2" range="—" default="—" access="check" page="112"/>
+   <PARAM code="0x3201" name="Задержка включения цифрового (дискретного) выхода 3" range="—" default="—" access="check" page="112"/>
+   <PARAM code="0x3301" name="Задержка включения цифрового (дискретного) выхода 4" range="—" default="—" access="check" page="112"/>
+   <PARAM code="0x3401" name="Задержка включения цифрового (дискретного) выхода 5" range="—" default="—" access="check" page="112"/>
+   <PARAM code="0x3501" name="Задержка включения цифрового (дискретного) выхода 6" range="—" default="—" access="check" page="112"/>
+   <PARAM code="0x3601" name="Задержка включения цифрового (дискретного) выхода 7" range="—" default="—" access="check" page="112"/>
+   <PARAM code="0x3701" name="Задержка включения цифрового (дискретного) выхода 8" range="—" default="—" access="check" page="113"/>
+   <PARAM code="D.OFF" name="Задержка выключения цифрового (дискретного) выхода 1" range="INT16 · 0...250" default="—" access="RW" page="113">HEX 3002</PARAM>
+   <PARAM code="0x3102" name="Задержка выключения цифрового (дискретного) выхода 2" range="—" default="—" access="check" page="113"/>
+   <PARAM code="0x3202" name="Задержка выключения цифрового (дискретного) выхода 3" range="—" default="—" access="check" page="113"/>
+   <PARAM code="0x3302" name="Задержка выключения цифрового (дискретного) выхода 4" range="—" default="—" access="check" page="113"/>
+   <PARAM code="0x3402" name="Задержка выключения цифрового (дискретного) выхода 5" range="—" default="—" access="check" page="113"/>
+   <PARAM code="0x3502" name="Задержка выключения цифрового (дискретного) выхода 6" range="—" default="—" access="check" page="113"/>
+   <PARAM code="0x3602" name="Задержка выключения цифрового (дискретного) выхода 7" range="—" default="—" access="check" page="113"/>
+   <PARAM code="0x3702" name="Задержка выключения цифрового (дискретного) выхода 8" range="—" default="—" access="check" page="113"/>
+   <PARAM code="H.ON" name="Минимальное время удержания цифрового (дискретного) выхода 1 в состоянии включено" range="INT16 · 0...250" default="—" access="RW" page="113">HEX 3003</PARAM>
+   <PARAM code="H.OFF" name="Минимальное время удержания цифрового (дискретного) выхода 1 в состоянии выключено" range="INT16 · 0...250" default="—" access="RW" page="113">HEX 3004</PARAM>
+   <PARAM code="DB.A" name="Минимальное изменение аналогового ВУ 1" range="FLOAT_1 · 0...100" default="—" access="RW" page="114">HEX 3010</PARAM>
+   <PARAM code="DB.D" name="Минимальный ход задвижки канала 1" range="FLOAT_2 · 0,02...9,99" default="—" access="RW" page="114">HEX 3020</PARAM>
+   <PARAM code="V.MOT" name="Время полного хода задвижки канала 1" range="INT16 · 5...999" default="—" access="RW" page="114">HEX 3022</PARAM>
+   <PARAM code="V.GAP" name="Время выборки люфта задвижки канала 1" range="FLOAT_1 · 0...10" default="—" access="RW" page="115">HEX 3023</PARAM>
+   <PARAM code="V.REV" name="Минимальное время реверса канала 1" range="FLOAT_1 · 0.5...10" default="—" access="RW" page="115">HEX 3025</PARAM>
+   <PARAM code="ERR.S" name="Безопасное состояние в аварийном режиме выхода 1" range="FLOAT_1" default="—" access="RW" page="115">HEX 3030</PARAM>
+   <PARAM code="STP.S" name="Безопасное состояние выхода 1 в режиме STOP" range="FLOAT_1" default="—" access="RW" page="115">HEX 3032</PARAM>
+   <PARAM code="SCR" name="Конфигурация отображаемых оперативных параметров" range="ENUM" default="—" access="RW" page="116">HEX 5000</PARAM>
+   <PARAM code="RET.T" name="Время автоматического возврата из меню в режим отображения оперативных параметров при отсутствии активности" range="ENUM · Значение Номер бита OFF 0 5 1 10 2 30 3 60 4" default="—" access="RW" page="116">HEX 5001</PARAM>
+   <PARAM code="CHG.T" name="Автоматическая смена экранов отображения оперативных параметров" range="ENUM · Значение Номер бита OFF 0 5 1 10 2 30 3 60 4 120 5" default="—" access="RW" page="117">HEX 5002</PARAM>
+   <PARAM code="E.VAL.1" name="Регистр для внешнего управления параметром FUN.T канала 1" range="FLOAT" default="—" access="RW" page="117">HEX 0080</PARAM>
+   <PARAM code="E.VAL.2" name="Регистр для внешнего управления параметром FUN.T канала 2" range="FLOAT" default="—" access="RW" page="117">HEX 0082</PARAM>
+   <PARAM code="E.VAL.3" name="Регистр для внешнего управления параметром FUN.T канала 3" range="FLOAT" default="—" access="RW" page="117">HEX 0084</PARAM>
+   <PARAM code="E.VAL.4" name="Регистр для внешнего управления параметром FUN.T канала 4" range="FLOAT" default="—" access="RW" page="117">HEX 0086</PARAM>
+   <PARAM code="E.VAL.5" name="Регистр для внешнего управления параметром FUN.T канала 5" range="FLOAT" default="—" access="RW" page="117">HEX 0088</PARAM>
+   <PARAM code="E.VAL.6" name="Регистр для внешнего управления параметром FUN.T канала 6" range="FLOAT" default="—" access="RW" page="117">HEX 008A</PARAM>
+   <PARAM code="E.VAL.7" name="Регистр для внешнего управления параметром FUN.T канала 7" range="FLOAT" default="—" access="RW" page="117">HEX 008C</PARAM>
+   <PARAM code="E.VAL.8" name="Регистр для внешнего управления параметром FUN.T канала 8" range="FLOAT" default="—" access="RW" page="117">HEX 008E</PARAM>
+   <PARAM code="SP.1" name="Уставка на канале 1" range="FLOAT_X · —1999...9999" default="—" access="RW" page="118">HEX 0020</PARAM>
+   <PARAM code="SP.2" name="Уставка на канале 2" range="FLOAT_X" default="—" access="RW" page="118">HEX 0022</PARAM>
+   <PARAM code="SP.3" name="Уставка на канале 3" range="FLOAT_X" default="—" access="RW" page="118">HEX 0024</PARAM>
+   <PARAM code="SP.4" name="Уставка на канале 4" range="FLOAT_X" default="—" access="RW" page="118">HEX 0026</PARAM>
+   <PARAM code="SP.5" name="Уставка на канале 5" range="FLOAT_X" default="—" access="RW" page="118">HEX 0028</PARAM>
+   <PARAM code="SP.6" name="Уставка на канале 6" range="FLOAT_X" default="—" access="RW" page="118">HEX 002A</PARAM>
+   <PARAM code="SP.7" name="Уставка на канале 7" range="FLOAT_X" default="—" access="RW" page="118">HEX 002C</PARAM>
+   <PARAM code="SP.8" name="Уставка на канале 8" range="FLOAT_X" default="—" access="RW" page="118">HEX 002E</PARAM>
+   <PARAM code="PROT" name="Протокол обмена" range="ENUM · Значение Номер бита RTU 0 ASCI 1" default="—" access="RW" page="119">HEX 5100</PARAM>
+   <PARAM code="ADDR" name="Адрес прибора" range="INT16 · 1..247" default="—" access="RW" page="119">HEX 5101</PARAM>
+   <PARAM code="BAUD" name="Скорость обмена данными" range="ENUM" default="—" access="RW" page="119">HEX 5102</PARAM>
+   <PARAM code="DPS" name="Формат посылки данных (см. раздел 7.9)" range="ENUM" default="—" access="RW" page="119">HEX 5103</PARAM>
+   <PARAM code="IDLE" name="Задержка ответа от прибора" range="ENUM · 0...20" default="—" access="RW" page="119">HEX 5104</PARAM>
+   <PARAM code="B.ORD" name="Порядок байт в регистре" range="ENUM · Значение Номер бита MSB 0 LSB 1" default="—" access="RW" page="120">HEX 5105</PARAM>
+   <PARAM code="INIT" name="Регистр инициализации интерфейса RS–485" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="120">HEX 5106</PARAM>
+   <PARAM code="PRES" name="Выбор алгоритма работы (см. раздел 7.10) ПРИМЕЧАНИЕ В зависимости от модификации список доступных значений меняется" range="ENUM" default="—" access="RW" page="120">HEX 6000</PARAM>
+   <PARAM code="PASS" name="Пароль доступа к меню SCRT. Если пароль не совпадает с PASS.IN, то чтение значения регистр выдает -1" range="INT · 0...9999" default="—" access="RW" page="120">HEX 7101</PARAM>
+   <PARAM code="CJS.E" name="Датчик холодного спая" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="121">HEX 7104</PARAM>
+   <PARAM code="D.RST" name="Возврат на заводские настройки. После применения заводских параметров прибор перезагружается" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="122">HEX 7201</PARAM>
+   <PARAM code="REST" name="Удаленная перезагрузка устройства" range="ENUM · Значение Номер бита OFF 0 ON 1" default="—" access="RW" page="122">HEX 7202</PARAM>
+  </GROUP>
+ </PARAMETERS>
 </El>

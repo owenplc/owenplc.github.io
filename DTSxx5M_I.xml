@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение температуры, выход 4–20 мА ОВЕН ДТСхх5М.И" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение температуры, выход 4–20 мА</SNAME>
+ <SNAME>Термометр сопротивления с выходом 4–20 мА</SNAME>
  <FAMILY>ДТСхх5М.И</FAMILY>
  <MARK>ДТСхх5М.И</MARK>
  <MAKER>ОВЕН</MAKER>

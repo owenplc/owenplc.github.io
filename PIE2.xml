@@ -7,4 +7,13 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/platy_rasshireniya_dlya_pchv3_m01</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://owen.ru/product/platy_rasshireniya_dlya_pchv3_m01">
+  <NOTE name="Применимость">Плата добавляет Ethernet к ПЧВ3. Карта зависит от преобразователя и версии платы.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/platy_rasshireniya_dlya_pchv3_m01">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

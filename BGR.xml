@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Гальваническая развязка ОВЕН БГР">
  <TYPE>электроаппарат</TYPE>
- <SNAME>Гальваническая развязка</SNAME>
+ <SNAME>Блок гальванической развязки</SNAME>
  <FAMILY>БГР</FAMILY>
  <MARK>БГР</MARK>
  <MAKER>ОВЕН</MAKER>

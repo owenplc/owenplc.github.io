@@ -1,10 +1,271 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление двумя контурами отопления и ГВС ОВЕН ТРМ32М">
  <TYPE>прибор</TYPE>
- <SNAME>Управление двумя контурами отопления и ГВС</SNAME>
+ <SNAME>Регулятор двух контуров отопления</SNAME>
  <FAMILY>ТРМ32М</FAMILY>
  <MARK>ТРМ32М</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm32m</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_trm32m.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="4000" name="Дискретные входы контроллера" access="check" scale="word" page="43"/>
+  <REGISTER address="4001" name="Дискретные выходы контроллера" access="check" scale="word" page="43"/>
+  <REGISTER address="4002" name="Мощность КЗР 1-го контура" access="R" scale="real · 0...100" page="44"/>
+  <REGISTER address="4004" name="Мощность КЗР 2-го контура" access="R" scale="real · 0...100" page="44"/>
+  <REGISTER address="4006" name="AI1 - Датчик температуры наружного воздуха" access="R" scale="real" page="44"/>
+  <REGISTER address="4008" name="AI2 - Датчик температуры обратной воды (контура обратки)" access="R" scale="real" page="44"/>
+  <REGISTER address="400A" name="AI3 - Датчик температуры первого контура" access="R" scale="real" page="44"/>
+  <REGISTER address="400C" name="AI4 - Датчик температуры второго контура" access="R" scale="real" page="44"/>
+  <REGISTER address="400E" name="Аварии" access="R" scale="word" page="44"/>
+  <REGISTER address="4015" name="Текущее состояние первого контура" access="R" scale="word" page="45"/>
+  <REGISTER address="4016" name="Текущее состояние второго контура" access="R" scale="word" page="45"/>
+  <REGISTER address="4018" name="Текущая уставка первого контура" access="R" scale="float · 0...200" page="45"/>
+  <REGISTER address="401A" name="Текущая уставка второго контура" access="R" scale="float · 0...200" page="45"/>
+  <REGISTER address="401F" name="Тип первого контура" access="RW" scale="word · 0 - Откл 1 - Отопление 2 – ГВС" page="45"/>
+  <REGISTER address="4020" name="Тип второго контура" access="RW" scale="word · 0 - Откл 1 - Отопление 2 – ГВС" page="45"/>
+  <REGISTER address="4021" name="Подтип первого контура" access="RW" scale="word · 0 - Смесительный 1 – Прямой" page="45"/>
+  <REGISTER address="4022" name="Подтип второго контура" access="RW" scale="word · 0 - Смесительный 1 – Прямой" page="45"/>
+  <REGISTER address="4023" name="Уставка первого контура" access="RW" scale="word · 0...200" page="45"/>
+  <REGISTER address="4024" name="Зона нечувствительности от уставки первого контура" access="RW" scale="real · 0,0...20,0" page="45"/>
+  <REGISTER address="4026" name="Полное время хода КЗР в первом контура, с" access="RW" scale="word · 5...400" page="45"/>
+  <REGISTER address="4027" name="Минимальное время хода КЗР в первом контуре, с" access="RW" scale="real · 0,1...100,0" page="45"/>
+  <REGISTER address="4029" name="Уставка для запуска автонастройки в первом контуре" access="RW" scale="word · 0...200" page="45"/>
+  <REGISTER address="402A" name="Запуск автонастройки ПИД регулятора в первом контуре" access="RW" scale="word · 0 - Выкл 1 - Вкл" page="45"/>
+  <REGISTER address="402B" name="ПИД Хп первого контура" access="RW" scale="real · 0,1...999,0" page="45"/>
+  <REGISTER address="402D" name="ПИД Ти первого контура, с" access="RW" scale="word · 0...999" page="45"/>
+  <REGISTER address="402E" name="ПИД Тд первого контура, с" access="RW" scale="word · 0...999" page="45"/>
+  <REGISTER address="402F" name="Температура контура при закрытом КЗР" access="RW" scale="word · 0...100" page="45"/>
+  <REGISTER address="4033" name="Уставка второго контура" access="RW" scale="word · 0...200" page="45"/>
+  <REGISTER address="4034" name="Зона нечувствительности от уставки второго контура" access="RW" scale="real · 0,0...20,0" page="46"/>
+  <REGISTER address="4036" name="Полное время хода КЗР во втором контура, с" access="RW" scale="word · 5...400" page="46"/>
+  <REGISTER address="4037" name="Минимальное время хода КЗР во втором контуре, с" access="RW" scale="real · 0,1...100,0" page="46"/>
+  <REGISTER address="4039" name="Уставка для запуска автонастройки во втором контуре" access="RW" scale="word · 0...200" page="46"/>
+  <REGISTER address="403A" name="Запуск автонастройки ПИД регулятора во втором контуре" access="RW" scale="word · 0 - Выкл 1 - Вкл" page="46"/>
+  <REGISTER address="403B" name="ПИД Хп второго контура" access="RW" scale="real · 0,1...999,0" page="46"/>
+  <REGISTER address="403D" name="ПИД Ти второго контура, с" access="RW" scale="word · 0...999" page="46"/>
+  <REGISTER address="403E" name="ПИД Тд второго контура, с" access="RW" scale="word · 0...999" page="46"/>
+  <REGISTER address="403F" name="Температура контура при закрытом КЗР" access="RW" scale="word · 0...100" page="46"/>
+  <REGISTER address="4042" name="Дельта сигнализации перегрева/недогрева первого контура" access="RW" scale="real · 0...50" page="46"/>
+  <REGISTER address="4044" name="Поведение светодиода при сигнализации в первом контуре" access="RW" scale="word · 0 - Выкл 1 - Вкл 2 - Мигать" page="46"/>
+  <REGISTER address="4045" name="Положение КЗР первого контура при аварии, %" access="RW" scale="word · 0...100" page="46"/>
+  <REGISTER address="4046" name="Положение КЗР первого контура при переходе в режим Стоп" access="RW" scale="word · 0 - Открыть 1 - Закрыть 2 - Текущее" page="46"/>
+  <REGISTER address="4047" name="Состояние насоса первого контура при аварии" access="RW" scale="word · 0 - Выкл 1 - Вкл" page="46"/>
+  <REGISTER address="404C" name="Дельта сигнализации перегрева/недогрева второго контура" access="RW" scale="real · 0...50" page="46"/>
+  <REGISTER address="404E" name="Поведение светодиода при сигнализации во втором контуре" access="RW" scale="word · 0 - Выкл 1 - Вкл 2 - Мигать" page="46"/>
+  <REGISTER address="404F" name="Положение КЗР второго контура при аварии, %" access="RW" scale="word · 0...100" page="46"/>
+  <REGISTER address="4050" name="Положение КЗР второго контура при переходе в режим Стоп" access="RW" scale="word · 0 - Открыть 1 - Закрыть 2 - Текущее" page="46"/>
+  <REGISTER address="4051" name="Состояние насоса второго контура при аварии" access="RW" scale="word · 0 - Выкл 1 - Вкл" page="46"/>
+  <REGISTER address="4056" name="Тип датчика температуры наружного воздуха" access="RW" scale="word" page="46"/>
+  <REGISTER address="4057" name="Сдвиг измеренного значения датчика" access="RW" scale="real · -100...+100" page="46"/>
+  <REGISTER address="4059" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" access="RW" scale="real · 0,0...9999" page="46"/>
+  <REGISTER address="405B" name="Нижняя граница измерения / сопротивление для NTC, кОм" access="RW" scale="real · –200...999" page="46"/>
+  <REGISTER address="405D" name="Тип датчика температуры обратки" access="RW" scale="word" page="46"/>
+  <REGISTER address="405E" name="Сдвиг измеренного значения датчика" access="RW" scale="real · -100...+100" page="46"/>
+  <REGISTER address="4060" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" access="RW" scale="real · 0,0...9999" page="46"/>
+  <REGISTER address="4062" name="Нижняя граница измерения / сопротивление для NTC, кОм" access="RW" scale="real · –200...999" page="47"/>
+  <REGISTER address="4064" name="Тип датчика температуры подачи первого контура" access="RW" scale="word" page="47"/>
+  <REGISTER address="4065" name="Сдвиг измеренного значения датчика" access="RW" scale="real · -100...+100" page="47"/>
+  <REGISTER address="4067" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" access="RW" scale="real · 0,0...9999" page="47"/>
+  <REGISTER address="4069" name="Нижняя граница измерения / сопротивление для NTC, кОм" access="RW" scale="real · –200...999" page="47"/>
+  <REGISTER address="406B" name="Тип датчика температуры подачи второго контура" access="RW" scale="word" page="47"/>
+  <REGISTER address="406C" name="Сдвиг измеренного значения датчика" access="RW" scale="real · -100...+100" page="47"/>
+  <REGISTER address="406E" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" access="RW" scale="real · 0,0...9999" page="47"/>
+  <REGISTER address="4070" name="Нижняя граница измерения / сопротивление для NTC, кОм" access="RW" scale="real · –200...999" page="47"/>
+  <REGISTER address="4072" name="Функция DI4" access="RW" scale="word · 0 -Сброс аварий 1 - Индивидуальный запуск/стоп второго контура" page="47"/>
+  <REGISTER address="4074" name="Количество точек графика первого контура" access="RW" scale="word · 2...4" page="47"/>
+  <REGISTER address="4075" name="Точка 1 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="4077" name="Точка 2 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="4079" name="Точка 3 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="407B" name="Точка 4 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="407D" name="Точка 1 графика первого контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="407E" name="Точка 2 графика первого контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="407F" name="Точка 3 графика первого контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="4080" name="Точка 4 графика первого контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="4081" name="Смещение графика первого контура" access="RW" scale="real · -20,0...20,0" page="47"/>
+  <REGISTER address="4083" name="Количество точек графика второго контура" access="RW" scale="word · 2...4" page="47"/>
+  <REGISTER address="4084" name="Точка 1 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="4086" name="Точка 2 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="4088" name="Точка 3 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="408A" name="Точка 4 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="47"/>
+  <REGISTER address="408C" name="Точка 1 графика второго контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="408D" name="Точка 2 графика второго контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="408E" name="Точка 3 графика второго контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="408F" name="Точка 4 графика второго контура (подача)" access="RW" scale="word · 0...200" page="47"/>
+  <REGISTER address="4090" name="Смещение графика второго контура" access="RW" scale="real · -20,0...20,0" page="47"/>
+  <REGISTER address="4092" name="Статус НЦ1 первого контура" access="RW" scale="word · 0 - Откл 1 - Основной 2 - Резерв" page="48"/>
+  <REGISTER address="4093" name="Статус НЦ2 первого контура" access="RW" scale="word · 0 - Откл 1 - Основной 2 - Резерв" page="48"/>
+  <REGISTER address="4094" name="Время ожидания сигнала с датчика перепада, с" access="RW" scale="word · 0...180" page="48"/>
+  <REGISTER address="4095" name="Период смены насосов по наработке, ч" access="RW" scale="word · 1...240" page="48"/>
+  <REGISTER address="4096" name="Время задержки запуска насосов при чередовании, с" access="RW" scale="word · 1...30" page="48"/>
+  <REGISTER address="4097" name="Перезапуск насосов при залипании PDS" access="RW" scale="word · 0 - Выкл 1 - Вкл" page="48"/>
+  <REGISTER address="4098" name="Минимальное время работы насоса, м" access="RW" scale="word · 0...240" page="48"/>
+  <REGISTER address="409C" name="Статус НЦ1 второго контура" access="RW" scale="word · 0 - Откл 1 - Основной 2 - Резерв" page="48"/>
+  <REGISTER address="409D" name="Статус НЦ2 второго контура" access="RW" scale="word · 0 - Откл 1 - Основной 2 - Резерв" page="48"/>
+  <REGISTER address="409E" name="Время ожидания сигнала с датчика перепада, с" access="RW" scale="word · 0...180" page="48"/>
+  <REGISTER address="409F" name="Период смены насосов по наработке, ч" access="RW" scale="word · 1...240" page="48"/>
+  <REGISTER address="40A0" name="Время задержки запуска насосов при чередовании, с" access="RW" scale="word · 1...30" page="48"/>
+  <REGISTER address="40A1" name="Перезапуск насосов при залипании PDS" access="RW" scale="word · 0 - Выкл 1 - Вкл" page="48"/>
+  <REGISTER address="40A2" name="Минимальное время работы насоса, м" access="RW" scale="word · 0...240" page="48"/>
+  <REGISTER address="40A6" name="Количество точек графика первого контура" access="RW" scale="word · 2...4" page="48"/>
+  <REGISTER address="40A7" name="Точка 1 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="48"/>
+  <REGISTER address="40A9" name="Точка 2 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="48"/>
+  <REGISTER address="40AB" name="Точка 3 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="48"/>
+  <REGISTER address="40AD" name="Точка 4 графика первого контура (наружка)" access="RW" scale="real · -100...100" page="48"/>
+  <REGISTER address="40AF" name="Точка 1 графика первого контура (обратка)" access="RW" scale="word · 0...200" page="48"/>
+  <REGISTER address="40B0" name="Точка 2 графика первого контура (обратка)" access="RW" scale="word · 0...200" page="48"/>
+  <REGISTER address="40B1" name="Точка 3 графика первого контура (обратка)" access="RW" scale="word · 0...200" page="48"/>
+  <REGISTER address="40B2" name="Точка 4 графика первого контура (обратка)" access="RW" scale="word · 0...200" page="48"/>
+  <REGISTER address="40B3" name="Смещение графика первого контура" access="RW" scale="real · -20,0...20,0" page="48"/>
+  <REGISTER address="40B5" name="Коэффициент влияния на уставку первого контура" access="RW" scale="word · 0...9" page="48"/>
+  <REGISTER address="40BA" name="Количество точек графика второго контура" access="RW" scale="word · 2...4" page="49"/>
+  <REGISTER address="40BB" name="Точка 1 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="49"/>
+  <REGISTER address="40BD" name="Точка 2 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="49"/>
+  <REGISTER address="40BF" name="Точка 3 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="49"/>
+  <REGISTER address="40C1" name="Точка 4 графика второго контура (наружка)" access="RW" scale="real · -100...100" page="49"/>
+  <REGISTER address="40C3" name="Точка 1 графика второго контура (обратка)" access="RW" scale="word · 0...200" page="49"/>
+  <REGISTER address="40C4" name="Точка 2 графика второго контура (обратка)" access="RW" scale="word · 0...200" page="49"/>
+  <REGISTER address="40C5" name="Точка 3 графика второго контура (обратка)" access="RW" scale="word · 0...200" page="49"/>
+  <REGISTER address="40C6" name="Точка 4 графика второго контура (обратка)" access="RW" scale="word · 0...200" page="49"/>
+  <REGISTER address="40C7" name="Смещение графика второго контура" access="RW" scale="real · -20,0...20,0" page="49"/>
+  <REGISTER address="40C9" name="Коэффициент влияния на уставку второго контура" access="RW" scale="word · 0...9" page="49"/>
+  <REGISTER address="40D8" name="Перевод первого контура в режим &quot;Лето&quot;" access="RW" scale="word · 0 - Зима 1 - Лето" page="49"/>
+  <REGISTER address="40D9" name="Способ определения сезона в первом контуре" access="RW" scale="word · 0 - Ручной 1 - Авто" page="49"/>
+  <REGISTER address="40DA" name="Уставка температуры для перехода первого контура в режим &quot;Лето&quot;" access="RW" scale="real · -40...40" page="49"/>
+  <REGISTER address="40DC" name="Дата включения режима &quot;Лето&quot; в первом контуре, месяц" access="RW" scale="word · 1...12" page="49"/>
+  <REGISTER address="40DD" name="Дата включений режима &quot;Лето&quot; в первом контуре, день" access="RW" scale="word · 1...31" page="49"/>
+  <REGISTER address="40DE" name="Дата выключения режима &quot;Лето&quot; в первом контуре, месяц" access="RW" scale="word · 1...12" page="49"/>
+  <REGISTER address="40DF" name="Дата выключений режима &quot;Лето&quot; в первом контуре, день" access="RW" scale="word · 1...31" page="49"/>
+  <REGISTER address="40EA" name="Время работы насосов второго контура в режиме &quot;Лето&quot;, с" access="RW" scale="word · 0...300" page="49"/>
+  <REGISTER address="40EB" name="Период включения насосов второго контура в режиме &quot;Лето&quot;, дни" access="RW" scale="word · 1...300" page="49"/>
+  <REGISTER address="40F6" name="Командное слово 1" access="RW" scale="word" page="50"/>
+  <REGISTER address="40F7" name="Командное слово 2" access="RW" scale="word" page="50"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_trm32m.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x401F" name="Тип первого контура" range="word · 0 - Откл 1 - Отопление 2 – ГВС" default="Отопление" access="RW" page="45"/>
+   <PARAM code="0x4020" name="Тип второго контура" range="word · 0 - Откл 1 - Отопление 2 – ГВС" default="Откл" access="RW" page="45"/>
+   <PARAM code="0x4021" name="Подтип первого контура" range="word · 0 - Смесительный 1 – Прямой" default="Смесительный" access="RW" page="45"/>
+   <PARAM code="0x4022" name="Подтип второго контура" range="word · 0 - Смесительный 1 – Прямой" default="Смесительный" access="RW" page="45"/>
+   <PARAM code="0x4023" name="Уставка первого контура" range="word · 0...200" default="65" access="RW" page="45"/>
+   <PARAM code="0x4024" name="Зона нечувствительности от уставки первого контура" range="real · 0,0...20,0" default="2" access="RW" page="45"/>
+   <PARAM code="0x4026" name="Полное время хода КЗР в первом контура, с" range="word · 5...400" default="30" access="RW" page="45"/>
+   <PARAM code="0x4027" name="Минимальное время хода КЗР в первом контуре, с" range="real · 0,1...100,0" default="1" access="RW" page="45"/>
+   <PARAM code="0x4029" name="Уставка для запуска автонастройки в первом контуре" range="word · 0...200" default="55" access="RW" page="45"/>
+   <PARAM code="0x402A" name="Запуск автонастройки ПИД регулятора в первом контуре" range="word · 0 - Выкл 1 - Вкл" default="Выкл" access="RW" page="45"/>
+   <PARAM code="0x402B" name="ПИД Хп первого контура" range="real · 0,1...999,0" default="10" access="RW" page="45"/>
+   <PARAM code="0x402D" name="ПИД Ти первого контура, с" range="word · 0...999" default="10" access="RW" page="45"/>
+   <PARAM code="0x402E" name="ПИД Тд первого контура, с" range="word · 0...999" default="10" access="RW" page="45"/>
+   <PARAM code="0x402F" name="Температура контура при закрытом КЗР" range="word · 0...100" default="0" access="RW" page="45"/>
+   <PARAM code="0x4033" name="Уставка второго контура" range="word · 0...200" default="65" access="RW" page="45"/>
+   <PARAM code="0x4034" name="Зона нечувствительности от уставки второго контура" range="real · 0,0...20,0" default="2" access="RW" page="46"/>
+   <PARAM code="0x4036" name="Полное время хода КЗР во втором контура, с" range="word · 5...400" default="30" access="RW" page="46"/>
+   <PARAM code="0x4037" name="Минимальное время хода КЗР во втором контуре, с" range="real · 0,1...100,0" default="1" access="RW" page="46"/>
+   <PARAM code="0x4039" name="Уставка для запуска автонастройки во втором контуре" range="word · 0...200" default="55" access="RW" page="46"/>
+   <PARAM code="0x403A" name="Запуск автонастройки ПИД регулятора во втором контуре" range="word · 0 - Выкл 1 - Вкл" default="Выкл" access="RW" page="46"/>
+   <PARAM code="0x403B" name="ПИД Хп второго контура" range="real · 0,1...999,0" default="10" access="RW" page="46"/>
+   <PARAM code="0x403D" name="ПИД Ти второго контура, с" range="word · 0...999" default="10" access="RW" page="46"/>
+   <PARAM code="0x403E" name="ПИД Тд второго контура, с" range="word · 0...999" default="10" access="RW" page="46"/>
+   <PARAM code="0x403F" name="Температура контура при закрытом КЗР" range="word · 0...100" default="0" access="RW" page="46"/>
+   <PARAM code="0x4042" name="Дельта сигнализации перегрева/недогрева первого контура" range="real · 0...50" default="10" access="RW" page="46"/>
+   <PARAM code="0x4044" name="Поведение светодиода при сигнализации в первом контуре" range="word · 0 - Выкл 1 - Вкл 2 - Мигать" default="Вкл" access="RW" page="46"/>
+   <PARAM code="0x4045" name="Положение КЗР первого контура при аварии, %" range="word · 0...100" default="70" access="RW" page="46"/>
+   <PARAM code="0x4046" name="Положение КЗР первого контура при переходе в режим Стоп" range="word · 0 - Открыть 1 - Закрыть 2 - Текущее" default="Текущее" access="RW" page="46"/>
+   <PARAM code="0x4047" name="Состояние насоса первого контура при аварии" range="word · 0 - Выкл 1 - Вкл" default="Откл" access="RW" page="46"/>
+   <PARAM code="0x404C" name="Дельта сигнализации перегрева/недогрева второго контура" range="real · 0...50" default="10" access="RW" page="46"/>
+   <PARAM code="0x404E" name="Поведение светодиода при сигнализации во втором контуре" range="word · 0 - Выкл 1 - Вкл 2 - Мигать" default="Вкл" access="RW" page="46"/>
+   <PARAM code="0x404F" name="Положение КЗР второго контура при аварии, %" range="word · 0...100" default="70" access="RW" page="46"/>
+   <PARAM code="0x4050" name="Положение КЗР второго контура при переходе в режим Стоп" range="word · 0 - Открыть 1 - Закрыть 2 - Текущее" default="Текущее" access="RW" page="46"/>
+   <PARAM code="0x4051" name="Состояние насоса второго контура при аварии" range="word · 0 - Выкл 1 - Вкл" default="Откл" access="RW" page="46"/>
+   <PARAM code="0x4056" name="Тип датчика температуры наружного воздуха" range="word" default="Pt1000" access="RW" page="46"/>
+   <PARAM code="0x4057" name="Сдвиг измеренного значения датчика" range="real · -100...+100" default="0" access="RW" page="46"/>
+   <PARAM code="0x4059" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" range="real · 0,0...9999" default="100" access="RW" page="46"/>
+   <PARAM code="0x405B" name="Нижняя граница измерения / сопротивление для NTC, кОм" range="real · –200...999" default="–50" access="RW" page="46"/>
+   <PARAM code="0x405D" name="Тип датчика температуры обратки" range="word" default="Pt1000" access="RW" page="46"/>
+   <PARAM code="0x405E" name="Сдвиг измеренного значения датчика" range="real · -100...+100" default="0" access="RW" page="46"/>
+   <PARAM code="0x4060" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" range="real · 0,0...9999" default="100" access="RW" page="46"/>
+   <PARAM code="0x4062" name="Нижняя граница измерения / сопротивление для NTC, кОм" range="real · –200...999" default="–50" access="RW" page="47"/>
+   <PARAM code="0x4064" name="Тип датчика температуры подачи первого контура" range="word" default="Pt1000" access="RW" page="47"/>
+   <PARAM code="0x4065" name="Сдвиг измеренного значения датчика" range="real · -100...+100" default="0" access="RW" page="47"/>
+   <PARAM code="0x4067" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" range="real · 0,0...9999" default="100" access="RW" page="47"/>
+   <PARAM code="0x4069" name="Нижняя граница измерения / сопротивление для NTC, кОм" range="real · –200...999" default="–50" access="RW" page="47"/>
+   <PARAM code="0x406B" name="Тип датчика температуры подачи второго контура" range="word" default="Pt1000" access="RW" page="47"/>
+   <PARAM code="0x406C" name="Сдвиг измеренного значения датчика" range="real · -100...+100" default="0" access="RW" page="47"/>
+   <PARAM code="0x406E" name="Верхняя граница измерения / кф. B25/100 для NTC, кОм" range="real · 0,0...9999" default="100" access="RW" page="47"/>
+   <PARAM code="0x4070" name="Нижняя граница измерения / сопротивление для NTC, кОм" range="real · –200...999" default="–50" access="RW" page="47"/>
+   <PARAM code="0x4072" name="Функция DI4" range="word · 0 -Сброс аварий 1 - Индивидуальный запуск/стоп второго контура" default="—" access="RW" page="47"/>
+   <PARAM code="0x4074" name="Количество точек графика первого контура" range="word · 2...4" default="2" access="RW" page="47"/>
+   <PARAM code="0x4075" name="Точка 1 графика первого контура (наружка)" range="real · -100...100" default="-35" access="RW" page="47"/>
+   <PARAM code="0x4077" name="Точка 2 графика первого контура (наружка)" range="real · -100...100" default="10" access="RW" page="47"/>
+   <PARAM code="0x4079" name="Точка 3 графика первого контура (наружка)" range="real · -100...100" default="-20" access="RW" page="47"/>
+   <PARAM code="0x407B" name="Точка 4 графика первого контура (наружка)" range="real · -100...100" default="0" access="RW" page="47"/>
+   <PARAM code="0x407D" name="Точка 1 графика первого контура (подача)" range="word · 0...200" default="90" access="RW" page="47"/>
+   <PARAM code="0x407E" name="Точка 2 графика первого контура (подача)" range="word · 0...200" default="60" access="RW" page="47"/>
+   <PARAM code="0x407F" name="Точка 3 графика первого контура (подача)" range="word · 0...200" default="80" access="RW" page="47"/>
+   <PARAM code="0x4080" name="Точка 4 графика первого контура (подача)" range="word · 0...200" default="70" access="RW" page="47"/>
+   <PARAM code="0x4081" name="Смещение графика первого контура" range="real · -20,0...20,0" default="0" access="RW" page="47"/>
+   <PARAM code="0x4083" name="Количество точек графика второго контура" range="word · 2...4" default="2" access="RW" page="47"/>
+   <PARAM code="0x4084" name="Точка 1 графика второго контура (наружка)" range="real · -100...100" default="-35" access="RW" page="47"/>
+   <PARAM code="0x4086" name="Точка 2 графика второго контура (наружка)" range="real · -100...100" default="10" access="RW" page="47"/>
+   <PARAM code="0x4088" name="Точка 3 графика второго контура (наружка)" range="real · -100...100" default="-20" access="RW" page="47"/>
+   <PARAM code="0x408A" name="Точка 4 графика второго контура (наружка)" range="real · -100...100" default="0" access="RW" page="47"/>
+   <PARAM code="0x408C" name="Точка 1 графика второго контура (подача)" range="word · 0...200" default="90" access="RW" page="47"/>
+   <PARAM code="0x408D" name="Точка 2 графика второго контура (подача)" range="word · 0...200" default="60" access="RW" page="47"/>
+   <PARAM code="0x408E" name="Точка 3 графика второго контура (подача)" range="word · 0...200" default="80" access="RW" page="47"/>
+   <PARAM code="0x408F" name="Точка 4 графика второго контура (подача)" range="word · 0...200" default="70" access="RW" page="47"/>
+   <PARAM code="0x4090" name="Смещение графика второго контура" range="real · -20,0...20,0" default="0" access="RW" page="47"/>
+   <PARAM code="0x4092" name="Статус НЦ1 первого контура" range="word · 0 - Откл 1 - Основной 2 - Резерв" default="Основной" access="RW" page="48"/>
+   <PARAM code="0x4093" name="Статус НЦ2 первого контура" range="word · 0 - Откл 1 - Основной 2 - Резерв" default="Резерв" access="RW" page="48"/>
+   <PARAM code="0x4094" name="Время ожидания сигнала с датчика перепада, с" range="word · 0...180" default="30" access="RW" page="48"/>
+   <PARAM code="0x4095" name="Период смены насосов по наработке, ч" range="word · 1...240" default="48" access="RW" page="48"/>
+   <PARAM code="0x4096" name="Время задержки запуска насосов при чередовании, с" range="word · 1...30" default="5" access="RW" page="48"/>
+   <PARAM code="0x4097" name="Перезапуск насосов при залипании PDS" range="word · 0 - Выкл 1 - Вкл" default="Выкл" access="RW" page="48"/>
+   <PARAM code="0x4098" name="Минимальное время работы насоса, м" range="word · 0...240" default="5" access="RW" page="48"/>
+   <PARAM code="0x409C" name="Статус НЦ1 второго контура" range="word · 0 - Откл 1 - Основной 2 - Резерв" default="Основной" access="RW" page="48"/>
+   <PARAM code="0x409D" name="Статус НЦ2 второго контура" range="word · 0 - Откл 1 - Основной 2 - Резерв" default="Резерв" access="RW" page="48"/>
+   <PARAM code="0x409E" name="Время ожидания сигнала с датчика перепада, с" range="word · 0...180" default="30" access="RW" page="48"/>
+   <PARAM code="0x409F" name="Период смены насосов по наработке, ч" range="word · 1...240" default="48" access="RW" page="48"/>
+   <PARAM code="0x40A0" name="Время задержки запуска насосов при чередовании, с" range="word · 1...30" default="5" access="RW" page="48"/>
+   <PARAM code="0x40A1" name="Перезапуск насосов при залипании PDS" range="word · 0 - Выкл 1 - Вкл" default="Выкл" access="RW" page="48"/>
+   <PARAM code="0x40A2" name="Минимальное время работы насоса, м" range="word · 0...240" default="5" access="RW" page="48"/>
+   <PARAM code="0x40A6" name="Количество точек графика первого контура" range="word · 2...4" default="2" access="RW" page="48"/>
+   <PARAM code="0x40A7" name="Точка 1 графика первого контура (наружка)" range="real · -100...100" default="-35" access="RW" page="48"/>
+   <PARAM code="0x40A9" name="Точка 2 графика первого контура (наружка)" range="real · -100...100" default="10" access="RW" page="48"/>
+   <PARAM code="0x40AB" name="Точка 3 графика первого контура (наружка)" range="real · -100...100" default="-20" access="RW" page="48"/>
+   <PARAM code="0x40AD" name="Точка 4 графика первого контура (наружка)" range="real · -100...100" default="0" access="RW" page="48"/>
+   <PARAM code="0x40AF" name="Точка 1 графика первого контура (обратка)" range="word · 0...200" default="70" access="RW" page="48"/>
+   <PARAM code="0x40B0" name="Точка 2 графика первого контура (обратка)" range="word · 0...200" default="40" access="RW" page="48"/>
+   <PARAM code="0x40B1" name="Точка 3 графика первого контура (обратка)" range="word · 0...200" default="60" access="RW" page="48"/>
+   <PARAM code="0x40B2" name="Точка 4 графика первого контура (обратка)" range="word · 0...200" default="50" access="RW" page="48"/>
+   <PARAM code="0x40B3" name="Смещение графика первого контура" range="real · -20,0...20,0" default="0" access="RW" page="48"/>
+   <PARAM code="0x40B5" name="Коэффициент влияния на уставку первого контура" range="word · 0...9" default="3" access="RW" page="48"/>
+   <PARAM code="0x40BA" name="Количество точек графика второго контура" range="word · 2...4" default="2" access="RW" page="49"/>
+   <PARAM code="0x40BB" name="Точка 1 графика второго контура (наружка)" range="real · -100...100" default="-35" access="RW" page="49"/>
+   <PARAM code="0x40BD" name="Точка 2 графика второго контура (наружка)" range="real · -100...100" default="10" access="RW" page="49"/>
+   <PARAM code="0x40BF" name="Точка 3 графика второго контура (наружка)" range="real · -100...100" default="-20" access="RW" page="49"/>
+   <PARAM code="0x40C1" name="Точка 4 графика второго контура (наружка)" range="real · -100...100" default="0" access="RW" page="49"/>
+   <PARAM code="0x40C3" name="Точка 1 графика второго контура (обратка)" range="word · 0...200" default="70" access="RW" page="49"/>
+   <PARAM code="0x40C4" name="Точка 2 графика второго контура (обратка)" range="word · 0...200" default="40" access="RW" page="49"/>
+   <PARAM code="0x40C5" name="Точка 3 графика второго контура (обратка)" range="word · 0...200" default="60" access="RW" page="49"/>
+   <PARAM code="0x40C6" name="Точка 4 графика второго контура (обратка)" range="word · 0...200" default="50" access="RW" page="49"/>
+   <PARAM code="0x40C7" name="Смещение графика второго контура" range="real · -20,0...20,0" default="0" access="RW" page="49"/>
+   <PARAM code="0x40C9" name="Коэффициент влияния на уставку второго контура" range="word · 0...9" default="3" access="RW" page="49"/>
+   <PARAM code="0x40D8" name="Перевод первого контура в режим &quot;Лето&quot;" range="word · 0 - Зима 1 - Лето" default="Зима" access="RW" page="49"/>
+   <PARAM code="0x40D9" name="Способ определения сезона в первом контуре" range="word · 0 - Ручной 1 - Авто" default="Ручной" access="RW" page="49"/>
+   <PARAM code="0x40DA" name="Уставка температуры для перехода первого контура в режим &quot;Лето&quot;" range="real · -40...40" default="10" access="RW" page="49"/>
+   <PARAM code="0x40DC" name="Дата включения режима &quot;Лето&quot; в первом контуре, месяц" range="word · 1...12" default="5" access="RW" page="49"/>
+   <PARAM code="0x40DD" name="Дата включений режима &quot;Лето&quot; в первом контуре, день" range="word · 1...31" default="15" access="RW" page="49"/>
+   <PARAM code="0x40DE" name="Дата выключения режима &quot;Лето&quot; в первом контуре, месяц" range="word · 1...12" default="10" access="RW" page="49"/>
+   <PARAM code="0x40DF" name="Дата выключений режима &quot;Лето&quot; в первом контуре, день" range="word · 1...31" default="15" access="RW" page="49"/>
+   <PARAM code="0x40EA" name="Время работы насосов второго контура в режиме &quot;Лето&quot;, с" range="word · 0...300" default="60" access="RW" page="49"/>
+   <PARAM code="0x40EB" name="Период включения насосов второго контура в режиме &quot;Лето&quot;, дни" range="word · 1...300" default="30" access="RW" page="49"/>
+   <PARAM code="0x40F6" name="Командное слово 1" range="word" default="—" access="RW" page="50"/>
+   <PARAM code="0x40F7" name="Командное слово 2" range="word" default="—" access="RW" page="50"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

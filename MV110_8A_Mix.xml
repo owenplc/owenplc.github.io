@@ -8,6 +8,138 @@
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_analogovogo_vvoda_s_universal_nimi_vhodami_s_interfejsom_rs_485</SOURCE>
  <!-- Смешанные входы. Показаны только используемые выводы модуля. -->
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_universal_nimi_vhodami_s_interfejsom_rs_485/538">
+  <NOTE name="Применимость">Сопоставьте аппаратную версию МВ110-8А с редакцией руководства. У версии H/W 2.0 отдельная документация.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="F010" name="Версия прошивки" access="check" scale="String8"/>
+  <REGISTER address="F000" name="Имя прибора" access="check" scale="String8"/>
+  <REGISTER address="0209" name="Скорость обмена, кбит/с" access="check" scale="Uint16"/>
+  <REGISTER address="020A" name="Размер данных, бит" access="check" scale="Uint16 · 0 – 7; 1 – 8"/>
+  <REGISTER address="020B" name="Количество стоп-бит" access="check" scale="Uint16 · 0 – 1 стоп-бит; 1 – 2 стоп-бита"/>
+  <REGISTER address="020C" name="Контроль четности" access="check" scale="Uint16"/>
+  <REGISTER address="020F" name="Адрес прибора" access="check" scale="Uint16 · 1…255"/>
+  <REGISTER address="020D" name="Задержка ответа, мс" access="check" scale="Uint16 · 0…45"/>
+  <REGISTER address="0030" name="Максимальный сетевой тайм-аут, с" access="check" scale="Uint16 · 0…600"/>
+  <REGISTER address="1001" name="Максимальная загрузка АЦП" access="check" scale="Uint16 · 0 – включено; 1 – выключено"/>
+  <REGISTER address="0BB8" name="Порядок байт для оперативных FLOAT" access="check" scale="Uint16"/>
+  <REGISTER address="1000" name="Режим работы автоматической коррекции по температуре свободных концов ТП" access="check" scale="Uint16 · 0 – включено ; 1 – выключено"/>
+  <REGISTER address="1004" name="Тип датчика (вход 1)" access="check" scale="Uint32"/>
+  <REGISTER address="1008" name="Сдвиг (вход 1)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="100A" name="Наклон (вход 1)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="100C" name="Верхняя граница измерения AIN.H (вход 1)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="100E" name="Нижняя граница измерения AIN.L (вход 1)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1011" name="Период измерения (вход 1), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1006" name="Полоса фильтра (вход 1)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1010" name="Постоянная времени фильтра (вход 1)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1007" name="Положение десятичной точки (вход 1)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="1014" name="Тип датчика (вход 2)" access="check" scale="Uint32"/>
+  <REGISTER address="1018" name="Сдвиг (вход 2)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="101A" name="Наклон (вход 2)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="101C" name="Верхняя граница измерения AIN.H (вход 2)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="101E" name="Нижняя граница измерения AIN.L (вход 2)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1021" name="Период измерения (вход 2), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1016" name="Полоса фильтра (вход 2)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1020" name="Постоянная времени фильтра (вход 2)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1017" name="Положение десятичной точки (вход 2)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="1024" name="Тип датчика (вход 3)" access="check" scale="Uint32"/>
+  <REGISTER address="1028" name="Сдвиг (вход 3)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="102A" name="Наклон (вход 3)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="102C" name="Верхняя граница измерения AIN.H (вход 3)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="102E" name="Нижняя граница измерения AIN.L (вход 3)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1031" name="Период измерения (вход 3), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1026" name="Полоса фильтра (вход 3)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1030" name="Постоянная времени фильтра (вход 3)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1027" name="Положение десятичной точки (вход 3)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="1034" name="Тип датчика (вход 4)" access="check" scale="Uint32"/>
+  <REGISTER address="1038" name="Сдвиг (вход 4)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="103A" name="Наклон (вход 4)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="103C" name="Верхняя граница измерения AIN.H (вход 4)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="103E" name="Нижняя граница измерения AIN.L (вход 4)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1041" name="Период измерения (вход 4), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1036" name="Полоса фильтра (вход 4)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1040" name="Постоянная времени фильтра (вход 4)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1037" name="Положение десятичной точки (вход 4)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="1044" name="Тип датчика (вход 5)" access="check" scale="Uint32"/>
+  <REGISTER address="1048" name="Сдвиг (вход 5)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="104A" name="Наклон (вход 5)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="104C" name="Верхняя граница измерения AIN.H (вход 5)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="104E" name="Нижняя граница измерения AIN.L (вход 5)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1051" name="Период измерения (вход 5), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1046" name="Полоса фильтра (вход 5)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1050" name="Постоянная времени фильтра (вход 5)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1047" name="Положение десятичной точки (вход 5)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="1054" name="Тип датчика (вход 6)" access="check" scale="Uint32"/>
+  <REGISTER address="1058" name="Сдвиг (вход 6)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="105A" name="Наклон (вход 6)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="105C" name="Верхняя граница измерения AIN.H (вход 6)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="105E" name="Нижняя граница измерения AIN.L (вход 6)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1061" name="Период измерения (вход 6), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1056" name="Полоса фильтра (вход 6)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1060" name="Постоянная времени фильтра (вход 6)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1057" name="Положение десятичной точки (вход 6)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="1064" name="Тип датчика (вход 7)" access="check" scale="Uint32"/>
+  <REGISTER address="1068" name="Сдвиг (вход 7)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="106A" name="Наклон (вход 7)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="106C" name="Верхняя граница измерения AIN.H (вход 7)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="106E" name="Нижняя граница измерения AIN.L (вход 7)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1071" name="Период измерения (вход 7), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1066" name="Полоса фильтра (вход 7)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1070" name="Постоянная времени фильтра (вход 7)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1067" name="Положение десятичной точки (вход 7)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="1074" name="Тип датчика (вход 8)" access="check" scale="Uint32"/>
+  <REGISTER address="1078" name="Сдвиг (вход 8)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="107A" name="Наклон (вход 8)" access="check" scale="Float32 · –1…10"/>
+  <REGISTER address="107C" name="Верхняя граница измерения AIN.H (вход 8)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="107E" name="Нижняя граница измерения AIN.L (вход 8)" access="check" scale="Float32 · –10000…10000"/>
+  <REGISTER address="1081" name="Период измерения (вход 8), мс" access="check" scale="Uint16 · 600…10000"/>
+  <REGISTER address="1076" name="Полоса фильтра (вход 8)" access="check" scale="Uint16 · 0…100"/>
+  <REGISTER address="1080" name="Постоянная времени фильтра (вход 8)" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="1077" name="Положение десятичной точки (вход 8)" access="check" scale="Uint16 · 0…7"/>
+  <REGISTER address="0004" name="Значение на входе FLOAT 1" access="check" scale="Float32"/>
+  <REGISTER address="000A" name="Значение на входе FLOAT 2" access="check" scale="Float32"/>
+  <REGISTER address="0010" name="Значение на входе FLOAT 3" access="check" scale="Float32"/>
+  <REGISTER address="0016" name="Значение на входе FLOAT 4" access="check" scale="Float32"/>
+  <REGISTER address="001C" name="Значение на входе FLOAT 5" access="check" scale="Float32"/>
+  <REGISTER address="0022" name="Значение на входе FLOAT 6" access="check" scale="Float32"/>
+  <REGISTER address="0028" name="Значение на входе FLOAT 7" access="check" scale="Float32"/>
+  <REGISTER address="002E" name="Значение на входе FLOAT 8" access="check" scale="Float32"/>
+  <REGISTER address="0003" name="Циклическое время измерения на входе 1" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0009" name="Циклическое время измерения на входе 2" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="000F" name="Циклическое время измерения на входе 3" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0015" name="Циклическое время измерения на входе 4" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="001B" name="Циклическое время измерения на входе 5" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0021" name="Циклическое время измерения на входе 6" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0027" name="Циклическое время измерения на входе 7" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="002D" name="Циклическое время измерения на входе 8" access="check" scale="Uint16 · 0…65535"/>
+  <REGISTER address="0001" name="Значение Integer на входе 1" access="check" scale="Int16"/>
+  <REGISTER address="0007" name="Значение Integer на входе 2" access="check" scale="Int16"/>
+  <REGISTER address="000D" name="Значение Integer на входе 3" access="check" scale="Int16"/>
+  <REGISTER address="0013" name="Значение Integer на входе 4" access="check" scale="Int16"/>
+  <REGISTER address="0019" name="Значение Integer на входе 5" access="check" scale="Int16"/>
+  <REGISTER address="001F" name="Значение Integer на входе 6" access="check" scale="Int16"/>
+  <REGISTER address="0025" name="Значение Integer на входе 7" access="check" scale="Int16"/>
+  <REGISTER address="002B" name="Значение Integer на входе 8" access="check" scale="Int16"/>
+  <REGISTER address="0002" name="Статус входа 1" access="check" scale="Uint16"/>
+  <REGISTER address="0008" name="Статус входа 2" access="check" scale="Uint16"/>
+  <REGISTER address="000E" name="Статус входа 3" access="check" scale="Uint16"/>
+  <REGISTER address="0014" name="Статус входа 4" access="check" scale="Uint16"/>
+  <REGISTER address="001A" name="Статус входа 5" access="check" scale="Uint16"/>
+  <REGISTER address="0020" name="Статус входа 6" access="check" scale="Uint16"/>
+  <REGISTER address="0026" name="Статус входа 7" access="check" scale="Uint16"/>
+  <REGISTER address="002C" name="Статус входа 8" access="check" scale="Uint16"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_universal_nimi_vhodami_s_interfejsom_rs_485/538">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0209" name="Скорость обмена, кбит/с" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020C" name="Контроль четности" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020D" name="Задержка ответа, мс" range="Uint16 · 0…45" default="—" access="check"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="pins" name="Видимые клеммы через пробел (* — все)" default="*"/>
  <var id="device_layout" name="Компоновка корпуса" default="source">
   <opt value="source" name="По исходной схеме"/>

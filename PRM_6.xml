@@ -9,6 +9,200 @@
  <SOURCE>https://owen.ru/product/prm6</SOURCE>
  <MANUAL>https://docs.owen.ru/product/prm/doc/1245</MANUAL>
  <!-- Контакты по разделу «Подключение» руководства ОВЕН. Выбор марки задаёт питание модуля. -->
+ <PROTOCOL name="Modbus через головное устройство" interface="Внутренняя шина ПРМ" source="https://docs.owen.ru/product/prm/doc/1245">
+  <NOTE name="Применимость">Регистры приведены по слотам расширения. Модуль работает на внутренней шине реле. Отдельный сетевой адрес RS-485 ему не назначается.</NOTE>
+  <NOTE name="Исполнение">В разделе ПРМ-24.6 общий заголовок таблицы указывает ПРМ-24.5. Выбор сделан по обозначениям ПРМ-24.6 в строках статуса обоих слотов. Сверьте исполнение перед использованием.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="1CB4" name="Статус" access="R" scale="Enum 2" model="ПРМ-220.6">ПРМ-220.6, Слот 1</REGISTER>
+  <REGISTER address="1CB5" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-220.6">ПРМ-220.6, Слот 1</REGISTER>
+  <REGISTER address="1CA5" name="Изменить состояние" access="RW" scale="Unsigned 16" model="ПРМ-220.6">Слот 1 · Дискретные выходы</REGISTER>
+  <REGISTER address="1C8C" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C8D" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C8E" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C8F" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C90" name="Выход 5" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C91" name="Выход 6" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C92" name="Выход 7" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C93" name="Выход 8" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C94" name="Выход 9" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C95" name="Выход 10" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C96" name="Выход 11" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C97" name="Выход 12" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CA4" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-220.6">Слот 1 · Дискретные входы</REGISTER>
+  <REGISTER address="1CE6" name="Статус" access="R" scale="Enum 2" model="ПРМ-220.6">ПРМ-220.6, Слот 2</REGISTER>
+  <REGISTER address="1CE7" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-220.6">ПРМ-220.6, Слот 2</REGISTER>
+  <REGISTER address="1CD7" name="Изменить состояние" access="RW" scale="Unsigned 16" model="ПРМ-220.6">Слот 2 · Дискретные выходы</REGISTER>
+  <REGISTER address="1CBE" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CBF" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC0" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC1" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC2" name="Выход 5" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC3" name="Выход 6" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC4" name="Выход 7" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC5" name="Выход 8" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC6" name="Выход 9" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC7" name="Выход 10" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC8" name="Выход 11" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CC9" name="Выход 12" access="RW" scale="Enum 3" model="ПРМ-220.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1CD6" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-220.6">Слот 2 · Дискретные входы</REGISTER>
+  <REGISTER address="1C50" name="Статус" access="R" scale="Enum 2" model="ПРМ-24.6">ПРМ-24.6, Слот 1</REGISTER>
+  <REGISTER address="1C51" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-24.6">ПРМ-24.6, Слот 1</REGISTER>
+  <REGISTER address="1C40" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-24.6">Слот 1 · Дискретные входы</REGISTER>
+  <REGISTER address="1C20" name="Вход 1" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C21" name="Вход 2" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C22" name="Вход 3" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C23" name="Вход 4" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C24" name="Вход 5" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C25" name="Вход 6" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C26" name="Вход 7" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C27" name="Вход 8" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C28" name="Вход 9" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C29" name="Вход 10" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C2A" name="Вход 11" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C2B" name="Вход 12" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C2C" name="Вход 13" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C2D" name="Вход 14" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C2E" name="Вход 15" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C2F" name="Вход 16" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C41" name="Изменить состояние" access="RW" scale="Unsigned 16" model="ПРМ-24.6">Слот 1 · Дискретные выходы</REGISTER>
+  <REGISTER address="1C30" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C31" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C32" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C33" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C34" name="Выход 5" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C35" name="Выход 6" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C36" name="Выход 7" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C37" name="Выход 8" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C38" name="Выход 9" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C39" name="Выход 10" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C3A" name="Выход 11" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C3B" name="Выход 12" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C82" name="Статус" access="R" scale="Enum 2" model="ПРМ-24.6">ПРМ-24.6, Слот 2</REGISTER>
+  <REGISTER address="1C83" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-24.6">ПРМ-24.6, Слот 2</REGISTER>
+  <REGISTER address="1C72" name="Состояние" access="R" scale="Unsigned 16" model="ПРМ-24.6">Слот 2 · Дискретные входы</REGISTER>
+  <REGISTER address="1C52" name="Вход 1" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C53" name="Вход 2" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C54" name="Вход 3" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C55" name="Вход 4" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C56" name="Вход 5" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C57" name="Вход 6" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C58" name="Вход 7" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C59" name="Вход 8" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C5A" name="Вход 9" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C5B" name="Вход 10" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C5C" name="Вход 11" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C5D" name="Вход 12" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C5E" name="Вход 13" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C5F" name="Вход 14" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C60" name="Вход 15" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C61" name="Вход 16" access="RW" scale="Unsigned 8" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</REGISTER>
+  <REGISTER address="1C73" name="Изменить состояние" access="RW" scale="Unsigned 16" model="ПРМ-24.6">Слот 2 · Дискретные выходы</REGISTER>
+  <REGISTER address="1C62" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C63" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C64" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C65" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C66" name="Выход 5" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C67" name="Выход 6" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C68" name="Выход 7" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C69" name="Выход 8" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C6A" name="Выход 9" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C6B" name="Выход 10" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C6C" name="Выход 11" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1C6D" name="Выход 12" access="RW" scale="Enum 3" model="ПРМ-24.6">Слот 2 · Безопасное состояние</REGISTER>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/prm/doc/1245">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Внутренняя шина ПРМ" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus через головное устройство" default="—" access="—"/>
+   <PARAM code="Слот" name="Место подключения к реле" range="1, 2" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x1CA5" name="Изменить состояние" range="Unsigned 16" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Дискретные выходы</PARAM>
+   <PARAM code="0x1C8C" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C8D" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C8E" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C8F" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C90" name="Выход 5" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C91" name="Выход 6" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C92" name="Выход 7" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C93" name="Выход 8" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C94" name="Выход 9" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C95" name="Выход 10" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C96" name="Выход 11" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C97" name="Выход 12" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CD7" name="Изменить состояние" range="Unsigned 16" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Дискретные выходы</PARAM>
+   <PARAM code="0x1CBE" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CBF" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC0" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC1" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC2" name="Выход 5" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC3" name="Выход 6" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC4" name="Выход 7" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC5" name="Выход 8" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC6" name="Выход 9" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC7" name="Выход 10" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC8" name="Выход 11" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1CC9" name="Выход 12" range="Enum 3" default="—" access="RW" model="ПРМ-220.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C20" name="Вход 1" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C21" name="Вход 2" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C22" name="Вход 3" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C23" name="Вход 4" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C24" name="Вход 5" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C25" name="Вход 6" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C26" name="Вход 7" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C27" name="Вход 8" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C28" name="Вход 9" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C29" name="Вход 10" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C2A" name="Вход 11" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C2B" name="Вход 12" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C2C" name="Вход 13" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C2D" name="Вход 14" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C2E" name="Вход 15" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C2F" name="Вход 16" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C41" name="Изменить состояние" range="Unsigned 16" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Дискретные выходы</PARAM>
+   <PARAM code="0x1C30" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C31" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C32" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C33" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C34" name="Выход 5" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C35" name="Выход 6" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C36" name="Выход 7" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C37" name="Выход 8" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C38" name="Выход 9" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C39" name="Выход 10" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C3A" name="Выход 11" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C3B" name="Выход 12" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C52" name="Вход 1" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C53" name="Вход 2" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C54" name="Вход 3" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C55" name="Вход 4" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C56" name="Вход 5" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C57" name="Вход 6" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C58" name="Вход 7" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C59" name="Вход 8" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C5A" name="Вход 9" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C5B" name="Вход 10" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C5C" name="Вход 11" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C5D" name="Вход 12" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C5E" name="Вход 13" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C5F" name="Вход 14" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C60" name="Вход 15" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C61" name="Вход 16" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Фильтр антидребезга</PARAM>
+   <PARAM code="0x1C73" name="Изменить состояние" range="Unsigned 16" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Дискретные выходы</PARAM>
+   <PARAM code="0x1C62" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C63" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C64" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C65" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C66" name="Выход 5" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C67" name="Выход 6" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C68" name="Выход 7" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C69" name="Выход 8" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C6A" name="Выход 9" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C6B" name="Выход 10" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C6C" name="Выход 11" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1C6D" name="Выход 12" range="Enum 3" default="—" access="RW" model="ПРМ-24.6">Слот 2 · Безопасное состояние</PARAM>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Модификация ПРМ" default="ПРМ-220.6" device="true">
   <opt value="ПРМ-220.6" name="ПРМ-220.6" data-supply="220"/>
   <opt value="ПРМ-24.6" name="ПРМ-24.6" data-supply="24"/>

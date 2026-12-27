@@ -7,4 +7,18 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/phm1</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_rnm1.pdf">
+  <NOTE name="Исполнение">Режимы RTU и ASCII приведены по карточке ОВЕН. Сверьте доступность нужного режима с руководством вашей версии прибора.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="2001" name="Измеренное значение pH" access="R" scale="Word16 · Диапазон 0...1400" page="31"/>
+  <REGISTER address="2003" name="Значение температуры" access="R" scale="Word16 · Диапазон –100...1300" page="31"/>
+  <REGISTER address="2005" name="Напряжение с датчика рH" access="R" scale="Int16 · Диапазон –500...500 мВ" page="31"/>
+  <REGISTER address="2007" name="Значение ОРВ" access="R" scale="Int16 · Диапазон –2000...2000 мВ" page="31"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_rnm1.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

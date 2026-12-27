@@ -7,4 +7,290 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_diskretnogo_vvoda_ethernet</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://docs.owen.ru/product/moduli_diskretnogo_vvoda_ethernet/532">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="F080" name="Время и дата (UTC)" access="R" scale="UINT 32 · с 2000 г., секунд"/>
+  <REGISTER address="F07D" name="Новое время" access="RW" scale="UINT 32 · с 2000 г., секунд"/>
+  <REGISTER address="F07F" name="Записать новое время" access="RW" scale="UINT 16 · 0 – не записывать; 1 – записать"/>
+  <REGISTER address="F082" name="Часовой пояс" access="RW" scale="UINT 16"/>
+  <REGISTER address="F07B" name="Время в миллисекундах" access="R" scale="UINT 32"/>
+  <REGISTER address="001A" name="Текущий IP-адрес" access="R" scale="UINT 32"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="R" scale="UINT 32"/>
+  <REGISTER address="001E" name="Текущий IP-адрес шлюза" access="R" scale="UINT 32"/>
+  <REGISTER address="0014" name="Установить IP-адрес" access="RW" scale="UINT 32"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="RW" scale="UINT 32"/>
+  <REGISTER address="0018" name="Установить IP-адрес шлюза" access="RW" scale="UINT 32"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="UINT 16 · 0 – полный запрет; 1 – только чтение; 2 – только запись"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="R" scale="UINT 16"/>
+  <REGISTER address="02BC" name="Тайм-аут перехода в безопасное состояние" access="RW" scale="UINT 8 · 0...60 (секунд)"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования из удаленного облачного сервиса" access="RW" scale="UINT 16 · 0 – заблокировано; 1 – разрешено"/>
+  <REGISTER address="02BE" name="Управление и запись значений из удаленного облачного сервиса" access="RW" scale="UINT 16 · 0 – заблокировано; 1 – разрешено"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus из удаленного облачного сервиса" access="RW" scale="UINT 16"/>
+  <REGISTER address="F0B4" name="Статус прибора" access="R" scale="UINT 32"/>
+  <REGISTER address="F100" name="MAC адрес" access="R" scale="UINT 48"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="UINT 32"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="UINT 32"/>
+  <REGISTER address="0321" name="Состояние батареи (напряжение)" access="R" scale="UINT 16 · 0…3300 (мВ)"/>
+  <REGISTER address="0384" name="Период архивирования" access="RW" scale="UINT 16 · 0…3600 (секунд); заводская настройка – 30"/>
+  <REGISTER address="0033" name="Состояние дискретных входов DI1–DI32, битовая маска" access="R" scale="UINT 32 · 0...4294967295"/>
+  <REGISTER address="0040" name="Дополнительный режим работы входа DI1" access="RW" scale="UINT 16"/>
+  <REGISTER address="0041" name="Дополнительный режим работы входа DI2" access="RW" scale="UINT 16"/>
+  <REGISTER address="0042" name="Дополнительный режим работы входа DI3" access="RW" scale="UINT 16"/>
+  <REGISTER address="0043" name="Дополнительный режим работы входа DI4" access="RW" scale="UINT 16"/>
+  <REGISTER address="0044" name="Дополнительный режим работы входа DI5" access="RW" scale="UINT 16"/>
+  <REGISTER address="0045" name="Дополнительный режим работы входа DI6" access="RW" scale="UINT 16"/>
+  <REGISTER address="0046" name="Дополнительный режим работы входа DI7" access="RW" scale="UINT 16"/>
+  <REGISTER address="0047" name="Дополнительный режим работы входа DI8" access="RW" scale="UINT 16"/>
+  <REGISTER address="0060" name="Включение фильтра антидребезга для входа DI1" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0061" name="Включение фильтра антидребезга для входа DI2" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0062" name="Включение фильтра антидребезга для входа DI3" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0063" name="Включение фильтра антидребезга для входа DI4" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0064" name="Включение фильтра антидребезга для входа DI5" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0065" name="Включение фильтра антидребезга для входа DI6" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0066" name="Включение фильтра антидребезга для входа DI7" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0067" name="Включение фильтра антидребезга для входа DI8" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0068" name="Включение фильтра антидребезга для входа DI9" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0069" name="Включение фильтра антидребезга для входа DI10" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="006A" name="Включение фильтра антидребезга для входа DI11" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="006B" name="Включение фильтра антидребезга для входа DI12" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="006C" name="Включение фильтра антидребезга для входа DI13" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="006D" name="Включение фильтра антидребезга для входа DI14" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="006E" name="Включение фильтра антидребезга для входа DI15" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="006F" name="Включение фильтра антидребезга для входа DI16" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0070" name="Включение фильтра антидребезга для входа DI17" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0071" name="Включение фильтра антидребезга для входа DI18" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0072" name="Включение фильтра антидребезга для входа DI19" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0073" name="Включение фильтра антидребезга для входа DI20" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0074" name="Включение фильтра антидребезга для входа DI21" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0075" name="Включение фильтра антидребезга для входа DI22" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0076" name="Включение фильтра антидребезга для входа DI23" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0077" name="Включение фильтра антидребезга для входа DI24" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0078" name="Включение фильтра антидребезга для входа DI25" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0079" name="Включение фильтра антидребезга для входа DI26" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="007A" name="Включение фильтра антидребезга для входа DI27" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="007B" name="Включение фильтра антидребезга для входа DI28" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="007C" name="Включение фильтра антидребезга для входа DI29" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="007D" name="Включение фильтра антидребезга для входа DI30" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="007E" name="Включение фильтра антидребезга для входа DI31" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="007F" name="Включение фильтра антидребезга для входа DI32" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="0080" name="Период измерения частоты входа DI1" access="RW" scale="UINT 16"/>
+  <REGISTER address="0081" name="Период измерения частоты входа DI2" access="RW" scale="UINT 16"/>
+  <REGISTER address="0082" name="Период измерения частоты входа DI3" access="RW" scale="UINT 16"/>
+  <REGISTER address="0083" name="Период измерения частоты входа DI4" access="RW" scale="UINT 16"/>
+  <REGISTER address="0084" name="Период измерения частоты входа DI5" access="RW" scale="UINT 16"/>
+  <REGISTER address="0085" name="Период измерения частоты входа DI6" access="RW" scale="UINT 16"/>
+  <REGISTER address="0086" name="Период измерения частоты входа DI7" access="RW" scale="UINT 16"/>
+  <REGISTER address="0087" name="Период измерения частоты входа DI8" access="RW" scale="UINT 16"/>
+  <REGISTER address="00A0" name="Значение входа DI1 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00A2" name="Значение входа DI2 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00A4" name="Значение входа DI3 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00A6" name="Значение входа DI4 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00A8" name="Значение входа DI5 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00AA" name="Значение входа DI6 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00AC" name="Значение входа DI7 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00AE" name="Значение входа DI8 в дополнительном режиме" access="R" scale="UINT 32"/>
+  <REGISTER address="00B0" name="Значение счетчика импульсов входа DI9" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00B2" name="Значение счетчика импульсов входа DI10" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00B4" name="Значение счетчика импульсов входа DI11" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00B6" name="Значение счетчика импульсов входа DI12" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00B8" name="Значение счетчика импульсов входа DI13" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00BA" name="Значение счетчика импульсов входа DI14" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00BC" name="Значение счетчика импульсов входа DI15" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00BE" name="Значение счетчика импульсов входа DI16" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00C2" name="Значение счетчика импульсов входа DI18" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00C4" name="Значение счетчика импульсов входа DI19" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00C6" name="Значение счетчика импульсов входа DI20" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00C8" name="Значение счетчика импульсов входа DI21" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00CA" name="Значение счетчика импульсов входа DI22" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00CC" name="Значение счетчика импульсов входа DI23" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00CE" name="Значение счетчика импульсов входа DI24" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00D0" name="Значение счетчика импульсов входа DI25" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00D2" name="Значение счетчика импульсов входа DI26" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00D4" name="Значение счетчика импульсов входа DI27" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00D6" name="Значение счетчика импульсов входа DI28" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00D8" name="Значение счетчика импульсов входа DI29" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00DA" name="Значение счетчика импульсов входа DI30" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00DC" name="Значение счетчика импульсов входа DI31" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00DE" name="Значение счетчика импульсов входа DI32" access="R" scale="UINT 32 · 0...4294967295 (импульсы)"/>
+  <REGISTER address="00E0" name="Сброс значения дополнительного режима входа DI1" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E1" name="Сброс значения дополнительного режима входа DI2" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E2" name="Сброс значения дополнительного режима входа DI3" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E3" name="Сброс значения дополнительного режима входа DI4" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E4" name="Сброс значения дополнительного режима входа DI5" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E5" name="Сброс значения дополнительного режима входа DI6" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E6" name="Сброс значения дополнительного режима входа DI7" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E7" name="Сброс значения дополнительного режима входа DI8" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E8" name="Сброс значения счетчика импульсов входа DI9" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00E9" name="Сброс значения счетчика импульсов входа DI10" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00EA" name="Сброс значения счетчика импульсов входа DI11" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00EB" name="Сброс значения счетчика импульсов входа DI12" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00EC" name="Сброс значения счетчика импульсов входа DI13" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00ED" name="Сброс значения счетчика импульсов входа DI14" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00EE" name="Сброс значения счетчика импульсов входа DI15" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00EF" name="Сброс значения счетчика импульсов входа DI16" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F0" name="Сброс значения счетчика импульсов входа DI17" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F1" name="Сброс значения счетчика импульсов входа DI18" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F2" name="Сброс значения счетчика импульсов входа DI19" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F3" name="Сброс значения счетчика импульсов входа DI20" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F4" name="Сброс значения счетчика импульсов входа DI21" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F5" name="Сброс значения счетчика импульсов входа DI22" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F6" name="Сброс значения счетчика импульсов входа DI23" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F7" name="Сброс значения счетчика импульсов входа DI24" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F8" name="Сброс значения счетчика импульсов входа DI25" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00F9" name="Сброс значения счетчика импульсов входа DI26" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00FA" name="Сброс значения счетчика импульсов входа DI27" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00FB" name="Сброс значения счетчика импульсов входа DI28" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00FC" name="Сброс значения счетчика импульсов входа DI29" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00FD" name="Сброс значения счетчика импульсов входа DI30" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00FE" name="Сброс значения счетчика импульсов входа DI31" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="00FF" name="Сброс значения счетчика импульсов входа DI32" access="RW" scale="UINT 16 · 0 – сбросить; 1 – не сброшен"/>
+  <REGISTER address="1600" name="Включение/Отключение NTP" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="1601" name="Пул NTP серверов" access="RW" scale="STRING 256"/>
+  <REGISTER address="1641" name="NTP сервер 1" access="RW" scale="UINT 32"/>
+  <REGISTER address="1645" name="Период синхронизации NTP" access="RW" scale="UINT 16 · 5…65535 с"/>
+  <REGISTER address="1646" name="Статус NTP" access="RW" scale="UINT 16 · 0 – отключено; 1 – опрос; 2 – синхронизировано"/>
+  <REGISTER address="1700" name="Подключение к брокеру MQTT" access="R" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="1728" name="Логин MQTT" access="RW" scale="STRING 256"/>
+  <REGISTER address="1748" name="Пароль MQTT" access="RW" scale="STRING 256"/>
+  <REGISTER address="1708" name="Имя устройства MQTT" access="RW" scale="STRING 256"/>
+  <REGISTER address="1769" name="Адрес брокера MQTT" access="RW" scale="STRING 256"/>
+  <REGISTER address="1703" name="Порт MQTT" access="RW" scale="UINT 16 · 0…65535"/>
+  <REGISTER address="1707" name="Хранение последнего сообщения MQTT" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="1704" name="Интервал публикации MQTT" access="RW" scale="UINT 16 · 5…600 с"/>
+  <REGISTER address="1705" name="Качество обслуживания MQTT" access="RW" scale="UINT 16 · 0 – QoS0; 1 – QoS1; 2 – QoS2"/>
+  <REGISTER address="1768" name="Интервал Keep Alive MQTT" access="RW" scale="UINT 16 · 0…600 с"/>
+  <REGISTER address="1789" name="Статус MQTT" access="R" scale="UINT 16 · 0 – отключено; 1 – опрос; 2 – синхронизировано"/>
+  <REGISTER address="1400" name="Включение/Отключение SNMP" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл."/>
+  <REGISTER address="1771" name="Сообщество для чтения SNMP" access="RW" scale="STRING 256"/>
+  <REGISTER address="1781" name="Сообщество для записи SNMP" access="RW" scale="STRING 256"/>
+  <REGISTER address="1401" name="IP адрес для ловушки SNMP" access="RW" scale="UINT 32"/>
+  <REGISTER address="1403" name="Номер порта для ловушки" access="RW" scale="UINT 16 · 0…65535"/>
+  <REGISTER address="1404" name="Версия SNMP" access="RW" scale="UINT 16 · 0 – SNMPv1; 1 – SNMPv2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_diskretnogo_vvoda_ethernet/532">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+   <PARAM code="TCP" name="Одновременные соединения, не более" range="4" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0xF07D" name="Новое время" range="UINT 32 · с 2000 г., секунд" default="—" access="RW"/>
+   <PARAM code="0xF07F" name="Записать новое время" range="UINT 16 · 0 – не записывать; 1 – записать" default="—" access="RW"/>
+   <PARAM code="0xF082" name="Часовой пояс" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0014" name="Установить IP-адрес" range="UINT 32" default="—" access="RW"/>
+   <PARAM code="0x0016" name="Установить маску подсети" range="UINT 32" default="—" access="RW"/>
+   <PARAM code="0x0018" name="Установить IP-адрес шлюза" range="UINT 32" default="—" access="RW"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="UINT 16 · 0 – полный запрет; 1 – только чтение; 2 – только запись" default="—" access="RW"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x02BC" name="Тайм-аут перехода в безопасное состояние" range="UINT 8 · 0...60 (секунд)" default="—" access="RW"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования из удаленного облачного сервиса" range="UINT 16 · 0 – заблокировано; 1 – разрешено" default="—" access="RW"/>
+   <PARAM code="0x02BE" name="Управление и запись значений из удаленного облачного сервиса" range="UINT 16 · 0 – заблокировано; 1 – разрешено" default="—" access="RW"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus из удаленного облачного сервиса" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x000C" name="DNS сервер 1" range="UINT 32" default="—" access="RW"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="UINT 32" default="—" access="RW"/>
+   <PARAM code="0x0384" name="Период архивирования" range="UINT 16 · 0…3600 (секунд); заводская настройка – 30" default="—" access="RW"/>
+   <PARAM code="0x0040" name="Дополнительный режим работы входа DI1" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0041" name="Дополнительный режим работы входа DI2" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0042" name="Дополнительный режим работы входа DI3" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0043" name="Дополнительный режим работы входа DI4" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0044" name="Дополнительный режим работы входа DI5" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0045" name="Дополнительный режим работы входа DI6" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0046" name="Дополнительный режим работы входа DI7" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0047" name="Дополнительный режим работы входа DI8" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0060" name="Включение фильтра антидребезга для входа DI1" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0061" name="Включение фильтра антидребезга для входа DI2" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0062" name="Включение фильтра антидребезга для входа DI3" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0063" name="Включение фильтра антидребезга для входа DI4" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0064" name="Включение фильтра антидребезга для входа DI5" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0065" name="Включение фильтра антидребезга для входа DI6" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0066" name="Включение фильтра антидребезга для входа DI7" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0067" name="Включение фильтра антидребезга для входа DI8" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0068" name="Включение фильтра антидребезга для входа DI9" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0069" name="Включение фильтра антидребезга для входа DI10" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x006A" name="Включение фильтра антидребезга для входа DI11" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x006B" name="Включение фильтра антидребезга для входа DI12" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x006C" name="Включение фильтра антидребезга для входа DI13" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x006D" name="Включение фильтра антидребезга для входа DI14" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x006E" name="Включение фильтра антидребезга для входа DI15" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x006F" name="Включение фильтра антидребезга для входа DI16" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0070" name="Включение фильтра антидребезга для входа DI17" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0071" name="Включение фильтра антидребезга для входа DI18" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0072" name="Включение фильтра антидребезга для входа DI19" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0073" name="Включение фильтра антидребезга для входа DI20" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0074" name="Включение фильтра антидребезга для входа DI21" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0075" name="Включение фильтра антидребезга для входа DI22" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0076" name="Включение фильтра антидребезга для входа DI23" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0077" name="Включение фильтра антидребезга для входа DI24" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0078" name="Включение фильтра антидребезга для входа DI25" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0079" name="Включение фильтра антидребезга для входа DI26" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x007A" name="Включение фильтра антидребезга для входа DI27" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x007B" name="Включение фильтра антидребезга для входа DI28" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x007C" name="Включение фильтра антидребезга для входа DI29" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x007D" name="Включение фильтра антидребезга для входа DI30" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x007E" name="Включение фильтра антидребезга для входа DI31" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x007F" name="Включение фильтра антидребезга для входа DI32" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x0080" name="Период измерения частоты входа DI1" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0081" name="Период измерения частоты входа DI2" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0082" name="Период измерения частоты входа DI3" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0083" name="Период измерения частоты входа DI4" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0084" name="Период измерения частоты входа DI5" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0085" name="Период измерения частоты входа DI6" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0086" name="Период измерения частоты входа DI7" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x0087" name="Период измерения частоты входа DI8" range="UINT 16" default="—" access="RW"/>
+   <PARAM code="0x00E0" name="Сброс значения дополнительного режима входа DI1" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E1" name="Сброс значения дополнительного режима входа DI2" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E2" name="Сброс значения дополнительного режима входа DI3" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E3" name="Сброс значения дополнительного режима входа DI4" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E4" name="Сброс значения дополнительного режима входа DI5" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E5" name="Сброс значения дополнительного режима входа DI6" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E6" name="Сброс значения дополнительного режима входа DI7" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E7" name="Сброс значения дополнительного режима входа DI8" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E8" name="Сброс значения счетчика импульсов входа DI9" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00E9" name="Сброс значения счетчика импульсов входа DI10" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00EA" name="Сброс значения счетчика импульсов входа DI11" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00EB" name="Сброс значения счетчика импульсов входа DI12" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00EC" name="Сброс значения счетчика импульсов входа DI13" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00ED" name="Сброс значения счетчика импульсов входа DI14" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00EE" name="Сброс значения счетчика импульсов входа DI15" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00EF" name="Сброс значения счетчика импульсов входа DI16" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F0" name="Сброс значения счетчика импульсов входа DI17" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F1" name="Сброс значения счетчика импульсов входа DI18" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F2" name="Сброс значения счетчика импульсов входа DI19" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F3" name="Сброс значения счетчика импульсов входа DI20" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F4" name="Сброс значения счетчика импульсов входа DI21" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F5" name="Сброс значения счетчика импульсов входа DI22" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F6" name="Сброс значения счетчика импульсов входа DI23" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F7" name="Сброс значения счетчика импульсов входа DI24" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F8" name="Сброс значения счетчика импульсов входа DI25" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00F9" name="Сброс значения счетчика импульсов входа DI26" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00FA" name="Сброс значения счетчика импульсов входа DI27" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00FB" name="Сброс значения счетчика импульсов входа DI28" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00FC" name="Сброс значения счетчика импульсов входа DI29" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00FD" name="Сброс значения счетчика импульсов входа DI30" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00FE" name="Сброс значения счетчика импульсов входа DI31" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x00FF" name="Сброс значения счетчика импульсов входа DI32" range="UINT 16 · 0 – сбросить; 1 – не сброшен" default="—" access="RW"/>
+   <PARAM code="0x1600" name="Включение/Отключение NTP" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x1601" name="Пул NTP серверов" range="STRING 256" default="—" access="RW"/>
+   <PARAM code="0x1641" name="NTP сервер 1" range="UINT 32" default="—" access="RW"/>
+   <PARAM code="0x1645" name="Период синхронизации NTP" range="UINT 16 · 5…65535 с" default="—" access="RW"/>
+   <PARAM code="0x1646" name="Статус NTP" range="UINT 16 · 0 – отключено; 1 – опрос; 2 – синхронизировано" default="—" access="RW"/>
+   <PARAM code="0x1728" name="Логин MQTT" range="STRING 256" default="—" access="RW"/>
+   <PARAM code="0x1748" name="Пароль MQTT" range="STRING 256" default="—" access="RW"/>
+   <PARAM code="0x1708" name="Имя устройства MQTT" range="STRING 256" default="—" access="RW"/>
+   <PARAM code="0x1769" name="Адрес брокера MQTT" range="STRING 256" default="—" access="RW"/>
+   <PARAM code="0x1703" name="Порт MQTT" range="UINT 16 · 0…65535" default="—" access="RW"/>
+   <PARAM code="0x1707" name="Хранение последнего сообщения MQTT" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x1704" name="Интервал публикации MQTT" range="UINT 16 · 5…600 с" default="—" access="RW"/>
+   <PARAM code="0x1705" name="Качество обслуживания MQTT" range="UINT 16 · 0 – QoS0; 1 – QoS1; 2 – QoS2" default="—" access="RW"/>
+   <PARAM code="0x1768" name="Интервал Keep Alive MQTT" range="UINT 16 · 0…600 с" default="—" access="RW"/>
+   <PARAM code="0x1400" name="Включение/Отключение SNMP" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x1771" name="Сообщество для чтения SNMP" range="STRING 256" default="—" access="RW"/>
+   <PARAM code="0x1781" name="Сообщество для записи SNMP" range="STRING 256" default="—" access="RW"/>
+   <PARAM code="0x1401" name="IP адрес для ловушки SNMP" range="UINT 32" default="—" access="RW"/>
+   <PARAM code="0x1403" name="Номер порта для ловушки" range="UINT 16 · 0…65535" default="—" access="RW"/>
+   <PARAM code="0x1404" name="Версия SNMP" range="UINT 16 · 0 – SNMPv1; 1 – SNMPv2" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

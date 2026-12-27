@@ -12,6 +12,16 @@
  <ALIAS>СП210-07</ALIAS>
  <ALIAS>СП210-10</ALIAS>
  <ALIAS>СП210-15</ALIAS>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/product/sp210/specifications">
+  <NOTE name="Применимость">Роли портов и адреса переменных определяются прикладным проектом. Для сверки используйте конфигурацию устройства и таблицу переменных проекта.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/sp210/specifications">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="СП210-05-Б">
   <opt value="СП210-05-Б" name="СП210-05-Б"/>
   <opt value="СП210-05-Р" name="СП210-05-Р"/>

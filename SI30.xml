@@ -7,4 +7,65 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/si30</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/si30/22">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="000C" name="Уставка 1 U1" access="RW" scale="Long (4 байта) · от минус 99999 до 999999"/>
+  <REGISTER address="000E" name="Уставка 2 U2" access="RW" scale="Long (4 байта) · от минус 99999 до 999999"/>
+  <REGISTER address="0008" name="Режим счета inP" access="RW" scale="Word (2 байта) · 0 – Прямой ( 1 )"/>
+  <REGISTER address="0009" name="Режим вывода oUt" access="RW" scale="Word (2 байта) · 0 – Включено после уставки ( 1 )"/>
+  <REGISTER address="0010" name="Временной отрезок для ВУ1 t1" access="RW" scale="Unsigned long (4 байта) · от 0 до 999990 мс"/>
+  <REGISTER address="0012" name="Временной отрезок для ВУ2 t2" access="RW" scale="Unsigned long (4 байта) · от 0 до 999990 мс"/>
+  <REGISTER address="0014" name="Положение десятичной точки множителя FDP" access="RW" scale="Word (2 байта) · 0 ( ------ )"/>
+  <REGISTER address="0015" name="Множитель F" access="RW" scale="Unsigned long (4 байта) · от 0,00001 до 99999"/>
+  <REGISTER address="0007" name="Положение десятичной точки DP" access="RW" scale="Word (2 байта) · 0 ( ------ )"/>
+  <REGISTER address="000A" name="Тип работы после достижения уставки SPM" access="RW" scale="Word (2 байта) · 0 – Продолжить счет без сброса ( CONT )"/>
+  <REGISTER address="000B" name="Тип работы по сигналу «Сброс» rSt" access="RW" scale="Word (2 байта) · 0 – Сбросить счетчик ( 1 )"/>
+  <REGISTER address="0017" name="Частота входного фильтра FREQ" access="RW" scale="Word (2 байта) · от 1 до 50000 Гц"/>
+  <REGISTER address="0018" name="Минимальная длительность сигнала на управляющих входах Cnt.t" access="RW" scale="Unsigned long (4 байта) · от 10 до 9999990 мкс"/>
+  <REGISTER address="001D" name="Входная логика 1) (тип входного сигнала) SiG" access="RW" scale="Word (2 байта) · 0 – nPn"/>
+  <REGISTER address="001C" name="Яркость ЦИ brHt" access="RW" scale="Word (2 байта) · от 0 до 3 ( 1 – 4 )"/>
+  <REGISTER address="001A" name="Блокировка кнопок LoCK" access="RW" scale="Word (2 байта) · 0 – Кнопки разблокированы ( oFF )"/>
+  <REGISTER address="001E" name="Пароль PASS" access="RW" scale="Word (2 байта) · от 0000 до 9999"/>
+  <REGISTER address="001B" name="Уставка, отображаемая на ЦИ 2) ind2" access="RW" scale="Word (2 байта) · 0 – Уставка 1"/>
+  <REGISTER address="0000" name="Скорость передачи данных bPS" access="RW" scale="Word (2 байта) · 0 – 2400"/>
+  <REGISTER address="0001" name="Длина слова данных LEn" access="RW" scale="Word (2 байта) · 0 – 7 бит ( 7 bit )"/>
+  <REGISTER address="0002" name="Паритет PrtY" access="RW" scale="Word (2 байта) · 0 – Без паритета ( NO )"/>
+  <REGISTER address="0003" name="Количество стоп-бит Sbit" access="RW" scale="Word (2 байта) · 0 – 1 стоп-бит"/>
+  <REGISTER address="0005" name="Базовый адрес прибора 3) Addr" access="RW" scale="Word (2 байта) · от 0 до 255 при A.Len = 8"/>
+  <REGISTER address="0004" name="Длина сетевого адреса 2) A.LEN" access="RW" scale="Word (2 байта) · 8 бит"/>
+  <REGISTER address="0006" name="Задержка ответа по RS-485 rS.dL" access="RW" scale="Word (2 байта) · от 0 до 45"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/si30/22">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x000C" name="Уставка 1 U1" range="Long (4 байта) · от минус 99999 до 999999" default="999999" access="RW"/>
+   <PARAM code="0x000E" name="Уставка 2 U2" range="Long (4 байта) · от минус 99999 до 999999" default="0" access="RW"/>
+   <PARAM code="0x0008" name="Режим счета inP" range="Word (2 байта) · 0 – Прямой ( 1 )" default="Прямой" access="RW"/>
+   <PARAM code="0x0009" name="Режим вывода oUt" range="Word (2 байта) · 0 – Включено после уставки ( 1 )" default="Включено после уставки" access="RW"/>
+   <PARAM code="0x0010" name="Временной отрезок для ВУ1 t1" range="Unsigned long (4 байта) · от 0 до 999990 мс" default="1000 мс" access="RW"/>
+   <PARAM code="0x0012" name="Временной отрезок для ВУ2 t2" range="Unsigned long (4 байта) · от 0 до 999990 мс" default="1000 мс" access="RW"/>
+   <PARAM code="0x0014" name="Положение десятичной точки множителя FDP" range="Word (2 байта) · 0 ( ------ )" default="0" access="RW"/>
+   <PARAM code="0x0015" name="Множитель F" range="Unsigned long (4 байта) · от 0,00001 до 99999" default="1" access="RW"/>
+   <PARAM code="0x0007" name="Положение десятичной точки DP" range="Word (2 байта) · 0 ( ------ )" default="0" access="RW"/>
+   <PARAM code="0x000A" name="Тип работы после достижения уставки SPM" range="Word (2 байта) · 0 – Продолжить счет без сброса ( CONT )" default="Продолжить счет без сброса" access="RW"/>
+   <PARAM code="0x000B" name="Тип работы по сигналу «Сброс» rSt" range="Word (2 байта) · 0 – Сбросить счетчик ( 1 )" default="Сбросить счетчик" access="RW"/>
+   <PARAM code="0x0017" name="Частота входного фильтра FREQ" range="Word (2 байта) · от 1 до 50000 Гц" default="50000 Гц" access="RW"/>
+   <PARAM code="0x0018" name="Минимальная длительность сигнала на управляющих входах Cnt.t" range="Unsigned long (4 байта) · от 10 до 9999990 мкс" default="10 мкс" access="RW"/>
+   <PARAM code="0x001D" name="Входная логика 1) (тип входного сигнала) SiG" range="Word (2 байта) · 0 – nPn" default="nPn" access="RW"/>
+   <PARAM code="0x001C" name="Яркость ЦИ brHt" range="Word (2 байта) · от 0 до 3 ( 1 – 4 )" default="3" access="RW"/>
+   <PARAM code="0x001A" name="Блокировка кнопок LoCK" range="Word (2 байта) · 0 – Кнопки разблокированы ( oFF )" default="Кнопки разблокированы" access="RW"/>
+   <PARAM code="0x001E" name="Пароль PASS" range="Word (2 байта) · от 0000 до 9999" default="0000" access="RW"/>
+   <PARAM code="0x001B" name="Уставка, отображаемая на ЦИ 2) ind2" range="Word (2 байта) · 0 – Уставка 1" default="0" access="RW"/>
+   <PARAM code="0x0000" name="Скорость передачи данных bPS" range="Word (2 байта) · 0 – 2400" default="9600" access="RW"/>
+   <PARAM code="0x0001" name="Длина слова данных LEn" range="Word (2 байта) · 0 – 7 бит ( 7 bit )" default="8 бит" access="RW"/>
+   <PARAM code="0x0002" name="Паритет PrtY" range="Word (2 байта) · 0 – Без паритета ( NO )" default="Без паритета" access="RW"/>
+   <PARAM code="0x0003" name="Количество стоп-бит Sbit" range="Word (2 байта) · 0 – 1 стоп-бит" default="1 стоп-бит" access="RW"/>
+   <PARAM code="0x0005" name="Базовый адрес прибора 3) Addr" range="Word (2 байта) · от 0 до 255 при A.Len = 8" default="16" access="RW"/>
+   <PARAM code="0x0004" name="Длина сетевого адреса 2) A.LEN" range="Word (2 байта) · 8 бит" default="8 бит" access="RW"/>
+   <PARAM code="0x0006" name="Задержка ответа по RS-485 rS.dL" range="Word (2 байта) · от 0 до 45" default="0" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -7,6 +7,28 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485/459">
+  <NOTE name="Применимость">Карта относится к моделям из руководства. Сверьте вариант питания и аппаратную версию модуля.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0088" name="Код выхода exit" access="R" scale="Word_16"/>
+  <REGISTER address="0090" name="Код последней сетевой ошибки n.Err" access="R" scale="Byte"/>
+  <REGISTER address="0078" name="Запись изменений в энергонезависимую память и перестройка сетевых параметров Aply" access="W" scale="Word_16"/>
+  <REGISTER address="0080" name="Запись изменений в энергонезависимую память и применение новых параметров INIT" access="W" scale="Word_16"/>
+  <REGISTER address="0100" name="Измеренное значение iRD" access="R" scale="—"/>
+  <REGISTER address="0108" name="Измеренное значение iRDt" access="R" scale="—"/>
+  <REGISTER address="0118" name="Чтение статуса результатов измерения SRD" access="R" scale="int_16"/>
+  <REGISTER address="0120" name="Измеренное значение Read" access="R" scale="—"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485/459">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0078" name="Запись изменений в энергонезависимую память и перестройка сетевых параметров Aply" range="Word_16" default="—" access="W"/>
+   <PARAM code="0x0080" name="Запись изменений в энергонезависимую память и применение новых параметров INIT" range="Word_16" default="—" access="W"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="МВ110-220.8АС">
   <opt value="МВ110-220.8АС" name="МВ110-220.8АС"/>
   <opt value="МВ110-24.8АС" name="МВ110-24.8АС"/>

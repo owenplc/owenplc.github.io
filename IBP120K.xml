@@ -7,4 +7,122 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/ibp60k_ibp120k</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_ibp120k_24.pdf">
+  <NOTE name="Применимость">Карта для ИБП120К-24.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 3 · 0 – Выкл. 1 – Вкл. 2 – Разовая установка кнопкой" page="42"/>
+  <REGISTER address="02EE" name="Скорость" access="RW" scale="Enum 6" page="42"/>
+  <REGISTER address="02EF" name="Размер данных" access="RW" scale="Enum 2 · 0 – 8 бит 1 – 7 бит" page="42"/>
+  <REGISTER address="02F0" name="Контроль чётности" access="RW" scale="Enum 3 · 0 – Нет 1 – Чет 2 – Нечет" page="42"/>
+  <REGISTER address="02F1" name="Кол. стоп-битов" access="RW" scale="Enum 2 · 0 – 1 бит 1 – 2 бит" page="42"/>
+  <REGISTER address="02F2" name="Адрес Slave ID" access="RW" scale="Unsigned 8 · 1...16...255" page="42"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования из OwenCloud" access="RW" scale="Enum 2 · 0 – Заблокировано 1 – Разрешено" page="43"/>
+  <REGISTER address="02BE" name="Управление и запись значений из OwenCloud" access="RW" scale="Enum 2 · 0 – Заблокировано 1 – Разрешено" page="43"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus из OwenCloud" access="RW" scale="Enum 4" page="43"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="Enum 2 · 0 – Выкл. 1 – Вкл." page="43"/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="R" scale="Enum 5" page="43"/>
+  <REGISTER address="2718" name="Разрешить батарею" access="RW" scale="Enum 2 · 0 – Нет 1 – Да" page="44"/>
+  <REGISTER address="2719" name="Тип АКБ" access="RW" scale="Enum 12" page="44"/>
+  <REGISTER address="271A" name="Включить RS-485 с БА24" access="RW" scale="Enum 2 · 0 – Выкл. 1 – Вкл." page="45"/>
+  <REGISTER address="271B" name="PTC" access="RW" scale="Enum 2 · 0 – Выкл. 1 – Вкл." page="45"/>
+  <REGISTER address="271C" name="Буферный заряд" access="RW" scale="Enum 2 · 0 – Выкл. 1 – Вкл." page="46"/>
+  <REGISTER address="271D" name="Предзаряд" access="RW" scale="Enum 2 · 0 – Выкл. 1 – Вкл." page="46"/>
+  <REGISTER address="271E" name="Емкость" access="RW" scale="Float 32 · 1...7,2...40 А·ч" page="46"/>
+  <REGISTER address="2720" name="Ток заряда" access="RW" scale="Float 32 · 0,1...2,06...2,5 А" page="46"/>
+  <REGISTER address="2722" name="Ток разряда" access="RW" scale="Float 32 · 0,1..12 А" page="47"/>
+  <REGISTER address="2724" name="Максимальное напряжение заряда" access="RW" scale="Float 32 · 20...29...29,5 В" page="47"/>
+  <REGISTER address="2726" name="Напряжение буферного заряда" access="RW" scale="Float 32 · 20...27,6...29,5 В" page="47"/>
+  <REGISTER address="2728" name="Минимальное напряжение батареи" access="RW" scale="Float 32 · 15...20,4...25 В" page="47"/>
+  <REGISTER address="272A" name="Минимальная температура разряда" access="RW" scale="Float 32 · -40...-20...10 °С" page="48"/>
+  <REGISTER address="272C" name="Минимальная температура заряда" access="RW" scale="Float 32 · -40...0...10 °С" page="48"/>
+  <REGISTER address="272E" name="Максимальная температура разряда" access="RW" scale="Float 32 · 30...50...70 °С" page="48"/>
+  <REGISTER address="2730" name="Максимальная температура заряда" access="RW" scale="Float 32 · 30...50...70 °С" page="48"/>
+  <REGISTER address="2732" name="Термокомпенсация" access="RW" scale="Signed 16 · -60...-40 мВ/°С" page="49"/>
+  <REGISTER address="2710" name="Выходное напряжение ИБП" access="RW" scale="Float 32 · 22...24...29 В" page="49"/>
+  <REGISTER address="2712" name="Выходной ток ИБП" access="RW" scale="Float 32 · 0,1...5,5...6 А" page="49"/>
+  <REGISTER address="2714" name="Напряжение КЗ" access="RW" scale="Float 32 · 0,1...5...10 В" page="49"/>
+  <REGISTER address="2716" name="Режим КЗ" access="RW" scale="Enum 3 · 0 – Длительный 1 – 100 мс 2 – 5 с" page="49"/>
+  <REGISTER address="283C" name="Время работы от батареи" access="RW" scale="Enum 10" page="49"/>
+  <REGISTER address="2717" name="Сброс аварий" access="RW" scale="Enum 2 · 0 – Нет 1 – Да" page="50"/>
+  <REGISTER address="27D8" name="RS485 режим Master" access="R" scale="Enum 2 · 0 – Нет 1 – Да" page="50"/>
+  <REGISTER address="2746" name="Напряжение на ячейке 1" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="2748" name="Напряжение на ячейке 2" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="274A" name="Напряжение на ячейке 3" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="274C" name="Напряжение на ячейке 4" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="274E" name="Напряжение на ячейке 5" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="2750" name="Напряжение на ячейке 6" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="2752" name="Напряжение на ячейке 7" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="2754" name="Напряжение на ячейке 8" access="R" scale="Float 32 · 0...5 В" page="50"/>
+  <REGISTER address="2756" name="Ток батареи" access="R" scale="Float 32 · -10...0...10 А" page="50"/>
+  <REGISTER address="2758" name="Напряжение батареи" access="R" scale="Float 32 · 0...30 В" page="51"/>
+  <REGISTER address="275A" name="Температура батареи" access="R" scale="Float 32 · -60...0...100 °С" page="51"/>
+  <REGISTER address="275C" name="Процент заряда батареи" access="R" scale="Unsigned 8 · 0...100 %" page="51"/>
+  <REGISTER address="275D" name="Режим работы" access="R" scale="Enum 4 · 0 - Ожидание 1 – Заряд 2 – Разряд 3 – Балансировка" page="51"/>
+  <REGISTER address="275E" name="Состояние защиты" access="R" scale="Enum 10" page="51"/>
+  <REGISTER address="2801" name="Минимальное напряжение АКБ" access="R" scale="Float 32 · 8,25...16,5...18 В" page="51"/>
+  <REGISTER address="2803" name="Максимальное напряжение на ячейке" access="R" scale="Float 32 · 4,1...4,2...4,25 В" page="52"/>
+  <REGISTER address="2805" name="Максимальный ток заряда" access="R" scale="Float 32 · 0,1...1,2...5,2 А" page="52"/>
+  <REGISTER address="2807" name="Максимальный ток разряда" access="R" scale="Float 32 · -15...-7,2...-0,1 А" page="52"/>
+  <REGISTER address="2809" name="Максимальная температура при заряде" access="R" scale="Float 32 · 25...60 °С" page="52"/>
+  <REGISTER address="280B" name="Минимальная температура при заряде" access="R" scale="Float 32 · 0...15 °С" page="52"/>
+  <REGISTER address="280D" name="Максимальная температура при разряде" access="R" scale="Float 32 · 25...60 °С" page="52"/>
+  <REGISTER address="280F" name="Минимальная температура при разряде" access="R" scale="Float 32 · -40...-20...15 °С" page="52"/>
+  <REGISTER address="275F" name="Ток батареи" access="R" scale="Float 32 · -10...10 А" page="52"/>
+  <REGISTER address="2761" name="Напряжение батареи" access="R" scale="Float 32 · 0...30 В" page="52"/>
+  <REGISTER address="2763" name="Температура батареи" access="R" scale="Float 32 · -60..100 °С" page="53"/>
+  <REGISTER address="2765" name="Процент заряда батареи" access="R" scale="Enum 3 · 0 – Менее 25 % 1 – Менее 50 % 2 – Норма" page="53"/>
+  <REGISTER address="273E" name="Выходное напряжение ИБП" access="R" scale="Float 32 · 22...24...29 В" page="53"/>
+  <REGISTER address="2740" name="Выходное напряжение AC/DC" access="R" scale="Float 32 · 0...32 В" page="53"/>
+  <REGISTER address="2742" name="Ток нагрузки" access="R" scale="Float 32 · 0...10 А" page="53"/>
+  <REGISTER address="2744" name="Температура прибора" access="R" scale="Signed 16 · -50...150 °С" page="53"/>
+  <REGISTER address="2770" name="Режим работы" access="R" scale="Enum 6" page="54"/>
+  <REGISTER address="2771" name="Состояние батареи" access="R" scale="Enum 12" page="55"/>
+  <REGISTER address="2772" name="Сеть в норме" access="R" scale="Enum 2 · 0 – Нет 1 – Да" page="56"/>
+  <REGISTER address="2773" name="Выходное напряжение в норме" access="R" scale="Enum 2 · 0 – Нет 1 – Да" page="56"/>
+  <REGISTER address="2774" name="Перегрузка" access="R" scale="Enum 4 · 0 – Нет 1 – Ограничение тока 2 – Да 3 – Короткое замыкание" page="57"/>
+  <REGISTER address="2775" name="Перегрев" access="R" scale="Enum 2 · 0 – Нет 1 – Да" page="57"/>
+  <REGISTER address="2776" name="Аварии" access="R" scale="Unsigned 32" page="58"/>
+  <REGISTER address="2778" name="Предупреждения" access="R" scale="Unsigned 32" page="59"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_ibp120k_24.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 3 · 0 – Выкл. 1 – Вкл. 2 – Разовая установка кнопкой" default="—" access="RW" page="42"/>
+   <PARAM code="0x02EE" name="Скорость" range="Enum 6" default="—" access="RW" page="42"/>
+   <PARAM code="0x02EF" name="Размер данных" range="Enum 2 · 0 – 8 бит 1 – 7 бит" default="—" access="RW" page="42"/>
+   <PARAM code="0x02F0" name="Контроль чётности" range="Enum 3 · 0 – Нет 1 – Чет 2 – Нечет" default="—" access="RW" page="42"/>
+   <PARAM code="0x02F1" name="Кол. стоп-битов" range="Enum 2 · 0 – 1 бит 1 – 2 бит" default="—" access="RW" page="42"/>
+   <PARAM code="0x02F2" name="Адрес Slave ID" range="Unsigned 8 · 1...16...255" default="—" access="RW" page="42"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования из OwenCloud" range="Enum 2 · 0 – Заблокировано 1 – Разрешено" default="—" access="RW" page="43"/>
+   <PARAM code="0x02BE" name="Управление и запись значений из OwenCloud" range="Enum 2 · 0 – Заблокировано 1 – Разрешено" default="—" access="RW" page="43"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus из OwenCloud" range="Enum 4" default="—" access="RW" page="43"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="Enum 2 · 0 – Выкл. 1 – Вкл." default="—" access="RW" page="43"/>
+   <PARAM code="0x2718" name="Разрешить батарею" range="Enum 2 · 0 – Нет 1 – Да" default="—" access="RW" page="44"/>
+   <PARAM code="0x2719" name="Тип АКБ" range="Enum 12" default="—" access="RW" page="44"/>
+   <PARAM code="0x271A" name="Включить RS-485 с БА24" range="Enum 2 · 0 – Выкл. 1 – Вкл." default="—" access="RW" page="45"/>
+   <PARAM code="0x271B" name="PTC" range="Enum 2 · 0 – Выкл. 1 – Вкл." default="—" access="RW" page="45"/>
+   <PARAM code="0x271C" name="Буферный заряд" range="Enum 2 · 0 – Выкл. 1 – Вкл." default="—" access="RW" page="46"/>
+   <PARAM code="0x271D" name="Предзаряд" range="Enum 2 · 0 – Выкл. 1 – Вкл." default="—" access="RW" page="46"/>
+   <PARAM code="0x271E" name="Емкость" range="Float 32 · 1...7,2...40 А·ч" default="—" access="RW" page="46"/>
+   <PARAM code="0x2720" name="Ток заряда" range="Float 32 · 0,1...2,06...2,5 А" default="—" access="RW" page="46"/>
+   <PARAM code="0x2722" name="Ток разряда" range="Float 32 · 0,1..12 А" default="—" access="RW" page="47"/>
+   <PARAM code="0x2724" name="Максимальное напряжение заряда" range="Float 32 · 20...29...29,5 В" default="—" access="RW" page="47"/>
+   <PARAM code="0x2726" name="Напряжение буферного заряда" range="Float 32 · 20...27,6...29,5 В" default="—" access="RW" page="47"/>
+   <PARAM code="0x2728" name="Минимальное напряжение батареи" range="Float 32 · 15...20,4...25 В" default="—" access="RW" page="47"/>
+   <PARAM code="0x272A" name="Минимальная температура разряда" range="Float 32 · -40...-20...10 °С" default="—" access="RW" page="48"/>
+   <PARAM code="0x272C" name="Минимальная температура заряда" range="Float 32 · -40...0...10 °С" default="—" access="RW" page="48"/>
+   <PARAM code="0x272E" name="Максимальная температура разряда" range="Float 32 · 30...50...70 °С" default="—" access="RW" page="48"/>
+   <PARAM code="0x2730" name="Максимальная температура заряда" range="Float 32 · 30...50...70 °С" default="—" access="RW" page="48"/>
+   <PARAM code="0x2732" name="Термокомпенсация" range="Signed 16 · -60...-40 мВ/°С" default="—" access="RW" page="49"/>
+   <PARAM code="0x2710" name="Выходное напряжение ИБП" range="Float 32 · 22...24...29 В" default="—" access="RW" page="49"/>
+   <PARAM code="0x2712" name="Выходной ток ИБП" range="Float 32 · 0,1...5,5...6 А" default="—" access="RW" page="49"/>
+   <PARAM code="0x2714" name="Напряжение КЗ" range="Float 32 · 0,1...5...10 В" default="—" access="RW" page="49"/>
+   <PARAM code="0x2716" name="Режим КЗ" range="Enum 3 · 0 – Длительный 1 – 100 мс 2 – 5 с" default="—" access="RW" page="49"/>
+   <PARAM code="0x283C" name="Время работы от батареи" range="Enum 10" default="—" access="RW" page="49"/>
+   <PARAM code="0x2717" name="Сброс аварий" range="Enum 2 · 0 – Нет 1 – Да" default="—" access="RW" page="50"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

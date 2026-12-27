@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение давления с передачей данных по SPE ОВЕН ПД100И SPE" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение давления с передачей данных по SPE</SNAME>
+ <SNAME>Преобразователь давления с интерфейсом SPE</SNAME>
  <FAMILY>ПД100И SPE</FAMILY>
  <MARK>ПД100И SPE</MARK>
  <MAKER>ОВЕН</MAKER>
@@ -13,6 +13,16 @@
  <ALIAS>ПД100И-175 SPE</ALIAS>
  <ALIAS>ПД100И-185 SPE</ALIAS>
  <FUNC>PT</FUNC>
+ <PROTOCOL name="Modbus TCP" interface="SPE" source="https://owen.ru/downloads/kr_pd100i-1h5-spe.pdf">
+  <NOTE name="Карта регистров">Поддержка протокола подтверждена. Адреса регистров этого исполнения в библиотеке пока не проверены.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/kr_pd100i-1h5-spe.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="SPE" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+   <PARAM code="Функции" name="Коды функций Modbus в HEX" range="03, 06, 10" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
   <Bl0 Name="Font"/>

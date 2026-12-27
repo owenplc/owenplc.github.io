@@ -7,4 +7,942 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm148</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/trm148/31">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0000" name="Измеритель 1" access="R" scale="float"/>
+  <REGISTER address="0002" name="Измеритель 2" access="R" scale="float"/>
+  <REGISTER address="0004" name="Измеритель 3" access="R" scale="float"/>
+  <REGISTER address="0006" name="Измеритель 4" access="R" scale="float"/>
+  <REGISTER address="0008" name="Измеритель 5" access="R" scale="float"/>
+  <REGISTER address="000A" name="Измеритель 6" access="R" scale="float"/>
+  <REGISTER address="000C" name="Измеритель 7" access="R" scale="float"/>
+  <REGISTER address="000E" name="Измеритель 8" access="R" scale="float"/>
+  <REGISTER address="0020" name="Вычислитель 1" access="R" scale="float"/>
+  <REGISTER address="0022" name="Вычислитель 2" access="R" scale="float"/>
+  <REGISTER address="0024" name="Вычислитель 3" access="R" scale="float"/>
+  <REGISTER address="0026" name="Вычислитель 4" access="R" scale="float"/>
+  <REGISTER address="0028" name="Вычислитель 5" access="R" scale="float"/>
+  <REGISTER address="002A" name="Вычислитель 6" access="R" scale="float"/>
+  <REGISTER address="002C" name="Вычислитель 7" access="R" scale="float"/>
+  <REGISTER address="002E" name="Вычислитель 8" access="R" scale="float"/>
+  <REGISTER address="0040" name="Состояние ВУ 1" access="R" scale="float"/>
+  <REGISTER address="0042" name="Состояние ВУ 2" access="R" scale="float"/>
+  <REGISTER address="0044" name="Состояние ВУ 3" access="R" scale="float"/>
+  <REGISTER address="0046" name="Состояние ВУ 4" access="R" scale="float"/>
+  <REGISTER address="0048" name="Состояние ВУ 5" access="R" scale="float"/>
+  <REGISTER address="004A" name="Состояние ВУ 6" access="R" scale="float"/>
+  <REGISTER address="004C" name="Состояние ВУ 7" access="R" scale="float"/>
+  <REGISTER address="004E" name="Состояние ВУ 8" access="R" scale="float"/>
+  <REGISTER address="0060" name="Состояние объекта 1" access="RW" scale="int"/>
+  <REGISTER address="0061" name="Состояние объекта 2" access="RW" scale="int"/>
+  <REGISTER address="0062" name="Состояние объекта 3" access="RW" scale="int"/>
+  <REGISTER address="0063" name="Состояние объекта 4" access="RW" scale="int"/>
+  <REGISTER address="0064" name="Состояние объекта 5" access="RW" scale="int"/>
+  <REGISTER address="0065" name="Состояние объекта 6" access="RW" scale="int"/>
+  <REGISTER address="0066" name="Состояние объекта 7" access="RW" scale="int"/>
+  <REGISTER address="0067" name="Состояние объекта 8" access="RW" scale="int"/>
+  <REGISTER address="0080" name="Уставка рассчетная канала 1" access="R" scale="float"/>
+  <REGISTER address="0082" name="Уставка рассчетная канала 2" access="R" scale="float"/>
+  <REGISTER address="0084" name="Уставка рассчетная канала 3" access="R" scale="float"/>
+  <REGISTER address="0086" name="Уставка рассчетная канала 4" access="R" scale="float"/>
+  <REGISTER address="0088" name="Уставка рассчетная канала 5" access="R" scale="float"/>
+  <REGISTER address="008A" name="Уставка рассчетная канала 6" access="R" scale="float"/>
+  <REGISTER address="008C" name="Уставка рассчетная канала 7" access="R" scale="float"/>
+  <REGISTER address="008E" name="Уставка рассчетная канала 8" access="R" scale="float"/>
+  <REGISTER address="0100" name="Тип датчика 1" access="RW" scale="int"/>
+  <REGISTER address="0101" name="Тип датчика 2" access="RW" scale="int"/>
+  <REGISTER address="0102" name="Тип датчика 3" access="RW" scale="int"/>
+  <REGISTER address="0103" name="Тип датчика 4" access="RW" scale="int"/>
+  <REGISTER address="0104" name="Тип датчика 5" access="RW" scale="int"/>
+  <REGISTER address="0105" name="Тип датчика 6" access="RW" scale="int"/>
+  <REGISTER address="0106" name="Тип датчика 7" access="RW" scale="int"/>
+  <REGISTER address="0107" name="Тип датчика 8" access="RW" scale="int"/>
+  <REGISTER address="0110" name="Постоянная времени фильтра 1" access="RW" scale="int"/>
+  <REGISTER address="0111" name="Постоянная времени фильтра 2" access="RW" scale="int"/>
+  <REGISTER address="0112" name="Постоянная времени фильтра 3" access="RW" scale="int"/>
+  <REGISTER address="0113" name="Постоянная времени фильтра 4" access="RW" scale="int"/>
+  <REGISTER address="0114" name="Постоянная времени фильтра 5" access="RW" scale="int"/>
+  <REGISTER address="0115" name="Постоянная времени фильтра 6" access="RW" scale="int"/>
+  <REGISTER address="0116" name="Постоянная времени фильтра 7" access="RW" scale="int"/>
+  <REGISTER address="0117" name="Постоянная времени фильтра 8" access="RW" scale="int"/>
+  <REGISTER address="0120" name="Полоса фильтра 1" access="RW" scale="float"/>
+  <REGISTER address="0122" name="Полоса фильтра 2" access="RW" scale="float"/>
+  <REGISTER address="0124" name="Полоса фильтра 3" access="RW" scale="float"/>
+  <REGISTER address="0126" name="Полоса фильтра 4" access="RW" scale="float"/>
+  <REGISTER address="0128" name="Полоса фильтра 5" access="RW" scale="float"/>
+  <REGISTER address="012A" name="Полоса фильтра 6" access="RW" scale="float"/>
+  <REGISTER address="012C" name="Полоса фильтра 7" access="RW" scale="float"/>
+  <REGISTER address="012E" name="Полоса фильтра 8" access="RW" scale="float"/>
+  <REGISTER address="0130" name="Период опроса датчика 1" access="RW" scale="float"/>
+  <REGISTER address="0132" name="Период опроса датчика 2" access="RW" scale="float"/>
+  <REGISTER address="0134" name="Период опроса датчика 3" access="RW" scale="float"/>
+  <REGISTER address="0136" name="Период опроса датчика 4" access="RW" scale="float"/>
+  <REGISTER address="0138" name="Период опроса датчика 5" access="RW" scale="float"/>
+  <REGISTER address="013A" name="Период опроса датчика 6" access="RW" scale="float"/>
+  <REGISTER address="013C" name="Период опроса датчика 7" access="RW" scale="float"/>
+  <REGISTER address="013E" name="Период опроса датчика 8" access="RW" scale="float"/>
+  <REGISTER address="0140" name="Сдвиг характеристики 1" access="RW" scale="float"/>
+  <REGISTER address="0142" name="Сдвиг характеристики 2" access="RW" scale="float"/>
+  <REGISTER address="0144" name="Сдвиг характеристики 3" access="RW" scale="float"/>
+  <REGISTER address="0146" name="Сдвиг характеристики 4" access="RW" scale="float"/>
+  <REGISTER address="0148" name="Сдвиг характеристики 5" access="RW" scale="float"/>
+  <REGISTER address="014A" name="Сдвиг характеристики 6" access="RW" scale="float"/>
+  <REGISTER address="014C" name="Сдвиг характеристики 7" access="RW" scale="float"/>
+  <REGISTER address="014E" name="Сдвиг характеристики 8" access="RW" scale="float"/>
+  <REGISTER address="0150" name="Наклон характеристики 1" access="RW" scale="float"/>
+  <REGISTER address="0152" name="Наклон характеристики 2" access="RW" scale="float"/>
+  <REGISTER address="0154" name="Наклон характеристики 3" access="RW" scale="float"/>
+  <REGISTER address="0156" name="Наклон характеристики 4" access="RW" scale="float"/>
+  <REGISTER address="0158" name="Наклон характеристики 5" access="RW" scale="float"/>
+  <REGISTER address="015A" name="Наклон характеристики 6" access="RW" scale="float"/>
+  <REGISTER address="015C" name="Наклон характеристики 7" access="RW" scale="float"/>
+  <REGISTER address="015E" name="Наклон характеристики 8" access="RW" scale="float"/>
+  <REGISTER address="0160" name="Нижняя граница диапазона измерения 1" access="RW" scale="float"/>
+  <REGISTER address="0162" name="Нижняя граница диапазона измерения 2" access="RW" scale="float"/>
+  <REGISTER address="0164" name="Нижняя граница диапазона измерения 3" access="RW" scale="float"/>
+  <REGISTER address="0166" name="Нижняя граница диапазона измерения 4" access="RW" scale="float"/>
+  <REGISTER address="0168" name="Нижняя граница диапазона измерения 5" access="RW" scale="float"/>
+  <REGISTER address="016A" name="Нижняя граница диапазона измерения 6" access="RW" scale="float"/>
+  <REGISTER address="016C" name="Нижняя граница диапазона измерения 7" access="RW" scale="float"/>
+  <REGISTER address="016E" name="Нижняя граница диапазона измерения 8" access="RW" scale="float"/>
+  <REGISTER address="0170" name="Верхняя граница диапазона измерения 1" access="RW" scale="float"/>
+  <REGISTER address="0172" name="Верхняя граница диапазона измерения 2" access="RW" scale="float"/>
+  <REGISTER address="0174" name="Верхняя граница диапазона измерения 3" access="RW" scale="float"/>
+  <REGISTER address="0176" name="Верхняя граница диапазона измерения 4" access="RW" scale="float"/>
+  <REGISTER address="0178" name="Верхняя граница диапазона измерения 5" access="RW" scale="float"/>
+  <REGISTER address="017A" name="Верхняя граница диапазона измерения 6" access="RW" scale="float"/>
+  <REGISTER address="017C" name="Верхняя граница диапазона измерения 7" access="RW" scale="float"/>
+  <REGISTER address="017E" name="Верхняя граница диапазона измерения 8" access="RW" scale="float"/>
+  <REGISTER address="0200" name="Психрометрический коэффициент влажности 1" access="RW" scale="float"/>
+  <REGISTER address="0202" name="Психрометрический коэффициент влажности 2" access="RW" scale="float"/>
+  <REGISTER address="0204" name="Психрометрический коэффициент влажности 3" access="RW" scale="float"/>
+  <REGISTER address="0206" name="Психрометрический коэффициент влажности 4" access="RW" scale="float"/>
+  <REGISTER address="0208" name="Психрометрический коэффициент влажности 5" access="RW" scale="float"/>
+  <REGISTER address="020A" name="Психрометрический коэффициент влажности 6" access="RW" scale="float"/>
+  <REGISTER address="020C" name="Психрометрический коэффициент влажности 7" access="RW" scale="float"/>
+  <REGISTER address="020E" name="Психрометрический коэффициент влажности 8" access="RW" scale="float"/>
+  <REGISTER address="0300" name="Режим работы регулятора 1" access="RW" scale="int"/>
+  <REGISTER address="0301" name="Режим работы регулятора 2" access="RW" scale="int"/>
+  <REGISTER address="0302" name="Режим работы регулятора 3" access="RW" scale="int"/>
+  <REGISTER address="0303" name="Режим работы регулятора 4" access="RW" scale="int"/>
+  <REGISTER address="0304" name="Режим работы регулятора 5" access="RW" scale="int"/>
+  <REGISTER address="0305" name="Режим работы регулятора 6" access="RW" scale="int"/>
+  <REGISTER address="0306" name="Режим работы регулятора 7" access="RW" scale="int"/>
+  <REGISTER address="0307" name="Режим работы регулятора 8" access="RW" scale="int"/>
+  <REGISTER address="0310" name="Контроль LBA регулятора 1" access="RW" scale="int"/>
+  <REGISTER address="0311" name="Контроль LBA регулятора 2" access="RW" scale="int"/>
+  <REGISTER address="0312" name="Контроль LBA регулятора 3" access="RW" scale="int"/>
+  <REGISTER address="0313" name="Контроль LBA регулятора 4" access="RW" scale="int"/>
+  <REGISTER address="0314" name="Контроль LBA регулятора 5" access="RW" scale="int"/>
+  <REGISTER address="0315" name="Контроль LBA регулятора 6" access="RW" scale="int"/>
+  <REGISTER address="0316" name="Контроль LBA регулятора 7" access="RW" scale="int"/>
+  <REGISTER address="0317" name="Контроль LBA регулятора 8" access="RW" scale="int"/>
+  <REGISTER address="0320" name="Полоса пропорциональности регулятора 1" access="RW" scale="float"/>
+  <REGISTER address="0322" name="Полоса пропорциональности регулятора 2" access="RW" scale="float"/>
+  <REGISTER address="0324" name="Полоса пропорциональности регулятора 3" access="RW" scale="float"/>
+  <REGISTER address="0326" name="Полоса пропорциональности регулятора 4" access="RW" scale="float"/>
+  <REGISTER address="0328" name="Полоса пропорциональности регулятора 5" access="RW" scale="float"/>
+  <REGISTER address="032A" name="Полоса пропорциональности регулятора 6" access="RW" scale="float"/>
+  <REGISTER address="032C" name="Полоса пропорциональности регулятора 7" access="RW" scale="float"/>
+  <REGISTER address="032E" name="Полоса пропорциональности регулятора 8" access="RW" scale="float"/>
+  <REGISTER address="0330" name="Постоянная интегрирования регулятора 1" access="RW" scale="int"/>
+  <REGISTER address="0331" name="Постоянная интегрирования регулятора 2" access="RW" scale="int"/>
+  <REGISTER address="0332" name="Постоянная интегрирования регулятора 3" access="RW" scale="int"/>
+  <REGISTER address="0333" name="Постоянная интегрирования регулятора 4" access="RW" scale="int"/>
+  <REGISTER address="0334" name="Постоянная интегрирования регулятора 5" access="RW" scale="int"/>
+  <REGISTER address="0335" name="Постоянная интегрирования регулятора 6" access="RW" scale="int"/>
+  <REGISTER address="0336" name="Постоянная интегрирования регулятора 7" access="RW" scale="int"/>
+  <REGISTER address="0337" name="Постоянная интегрирования регулятора 8" access="RW" scale="int"/>
+  <REGISTER address="0340" name="Отношение ti/td регулятора 1" access="RW" scale="float"/>
+  <REGISTER address="0342" name="Отношение ti/td регулятора 2" access="RW" scale="float"/>
+  <REGISTER address="0344" name="Отношение ti/td регулятора 3" access="RW" scale="float"/>
+  <REGISTER address="0346" name="Отношение ti/td регулятора 4" access="RW" scale="float"/>
+  <REGISTER address="0348" name="Отношение ti/td регулятора 5" access="RW" scale="float"/>
+  <REGISTER address="034A" name="Отношение ti/td регулятора 6" access="RW" scale="float"/>
+  <REGISTER address="034C" name="Отношение ti/td регулятора 7" access="RW" scale="float"/>
+  <REGISTER address="034E" name="Отношение ti/td регулятора 8" access="RW" scale="float"/>
+  <REGISTER address="0350" name="Ограничение максимума интеграла регулятора 1" access="RW" scale="float"/>
+  <REGISTER address="0352" name="Ограничение максимума интеграла регулятора 2" access="RW" scale="float"/>
+  <REGISTER address="0354" name="Ограничение максимума интеграла регулятора 3" access="RW" scale="float"/>
+  <REGISTER address="0356" name="Ограничение максимума интеграла регулятора 4" access="RW" scale="float"/>
+  <REGISTER address="0358" name="Ограничение максимума интеграла регулятора 5" access="RW" scale="float"/>
+  <REGISTER address="035A" name="Ограничение максимума интеграла регулятора 6" access="RW" scale="float"/>
+  <REGISTER address="035C" name="Ограничение максимума интеграла регулятора 7" access="RW" scale="float"/>
+  <REGISTER address="035E" name="Ограничение максимума интеграла регулятора 8" access="RW" scale="float"/>
+  <REGISTER address="0360" name="Ограничение минимума интеграла регулятора 1" access="RW" scale="float"/>
+  <REGISTER address="0362" name="Ограничение минимума интеграла регулятора 2" access="RW" scale="float"/>
+  <REGISTER address="0364" name="Ограничение минимума интеграла регулятора 3" access="RW" scale="float"/>
+  <REGISTER address="0366" name="Ограничение минимума интеграла регулятора 4" access="RW" scale="float"/>
+  <REGISTER address="0368" name="Ограничение минимума интеграла регулятора 5" access="RW" scale="float"/>
+  <REGISTER address="036A" name="Ограничение минимума интеграла регулятора 6" access="RW" scale="float"/>
+  <REGISTER address="036C" name="Ограничение минимума интеграла регулятора 7" access="RW" scale="float"/>
+  <REGISTER address="036E" name="Ограничение минимума интеграла регулятора 8" access="RW" scale="float"/>
+  <REGISTER address="0370" name="Гистерезис двухпозиционного регулятора 1" access="RW" scale="float"/>
+  <REGISTER address="0372" name="Гистерезис двухпозиционного регулятора 2" access="RW" scale="float"/>
+  <REGISTER address="0374" name="Гистерезис двухпозиционного регулятора 3" access="RW" scale="float"/>
+  <REGISTER address="0376" name="Гистерезис двухпозиционного регулятора 4" access="RW" scale="float"/>
+  <REGISTER address="0378" name="Гистерезис двухпозиционного регулятора 5" access="RW" scale="float"/>
+  <REGISTER address="037A" name="Гистерезис двухпозиционного регулятора 6" access="RW" scale="float"/>
+  <REGISTER address="037C" name="Гистерезис двухпозиционного регулятора 7" access="RW" scale="float"/>
+  <REGISTER address="037E" name="Гистерезис двухпозиционного регулятора 8" access="RW" scale="float"/>
+  <REGISTER address="0400" name="Максимально допустимая скорость изменения выходного сигнала 1" access="RW" scale="float"/>
+  <REGISTER address="0402" name="Максимально допустимая скорость изменения выходного сигнала 2" access="RW" scale="float"/>
+  <REGISTER address="0404" name="Максимально допустимая скорость изменения выходного сигнала 3" access="RW" scale="float"/>
+  <REGISTER address="0406" name="Максимально допустимая скорость изменения выходного сигнала 4" access="RW" scale="float"/>
+  <REGISTER address="0408" name="Максимально допустимая скорость изменения выходного сигнала 5" access="RW" scale="float"/>
+  <REGISTER address="040A" name="Максимально допустимая скорость изменения выходного сигнала 6" access="RW" scale="float"/>
+  <REGISTER address="040C" name="Максимально допустимая скорость изменения выходного сигнала 7" access="RW" scale="float"/>
+  <REGISTER address="040E" name="Максимально допустимая скорость изменения выходного сигнала 8" access="RW" scale="float"/>
+  <REGISTER address="0410" name="Ограничение максимального значения выходного сигнала 1" access="RW" scale="float"/>
+  <REGISTER address="0412" name="Ограничение максимального значения выходного сигнала 2" access="RW" scale="float"/>
+  <REGISTER address="0414" name="Ограничение максимального значения выходного сигнала 3" access="RW" scale="float"/>
+  <REGISTER address="0416" name="Ограничение максимального значения выходного сигнала 4" access="RW" scale="float"/>
+  <REGISTER address="0418" name="Ограничение максимального значения выходного сигнала 5" access="RW" scale="float"/>
+  <REGISTER address="041A" name="Ограничение максимального значения выходного сигнала 6" access="RW" scale="float"/>
+  <REGISTER address="041C" name="Ограничение максимального значения выходного сигнала 7" access="RW" scale="float"/>
+  <REGISTER address="041E" name="Ограничение максимального значения выходного сигнала 8" access="RW" scale="float"/>
+  <REGISTER address="0420" name="Ограничение минимального значения выходного сигнала 1" access="RW" scale="float"/>
+  <REGISTER address="0422" name="Ограничение минимального значения выходного сигнала 2" access="RW" scale="float"/>
+  <REGISTER address="0424" name="Ограничение минимального значения выходного сигнала 3" access="RW" scale="float"/>
+  <REGISTER address="0426" name="Ограничение минимального значения выходного сигнала 4" access="RW" scale="float"/>
+  <REGISTER address="0428" name="Ограничение минимального значения выходного сигнала 5" access="RW" scale="float"/>
+  <REGISTER address="042A" name="Ограничение минимального значения выходного сигнала 6" access="RW" scale="float"/>
+  <REGISTER address="042C" name="Ограничение минимального значения выходного сигнала 7" access="RW" scale="float"/>
+  <REGISTER address="042E" name="Ограничение минимального значения выходного сигнала 8" access="RW" scale="float"/>
+  <REGISTER address="0500" name="Наличие ДПЗ БУИМ1" access="RW" scale="int"/>
+  <REGISTER address="0501" name="Наличие ДПЗ БУИМ2" access="RW" scale="int"/>
+  <REGISTER address="0502" name="Наличие ДПЗ БУИМ3" access="RW" scale="int"/>
+  <REGISTER address="0503" name="Наличие ДПЗ БУИМ4" access="RW" scale="int"/>
+  <REGISTER address="0504" name="Наличие ДПЗ БУИМ5" access="RW" scale="int"/>
+  <REGISTER address="0505" name="Наличие ДПЗ БУИМ6" access="RW" scale="int"/>
+  <REGISTER address="0506" name="Наличие ДПЗ БУИМ7" access="RW" scale="int"/>
+  <REGISTER address="0507" name="Наличие ДПЗ БУИМ8" access="RW" scale="int"/>
+  <REGISTER address="0510" name="Зона нечувствительности для задвижки БУИМ1" access="RW" scale="float"/>
+  <REGISTER address="0512" name="Зона нечувствительности для задвижки БУИМ2" access="RW" scale="float"/>
+  <REGISTER address="0514" name="Зона нечувствительности для задвижки БУИМ3" access="RW" scale="float"/>
+  <REGISTER address="0516" name="Зона нечувствительности для задвижки БУИМ4" access="RW" scale="float"/>
+  <REGISTER address="0518" name="Зона нечувствительности для задвижки БУИМ5" access="RW" scale="float"/>
+  <REGISTER address="051A" name="Зона нечувствительности для задвижки БУИМ6" access="RW" scale="float"/>
+  <REGISTER address="051C" name="Зона нечувствительности для задвижки БУИМ7" access="RW" scale="float"/>
+  <REGISTER address="051E" name="Зона нечувствительности для задвижки БУИМ8" access="RW" scale="float"/>
+  <REGISTER address="0520" name="Мин. время останова задвижки БУИМ1" access="RW" scale="int"/>
+  <REGISTER address="0521" name="Мин. время останова задвижки БУИМ2" access="RW" scale="int"/>
+  <REGISTER address="0522" name="Мин. время останова задвижки БУИМ3" access="RW" scale="int"/>
+  <REGISTER address="0523" name="Мин. время останова задвижки БУИМ4" access="RW" scale="int"/>
+  <REGISTER address="0524" name="Мин. время останова задвижки БУИМ5" access="RW" scale="int"/>
+  <REGISTER address="0525" name="Мин. время останова задвижки БУИМ6" access="RW" scale="int"/>
+  <REGISTER address="0526" name="Мин. время останова задвижки БУИМ7" access="RW" scale="int"/>
+  <REGISTER address="0527" name="Мин. время останова задвижки БУИМ8" access="RW" scale="int"/>
+  <REGISTER address="0530" name="Мин. время работы задвижки 1" access="RW" scale="Float"/>
+  <REGISTER address="0532" name="Мин. время работы задвижки 2" access="RW" scale="Float"/>
+  <REGISTER address="0534" name="Мин. время работы задвижки 3" access="RW" scale="Float"/>
+  <REGISTER address="0536" name="Мин. время работы задвижки 4" access="RW" scale="Float"/>
+  <REGISTER address="0538" name="Мин. время работы задвижки 5" access="RW" scale="Float"/>
+  <REGISTER address="053A" name="Мин. время работы задвижки 6" access="RW" scale="Float"/>
+  <REGISTER address="053C" name="Мин. время работы задвижки 7" access="RW" scale="Float"/>
+  <REGISTER address="053E" name="Мин. время работы задвижки 8" access="RW" scale="Float"/>
+  <REGISTER address="0540" name="Полное время хода КЗР 1" access="RW" scale="int"/>
+  <REGISTER address="0541" name="Полное время хода КЗР 2" access="RW" scale="int"/>
+  <REGISTER address="0542" name="Полное время хода КЗР 3" access="RW" scale="int"/>
+  <REGISTER address="0543" name="Полное время хода КЗР 4" access="RW" scale="int"/>
+  <REGISTER address="0544" name="Полное время хода КЗР 5" access="RW" scale="int"/>
+  <REGISTER address="0545" name="Полное время хода КЗР 6" access="RW" scale="int"/>
+  <REGISTER address="0546" name="Полное время хода КЗР 7" access="RW" scale="int"/>
+  <REGISTER address="0547" name="Полное время хода КЗР 8" access="RW" scale="int"/>
+  <REGISTER address="0550" name="Время выборки люфта 1" access="RW" scale="float"/>
+  <REGISTER address="0552" name="Время выборки люфта 2" access="RW" scale="float"/>
+  <REGISTER address="0554" name="Время выборки люфта 3" access="RW" scale="float"/>
+  <REGISTER address="0556" name="Время выборки люфта 4" access="RW" scale="float"/>
+  <REGISTER address="0558" name="Время выборки люфта 5" access="RW" scale="float"/>
+  <REGISTER address="055A" name="Время выборки люфта 6" access="RW" scale="float"/>
+  <REGISTER address="055C" name="Время выборки люфта 7" access="RW" scale="float"/>
+  <REGISTER address="055E" name="Время выборки люфта 8" access="RW" scale="float"/>
+  <REGISTER address="0560" name="Исходное положение КЗР 1" access="RW" scale="float"/>
+  <REGISTER address="0562" name="Исходное положение КЗР 2" access="RW" scale="float"/>
+  <REGISTER address="0564" name="Исходное положение КЗР 3" access="RW" scale="float"/>
+  <REGISTER address="0566" name="Исходное положение КЗР 4" access="RW" scale="float"/>
+  <REGISTER address="0568" name="Исходное положение КЗР 5" access="RW" scale="float"/>
+  <REGISTER address="056A" name="Исходное положение КЗР 6" access="RW" scale="float"/>
+  <REGISTER address="056C" name="Исходное положение КЗР 7" access="RW" scale="float"/>
+  <REGISTER address="056E" name="Исходное положение КЗР 8" access="RW" scale="float"/>
+  <REGISTER address="0600" name="Период ШИМ при регулировании 1" access="RW" scale="int"/>
+  <REGISTER address="0601" name="Период ШИМ при регулировании 2" access="RW" scale="int"/>
+  <REGISTER address="0602" name="Период ШИМ при регулировании 3" access="RW" scale="int"/>
+  <REGISTER address="0603" name="Период ШИМ при регулировании 4" access="RW" scale="int"/>
+  <REGISTER address="0604" name="Период ШИМ при регулировании 5" access="RW" scale="int"/>
+  <REGISTER address="0605" name="Период ШИМ при регулировании 6" access="RW" scale="int"/>
+  <REGISTER address="0606" name="Период ШИМ при регулировании 7" access="RW" scale="int"/>
+  <REGISTER address="0607" name="Период ШИМ при регулировании 8" access="RW" scale="int"/>
+  <REGISTER address="0610" name="Минимальная длительность импульса при ШИМ 1" access="RW" scale="float"/>
+  <REGISTER address="0612" name="Минимальная длительность импульса при ШИМ 2" access="RW" scale="float"/>
+  <REGISTER address="0614" name="Минимальная длительность импульса при ШИМ 3" access="RW" scale="float"/>
+  <REGISTER address="0616" name="Минимальная длительность импульса при ШИМ 4" access="RW" scale="float"/>
+  <REGISTER address="0618" name="Минимальная длительность импульса при ШИМ 5" access="RW" scale="float"/>
+  <REGISTER address="061A" name="Минимальная длительность импульса при ШИМ 6" access="RW" scale="float"/>
+  <REGISTER address="061C" name="Минимальная длительность импульса при ШИМ 7" access="RW" scale="float"/>
+  <REGISTER address="061E" name="Минимальная длительность импульса при ШИМ 8" access="RW" scale="float"/>
+  <REGISTER address="1000" name="Скорость" access="RW" scale="int"/>
+  <REGISTER address="1004" name="Длина сетевого адреса" access="RW" scale="int"/>
+  <REGISTER address="1005" name="Базовый адрес" access="RW" scale="int"/>
+  <REGISTER address="1006" name="Задержка ответа" access="RW" scale="int"/>
+  <REGISTER address="1001" name="Длина слова данных" access="RW" scale="int"/>
+  <REGISTER address="1002" name="Контроль четности" access="RW" scale="int"/>
+  <REGISTER address="1003" name="Количество стоп-бит" access="RW" scale="int"/>
+  <REGISTER address="1010" name="Команда смены сетевых настроек" access="R" scale="int"/>
+  <REGISTER address="0700" name="Коррекция уставки (режим Работа) канал 1" access="RW" scale="int"/>
+  <REGISTER address="0701" name="Коррекция уставки (режим Останов) канал 1" access="RW" scale="int"/>
+  <REGISTER address="0702" name="Коррекция уставки (режим Авария) канал 1" access="RW" scale="int"/>
+  <REGISTER address="0703" name="Коррекция уставки (режим Работа) канал 2" access="RW" scale="int"/>
+  <REGISTER address="0704" name="Коррекция уставки (режим Останов) канал 2" access="RW" scale="int"/>
+  <REGISTER address="0705" name="Коррекция уставки (режим Авария) канал 2" access="RW" scale="int"/>
+  <REGISTER address="0706" name="Коррекция уставки (режим Работа) канал 3" access="RW" scale="int"/>
+  <REGISTER address="0707" name="Коррекция уставки (режим Останов) канал 3" access="RW" scale="int"/>
+  <REGISTER address="0708" name="Коррекция уставки (режим Авария) канал 3" access="RW" scale="int"/>
+  <REGISTER address="0709" name="Коррекция уставки (режим Работа) канал 4" access="RW" scale="int"/>
+  <REGISTER address="070A" name="Коррекция уставки (режим Останов) канал 4" access="RW" scale="int"/>
+  <REGISTER address="070B" name="Коррекция уставки (режим Авария) канал 4" access="RW" scale="int"/>
+  <REGISTER address="070C" name="Коррекция уставки (режим Работа) канал 5" access="RW" scale="int"/>
+  <REGISTER address="070D" name="Коррекция уставки (режим Останов) канал 5" access="RW" scale="int"/>
+  <REGISTER address="070E" name="Коррекция уставки (режим Авария) канал 5" access="RW" scale="int"/>
+  <REGISTER address="070F" name="Коррекция уставки (режим Работа) канал 6" access="RW" scale="int"/>
+  <REGISTER address="0710" name="Коррекция уставки (режим Останов) канал 6" access="RW" scale="int"/>
+  <REGISTER address="0711" name="Коррекция уставки (режим Авария) канал 6" access="RW" scale="int"/>
+  <REGISTER address="0712" name="Коррекция уставки (режим Работа) канал 7" access="RW" scale="int"/>
+  <REGISTER address="0713" name="Коррекция уставки (режим Останов) канал 7" access="RW" scale="int"/>
+  <REGISTER address="0714" name="Коррекция уставки (режим Авария) канал 7" access="RW" scale="int"/>
+  <REGISTER address="0715" name="Коррекция уставки (режим Работа) канал 8" access="RW" scale="int"/>
+  <REGISTER address="0716" name="Коррекция уставки (режим Останов) канал 8" access="RW" scale="int"/>
+  <REGISTER address="0717" name="Коррекция уставки (режим Авария) канал 8" access="RW" scale="int"/>
+  <REGISTER address="0720" name="Скорость измен уст (режим Работа) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0722" name="Скорость измен уст (режим Останов) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0724" name="Скорость измен уст (режим Авария) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0726" name="Скорость измен уст (режим Работа) канал 2" access="RW" scale="float"/>
+  <REGISTER address="0728" name="Скорость измен уст (режим Останов) канал 2" access="RW" scale="float"/>
+  <REGISTER address="072A" name="Скорость измен уст (режим Авария) канал 2" access="RW" scale="float"/>
+  <REGISTER address="072C" name="Скорость измен уст (режим Работа) канал 3" access="RW" scale="float"/>
+  <REGISTER address="072E" name="Скорость измен уст (режим Останов) канал 3" access="RW" scale="float"/>
+  <REGISTER address="0730" name="Скорость измен уст (режим Авария) канал 3" access="RW" scale="float"/>
+  <REGISTER address="0732" name="Скорость измен уст (режим Работа) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0734" name="Скорость измен уст (режим Останов) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0736" name="Скорость измен уст (режим Авария) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0738" name="Скорость измен уст (режим Работа) канал 5" access="RW" scale="float"/>
+  <REGISTER address="073A" name="Скорость измен уст (режим Останов) канал 5" access="RW" scale="float"/>
+  <REGISTER address="073C" name="Скорость измен уст (режим Авария) канал 5" access="RW" scale="float"/>
+  <REGISTER address="073E" name="Скорость измен уст (режим Работа) канал 6" access="RW" scale="float"/>
+  <REGISTER address="0740" name="Скорость измен уст (режим Останов) канал 6" access="RW" scale="float"/>
+  <REGISTER address="0742" name="Скорость измен уст (режим Авария) канал 6" access="RW" scale="float"/>
+  <REGISTER address="0744" name="Скорость измен уст (режим Работа) канал 7" access="RW" scale="float"/>
+  <REGISTER address="0746" name="Скорость измен уст (режим Останов) канал 7" access="RW" scale="float"/>
+  <REGISTER address="0748" name="Скорость измен уст (режим Авария) канал 7" access="RW" scale="float"/>
+  <REGISTER address="074A" name="Скорость измен уст (режим Работа) канал 8" access="RW" scale="float"/>
+  <REGISTER address="074C" name="Скорость измен уст (режим Останов) канал 8" access="RW" scale="float"/>
+  <REGISTER address="074E" name="Скорость измен уст (режим Авария) канал 8" access="RW" scale="float"/>
+  <REGISTER address="0750" name="Уставка (режим Работа) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0752" name="Уставка (режим Останов) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0754" name="Уставка (режим Авария) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0756" name="Уставка (режим Работа) канал 2" access="RW" scale="float"/>
+  <REGISTER address="0758" name="Уставка (режим Останов) канал 2" access="RW" scale="float"/>
+  <REGISTER address="075A" name="Уставка (режим Авария) канал 2" access="RW" scale="float"/>
+  <REGISTER address="075C" name="Уставка (режим Работа) канал 3" access="RW" scale="float"/>
+  <REGISTER address="075E" name="Уставка (режим Останов) канал 3" access="RW" scale="float"/>
+  <REGISTER address="0760" name="Уставка (режим Авария) канал 3" access="RW" scale="float"/>
+  <REGISTER address="0762" name="Уставка (режим Работа) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0764" name="Уставка (режим Останов) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0766" name="Уставка (режим Авария) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0768" name="Уставка (режим Работа) канал 5" access="RW" scale="float"/>
+  <REGISTER address="076A" name="Уставка (режим Останов) канал 5" access="RW" scale="float"/>
+  <REGISTER address="076C" name="Уставка (режим Авария) канал 5" access="RW" scale="float"/>
+  <REGISTER address="076E" name="Уставка (режим Работа) канал 6" access="RW" scale="float"/>
+  <REGISTER address="0770" name="Уставка (режим Останов) канал 6" access="RW" scale="float"/>
+  <REGISTER address="0772" name="Уставка (режим Авария) канал 6" access="RW" scale="float"/>
+  <REGISTER address="0774" name="Уставка (режим Работа) канал 7" access="RW" scale="float"/>
+  <REGISTER address="0776" name="Уставка (режим Останов) канал 7" access="RW" scale="float"/>
+  <REGISTER address="0778" name="Уставка (режим Авария) канал 7" access="RW" scale="float"/>
+  <REGISTER address="077A" name="Уставка (режим Работа) канал 8" access="RW" scale="float"/>
+  <REGISTER address="077C" name="Уставка (режим Останов) канал 8" access="RW" scale="float"/>
+  <REGISTER address="077E" name="Уставка (режим Авария) канал 8" access="RW" scale="float"/>
+  <REGISTER address="0780" name="Нижняя граница задания уставки (режим Работа) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0782" name="Нижняя граница задания уставки (режим Останов) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0784" name="Нижняя граница задания уставки (режим Авария) канал 1" access="RW" scale="float"/>
+  <REGISTER address="0786" name="Нижняя граница задания уставки (режим Работа) канал 2" access="RW" scale="float"/>
+  <REGISTER address="0788" name="Нижняя граница задания уставки (режим Останов) канал 2" access="RW" scale="float"/>
+  <REGISTER address="078A" name="Нижняя граница задания уставки (режим Авария) канал 2" access="RW" scale="float"/>
+  <REGISTER address="078C" name="Нижняя граница задания уставки (режим Работа) канал 3" access="RW" scale="float"/>
+  <REGISTER address="078E" name="Нижняя граница задания уставки (режим Останов) канал 3" access="RW" scale="float"/>
+  <REGISTER address="0790" name="Нижняя граница задания уставки (режим Авария) канал 3" access="RW" scale="float"/>
+  <REGISTER address="0792" name="Нижняя граница задания уставки (режим Работа) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0794" name="Нижняя граница задания уставки (режим Останов) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0796" name="Нижняя граница задания уставки (режим Авария) канал 4" access="RW" scale="float"/>
+  <REGISTER address="0798" name="Нижняя граница задания уставки (режим Работа) канал 5" access="RW" scale="float"/>
+  <REGISTER address="079A" name="Ниж граница задания уст (режим Останов) канал 5" access="RW" scale="float"/>
+  <REGISTER address="079C" name="Ниж граница задания уст (режим Авария) канал 5" access="RW" scale="float"/>
+  <REGISTER address="079E" name="Ниж граница задания уст (режим Работа) канал 6" access="RW" scale="float"/>
+  <REGISTER address="07A0" name="Ниж граница задания уст (режим Останов) канал 6" access="RW" scale="float"/>
+  <REGISTER address="07A2" name="Ниж граница задания уст (режим Авария) канал 6" access="RW" scale="float"/>
+  <REGISTER address="07A4" name="Ниж граница задания уст (режим Работа) канал 7" access="RW" scale="float"/>
+  <REGISTER address="07A6" name="Ниж граница задания уст (режим Останов) канал 7" access="RW" scale="float"/>
+  <REGISTER address="07A8" name="Ниж граница задания уст (режим Авария) канал 7" access="RW" scale="float"/>
+  <REGISTER address="07AA" name="Ниж граница задания уст (режим Работа) канал 8" access="RW" scale="float"/>
+  <REGISTER address="07AC" name="Ниж граница задания уст (режим Останов) канал 8" access="RW" scale="float"/>
+  <REGISTER address="07AE" name="Ниж граница задания уст (режим Авария) канал 8" access="RW" scale="float"/>
+  <REGISTER address="07B0" name="Верх граница задания уст (режим Работа) канал 1" access="RW" scale="float"/>
+  <REGISTER address="07B2" name="Верх граница задания уст (режим Останов) канал 1" access="RW" scale="float"/>
+  <REGISTER address="07B4" name="Верх граница задания уст (режим Авария) канал 1" access="RW" scale="float"/>
+  <REGISTER address="07B6" name="Верх граница задания уст (режим Работа) канал 2" access="RW" scale="float"/>
+  <REGISTER address="07B8" name="Верх граница задания уст (режим Останов) канал 2" access="RW" scale="float"/>
+  <REGISTER address="07BA" name="Верх граница задания уст (режим Авария) канал 2" access="RW" scale="float"/>
+  <REGISTER address="07BC" name="Верх граница задания уст (режим Работа) канал 3" access="RW" scale="float"/>
+  <REGISTER address="07BE" name="Верх граница задания уст (режим Останов) канал 3" access="RW" scale="float"/>
+  <REGISTER address="07C0" name="Верх граница задания уст (режим Авария) канал 3" access="RW" scale="float"/>
+  <REGISTER address="07C2" name="Верх граница задания уст (режим Работа) канал 4" access="RW" scale="float"/>
+  <REGISTER address="07C4" name="Верх граница задания уст (режим Останов) канал 4" access="RW" scale="float"/>
+  <REGISTER address="07C6" name="Верх граница задания уст (режим Авария) канал 4" access="RW" scale="float"/>
+  <REGISTER address="07C8" name="Верх граница задания уст (режим Работа) канал 5" access="RW" scale="float"/>
+  <REGISTER address="07CA" name="Верх граница задания уст (режим Останов) канал 5" access="RW" scale="float"/>
+  <REGISTER address="07CC" name="Верх граница задания уст (режим Авария) канал 5" access="RW" scale="float"/>
+  <REGISTER address="07CE" name="Верх граница задания уст (режим Работа) канал 6" access="RW" scale="float"/>
+  <REGISTER address="07D0" name="Верх граница задания уст (режим Останов) канал 6" access="RW" scale="float"/>
+  <REGISTER address="07D2" name="Верх граница задания уст (режим Авария) канал 6" access="RW" scale="float"/>
+  <REGISTER address="07D4" name="Верх граница задания уст (режим Работа) канал 7" access="RW" scale="float"/>
+  <REGISTER address="07D6" name="Верх граница задания уст (режим Останов) канал 7" access="RW" scale="float"/>
+  <REGISTER address="07D8" name="Верх граница задания уст (режим Авария) канал 7" access="RW" scale="float"/>
+  <REGISTER address="07DA" name="Верх граница задания уст (режим Работа) канал 8" access="RW" scale="float"/>
+  <REGISTER address="07DC" name="Верх граница задания уст (режим Останов) канал 8" access="RW" scale="float"/>
+  <REGISTER address="07DE" name="Верх граница задания уст (режим Авария) канал 8" access="RW" scale="float"/>
+  <REGISTER address="0620" name="Нижняя граница регистратора 1" access="RW" scale="float"/>
+  <REGISTER address="0622" name="Нижняя граница регистратора 2" access="RW" scale="float"/>
+  <REGISTER address="0624" name="Нижняя граница регистратора 3" access="RW" scale="float"/>
+  <REGISTER address="0626" name="Нижняя граница регистратора 4" access="RW" scale="float"/>
+  <REGISTER address="0628" name="Нижняя граница регистратора 5" access="RW" scale="float"/>
+  <REGISTER address="062A" name="Нижняя граница регистратора 6" access="RW" scale="float"/>
+  <REGISTER address="062C" name="Нижняя граница регистратора 7" access="RW" scale="float"/>
+  <REGISTER address="062E" name="Нижняя граница регистратора 8" access="RW" scale="float"/>
+  <REGISTER address="0630" name="Верхняя граница регистратора 1" access="RW" scale="float"/>
+  <REGISTER address="0632" name="Верхняя граница регистратора 2" access="RW" scale="float"/>
+  <REGISTER address="0634" name="Верхняя граница регистратора 3" access="RW" scale="float"/>
+  <REGISTER address="0636" name="Верхняя граница регистратора 4" access="RW" scale="float"/>
+  <REGISTER address="0638" name="Верхняя граница регистратора 5" access="RW" scale="float"/>
+  <REGISTER address="063A" name="Верхняя граница регистратора 6" access="RW" scale="float"/>
+  <REGISTER address="063C" name="Верхняя граница регистратора 7" access="RW" scale="float"/>
+  <REGISTER address="063E" name="Верхняя граница регистратора 8" access="RW" scale="float"/>
+  <REGISTER address="0640" name="Состояние при аварии регистратора 1" access="RW" scale="int"/>
+  <REGISTER address="0641" name="Состояние при аварии регистратора 2" access="RW" scale="int"/>
+  <REGISTER address="0642" name="Состояние при аварии регистратора 3" access="RW" scale="int"/>
+  <REGISTER address="0643" name="Состояние при аварии регистратора 4" access="RW" scale="int"/>
+  <REGISTER address="0644" name="Состояние при аварии регистратора 5" access="RW" scale="int"/>
+  <REGISTER address="0645" name="Состояние при аварии регистратора 6" access="RW" scale="int"/>
+  <REGISTER address="0646" name="Состояние при аварии регистратора 7" access="RW" scale="int"/>
+  <REGISTER address="0647" name="Состояние при аварии регистратора 8" access="RW" scale="int"/>
+  <REGISTER address="0650" name="Минимум необходимого изменения входной величины канала 1" access="RW" scale="float"/>
+  <REGISTER address="0652" name="Минимум необходимого изменения входной величины канала 2" access="RW" scale="float"/>
+  <REGISTER address="0654" name="Минимум необходимого изменения входной величины канала 3" access="RW" scale="float"/>
+  <REGISTER address="0656" name="Минимум необходимого изменения входной величины канала 4" access="RW" scale="float"/>
+  <REGISTER address="0658" name="Минимум необходимого изменения входной величины канала 5" access="RW" scale="float"/>
+  <REGISTER address="065A" name="Минимум необходимого изменения входной величины канала 6" access="RW" scale="float"/>
+  <REGISTER address="065C" name="Минимум необходимого изменения входной величины канала 7" access="RW" scale="float"/>
+  <REGISTER address="065E" name="Минимум необходимого изменения входной величины канала 8" access="RW" scale="float"/>
+  <REGISTER address="0660" name="Время контроля канала 1" access="RW" scale="int"/>
+  <REGISTER address="0661" name="Время контроля канала 2" access="RW" scale="int"/>
+  <REGISTER address="0662" name="Время контроля канала 3" access="RW" scale="int"/>
+  <REGISTER address="0663" name="Время контроля канала 4" access="RW" scale="int"/>
+  <REGISTER address="0664" name="Время контроля канала 5" access="RW" scale="int"/>
+  <REGISTER address="0665" name="Время контроля канала 6" access="RW" scale="int"/>
+  <REGISTER address="0666" name="Время контроля канала 7" access="RW" scale="int"/>
+  <REGISTER address="0667" name="Время контроля канала 8" access="RW" scale="int"/>
+  <REGISTER address="0800" name="X1 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0802" name="X2 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0804" name="Х3 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0806" name="Х4 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0808" name="Х5 графика 1" access="RW" scale="float"/>
+  <REGISTER address="080A" name="Х6 графика 1" access="RW" scale="float"/>
+  <REGISTER address="080C" name="Х7 графика 1" access="RW" scale="float"/>
+  <REGISTER address="080E" name="Х8 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0810" name="Х9 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0812" name="Х10 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0814" name="X1 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0816" name="X2 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0818" name="Х3 графика 2" access="RW" scale="float"/>
+  <REGISTER address="081A" name="Х4 графика 2" access="RW" scale="float"/>
+  <REGISTER address="081C" name="Х5 графика 2" access="RW" scale="float"/>
+  <REGISTER address="081E" name="Х6 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0820" name="Х7 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0822" name="Х8 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0824" name="Х9 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0826" name="Х10 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0900" name="Y1 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0902" name="Y2 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0904" name="Y3 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0906" name="Y4 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0908" name="Y5 графика 1" access="RW" scale="float"/>
+  <REGISTER address="090A" name="Y6 графика 1" access="RW" scale="float"/>
+  <REGISTER address="090C" name="Y7 графика 1" access="RW" scale="float"/>
+  <REGISTER address="090E" name="Y8 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0910" name="Y9 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0912" name="Y10 графика 1" access="RW" scale="float"/>
+  <REGISTER address="0914" name="Y1 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0916" name="Y2 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0918" name="Y3 графика 2" access="RW" scale="float"/>
+  <REGISTER address="091A" name="Y4 графика 2" access="RW" scale="float"/>
+  <REGISTER address="091C" name="Y5 графика 2" access="RW" scale="float"/>
+  <REGISTER address="091E" name="Y6 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0920" name="Y7 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0922" name="Y8 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0924" name="Y9 графика 2" access="RW" scale="float"/>
+  <REGISTER address="0926" name="Y10 графика 2" access="RW" scale="float"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/trm148/31">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0060" name="Состояние объекта 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0061" name="Состояние объекта 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0062" name="Состояние объекта 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0063" name="Состояние объекта 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0064" name="Состояние объекта 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0065" name="Состояние объекта 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0066" name="Состояние объекта 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0067" name="Состояние объекта 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0100" name="Тип датчика 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0101" name="Тип датчика 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0102" name="Тип датчика 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0103" name="Тип датчика 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0104" name="Тип датчика 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0105" name="Тип датчика 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0106" name="Тип датчика 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0107" name="Тип датчика 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0110" name="Постоянная времени фильтра 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0111" name="Постоянная времени фильтра 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0112" name="Постоянная времени фильтра 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0113" name="Постоянная времени фильтра 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0114" name="Постоянная времени фильтра 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0115" name="Постоянная времени фильтра 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0116" name="Постоянная времени фильтра 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0117" name="Постоянная времени фильтра 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0120" name="Полоса фильтра 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0122" name="Полоса фильтра 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0124" name="Полоса фильтра 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0126" name="Полоса фильтра 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0128" name="Полоса фильтра 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x012A" name="Полоса фильтра 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x012C" name="Полоса фильтра 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x012E" name="Полоса фильтра 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0130" name="Период опроса датчика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0132" name="Период опроса датчика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0134" name="Период опроса датчика 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0136" name="Период опроса датчика 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0138" name="Период опроса датчика 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x013A" name="Период опроса датчика 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x013C" name="Период опроса датчика 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x013E" name="Период опроса датчика 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0140" name="Сдвиг характеристики 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0142" name="Сдвиг характеристики 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0144" name="Сдвиг характеристики 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0146" name="Сдвиг характеристики 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0148" name="Сдвиг характеристики 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x014A" name="Сдвиг характеристики 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x014C" name="Сдвиг характеристики 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x014E" name="Сдвиг характеристики 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0150" name="Наклон характеристики 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0152" name="Наклон характеристики 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0154" name="Наклон характеристики 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0156" name="Наклон характеристики 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0158" name="Наклон характеристики 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x015A" name="Наклон характеристики 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x015C" name="Наклон характеристики 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x015E" name="Наклон характеристики 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0160" name="Нижняя граница диапазона измерения 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0162" name="Нижняя граница диапазона измерения 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0164" name="Нижняя граница диапазона измерения 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0166" name="Нижняя граница диапазона измерения 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0168" name="Нижняя граница диапазона измерения 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x016A" name="Нижняя граница диапазона измерения 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x016C" name="Нижняя граница диапазона измерения 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x016E" name="Нижняя граница диапазона измерения 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0170" name="Верхняя граница диапазона измерения 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0172" name="Верхняя граница диапазона измерения 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0174" name="Верхняя граница диапазона измерения 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0176" name="Верхняя граница диапазона измерения 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0178" name="Верхняя граница диапазона измерения 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x017A" name="Верхняя граница диапазона измерения 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x017C" name="Верхняя граница диапазона измерения 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x017E" name="Верхняя граница диапазона измерения 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0200" name="Психрометрический коэффициент влажности 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0202" name="Психрометрический коэффициент влажности 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0204" name="Психрометрический коэффициент влажности 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0206" name="Психрометрический коэффициент влажности 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0208" name="Психрометрический коэффициент влажности 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x020A" name="Психрометрический коэффициент влажности 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x020C" name="Психрометрический коэффициент влажности 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x020E" name="Психрометрический коэффициент влажности 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0300" name="Режим работы регулятора 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0301" name="Режим работы регулятора 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0302" name="Режим работы регулятора 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0303" name="Режим работы регулятора 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0304" name="Режим работы регулятора 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0305" name="Режим работы регулятора 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0306" name="Режим работы регулятора 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0307" name="Режим работы регулятора 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0310" name="Контроль LBA регулятора 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0311" name="Контроль LBA регулятора 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0312" name="Контроль LBA регулятора 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0313" name="Контроль LBA регулятора 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0314" name="Контроль LBA регулятора 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0315" name="Контроль LBA регулятора 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0316" name="Контроль LBA регулятора 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0317" name="Контроль LBA регулятора 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0320" name="Полоса пропорциональности регулятора 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0322" name="Полоса пропорциональности регулятора 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0324" name="Полоса пропорциональности регулятора 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0326" name="Полоса пропорциональности регулятора 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0328" name="Полоса пропорциональности регулятора 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x032A" name="Полоса пропорциональности регулятора 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x032C" name="Полоса пропорциональности регулятора 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x032E" name="Полоса пропорциональности регулятора 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0330" name="Постоянная интегрирования регулятора 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0331" name="Постоянная интегрирования регулятора 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0332" name="Постоянная интегрирования регулятора 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0333" name="Постоянная интегрирования регулятора 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0334" name="Постоянная интегрирования регулятора 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0335" name="Постоянная интегрирования регулятора 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0336" name="Постоянная интегрирования регулятора 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0337" name="Постоянная интегрирования регулятора 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0340" name="Отношение ti/td регулятора 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0342" name="Отношение ti/td регулятора 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0344" name="Отношение ti/td регулятора 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0346" name="Отношение ti/td регулятора 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0348" name="Отношение ti/td регулятора 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x034A" name="Отношение ti/td регулятора 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x034C" name="Отношение ti/td регулятора 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x034E" name="Отношение ti/td регулятора 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0350" name="Ограничение максимума интеграла регулятора 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0352" name="Ограничение максимума интеграла регулятора 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0354" name="Ограничение максимума интеграла регулятора 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0356" name="Ограничение максимума интеграла регулятора 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0358" name="Ограничение максимума интеграла регулятора 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x035A" name="Ограничение максимума интеграла регулятора 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x035C" name="Ограничение максимума интеграла регулятора 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x035E" name="Ограничение максимума интеграла регулятора 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0360" name="Ограничение минимума интеграла регулятора 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0362" name="Ограничение минимума интеграла регулятора 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0364" name="Ограничение минимума интеграла регулятора 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0366" name="Ограничение минимума интеграла регулятора 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0368" name="Ограничение минимума интеграла регулятора 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x036A" name="Ограничение минимума интеграла регулятора 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x036C" name="Ограничение минимума интеграла регулятора 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x036E" name="Ограничение минимума интеграла регулятора 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0370" name="Гистерезис двухпозиционного регулятора 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0372" name="Гистерезис двухпозиционного регулятора 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0374" name="Гистерезис двухпозиционного регулятора 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0376" name="Гистерезис двухпозиционного регулятора 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0378" name="Гистерезис двухпозиционного регулятора 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x037A" name="Гистерезис двухпозиционного регулятора 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x037C" name="Гистерезис двухпозиционного регулятора 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x037E" name="Гистерезис двухпозиционного регулятора 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0400" name="Максимально допустимая скорость изменения выходного сигнала 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0402" name="Максимально допустимая скорость изменения выходного сигнала 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0404" name="Максимально допустимая скорость изменения выходного сигнала 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0406" name="Максимально допустимая скорость изменения выходного сигнала 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0408" name="Максимально допустимая скорость изменения выходного сигнала 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x040A" name="Максимально допустимая скорость изменения выходного сигнала 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x040C" name="Максимально допустимая скорость изменения выходного сигнала 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x040E" name="Максимально допустимая скорость изменения выходного сигнала 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0410" name="Ограничение максимального значения выходного сигнала 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0412" name="Ограничение максимального значения выходного сигнала 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0414" name="Ограничение максимального значения выходного сигнала 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0416" name="Ограничение максимального значения выходного сигнала 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0418" name="Ограничение максимального значения выходного сигнала 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x041A" name="Ограничение максимального значения выходного сигнала 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x041C" name="Ограничение максимального значения выходного сигнала 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x041E" name="Ограничение максимального значения выходного сигнала 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0420" name="Ограничение минимального значения выходного сигнала 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0422" name="Ограничение минимального значения выходного сигнала 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0424" name="Ограничение минимального значения выходного сигнала 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0426" name="Ограничение минимального значения выходного сигнала 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0428" name="Ограничение минимального значения выходного сигнала 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x042A" name="Ограничение минимального значения выходного сигнала 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x042C" name="Ограничение минимального значения выходного сигнала 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x042E" name="Ограничение минимального значения выходного сигнала 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0500" name="Наличие ДПЗ БУИМ1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0501" name="Наличие ДПЗ БУИМ2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0502" name="Наличие ДПЗ БУИМ3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0503" name="Наличие ДПЗ БУИМ4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0504" name="Наличие ДПЗ БУИМ5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0505" name="Наличие ДПЗ БУИМ6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0506" name="Наличие ДПЗ БУИМ7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0507" name="Наличие ДПЗ БУИМ8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0510" name="Зона нечувствительности для задвижки БУИМ1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0512" name="Зона нечувствительности для задвижки БУИМ2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0514" name="Зона нечувствительности для задвижки БУИМ3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0516" name="Зона нечувствительности для задвижки БУИМ4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0518" name="Зона нечувствительности для задвижки БУИМ5" range="float" default="—" access="RW"/>
+   <PARAM code="0x051A" name="Зона нечувствительности для задвижки БУИМ6" range="float" default="—" access="RW"/>
+   <PARAM code="0x051C" name="Зона нечувствительности для задвижки БУИМ7" range="float" default="—" access="RW"/>
+   <PARAM code="0x051E" name="Зона нечувствительности для задвижки БУИМ8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0520" name="Мин. время останова задвижки БУИМ1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0521" name="Мин. время останова задвижки БУИМ2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0522" name="Мин. время останова задвижки БУИМ3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0523" name="Мин. время останова задвижки БУИМ4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0524" name="Мин. время останова задвижки БУИМ5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0525" name="Мин. время останова задвижки БУИМ6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0526" name="Мин. время останова задвижки БУИМ7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0527" name="Мин. время останова задвижки БУИМ8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0530" name="Мин. время работы задвижки 1" range="Float" default="—" access="RW"/>
+   <PARAM code="0x0532" name="Мин. время работы задвижки 2" range="Float" default="—" access="RW"/>
+   <PARAM code="0x0534" name="Мин. время работы задвижки 3" range="Float" default="—" access="RW"/>
+   <PARAM code="0x0536" name="Мин. время работы задвижки 4" range="Float" default="—" access="RW"/>
+   <PARAM code="0x0538" name="Мин. время работы задвижки 5" range="Float" default="—" access="RW"/>
+   <PARAM code="0x053A" name="Мин. время работы задвижки 6" range="Float" default="—" access="RW"/>
+   <PARAM code="0x053C" name="Мин. время работы задвижки 7" range="Float" default="—" access="RW"/>
+   <PARAM code="0x053E" name="Мин. время работы задвижки 8" range="Float" default="—" access="RW"/>
+   <PARAM code="0x0540" name="Полное время хода КЗР 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0541" name="Полное время хода КЗР 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0542" name="Полное время хода КЗР 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0543" name="Полное время хода КЗР 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0544" name="Полное время хода КЗР 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0545" name="Полное время хода КЗР 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0546" name="Полное время хода КЗР 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0547" name="Полное время хода КЗР 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0550" name="Время выборки люфта 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0552" name="Время выборки люфта 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0554" name="Время выборки люфта 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0556" name="Время выборки люфта 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0558" name="Время выборки люфта 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x055A" name="Время выборки люфта 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x055C" name="Время выборки люфта 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x055E" name="Время выборки люфта 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0560" name="Исходное положение КЗР 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0562" name="Исходное положение КЗР 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0564" name="Исходное положение КЗР 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0566" name="Исходное положение КЗР 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0568" name="Исходное положение КЗР 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x056A" name="Исходное положение КЗР 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x056C" name="Исходное положение КЗР 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x056E" name="Исходное положение КЗР 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0600" name="Период ШИМ при регулировании 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0601" name="Период ШИМ при регулировании 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0602" name="Период ШИМ при регулировании 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0603" name="Период ШИМ при регулировании 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0604" name="Период ШИМ при регулировании 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0605" name="Период ШИМ при регулировании 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0606" name="Период ШИМ при регулировании 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0607" name="Период ШИМ при регулировании 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0610" name="Минимальная длительность импульса при ШИМ 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0612" name="Минимальная длительность импульса при ШИМ 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0614" name="Минимальная длительность импульса при ШИМ 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0616" name="Минимальная длительность импульса при ШИМ 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0618" name="Минимальная длительность импульса при ШИМ 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x061A" name="Минимальная длительность импульса при ШИМ 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x061C" name="Минимальная длительность импульса при ШИМ 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x061E" name="Минимальная длительность импульса при ШИМ 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x1000" name="Скорость" range="int" default="—" access="RW"/>
+   <PARAM code="0x1004" name="Длина сетевого адреса" range="int" default="—" access="RW"/>
+   <PARAM code="0x1005" name="Базовый адрес" range="int" default="—" access="RW"/>
+   <PARAM code="0x1006" name="Задержка ответа" range="int" default="—" access="RW"/>
+   <PARAM code="0x1001" name="Длина слова данных" range="int" default="—" access="RW"/>
+   <PARAM code="0x1002" name="Контроль четности" range="int" default="—" access="RW"/>
+   <PARAM code="0x1003" name="Количество стоп-бит" range="int" default="—" access="RW"/>
+   <PARAM code="0x0700" name="Коррекция уставки (режим Работа) канал 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0701" name="Коррекция уставки (режим Останов) канал 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0702" name="Коррекция уставки (режим Авария) канал 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0703" name="Коррекция уставки (режим Работа) канал 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0704" name="Коррекция уставки (режим Останов) канал 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0705" name="Коррекция уставки (режим Авария) канал 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0706" name="Коррекция уставки (режим Работа) канал 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0707" name="Коррекция уставки (режим Останов) канал 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0708" name="Коррекция уставки (режим Авария) канал 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0709" name="Коррекция уставки (режим Работа) канал 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x070A" name="Коррекция уставки (режим Останов) канал 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x070B" name="Коррекция уставки (режим Авария) канал 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x070C" name="Коррекция уставки (режим Работа) канал 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x070D" name="Коррекция уставки (режим Останов) канал 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x070E" name="Коррекция уставки (режим Авария) канал 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x070F" name="Коррекция уставки (режим Работа) канал 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0710" name="Коррекция уставки (режим Останов) канал 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0711" name="Коррекция уставки (режим Авария) канал 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0712" name="Коррекция уставки (режим Работа) канал 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0713" name="Коррекция уставки (режим Останов) канал 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0714" name="Коррекция уставки (режим Авария) канал 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0715" name="Коррекция уставки (режим Работа) канал 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0716" name="Коррекция уставки (режим Останов) канал 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0717" name="Коррекция уставки (режим Авария) канал 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0720" name="Скорость измен уст (режим Работа) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0722" name="Скорость измен уст (режим Останов) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0724" name="Скорость измен уст (режим Авария) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0726" name="Скорость измен уст (режим Работа) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0728" name="Скорость измен уст (режим Останов) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x072A" name="Скорость измен уст (режим Авария) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x072C" name="Скорость измен уст (режим Работа) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x072E" name="Скорость измен уст (режим Останов) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0730" name="Скорость измен уст (режим Авария) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0732" name="Скорость измен уст (режим Работа) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0734" name="Скорость измен уст (режим Останов) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0736" name="Скорость измен уст (режим Авария) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0738" name="Скорость измен уст (режим Работа) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x073A" name="Скорость измен уст (режим Останов) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x073C" name="Скорость измен уст (режим Авария) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x073E" name="Скорость измен уст (режим Работа) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x0740" name="Скорость измен уст (режим Останов) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x0742" name="Скорость измен уст (режим Авария) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x0744" name="Скорость измен уст (режим Работа) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x0746" name="Скорость измен уст (режим Останов) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x0748" name="Скорость измен уст (режим Авария) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x074A" name="Скорость измен уст (режим Работа) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x074C" name="Скорость измен уст (режим Останов) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x074E" name="Скорость измен уст (режим Авария) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0750" name="Уставка (режим Работа) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0752" name="Уставка (режим Останов) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0754" name="Уставка (режим Авария) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0756" name="Уставка (режим Работа) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0758" name="Уставка (режим Останов) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x075A" name="Уставка (режим Авария) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x075C" name="Уставка (режим Работа) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x075E" name="Уставка (режим Останов) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0760" name="Уставка (режим Авария) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0762" name="Уставка (режим Работа) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0764" name="Уставка (режим Останов) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0766" name="Уставка (режим Авария) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0768" name="Уставка (режим Работа) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x076A" name="Уставка (режим Останов) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x076C" name="Уставка (режим Авария) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x076E" name="Уставка (режим Работа) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x0770" name="Уставка (режим Останов) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x0772" name="Уставка (режим Авария) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x0774" name="Уставка (режим Работа) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x0776" name="Уставка (режим Останов) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x0778" name="Уставка (режим Авария) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x077A" name="Уставка (режим Работа) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x077C" name="Уставка (режим Останов) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x077E" name="Уставка (режим Авария) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0780" name="Нижняя граница задания уставки (режим Работа) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0782" name="Нижняя граница задания уставки (режим Останов) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0784" name="Нижняя граница задания уставки (режим Авария) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0786" name="Нижняя граница задания уставки (режим Работа) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0788" name="Нижняя граница задания уставки (режим Останов) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x078A" name="Нижняя граница задания уставки (режим Авария) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x078C" name="Нижняя граница задания уставки (режим Работа) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x078E" name="Нижняя граница задания уставки (режим Останов) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0790" name="Нижняя граница задания уставки (режим Авария) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0792" name="Нижняя граница задания уставки (режим Работа) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0794" name="Нижняя граница задания уставки (режим Останов) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0796" name="Нижняя граница задания уставки (режим Авария) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0798" name="Нижняя граница задания уставки (режим Работа) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x079A" name="Ниж граница задания уст (режим Останов) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x079C" name="Ниж граница задания уст (режим Авария) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x079E" name="Ниж граница задания уст (режим Работа) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x07A0" name="Ниж граница задания уст (режим Останов) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x07A2" name="Ниж граница задания уст (режим Авария) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x07A4" name="Ниж граница задания уст (режим Работа) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x07A6" name="Ниж граница задания уст (режим Останов) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x07A8" name="Ниж граница задания уст (режим Авария) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x07AA" name="Ниж граница задания уст (режим Работа) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x07AC" name="Ниж граница задания уст (режим Останов) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x07AE" name="Ниж граница задания уст (режим Авария) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x07B0" name="Верх граница задания уст (режим Работа) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x07B2" name="Верх граница задания уст (режим Останов) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x07B4" name="Верх граница задания уст (режим Авария) канал 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x07B6" name="Верх граница задания уст (режим Работа) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x07B8" name="Верх граница задания уст (режим Останов) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x07BA" name="Верх граница задания уст (режим Авария) канал 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x07BC" name="Верх граница задания уст (режим Работа) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x07BE" name="Верх граница задания уст (режим Останов) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x07C0" name="Верх граница задания уст (режим Авария) канал 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x07C2" name="Верх граница задания уст (режим Работа) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x07C4" name="Верх граница задания уст (режим Останов) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x07C6" name="Верх граница задания уст (режим Авария) канал 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x07C8" name="Верх граница задания уст (режим Работа) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x07CA" name="Верх граница задания уст (режим Останов) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x07CC" name="Верх граница задания уст (режим Авария) канал 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x07CE" name="Верх граница задания уст (режим Работа) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x07D0" name="Верх граница задания уст (режим Останов) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x07D2" name="Верх граница задания уст (режим Авария) канал 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x07D4" name="Верх граница задания уст (режим Работа) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x07D6" name="Верх граница задания уст (режим Останов) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x07D8" name="Верх граница задания уст (режим Авария) канал 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x07DA" name="Верх граница задания уст (режим Работа) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x07DC" name="Верх граница задания уст (режим Останов) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x07DE" name="Верх граница задания уст (режим Авария) канал 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0620" name="Нижняя граница регистратора 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0622" name="Нижняя граница регистратора 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0624" name="Нижняя граница регистратора 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0626" name="Нижняя граница регистратора 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0628" name="Нижняя граница регистратора 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x062A" name="Нижняя граница регистратора 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x062C" name="Нижняя граница регистратора 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x062E" name="Нижняя граница регистратора 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0630" name="Верхняя граница регистратора 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0632" name="Верхняя граница регистратора 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0634" name="Верхняя граница регистратора 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0636" name="Верхняя граница регистратора 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0638" name="Верхняя граница регистратора 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x063A" name="Верхняя граница регистратора 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x063C" name="Верхняя граница регистратора 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x063E" name="Верхняя граница регистратора 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0640" name="Состояние при аварии регистратора 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0641" name="Состояние при аварии регистратора 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0642" name="Состояние при аварии регистратора 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0643" name="Состояние при аварии регистратора 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0644" name="Состояние при аварии регистратора 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0645" name="Состояние при аварии регистратора 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0646" name="Состояние при аварии регистратора 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0647" name="Состояние при аварии регистратора 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0650" name="Минимум необходимого изменения входной величины канала 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0652" name="Минимум необходимого изменения входной величины канала 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0654" name="Минимум необходимого изменения входной величины канала 3" range="float" default="—" access="RW"/>
+   <PARAM code="0x0656" name="Минимум необходимого изменения входной величины канала 4" range="float" default="—" access="RW"/>
+   <PARAM code="0x0658" name="Минимум необходимого изменения входной величины канала 5" range="float" default="—" access="RW"/>
+   <PARAM code="0x065A" name="Минимум необходимого изменения входной величины канала 6" range="float" default="—" access="RW"/>
+   <PARAM code="0x065C" name="Минимум необходимого изменения входной величины канала 7" range="float" default="—" access="RW"/>
+   <PARAM code="0x065E" name="Минимум необходимого изменения входной величины канала 8" range="float" default="—" access="RW"/>
+   <PARAM code="0x0660" name="Время контроля канала 1" range="int" default="—" access="RW"/>
+   <PARAM code="0x0661" name="Время контроля канала 2" range="int" default="—" access="RW"/>
+   <PARAM code="0x0662" name="Время контроля канала 3" range="int" default="—" access="RW"/>
+   <PARAM code="0x0663" name="Время контроля канала 4" range="int" default="—" access="RW"/>
+   <PARAM code="0x0664" name="Время контроля канала 5" range="int" default="—" access="RW"/>
+   <PARAM code="0x0665" name="Время контроля канала 6" range="int" default="—" access="RW"/>
+   <PARAM code="0x0666" name="Время контроля канала 7" range="int" default="—" access="RW"/>
+   <PARAM code="0x0667" name="Время контроля канала 8" range="int" default="—" access="RW"/>
+   <PARAM code="0x0800" name="X1 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0802" name="X2 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0804" name="Х3 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0806" name="Х4 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0808" name="Х5 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x080A" name="Х6 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x080C" name="Х7 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x080E" name="Х8 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0810" name="Х9 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0812" name="Х10 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0814" name="X1 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0816" name="X2 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0818" name="Х3 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x081A" name="Х4 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x081C" name="Х5 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x081E" name="Х6 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0820" name="Х7 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0822" name="Х8 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0824" name="Х9 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0826" name="Х10 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0900" name="Y1 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0902" name="Y2 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0904" name="Y3 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0906" name="Y4 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0908" name="Y5 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x090A" name="Y6 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x090C" name="Y7 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x090E" name="Y8 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0910" name="Y9 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0912" name="Y10 графика 1" range="float" default="—" access="RW"/>
+   <PARAM code="0x0914" name="Y1 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0916" name="Y2 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0918" name="Y3 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x091A" name="Y4 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x091C" name="Y5 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x091E" name="Y6 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0920" name="Y7 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0922" name="Y8 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0924" name="Y9 графика 2" range="float" default="—" access="RW"/>
+   <PARAM code="0x0926" name="Y10 графика 2" range="float" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -1,10 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Двухпозиционное регулирование, 8 каналов ОВЕН ТРМ138">
  <TYPE>прибор</TYPE>
- <SNAME>Двухпозиционное регулирование, 8 каналов</SNAME>
+ <SNAME>Регулятор двухпозиционный восьмиканальный</SNAME>
  <FAMILY>ТРМ138</FAMILY>
  <MARK>ТРМ138</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm138</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/trm138/29">
+  <NOTE name="Применимость">Различайте адреса по коду функции Modbus.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0000" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0001" name="значение температуры int" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0002" name="код ошибки" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0003" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0004" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0005" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0006" name="значение температуры int" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0007" name="код ошибки" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0008" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0009" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0000" name="Входной сигнал ЛУ1" access="RW" scale="—" code="r.Cin">Код функции 03/06</REGISTER>
+  <REGISTER address="0001" name="Входной сигнал ЛУ2" access="RW" scale="—" code="r.Cin">Код функции 03/06</REGISTER>
+  <REGISTER address="0000" name="Состояние ВУ 1" access="RW" scale="—">Код функции 01/05</REGISTER>
+  <REGISTER address="0001" name="Состояние ВУ 2" access="RW" scale="—">Код функции 01/05</REGISTER>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/trm138/29">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="r.Cin" name="Входной сигнал ЛУ1" range="—" default="—" access="RW">Код функции 03/06 · HEX 0000</PARAM>
+   <PARAM code="r.Cin" name="Входной сигнал ЛУ2" range="—" default="—" access="RW">Код функции 03/06 · HEX 0001</PARAM>
+   <PARAM code="0x0000" name="Состояние ВУ 1" range="—" default="—" access="RW">Код функции 01/05</PARAM>
+   <PARAM code="0x0001" name="Состояние ВУ 2" range="—" default="—" access="RW">Код функции 01/05</PARAM>
+  </GROUP>
+ </PARAMETERS>
 </El>

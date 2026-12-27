@@ -11,6 +11,16 @@
  <ALIAS>СПК210-07</ALIAS>
  <ALIAS>СПК210-10</ALIAS>
  <ALIAS>СПК210-15</ALIAS>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/product/spk210/specifications">
+  <NOTE name="Применимость">Роли портов и адреса переменных определяются прикладным проектом. Для сверки используйте конфигурацию устройства и таблицу переменных проекта.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/spk210/specifications">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="СПК210-07-CS">
   <opt value="СПК210-07-CS" name="СПК210-07-CS"/>
   <opt value="СПК210-10-CS" name="СПК210-10-CS"/>

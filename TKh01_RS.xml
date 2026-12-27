@@ -7,4 +7,101 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/tx01rs</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/tx01rs/47">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0008" name="Протокол обмена S.PRO" access="RW" scale="unsigned char · 0 – ASCII ; 1 – RTU"/>
+  <REGISTER address="0009" name="Скорость обмена, бит/с bPS" access="RW" scale="unsigned char"/>
+  <REGISTER address="000A" name="Длина слова данных, бит LEN" access="check" scale="unsigned char · 1 – 8"/>
+  <REGISTER address="000C" name="Контроль четности PRTY" access="RW" scale="unsigned char"/>
+  <REGISTER address="000B" name="Количество стоп-бит Sbit" access="RW" scale="unsigned char · 0 – 1 стоп-бит ( 1 ); 1 – 2 стоп-бита ( 2 )"/>
+  <REGISTER address="0006" name="Сетевой адрес прибора Addr" access="RW" scale="unsigned short · от 1 до 247"/>
+  <REGISTER address="000D" name="Задержка ответа прибора, мс rS.dL" access="RW" scale="unsigned char · от 0 до 45"/>
+  <REGISTER address="0031" name="Режим работы аналогового выхода OUTDAC" access="RW" scale="unsigned char"/>
+  <REGISTER address="0032" name="Значение уставки U аналогового ВУ udAc" access="RW" scale="unsigned long · от 0 до FrEQ"/>
+  <REGISTER address="0034" name="Значение зоны пропорциональности П dPro" access="RW" scale="unsigned long · от 1 до FrEQ"/>
+  <REGISTER address="0036" name="Значение нижнего предела регистрации (U-L) LOR" access="RW" scale="unsigned long · от 0 до FrEQ"/>
+  <REGISTER address="0038" name="Значение верхнего предела регистрации (U-H) Hir" access="RW" scale="unsigned long · от 0 до FrEQ"/>
+  <REGISTER address="003A" name="Состояние аналогового ВУ при отключенном управлении OFFdAC" access="RW" scale="unsigned char"/>
+  <REGISTER address="0013" name="Источник сигнала для дискретного выхода SrCC" access="RW" scale="unsigned char"/>
+  <REGISTER address="0014" name="Тип логики дискретного ВУ OUTDO" access="RW" scale="unsigned char"/>
+  <REGISTER address="0015" name="Блокировка срабатывания дискретного выхода dobLK" access="RW" scale="unsigned char · 0 – отключена ( oFF ); 1 – включена ( on )"/>
+  <REGISTER address="0016" name="Задержка срабатывания дискретного выхода, с dodELA" access="RW" scale="unsigned short · от 0 до 999"/>
+  <REGISTER address="0017" name="Уставка для управления дискретным выходом UdO" access="RW" scale="unsigned long · от 0 до FrEQ"/>
+  <REGISTER address="0019" name="Гистерезис компаратора DU" access="RW" scale="unsigned long · от 0 до FrEQ"/>
+  <REGISTER address="001B" name="Значение уставки для управления дискретным выходом по наработке, дней UdAY" access="RW" scale="unsigned short · от 0 до 9999"/>
+  <REGISTER address="001C" name="Значение уставки для управления дискретным выходом по наработке, ч UHOUR" access="RW" scale="unsigned char · от 0 до 23"/>
+  <REGISTER address="001D" name="Значение уставки для управления дискретным выходом по наработке, мин UMIN" access="RW" scale="unsigned char · от 0 до 59"/>
+  <REGISTER address="001E" name="Значение уставки для управления дискретным выходом по наработке, с USec" access="RW" scale="unsigned char · от 0 до 59"/>
+  <REGISTER address="001F" name="Состояние дискретного ВУ при отключенном управлении ( oUtdo = 0 ) OFFDO" access="RW" scale="unsigned char · 0 – ВУ отключено ( oFF ); 1 – ВУ включено ( on )"/>
+  <REGISTER address="0020" name="Размерность показаний тахометра DTTA" access="RW" scale="unsigned char"/>
+  <REGISTER address="0021" name="Фильтр показаний тахометра MAV.L" access="RW" scale="unsigned char · от 0 до 50 с"/>
+  <REGISTER address="0022" name="Положение десятичной точки показаний прибора dP" access="RW" scale="unsigned char"/>
+  <REGISTER address="0023" name="Положение десятичной точки множителя FDP" access="RW" scale="unsigned char"/>
+  <REGISTER address="0024" name="Множитель F" access="RW" scale="unsigned short · от 1 до 999 (от 0,0001 до 999 с учетом FDP )"/>
+  <REGISTER address="0025" name="Максимальная частота входного сигнала на счетном входе, Гц FrEQ" access="RW" scale="unsigned long · от 1 до 2500"/>
+  <REGISTER address="0040" name="Минимальная длительность импульсов, мкс minImp" access="RW" scale="unsigned long · от 10 до 999999"/>
+  <REGISTER address="0027" name="Пароль PASS" access="RW" scale="unsigned long · от 0 до 999999"/>
+  <REGISTER address="0029" name="Измеренное значение оборотов в единицах, соответствующих значению dttA . Не отображается на ЦИ" access="R" scale="unsigned long · от 0 до 4294967296"/>
+  <REGISTER address="002B" name="Время наработки, с. Не отображается на ЦИ" access="R" scale="unsigned long · от 0 до 863999999"/>
+  <REGISTER address="002D" name="Состояние дискретного выхода 1 OST" access="R" scale="unsigned char · 0 – ВУ отключено ( oFF ); 1 – ВУ включено ( on )"/>
+  <REGISTER address="002E" name="Состояние дискретного входа 2 iSt" access="R" scale="unsigned char · 0 – низкий уровень ( 0 ); 1 – высокий уровень ( 1 )"/>
+  <REGISTER address="0000" name="Название прибора dEV" access="R" scale="char[6] · __ТH01"/>
+  <REGISTER address="0003" name="Версия прошивки VEr" access="R" scale="char[6]"/>
+  <REGISTER address="0012" name="Вариант исполнения прибора. Не отображается на ЦИ" access="R" scale="unsigned char"/>
+  <REGISTER address="002F" name="Сброс счетчика наработки rES.t" access="W" scale="unsigned char · 1 – сбросить счетчик ( YES )"/>
+  <REGISTER address="0030" name="Сброс в заводские установки dEFAUL" access="W" scale="unsigned char · 1 – сбросить в заводские установки ( YES )"/>
+  <REGISTER address="000F" name="Применить сетевые настройки APPLY" access="W" scale="unsigned char · 1 – применить настройки ( YES )"/>
+  <REGISTER address="003B" name="Значение кода, выдаваемого на ЦАП для установки минимального значения выходного сигнала" access="check" scale="unsigned short · от 0 до 1023"/>
+  <REGISTER address="003C" name="Значение кода, выдаваемого на ЦАП для установки максимального значения выходного сигнала" access="check" scale="unsigned short · от 0 до 1023"/>
+  <REGISTER address="003D" name="Смещение нижней границы токового выхода LdAC" access="W" scale="signed short · от -1000 до 1000"/>
+  <REGISTER address="003E" name="Смещение верхней границы токового выхода. HdAC" access="W" scale="signed short · от 1000 до -1000"/>
+  <REGISTER address="003F" name="Применение калибровки токового выхода APPLY" access="W" scale="unsigned char · 0 – не применять; 1 – применять"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/tx01rs/47">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0008" name="Протокол обмена S.PRO" range="unsigned char · 0 – ASCII ; 1 – RTU" default="—" access="RW"/>
+   <PARAM code="0x0009" name="Скорость обмена, бит/с bPS" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x000A" name="Длина слова данных, бит LEN" range="unsigned char · 1 – 8" default="—" access="check"/>
+   <PARAM code="0x000C" name="Контроль четности PRTY" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x000B" name="Количество стоп-бит Sbit" range="unsigned char · 0 – 1 стоп-бит ( 1 ); 1 – 2 стоп-бита ( 2 )" default="—" access="RW"/>
+   <PARAM code="0x0006" name="Сетевой адрес прибора Addr" range="unsigned short · от 1 до 247" default="—" access="RW"/>
+   <PARAM code="0x000D" name="Задержка ответа прибора, мс rS.dL" range="unsigned char · от 0 до 45" default="—" access="RW"/>
+   <PARAM code="0x0031" name="Режим работы аналогового выхода OUTDAC" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0032" name="Значение уставки U аналогового ВУ udAc" range="unsigned long · от 0 до FrEQ" default="—" access="RW"/>
+   <PARAM code="0x0034" name="Значение зоны пропорциональности П dPro" range="unsigned long · от 1 до FrEQ" default="—" access="RW"/>
+   <PARAM code="0x0036" name="Значение нижнего предела регистрации (U-L) LOR" range="unsigned long · от 0 до FrEQ" default="—" access="RW"/>
+   <PARAM code="0x0038" name="Значение верхнего предела регистрации (U-H) Hir" range="unsigned long · от 0 до FrEQ" default="—" access="RW"/>
+   <PARAM code="0x003A" name="Состояние аналогового ВУ при отключенном управлении OFFdAC" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0013" name="Источник сигнала для дискретного выхода SrCC" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0014" name="Тип логики дискретного ВУ OUTDO" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0015" name="Блокировка срабатывания дискретного выхода dobLK" range="unsigned char · 0 – отключена ( oFF ); 1 – включена ( on )" default="—" access="RW"/>
+   <PARAM code="0x0016" name="Задержка срабатывания дискретного выхода, с dodELA" range="unsigned short · от 0 до 999" default="—" access="RW"/>
+   <PARAM code="0x0017" name="Уставка для управления дискретным выходом UdO" range="unsigned long · от 0 до FrEQ" default="—" access="RW"/>
+   <PARAM code="0x0019" name="Гистерезис компаратора DU" range="unsigned long · от 0 до FrEQ" default="—" access="RW"/>
+   <PARAM code="0x001B" name="Значение уставки для управления дискретным выходом по наработке, дней UdAY" range="unsigned short · от 0 до 9999" default="—" access="RW"/>
+   <PARAM code="0x001C" name="Значение уставки для управления дискретным выходом по наработке, ч UHOUR" range="unsigned char · от 0 до 23" default="—" access="RW"/>
+   <PARAM code="0x001D" name="Значение уставки для управления дискретным выходом по наработке, мин UMIN" range="unsigned char · от 0 до 59" default="—" access="RW"/>
+   <PARAM code="0x001E" name="Значение уставки для управления дискретным выходом по наработке, с USec" range="unsigned char · от 0 до 59" default="—" access="RW"/>
+   <PARAM code="0x001F" name="Состояние дискретного ВУ при отключенном управлении ( oUtdo = 0 ) OFFDO" range="unsigned char · 0 – ВУ отключено ( oFF ); 1 – ВУ включено ( on )" default="—" access="RW"/>
+   <PARAM code="0x0020" name="Размерность показаний тахометра DTTA" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0021" name="Фильтр показаний тахометра MAV.L" range="unsigned char · от 0 до 50 с" default="—" access="RW"/>
+   <PARAM code="0x0022" name="Положение десятичной точки показаний прибора dP" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0023" name="Положение десятичной точки множителя FDP" range="unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0024" name="Множитель F" range="unsigned short · от 1 до 999 (от 0,0001 до 999 с учетом FDP )" default="—" access="RW"/>
+   <PARAM code="0x0025" name="Максимальная частота входного сигнала на счетном входе, Гц FrEQ" range="unsigned long · от 1 до 2500" default="—" access="RW"/>
+   <PARAM code="0x0040" name="Минимальная длительность импульсов, мкс minImp" range="unsigned long · от 10 до 999999" default="—" access="RW"/>
+   <PARAM code="0x0027" name="Пароль PASS" range="unsigned long · от 0 до 999999" default="—" access="RW"/>
+   <PARAM code="0x002F" name="Сброс счетчика наработки rES.t" range="unsigned char · 1 – сбросить счетчик ( YES )" default="—" access="W"/>
+   <PARAM code="0x0030" name="Сброс в заводские установки dEFAUL" range="unsigned char · 1 – сбросить в заводские установки ( YES )" default="—" access="W"/>
+   <PARAM code="0x000F" name="Применить сетевые настройки APPLY" range="unsigned char · 1 – применить настройки ( YES )" default="—" access="W"/>
+   <PARAM code="0x003D" name="Смещение нижней границы токового выхода LdAC" range="signed short · от -1000 до 1000" default="—" access="W"/>
+   <PARAM code="0x003E" name="Смещение верхней границы токового выхода. HdAC" range="signed short · от 1000 до -1000" default="—" access="W"/>
+   <PARAM code="0x003F" name="Применение калибровки токового выхода APPLY" range="unsigned char · 0 – не применять; 1 – применять" default="—" access="W"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

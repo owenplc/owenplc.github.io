@@ -7,4 +7,14 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pr_ip485</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/product/pr_ip485">
+  <NOTE name="Применимость">Плата добавляет канал связи к реле. Используйте карту регистров головного устройства.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/pr_ip485">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

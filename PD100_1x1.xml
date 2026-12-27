@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Избыточное давление в системах ЖКХ ОВЕН ПД100 · 1х1" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Избыточное давление в системах ЖКХ</SNAME>
+ <SNAME>Преобразователь избыточного давления</SNAME>
  <FAMILY>ПД100 · 1х1</FAMILY>
  <MARK>ПД100 · 1х1</MARK>
  <MAKER>ОВЕН</MAKER>

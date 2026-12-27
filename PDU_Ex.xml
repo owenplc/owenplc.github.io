@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Взрывозащищённая поплавковая сигнализация ОВЕН ПДУ-Ex" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Взрывозащищённая поплавковая сигнализация</SNAME>
+ <SNAME>Взрывозащищённый поплавковый сигнализатор уровня</SNAME>
  <FAMILY>ПДУ-Ex</FAMILY>
  <MARK>ПДУ-Ex</MARK>
  <MAKER>ОВЕН</MAKER>

@@ -1,10 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Сбор и архивирование данных по RS-485 ОВЕН МСД-200">
  <TYPE>прибор</TYPE>
- <SNAME>Сбор и архивирование данных по RS-485</SNAME>
+ <SNAME>Модуль сбора и архивирования данных</SNAME>
  <FAMILY>МСД-200</FAMILY>
  <MARK>МСД-200</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/msd200</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_msd-200.pdf">
+  <NOTE name="Применимость">Адреса каналов архивирования зависят от номера канала. Проверьте формулы в руководстве.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="1.Скорость 2.Адрес 3.Задержка ответа" access="RW" scale="Word 16" page="43"/>
+  <REGISTER address="0040" name="Скорость" access="check" scale="Word 16" page="43"/>
+  <REGISTER address="0041" name="Кол. стоп-бит" access="check" scale="Word 16" page="43"/>
+  <REGISTER address="0042" name="Паритет" access="check" scale="Word 16" page="43"/>
+  <REGISTER address="0043" name="Адрес" access="check" scale="Word 16" page="43"/>
+  <REGISTER address="0044" name="Задержка ответа" access="check" scale="Word 16" page="43"/>
+  <REGISTER address="0045" name="Режим" access="check" scale="Word 16" page="44"/>
+  <REGISTER address="0046" name="Период опроса" access="check" scale="Word 16" page="44"/>
+  <REGISTER address="0047" name="Период архивирования" access="check" scale="Word 16" page="44"/>
+  <REGISTER address="0048" name="Поведение прибора при полном заполнении карты памяти" access="check" scale="Word 16" page="44"/>
+  <REGISTER address="0049" name="Коррекция хода часов" access="check" scale="—" page="44"/>
+  <REGISTER address="004A" name="Переключение SPY →MASTER" access="check" scale="Word 16" page="44"/>
+  <REGISTER address="004B" name="Цифровая подпись" access="check" scale="Word 16" page="44"/>
+  <REGISTER address="004C" name="13. Запрет архивирования ошибок" access="check" scale="Word 16" page="44"/>
+  <REGISTER address="0080" name="Секунды" access="check" scale="—" page="44"/>
+  <REGISTER address="00C0" name="Ключ цифровой подписи" access="check" scale="—" page="44"/>
+  <REGISTER address="0100" name="Архивирование" access="check" scale="Word 16" page="45"/>
+  <REGISTER address="0101" name="Имя канала" access="check" scale="—" page="45"/>
+  <REGISTER address="0112" name="Сетевой адрес" access="check" scale="Word 16" page="45"/>
+  <REGISTER address="0113" name="Максимальное время ожидания ответа на запрос" access="check" scale="Word 16" page="45"/>
+  <REGISTER address="0114" name="Тип данных канала" access="check" scale="Word 16" page="45"/>
+  <REGISTER address="0115" name="Количество знаков дробной части для формата Float, Word, Int" access="check" scale="Для формата Float" page="45"/>
+  <REGISTER address="0116" name="Аварийное архивирование" access="check" scale="Word 16" page="45"/>
+  <REGISTER address="0117" name="Порог архивирования" access="check" scale="Float 32" page="45"/>
+  <REGISTER address="0119" name="Номер функции для режимa Master. В режимах Slave и Slave Ext всегда 0x10" access="check" scale="Word 16" page="46"/>
+  <REGISTER address="011A" name="Адрес регистра" access="check" scale="Word 16" page="46"/>
+  <REGISTER address="011B" name="Номер группы одновременного считывания нескольких каналов" access="check" scale="Word 16" page="46"/>
+  <REGISTER address="011C" name="Длина адреса" access="check" scale="Word 16" page="46"/>
+  <REGISTER address="011D" name="HASH" access="check" scale="Word 16" page="46"/>
+  <REGISTER address="011E" name="Индекс" access="check" scale="Word 16" page="46"/>
+  <REGISTER address="0020" name="Причина последнего старта программы прибора" access="R" scale="Word 16" page="47"/>
+  <REGISTER address="20C1" name="Код последней сетевой ошибки" access="check" scale="Word 16" page="47"/>
+  <REGISTER address="20C2" name="Сигнатура памяти программ" access="check" scale="—" page="48"/>
+  <REGISTER address="20D2" name="Флаги статуса прибора" access="check" scale="Word 16" page="48"/>
+  <REGISTER address="3000" name="Значение" access="R" scale="Float[4]" page="48"/>
+  <REGISTER address="3010" name="Значение" access="R" scale="WORD" page="48"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_msd-200.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0000" name="1.Скорость 2.Адрес 3.Задержка ответа" range="Word 16" default="—" access="RW" page="43"/>
+   <PARAM code="0x0040" name="Скорость" range="Word 16" default="—" access="check" page="43"/>
+   <PARAM code="0x0044" name="Задержка ответа" range="Word 16" default="—" access="check" page="43"/>
+   <PARAM code="0x0112" name="Сетевой адрес" range="Word 16" default="—" access="check" page="45"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -1,10 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение тяги, напора и перепада в вентиляции ОВЕН ПД150">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение тяги, напора и перепада в вентиляции</SNAME>
+ <SNAME>Преобразователь тяги, напора и перепада давления</SNAME>
  <FAMILY>ПД150</FAMILY>
  <MARK>ПД150</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/tyagonaporomer_tyagomer_perepadomer_PD150_dlya_ventsistem_kotelnyh</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_pd150.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Имя преобразователя" access="R" scale="Char[8] · PD150 RS _" page="28"/>
+  <REGISTER address="0004" name="Версия прошивки" access="check" scale="Char[6]" page="28"/>
+  <REGISTER address="0007" name="Сетевой адрес" access="RW" scale="Unsigned short · 1…247" page="28"/>
+  <REGISTER address="0008" name="Протокол" access="RW" scale="Unsigned char · 2 – Modbus RTU" page="28"/>
+  <REGISTER address="0009" name="Скорость, кбит/с" access="RW" scale="0 – 2,4; 1 – 4,8;" page="28"/>
+  <REGISTER address="000A" name="Длина слова данных, бит" access="RW" scale="7…8" page="29"/>
+  <REGISTER address="000B" name="Количество стопбит, бит" access="RW" scale="1…2" page="29"/>
+  <REGISTER address="000C" name="Четность" access="RW" scale="0 – нет; 1 – нечетность; 2 – четность" page="29"/>
+  <REGISTER address="000F" name="Применение параметров" access="W" scale="0…255" page="29"/>
+  <REGISTER address="0010" name="Статус состояния преобразователя" access="R" scale="Unsigned short" page="29"/>
+  <REGISTER address="0011" name="Результат измерений температуры, °С" access="R" scale="Float32" page="29"/>
+  <REGISTER address="0013" name="Результат измерения давления, е. и." access="check" scale="—" page="29"/>
+  <REGISTER address="0015" name="Единицы измерения давления" access="RW" scale="Unsigned char" page="29"/>
+  <REGISTER address="001A" name="Нижняя граница диапазона измерения, е. и." access="R" scale="Float32 · –10000…+10000" page="29"/>
+  <REGISTER address="001C" name="Верхняя граница диапазона измерения, е. и." access="check" scale="—" page="29"/>
+  <REGISTER address="001E" name="Положение десятичной точки" access="RW" scale="Unsigned char · 0…3" page="29"/>
+  <REGISTER address="0020" name="Установка параметров по умолчанию" access="W" scale="0 – не устанавливать; 1 – установить" page="30"/>
+  <REGISTER address="0021" name="Постоянная времени фильтра, с" access="RW" scale="0…60" page="30"/>
+  <REGISTER address="0022" name="Режим работы дискретного выхода 1" access="RW" scale="Unsigned char" page="30"/>
+  <REGISTER address="0023" name="Режим работы дискретного выхода 2" access="check" scale="—" page="30"/>
+  <REGISTER address="0026" name="Уставка 1, е. и." access="RW" scale="Float32 · –9999…+9999" page="30"/>
+  <REGISTER address="0028" name="Уставка 2, е. и." access="check" scale="—" page="30"/>
+  <REGISTER address="002A" name="Гистерезис уставки 1, е. и." access="RW" scale="(0,00…0,25) × ДИ" page="30"/>
+  <REGISTER address="002C" name="Гистерезис уставки 2, е. и." access="check" scale="—" page="30"/>
+  <REGISTER address="002E" name="Состояние выхода 1" access="RW" scale="Unsigned char · 0 – отключен; 1 – включен" page="30"/>
+  <REGISTER address="002F" name="Состояние выхода 2" access="check" scale="—" page="30"/>
+  <REGISTER address="0032" name="Безопасное состояние выхода 1" access="check" scale="0, 1" page="30"/>
+  <REGISTER address="0033" name="Безопасное состояние выхода 2" access="check" scale="—" page="30"/>
+  <REGISTER address="0070" name="Задержка отключения выхода 1, с" access="check" scale="Float32 · 0,0…999,9" page="30"/>
+  <REGISTER address="0072" name="Задержка отключения выхода 2, с" access="check" scale="—" page="30"/>
+  <REGISTER address="0074" name="Задержка включения выхода 1, с" access="check" scale="—" page="30"/>
+  <REGISTER address="0076" name="Задержка включения выхода 2, с" access="check" scale="—" page="30"/>
+  <REGISTER address="0110" name="Пользовательская коррекция «нуля»" access="W" scale="Unsigned char · 0 – не применять; 1 – применить" page="30"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pd150.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+   <PARAM code="Скорость" name="Скорость обмена, бит/с" range="2400…115200" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0007" name="Сетевой адрес" range="Unsigned short · 1…247" default="—" access="RW" page="28"/>
+   <PARAM code="0x0008" name="Протокол" range="Unsigned char · 2 – Modbus RTU" default="—" access="RW" page="28"/>
+   <PARAM code="0x0009" name="Скорость, кбит/с" range="0 – 2,4; 1 – 4,8;" default="—" access="RW" page="28"/>
+   <PARAM code="0x000A" name="Длина слова данных, бит" range="7…8" default="—" access="RW" page="29"/>
+   <PARAM code="0x000B" name="Количество стопбит, бит" range="1…2" default="—" access="RW" page="29"/>
+   <PARAM code="0x000C" name="Четность" range="0 – нет; 1 – нечетность; 2 – четность" default="—" access="RW" page="29"/>
+   <PARAM code="0x000F" name="Применение параметров" range="0…255" default="—" access="W" page="29"/>
+   <PARAM code="0x0015" name="Единицы измерения давления" range="Unsigned char" default="—" access="RW" page="29"/>
+   <PARAM code="0x001E" name="Положение десятичной точки" range="Unsigned char · 0…3" default="—" access="RW" page="29"/>
+   <PARAM code="0x0020" name="Установка параметров по умолчанию" range="0 – не устанавливать; 1 – установить" default="—" access="W" page="30"/>
+   <PARAM code="0x0021" name="Постоянная времени фильтра, с" range="0…60" default="—" access="RW" page="30"/>
+   <PARAM code="0x0022" name="Режим работы дискретного выхода 1" range="Unsigned char" default="—" access="RW" page="30"/>
+   <PARAM code="0x0026" name="Уставка 1, е. и." range="Float32 · –9999…+9999" default="—" access="RW" page="30"/>
+   <PARAM code="0x002A" name="Гистерезис уставки 1, е. и." range="(0,00…0,25) × ДИ" default="—" access="RW" page="30"/>
+   <PARAM code="0x002E" name="Состояние выхода 1" range="Unsigned char · 0 – отключен; 1 – включен" default="—" access="RW" page="30"/>
+   <PARAM code="0x0070" name="Задержка отключения выхода 1, с" range="Float32 · 0,0…999,9" default="—" access="check" page="30"/>
+   <PARAM code="0x0072" name="Задержка отключения выхода 2, с" range="—" default="—" access="check" page="30"/>
+   <PARAM code="0x0074" name="Задержка включения выхода 1, с" range="—" default="—" access="check" page="30"/>
+   <PARAM code="0x0076" name="Задержка включения выхода 2, с" range="—" default="—" access="check" page="30"/>
+   <PARAM code="0x0110" name="Пользовательская коррекция «нуля»" range="Unsigned char · 0 – не применять; 1 – применить" default="—" access="W" page="30"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

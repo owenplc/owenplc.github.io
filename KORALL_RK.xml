@@ -1,10 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение растворённого кислорода ОВЕН КОРАЛЛ-РК">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение растворённого кислорода</SNAME>
+ <SNAME>Датчик растворённого кислорода</SNAME>
  <FAMILY>КОРАЛЛ-РК</FAMILY>
  <MARK>КОРАЛЛ-РК</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/korall_rk</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/kr_korall-rk.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="0000" name="Значение растворенного кислорода" access="R" scale="Float" page="2"/>
+  <REGISTER address="0002" name="Концентрация растворенного кислорода" access="R" scale="Float" page="2"/>
+  <REGISTER address="0004" name="Температура" access="R" scale="Float" page="2"/>
+  <REGISTER address="0006" name="Калибровочный наклон (Slope)" access="RW" scale="Float · от 0.5 до 1.5" page="2"/>
+  <REGISTER address="002E" name="Коэффициент (Factor)" access="RW" scale="Float · от 0.1 до 10" page="2"/>
+  <REGISTER address="0008" name="Значение отклонения" access="RW" scale="Float · от -20 до 20" page="2"/>
+  <REGISTER address="000A" name="Соленость" access="RW" scale="Float" page="2"/>
+  <REGISTER address="000C" name="Ручное атмосферное давление" access="RW" scale="Float · от 200 до 1200 Ед. изм.: мм рт. ст." page="2"/>
+  <REGISTER address="0012" name="Адрес подчиненного устройства" access="R" scale="Float · от 1 до 254" page="2"/>
+  <REGISTER address="0014" name="Время отклика на чтение" access="R" scale="Float" page="2"/>
+  <REGISTER address="0011" name="Изменить адрес подчиненного устройства" access="W" scale="Signed · от 1 до 247" page="2"/>
+  <REGISTER address="001E" name="Изменить время отклика" access="W" scale="Signed · от 2 до 60 с (кратно 2)" page="2"/>
+  <REGISTER address="00A0" name="Модель компенсации атмосферного давления" access="RW" scale="Signed · 0– Ручная компенсация, 1– Автоматическая компенсация" page="2"/>
+  <REGISTER address="00A2" name="Значение автоматической компенсации атмосферного давления" access="RW" scale="Float · от 200 до -1200, Ед. изм.: мм рт. ст." page="2"/>
+  <REGISTER address="001B" name="Восстановить настройки по умолчанию" access="W" scale="Signed" page="2"/>
+  <REGISTER address="0191" name="Состояние калибровки (воздух или нулевая точка)" access="R" scale="Signed" page="2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/kr_korall-rk.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0006" name="Калибровочный наклон (Slope)" range="Float · от 0.5 до 1.5" default="—" access="RW" page="2"/>
+   <PARAM code="0x002E" name="Коэффициент (Factor)" range="Float · от 0.1 до 10" default="—" access="RW" page="2"/>
+   <PARAM code="0x0008" name="Значение отклонения" range="Float · от -20 до 20" default="—" access="RW" page="2"/>
+   <PARAM code="0x000A" name="Соленость" range="Float" default="—" access="RW" page="2"/>
+   <PARAM code="0x000C" name="Ручное атмосферное давление" range="Float · от 200 до 1200 Ед. изм.: мм рт. ст." default="—" access="RW" page="2"/>
+   <PARAM code="0x0011" name="Изменить адрес подчиненного устройства" range="Signed · от 1 до 247" default="—" access="W" page="2"/>
+   <PARAM code="0x001E" name="Изменить время отклика" range="Signed · от 2 до 60 с (кратно 2)" default="—" access="W" page="2"/>
+   <PARAM code="0x00A0" name="Модель компенсации атмосферного давления" range="Signed · 0– Ручная компенсация, 1– Автоматическая компенсация" default="—" access="RW" page="2"/>
+   <PARAM code="0x00A2" name="Значение автоматической компенсации атмосферного давления" range="Float · от 200 до -1200, Ед. изм.: мм рт. ст." default="—" access="RW" page="2"/>
+   <PARAM code="0x001B" name="Восстановить настройки по умолчанию" range="Signed" default="—" access="W" page="2"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -8,6 +8,15 @@
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/cem100</SOURCE>
  <FUNC>PI</FUNC>
+ <PROTOCOL name="Modbus" interface="RS-485" source="https://owen.ru/product/cem100/specifications">
+  <NOTE name="Карта регистров">Поддержка протокола подтверждена. Адреса регистров этого исполнения в библиотеке пока не проверены.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/cem100/specifications">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
   <Bl0 Name="Font"/>

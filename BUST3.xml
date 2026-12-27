@@ -1,10 +1,267 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление тиристорами и симисторами ОВЕН БУСТ3">
  <TYPE>электроаппарат</TYPE>
- <SNAME>Управление тиристорами и симисторами</SNAME>
+ <SNAME>Блок управления тиристорами и симисторами</SNAME>
  <FAMILY>БУСТ3</FAMILY>
  <MARK>БУСТ3</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/bust3</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_bust3.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0016" name="Установить маску подсети 3)" access="RW" scale="Unsigned 32 · 255.255.255.0" page="74"/>
+  <REGISTER address="0018" name="Установить IP- адрес шлюза 3)" access="RW" scale="Unsigned 32 · 192.168.1.1" page="74"/>
+  <REGISTER address="0020" name="Режим DHCP 3)" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="74"/>
+  <REGISTER address="0384" name="Период архивирования" access="RW" scale="Unsigned 16 · 10...30...36000 с" page="74"/>
+  <REGISTER address="0385" name="Количество архивов" access="RW" scale="Unsigned 16 · 10...100" page="74"/>
+  <REGISTER address="0386" name="Размер архива" access="RW" scale="Unsigned 16 · 200...2048 байт" page="74"/>
+  <REGISTER address="0387" name="Последний индекс архива" access="R" scale="Unsigned 16" page="74"/>
+  <REGISTER address="0BC1" name="Событие 1" access="R" scale="String 256" page="74"/>
+  <REGISTER address="0BC9" name="Код события 1" access="R" scale="Unsigned 16" page="75"/>
+  <REGISTER address="0BCA" name="Значение 1" access="R" scale="Float 32" page="76"/>
+  <REGISTER address="0FA1" name="Время 1" access="R" scale="Date time 32" page="76"/>
+  <REGISTER address="0BCC" name="Время 1 Минуты: Секунды" access="check" scale="Unsigned 16" page="76"/>
+  <REGISTER address="0BCD" name="Время 1 День:Час" access="check" scale="Unsigned 16" page="76"/>
+  <REGISTER address="0BCE" name="Время 1 Год:Месяц" access="check" scale="Unsigned 16" page="76"/>
+  <REGISTER address="02F8" name="Скорость 3)" access="RW" scale="Enum 6" page="79"/>
+  <REGISTER address="02F9" name="Длина слова 3)" access="RW" scale="Enum 2 · Биты: 0 – 8 бит" page="79"/>
+  <REGISTER address="02FA" name="Стоп-бит 3)" access="RW" scale="Enum 2 · 0 – 1 стоп; 1 – 2 стопа." page="79"/>
+  <REGISTER address="02FB" name="Четность 3)" access="RW" scale="Enum 3 · 0 – Нет; 1 – Чет; 2 – Нечет." page="79"/>
+  <REGISTER address="02FC" name="Адрес 3)" access="RW" scale="Unsigned 8 · 1...255" page="79"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="79"/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="R" scale="Enum 5" page="79"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования из OwenCloud" access="RW" scale="Enum 2 · 0 – Заблокировано 1 – Разрешено" page="79"/>
+  <REGISTER address="02BE" name="Управление и запись значений из OwenCloud" access="RW" scale="Enum 2 · 0 – Заблокировано 1 – Разрешено" page="80"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus из OwenCloud" access="RW" scale="Enum 4" page="80"/>
+  <REGISTER address="F07B" name="Время ОС" access="R" scale="Unsigned 32 · 0...4294967295 мс" page="80"/>
+  <REGISTER address="F071" name="Время и дата (UTC)" access="RW" scale="Date time 32 · 01.01.2000 00:00:00... 07.02.2136 00:00:00" page="80"/>
+  <REGISTER address="F073" name="Часовой пояс" access="RW" scale="Enum 38 · (UTC -12:00)...(UTC +14:00)" page="80"/>
+  <REGISTER address="F075" name="Секунды" access="R" scale="Unsigned 8 · 0...59 с" page="80"/>
+  <REGISTER address="F076" name="Минуты" access="R" scale="Unsigned 8 · 0...59 мин." page="80"/>
+  <REGISTER address="F077" name="Часы" access="R" scale="Unsigned 8 · 0...23 ч" page="80"/>
+  <REGISTER address="F078" name="Дни" access="R" scale="Unsigned 8 · 1...31" page="80"/>
+  <REGISTER address="F079" name="Месяцы" access="R" scale="Unsigned 8 · 1...12" page="80"/>
+  <REGISTER address="F07A" name="Годы" access="R" scale="Unsigned 16 · 2000...2136" page="80"/>
+  <REGISTER address="F074" name="День недели" access="R" scale="Enum 8" page="81"/>
+  <REGISTER address="0321" name="Напряжение" access="R" scale="Unsigned 32 · 0...65535 мВ" page="81"/>
+  <REGISTER address="0322" name="Батарея разряжена" access="R" scale="Enum 38 · 0 – Нет; 1 – Да." page="81"/>
+  <REGISTER address="27A6" name="Управление" access="RW" scale="Enum 2 · 0 – Стоп 1 – Старт" page="81"/>
+  <REGISTER address="2721" name="Частота сети" access="R" scale="Float 32 · 0…100 Гц" page="81"/>
+  <REGISTER address="26FF" name="RMS напряжения фазы L1" access="R" scale="Float 32 · 0...300" page="82"/>
+  <REGISTER address="2701" name="RMS напряжения фазы L2" access="R" scale="Float 32 · 0...300" page="82"/>
+  <REGISTER address="2703" name="RMS напряжения фазы L3" access="R" scale="Float 32 · 0...300" page="83"/>
+  <REGISTER address="2705" name="RMS тока фазы L1" access="R" scale="Float 32 · 0…99999 А" page="83"/>
+  <REGISTER address="2707" name="RMS тока фазы L2" access="R" scale="Float 32 · 0…99999 А" page="83"/>
+  <REGISTER address="2709" name="RMS тока фазы L3" access="R" scale="Float 32 · 0…99999 А" page="83"/>
+  <REGISTER address="270B" name="RMS напряжения нагрузки фазы L1" access="R" scale="Float 32 · 0…400 В" page="83"/>
+  <REGISTER address="270D" name="RMS напряжения нагрузки фазы L2" access="R" scale="Float 32 · 0…400 В" page="83"/>
+  <REGISTER address="270F" name="RMS напряжения нагрузки фазы L3" access="R" scale="Float 32 · 0…400 В" page="83"/>
+  <REGISTER address="2711" name="Угол открытия тиристора фазы L1" access="R" scale="Float 32 · 0…180 градусов" page="83"/>
+  <REGISTER address="2713" name="Угол открытия тиристора фазы L2" access="R" scale="Float 32 · 0…180 градусов" page="83"/>
+  <REGISTER address="2715" name="Угол открытия тиристора фазы L3" access="R" scale="Float 32 · 0…180 градусов" page="83"/>
+  <REGISTER address="2717" name="Полная мощность фазы L1" access="R" scale="Float 32 · 0…40000 кВА" page="84"/>
+  <REGISTER address="2719" name="Полная мощность фазы L2" access="R" scale="Float 32 · 0…40000 кВА" page="84"/>
+  <REGISTER address="271B" name="Полная мощность фазы L3" access="R" scale="Float 32 · 0…40000 кВА" page="84"/>
+  <REGISTER address="271D" name="Температура CPU1" access="R" scale="Float 32 · 0…125 °C" page="84"/>
+  <REGISTER address="271F" name="Температура CPU2" access="R" scale="Float 32 · 0…125 °C" page="84"/>
+  <REGISTER address="277C" name="Количество периодов целочисленного управления" access="RW" scale="Unsigned 16 · 50…255" page="84"/>
+  <REGISTER address="277D" name="Тип уставки" access="RW" scale="Enum 2 · 0 – В единицах измерения; 1 – В процентах." page="84"/>
+  <REGISTER address="277E" name="Вход управления уставкой" access="RW" scale="Enum 3 · 0 – Дискретные входы; 1 – Аналоговый вход; 2 – Modbus." page="84"/>
+  <REGISTER address="277F" name="Вход управления пуском" access="RW" scale="Enum 2 · 0 – Дискретные входы; 1 – Modbus." page="84"/>
+  <REGISTER address="2780" name="Схема подключения нагрузки" access="RW" scale="Enum 5" page="84"/>
+  <REGISTER address="2781" name="Метод управления тиристорами" access="RW" scale="Enum 3 · 0 – Фазовый; 1 – Целочисленный; 2 – Брезенхэма." page="84"/>
+  <REGISTER address="2782" name="Режим управления нагрузкой" access="RW" scale="Enum 4" page="85"/>
+  <REGISTER address="2783" name="Ток управления" access="RW" scale="Enum 2 · 0 – 0,5 А; 1 – 1,5 А." page="85"/>
+  <REGISTER address="2784" name="Тип силовых элементов" access="RW" scale="Enum 2 · 0 – Тиристоры; 1 – Симисторы." page="85"/>
+  <REGISTER address="2733" name="Уставка напряжения" access="RW" scale="Float 32 · 0…400 В" page="85"/>
+  <REGISTER address="2735" name="Уставка напряжения фазы L1" access="RW" scale="Float 32 · 0…400 В" page="85"/>
+  <REGISTER address="2737" name="Уставка напряжения фазы L2" access="RW" scale="Float 32 · 0…400 В" page="85"/>
+  <REGISTER address="2739" name="Уставка напряжения фазы L3" access="RW" scale="Float 32 · 0…400 В" page="85"/>
+  <REGISTER address="273B" name="Уставка тока" access="RW" scale="Float 32 · 0…9999 А" page="85"/>
+  <REGISTER address="273D" name="Уставка тока фазы L1" access="RW" scale="Float 32 · 0…9999 А" page="85"/>
+  <REGISTER address="273F" name="Уставка тока фазы L2" access="RW" scale="Float 32 · 0…9999 А" page="85"/>
+  <REGISTER address="2741" name="Уставка тока фазы L3" access="RW" scale="Float 32 · 0…9999 А" page="85"/>
+  <REGISTER address="2743" name="Уставка мощности" access="RW" scale="Float 32 · 0…40000 кВА" page="85"/>
+  <REGISTER address="2745" name="Уставка мощности фазы L1" access="RW" scale="Float 32 · 0…40000 кВА" page="85"/>
+  <REGISTER address="2747" name="Уставка мощности фазы L2" access="RW" scale="Float 32 · 0…40000 кВА" page="86"/>
+  <REGISTER address="2749" name="Уставка мощности фазы L3" access="RW" scale="Float 32 · 0…40000 кВА" page="86"/>
+  <REGISTER address="274B" name="Cкважность целочисленного управления" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="274C" name="Cкважность целочисленного управления фазы L1" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="274D" name="Cкважность целочисленного управления фазы L2" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="274E" name="Cкважность целочисленного управления фазы L3" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="274F" name="Процентная уставка" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="2750" name="Процентная уставка L1" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="2751" name="Процентная уставка L2" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="2752" name="Процентная уставка L3" access="RW" scale="Unsigned 16 · 0…100 %" page="86"/>
+  <REGISTER address="2753" name="Включена" access="RW" scale="Enum 2" page="86"/>
+  <REGISTER address="2754" name="Задержка включения" access="RW" scale="Unsigned 16 · 0…65535 с" page="87"/>
+  <REGISTER address="2755" name="Режим" access="RW" scale="Enum 8" page="87"/>
+  <REGISTER address="2756" name="Время нарастания уставки от 0% до 100%" access="RW" scale="Unsigned 16 · 0…100…65535 мс" page="87"/>
+  <REGISTER address="2757" name="Номинальный первичный ток ТТ L1" access="RW" scale="Unsigned 32 · 1…5…99999 А" page="87"/>
+  <REGISTER address="2759" name="Номинальный вторичный ток ТТ L1" access="RW" scale="Enum 2 · 0 – 5 А; 1 – 1 А." page="87"/>
+  <REGISTER address="275A" name="Коэффициент трансформации L1" access="R" scale="Float 32 · 1…9999,99" page="87"/>
+  <REGISTER address="275C" name="Номинальный первичный ток ТТ L2" access="RW" scale="Unsigned 32 · 1…5…99999 А" page="87"/>
+  <REGISTER address="275E" name="Номинальный вторичный ток ТТ L2" access="RW" scale="Enum 2 · 0 – 5 А; 1 – 1 А." page="87"/>
+  <REGISTER address="275F" name="Коэффициент трансформации L2" access="R" scale="Float 32 · 1…9999,99" page="87"/>
+  <REGISTER address="2761" name="Номинальный первичный ток ТТ L3" access="RW" scale="Unsigned 32 · 1…5…99999 А" page="87"/>
+  <REGISTER address="2763" name="Номинальный вторичный ток ТТ L3" access="RW" scale="Enum 2 · 0 – 5 А; 1 – 1 А." page="88"/>
+  <REGISTER address="2764" name="Коэффициент трансформации L3" access="R" scale="Float 32 · 1…9999,99" page="88"/>
+  <REGISTER address="2766" name="Уровень сигнала для DI3=0, DI2=0, DI1=0" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="2767" name="Уровень сигнала для DI3=0, DI2=0, DI1=1" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="2768" name="Уровень сигнала для DI3=0, DI2=1, DI1=0" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="2769" name="Уровень сигнала для DI3=0, DI2=1, DI1=1" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="276A" name="Уровень сигнала для DI3=1, DI2=0, DI1=0" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="276B" name="Уровень сигнала для DI3=1, DI2=0, DI1=1" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="276C" name="Уровень сигнала для DI3=1, DI2=1, DI1=0" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="276D" name="Уровень сигнала для DI3=1, DI2=1, DI1=1" access="RW" scale="Unsigned 16 · 0…100 %" page="88"/>
+  <REGISTER address="2772" name="Пропорциональный коэффициент" access="RW" scale="Float 32 · 0,01…0,38…10" page="88"/>
+  <REGISTER address="2774" name="Интегральный коэффициент" access="RW" scale="Float 32 · 0,01…3,8…100" page="89"/>
+  <REGISTER address="278A" name="Включена" access="RW" scale="Enum 2 · 0 – Да; 1 – Нет." page="89"/>
+  <REGISTER address="278B" name="Максимум напряжения сети" access="RW" scale="Unsigned 16 · 0…250…400 В" page="89"/>
+  <REGISTER address="278C" name="Включена" access="RW" scale="Enum 2 · 0 – Да; 1 – Нет." page="89"/>
+  <REGISTER address="278D" name="Минимум напряжения сети" access="RW" scale="Unsigned 16 · 0…200…400 В" page="89"/>
+  <REGISTER address="278E" name="Максимальный мгновенный ток защиты" access="RW" scale="Float 32 · 0,2…99999 А" page="89"/>
+  <REGISTER address="2790" name="Максимальный ток защиты на 2 периода сети" access="RW" scale="Float 32 · 0,2…99999 А" page="89"/>
+  <REGISTER address="2792" name="Максимальный ток защиты на 5 периодов сети" access="RW" scale="Float 32 · 0,2…99999 А" page="89"/>
+  <REGISTER address="2794" name="Максимальный ток защиты на 10 периодов сети" access="RW" scale="Float 32 · 0,2…99999 А" page="89"/>
+  <REGISTER address="2796" name="Включена" access="RW" scale="Enum 2 · 0 – Да; 1 – Нет." page="89"/>
+  <REGISTER address="2797" name="Таймаут связи по Modbus" access="RW" scale="Float 32 · 1…60 с" page="90"/>
+  <REGISTER address="2798" name="Включена" access="RW" scale="Enum 2 · 0 – Да; 1 – Нет." page="90"/>
+  <REGISTER address="2799" name="Включена" access="RW" scale="Enum 2 · 0 – Да; 1 – Нет." page="90"/>
+  <REGISTER address="279A" name="Включена" access="RW" scale="Enum 2 · 0 – Да; 1 – Нет." page="90"/>
+  <REGISTER address="279B" name="Включена" access="RW" scale="Enum 2 · 0 – Да; 1 – Нет." page="90"/>
+  <REGISTER address="27A2" name="Аварии 7.3" access="R" scale="Unsigned 32" page="91"/>
+  <REGISTER address="27A4" name="Сброс аварий" access="RW" scale="Enum 2 · 0 – Нет; 1 – Да." page="91"/>
+  <REGISTER address="27A5" name="Статус работы" access="RW" scale="Enum 6" page="92"/>
+  <REGISTER address="27B4" name="Состояние" access="R" scale="Enum 6" page="92"/>
+  <REGISTER address="27AD" name="Тип датчика" access="RW" scale="Enum 6" page="92"/>
+  <REGISTER address="27AE" name="Постоянная времени фильтра" access="RW" scale="Float 32 · 0,01…60 с" page="92"/>
+  <REGISTER address="27B0" name="Значение в единицах измерения" access="R" scale="Float 32 · 0...999999" page="92"/>
+  <REGISTER address="27B2" name="Значение в процентах" access="R" scale="Float 32 · 0...150 %" page="92"/>
+  <REGISTER address="27B7" name="Режим AO" access="RW" scale="Enum 5" page="93"/>
+  <REGISTER address="27B8" name="Источник AO" access="RW" scale="Enum 2 · 0 – Регулируемая величина; 1– Аналоговый вход." page="93"/>
+  <REGISTER address="27B9" name="Состояние" access="R" scale="Enum 9" page="93"/>
+  <REGISTER address="27C6" name="Состояние DI5 - DI1" access="R" scale="Unsigned 8 · 0...31" page="93"/>
+  <REGISTER address="27BC" name="Активный уровень DI1" access="RW" scale="Enum 2 · 0 – Высокий; 1 – Низкий." page="93"/>
+  <REGISTER address="27BD" name="Активный уровень DI2" access="RW" scale="Enum 2 · 0 – Высокий; 1 – Низкий." page="93"/>
+  <REGISTER address="27BE" name="Активный уровень DI3" access="RW" scale="Enum 2 · 0 – Высокий; 1 – Низкий." page="93"/>
+  <REGISTER address="27BF" name="Активный уровень DI4" access="RW" scale="Enum 2 · 0 – Высокий; 1 – Низкий." page="93"/>
+  <REGISTER address="27C0" name="Активный уровень DI5" access="RW" scale="Enum 2 · 0 – Высокий; 1 – Низкий." page="93"/>
+  <REGISTER address="27C1" name="Фильтр антидребезга DI1" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="94"/>
+  <REGISTER address="27C2" name="Фильтр антидребезга DI2" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="94"/>
+  <REGISTER address="27C3" name="Фильтр антидребезга DI3" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="94"/>
+  <REGISTER address="27C4" name="Фильтр антидребезга DI4" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="94"/>
+  <REGISTER address="27C5" name="Фильтр антидребезга DI5" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="94"/>
+  <REGISTER address="27C9" name="Функция" access="RW" scale="Enum 2 · 0 – Авария; 1 – Установившийся режим." page="94"/>
+  <REGISTER address="27CA" name="Тест DO" access="RW" scale="Unsigned 16 · 0...3" page="94"/>
+  <REGISTER address="27CB" name="Текущее состояние" access="R" scale="Unsigned 8 · 0...1" page="94"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_bust3.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0016" name="Установить маску подсети 3)" range="Unsigned 32 · 255.255.255.0" default="—" access="RW" page="74"/>
+   <PARAM code="0x0018" name="Установить IP- адрес шлюза 3)" range="Unsigned 32 · 192.168.1.1" default="—" access="RW" page="74"/>
+   <PARAM code="0x0020" name="Режим DHCP 3)" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="74"/>
+   <PARAM code="0x0384" name="Период архивирования" range="Unsigned 16 · 10...30...36000 с" default="—" access="RW" page="74"/>
+   <PARAM code="0x0385" name="Количество архивов" range="Unsigned 16 · 10...100" default="—" access="RW" page="74"/>
+   <PARAM code="0x0386" name="Размер архива" range="Unsigned 16 · 200...2048 байт" default="—" access="RW" page="74"/>
+   <PARAM code="0x02F8" name="Скорость 3)" range="Enum 6" default="—" access="RW" page="79"/>
+   <PARAM code="0x02F9" name="Длина слова 3)" range="Enum 2 · Биты: 0 – 8 бит" default="—" access="RW" page="79"/>
+   <PARAM code="0x02FA" name="Стоп-бит 3)" range="Enum 2 · 0 – 1 стоп; 1 – 2 стопа." default="—" access="RW" page="79"/>
+   <PARAM code="0x02FB" name="Четность 3)" range="Enum 3 · 0 – Нет; 1 – Чет; 2 – Нечет." default="—" access="RW" page="79"/>
+   <PARAM code="0x02FC" name="Адрес 3)" range="Unsigned 8 · 1...255" default="—" access="RW" page="79"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="79"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования из OwenCloud" range="Enum 2 · 0 – Заблокировано 1 – Разрешено" default="—" access="RW" page="79"/>
+   <PARAM code="0x02BE" name="Управление и запись значений из OwenCloud" range="Enum 2 · 0 – Заблокировано 1 – Разрешено" default="—" access="RW" page="80"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus из OwenCloud" range="Enum 4" default="—" access="RW" page="80"/>
+   <PARAM code="0xF071" name="Время и дата (UTC)" range="Date time 32 · 01.01.2000 00:00:00... 07.02.2136 00:00:00" default="—" access="RW" page="80"/>
+   <PARAM code="0xF073" name="Часовой пояс" range="Enum 38 · (UTC -12:00)...(UTC +14:00)" default="—" access="RW" page="80"/>
+   <PARAM code="0x27A6" name="Управление" range="Enum 2 · 0 – Стоп 1 – Старт" default="—" access="RW" page="81"/>
+   <PARAM code="0x277C" name="Количество периодов целочисленного управления" range="Unsigned 16 · 50…255" default="—" access="RW" page="84"/>
+   <PARAM code="0x277D" name="Тип уставки" range="Enum 2 · 0 – В единицах измерения; 1 – В процентах." default="—" access="RW" page="84"/>
+   <PARAM code="0x277E" name="Вход управления уставкой" range="Enum 3 · 0 – Дискретные входы; 1 – Аналоговый вход; 2 – Modbus." default="—" access="RW" page="84"/>
+   <PARAM code="0x277F" name="Вход управления пуском" range="Enum 2 · 0 – Дискретные входы; 1 – Modbus." default="—" access="RW" page="84"/>
+   <PARAM code="0x2780" name="Схема подключения нагрузки" range="Enum 5" default="—" access="RW" page="84"/>
+   <PARAM code="0x2781" name="Метод управления тиристорами" range="Enum 3 · 0 – Фазовый; 1 – Целочисленный; 2 – Брезенхэма." default="—" access="RW" page="84"/>
+   <PARAM code="0x2782" name="Режим управления нагрузкой" range="Enum 4" default="—" access="RW" page="85"/>
+   <PARAM code="0x2783" name="Ток управления" range="Enum 2 · 0 – 0,5 А; 1 – 1,5 А." default="—" access="RW" page="85"/>
+   <PARAM code="0x2784" name="Тип силовых элементов" range="Enum 2 · 0 – Тиристоры; 1 – Симисторы." default="—" access="RW" page="85"/>
+   <PARAM code="0x2733" name="Уставка напряжения" range="Float 32 · 0…400 В" default="—" access="RW" page="85"/>
+   <PARAM code="0x2735" name="Уставка напряжения фазы L1" range="Float 32 · 0…400 В" default="—" access="RW" page="85"/>
+   <PARAM code="0x2737" name="Уставка напряжения фазы L2" range="Float 32 · 0…400 В" default="—" access="RW" page="85"/>
+   <PARAM code="0x2739" name="Уставка напряжения фазы L3" range="Float 32 · 0…400 В" default="—" access="RW" page="85"/>
+   <PARAM code="0x273B" name="Уставка тока" range="Float 32 · 0…9999 А" default="—" access="RW" page="85"/>
+   <PARAM code="0x273D" name="Уставка тока фазы L1" range="Float 32 · 0…9999 А" default="—" access="RW" page="85"/>
+   <PARAM code="0x273F" name="Уставка тока фазы L2" range="Float 32 · 0…9999 А" default="—" access="RW" page="85"/>
+   <PARAM code="0x2741" name="Уставка тока фазы L3" range="Float 32 · 0…9999 А" default="—" access="RW" page="85"/>
+   <PARAM code="0x2743" name="Уставка мощности" range="Float 32 · 0…40000 кВА" default="—" access="RW" page="85"/>
+   <PARAM code="0x2745" name="Уставка мощности фазы L1" range="Float 32 · 0…40000 кВА" default="—" access="RW" page="85"/>
+   <PARAM code="0x2747" name="Уставка мощности фазы L2" range="Float 32 · 0…40000 кВА" default="—" access="RW" page="86"/>
+   <PARAM code="0x2749" name="Уставка мощности фазы L3" range="Float 32 · 0…40000 кВА" default="—" access="RW" page="86"/>
+   <PARAM code="0x274B" name="Cкважность целочисленного управления" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x274C" name="Cкважность целочисленного управления фазы L1" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x274D" name="Cкважность целочисленного управления фазы L2" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x274E" name="Cкважность целочисленного управления фазы L3" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x274F" name="Процентная уставка" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x2750" name="Процентная уставка L1" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x2751" name="Процентная уставка L2" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x2752" name="Процентная уставка L3" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="86"/>
+   <PARAM code="0x2753" name="Включена" range="Enum 2" default="—" access="RW" page="86"/>
+   <PARAM code="0x2754" name="Задержка включения" range="Unsigned 16 · 0…65535 с" default="—" access="RW" page="87"/>
+   <PARAM code="0x2755" name="Режим" range="Enum 8" default="—" access="RW" page="87"/>
+   <PARAM code="0x2756" name="Время нарастания уставки от 0% до 100%" range="Unsigned 16 · 0…100…65535 мс" default="—" access="RW" page="87"/>
+   <PARAM code="0x2757" name="Номинальный первичный ток ТТ L1" range="Unsigned 32 · 1…5…99999 А" default="—" access="RW" page="87"/>
+   <PARAM code="0x2759" name="Номинальный вторичный ток ТТ L1" range="Enum 2 · 0 – 5 А; 1 – 1 А." default="—" access="RW" page="87"/>
+   <PARAM code="0x275C" name="Номинальный первичный ток ТТ L2" range="Unsigned 32 · 1…5…99999 А" default="—" access="RW" page="87"/>
+   <PARAM code="0x275E" name="Номинальный вторичный ток ТТ L2" range="Enum 2 · 0 – 5 А; 1 – 1 А." default="—" access="RW" page="87"/>
+   <PARAM code="0x2761" name="Номинальный первичный ток ТТ L3" range="Unsigned 32 · 1…5…99999 А" default="—" access="RW" page="87"/>
+   <PARAM code="0x2763" name="Номинальный вторичный ток ТТ L3" range="Enum 2 · 0 – 5 А; 1 – 1 А." default="—" access="RW" page="88"/>
+   <PARAM code="0x2766" name="Уровень сигнала для DI3=0, DI2=0, DI1=0" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x2767" name="Уровень сигнала для DI3=0, DI2=0, DI1=1" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x2768" name="Уровень сигнала для DI3=0, DI2=1, DI1=0" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x2769" name="Уровень сигнала для DI3=0, DI2=1, DI1=1" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x276A" name="Уровень сигнала для DI3=1, DI2=0, DI1=0" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x276B" name="Уровень сигнала для DI3=1, DI2=0, DI1=1" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x276C" name="Уровень сигнала для DI3=1, DI2=1, DI1=0" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x276D" name="Уровень сигнала для DI3=1, DI2=1, DI1=1" range="Unsigned 16 · 0…100 %" default="—" access="RW" page="88"/>
+   <PARAM code="0x2772" name="Пропорциональный коэффициент" range="Float 32 · 0,01…0,38…10" default="—" access="RW" page="88"/>
+   <PARAM code="0x2774" name="Интегральный коэффициент" range="Float 32 · 0,01…3,8…100" default="—" access="RW" page="89"/>
+   <PARAM code="0x278A" name="Включена" range="Enum 2 · 0 – Да; 1 – Нет." default="—" access="RW" page="89"/>
+   <PARAM code="0x278B" name="Максимум напряжения сети" range="Unsigned 16 · 0…250…400 В" default="—" access="RW" page="89"/>
+   <PARAM code="0x278C" name="Включена" range="Enum 2 · 0 – Да; 1 – Нет." default="—" access="RW" page="89"/>
+   <PARAM code="0x278D" name="Минимум напряжения сети" range="Unsigned 16 · 0…200…400 В" default="—" access="RW" page="89"/>
+   <PARAM code="0x278E" name="Максимальный мгновенный ток защиты" range="Float 32 · 0,2…99999 А" default="—" access="RW" page="89"/>
+   <PARAM code="0x2790" name="Максимальный ток защиты на 2 периода сети" range="Float 32 · 0,2…99999 А" default="—" access="RW" page="89"/>
+   <PARAM code="0x2792" name="Максимальный ток защиты на 5 периодов сети" range="Float 32 · 0,2…99999 А" default="—" access="RW" page="89"/>
+   <PARAM code="0x2794" name="Максимальный ток защиты на 10 периодов сети" range="Float 32 · 0,2…99999 А" default="—" access="RW" page="89"/>
+   <PARAM code="0x2796" name="Включена" range="Enum 2 · 0 – Да; 1 – Нет." default="—" access="RW" page="89"/>
+   <PARAM code="0x2797" name="Таймаут связи по Modbus" range="Float 32 · 1…60 с" default="—" access="RW" page="90"/>
+   <PARAM code="0x2798" name="Включена" range="Enum 2 · 0 – Да; 1 – Нет." default="—" access="RW" page="90"/>
+   <PARAM code="0x2799" name="Включена" range="Enum 2 · 0 – Да; 1 – Нет." default="—" access="RW" page="90"/>
+   <PARAM code="0x279A" name="Включена" range="Enum 2 · 0 – Да; 1 – Нет." default="—" access="RW" page="90"/>
+   <PARAM code="0x279B" name="Включена" range="Enum 2 · 0 – Да; 1 – Нет." default="—" access="RW" page="90"/>
+   <PARAM code="0x27A4" name="Сброс аварий" range="Enum 2 · 0 – Нет; 1 – Да." default="—" access="RW" page="91"/>
+   <PARAM code="0x27A5" name="Статус работы" range="Enum 6" default="—" access="RW" page="92"/>
+   <PARAM code="0x27AD" name="Тип датчика" range="Enum 6" default="—" access="RW" page="92"/>
+   <PARAM code="0x27AE" name="Постоянная времени фильтра" range="Float 32 · 0,01…60 с" default="—" access="RW" page="92"/>
+   <PARAM code="0x27B7" name="Режим AO" range="Enum 5" default="—" access="RW" page="93"/>
+   <PARAM code="0x27B8" name="Источник AO" range="Enum 2 · 0 – Регулируемая величина; 1– Аналоговый вход." default="—" access="RW" page="93"/>
+   <PARAM code="0x27BC" name="Активный уровень DI1" range="Enum 2 · 0 – Высокий; 1 – Низкий." default="—" access="RW" page="93"/>
+   <PARAM code="0x27BD" name="Активный уровень DI2" range="Enum 2 · 0 – Высокий; 1 – Низкий." default="—" access="RW" page="93"/>
+   <PARAM code="0x27BE" name="Активный уровень DI3" range="Enum 2 · 0 – Высокий; 1 – Низкий." default="—" access="RW" page="93"/>
+   <PARAM code="0x27BF" name="Активный уровень DI4" range="Enum 2 · 0 – Высокий; 1 – Низкий." default="—" access="RW" page="93"/>
+   <PARAM code="0x27C0" name="Активный уровень DI5" range="Enum 2 · 0 – Высокий; 1 – Низкий." default="—" access="RW" page="93"/>
+   <PARAM code="0x27C1" name="Фильтр антидребезга DI1" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="94"/>
+   <PARAM code="0x27C2" name="Фильтр антидребезга DI2" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="94"/>
+   <PARAM code="0x27C3" name="Фильтр антидребезга DI3" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="94"/>
+   <PARAM code="0x27C4" name="Фильтр антидребезга DI4" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="94"/>
+   <PARAM code="0x27C5" name="Фильтр антидребезга DI5" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="94"/>
+   <PARAM code="0x27C9" name="Функция" range="Enum 2 · 0 – Авария; 1 – Установившийся режим." default="—" access="RW" page="94"/>
+   <PARAM code="0x27CA" name="Тест DO" range="Unsigned 16 · 0...3" default="—" access="RW" page="94"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

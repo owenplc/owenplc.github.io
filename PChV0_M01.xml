@@ -7,6 +7,580 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pchv0_m01</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_pchv0.pdf">
+  <NOTE name="Применимость">Группы F содержат параметры настройки, C — данные наблюдения. Шестнадцатеричные адреса приведены по таблицам ПЧВ0.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="2100" name="Задаваемая частота" access="R" scale="—" page="100" code="C00.00"/>
+  <REGISTER address="2101" name="Выходная частота" access="R" scale="—" page="100" code="C00.01"/>
+  <REGISTER address="2102" name="Выходной ток" access="R" scale="—" page="100" code="C00.02"/>
+  <REGISTER address="2104" name="Выходное напряжение" access="R" scale="—" page="100" code="C00.04"/>
+  <REGISTER address="2105" name="Скорость вращения" access="R" scale="—" page="100" code="C00.05"/>
+  <REGISTER address="2106" name="Задаваемый крутящий момент" access="R" scale="—" page="100" code="C00.06"/>
+  <REGISTER address="2107" name="Выходной крутящий момент" access="R" scale="—" page="100" code="C00.07"/>
+  <REGISTER address="2108" name="Задаваемое значение ПИД-регулятора" access="R" scale="—" page="100" code="C00.08"/>
+  <REGISTER address="2109" name="Обратная связь ПИД-регулятора" access="R" scale="—" page="100" code="C00.09"/>
+  <REGISTER address="210A" name="Выходная мощность" access="R" scale="—" page="100" code="C00.10"/>
+  <REGISTER address="210B" name="Напряжение на шине" access="R" scale="—" page="100" code="C00.11"/>
+  <REGISTER address="210C" name="Температура модуля 1" access="R" scale="—" page="100" code="C00.12"/>
+  <REGISTER address="210D" name="Температура модуля 2" access="R" scale="—" page="100" code="C00.13"/>
+  <REGISTER address="210E" name="Входной клеммник X включен" access="R" scale="—" page="100" code="C00.14"/>
+  <REGISTER address="210F" name="Выходной клеммник Y включен" access="R" scale="—" page="100" code="C00.15"/>
+  <REGISTER address="2110" name="Значение входного сигнала аналогового входа по току" access="R" scale="—" page="100" code="C00.16"/>
+  <REGISTER address="2111" name="Значение входного сигнала аналогового входа по напряжению" access="R" scale="—" page="100" code="C00.17"/>
+  <REGISTER address="2112" name="Значение входного сигнала потенциометра панели управления" access="R" scale="—" page="100" code="C00.18"/>
+  <REGISTER address="2116" name="Значение счетчика" access="R" scale="—" page="100" code="C00.22"/>
+  <REGISTER address="2117" name="Время включения" access="R" scale="—" page="100" code="C00.23"/>
+  <REGISTER address="2118" name="Суммарное время работы" access="R" scale="—" page="100" code="C00.24"/>
+  <REGISTER address="2119" name="Номинальная мощность преобразователя частоты" access="R" scale="—" page="100" code="C00.25"/>
+  <REGISTER address="211A" name="Номинальное напряжение преобразователя частоты" access="R" scale="—" page="100" code="C00.26"/>
+  <REGISTER address="211B" name="Номинальный ток преобразователя частоты" access="R" scale="—" page="100" code="C00.27"/>
+  <REGISTER address="211C" name="Версия ПО" access="R" scale="—" page="100" code="C00.28"/>
+  <REGISTER address="211E" name="Время таймера" access="R" scale="—" page="100" code="C00.30"/>
+  <REGISTER address="211F" name="Выходное значение ПИД- регулятора" access="R" scale="—" page="100" code="C00.31"/>
+  <REGISTER address="2120" name="Подверсия ПО преобразователя частоты" access="R" scale="—" page="100" code="C00.32"/>
+  <REGISTER address="2124" name="Код предупреждения об ошибке" access="R" scale="—" page="101" code="C00.36"/>
+  <REGISTER address="2125" name="Суммарное энергопотребление (низкий уровень)" access="R" scale="—" page="101" code="C00.37"/>
+  <REGISTER address="2126" name="Суммарное энергопотребление (высокий уровень)" access="R" scale="—" page="101" code="C00.38"/>
+  <REGISTER address="2127" name="Коэффициент мощности" access="R" scale="—" page="101" code="C00.39"/>
+  <REGISTER address="2200" name="Диагностическая информация о типе неисправности" access="R" scale="—" page="101" code="C01.00"/>
+  <REGISTER address="2201" name="Информация об устранении неполадок" access="R" scale="—" page="101" code="C01.01"/>
+  <REGISTER address="2202" name="Неисправность по несущей частоте" access="R" scale="—" page="101" code="C01.02"/>
+  <REGISTER address="2203" name="Неисправность по выходному напряжению" access="R" scale="—" page="101" code="C01.03"/>
+  <REGISTER address="2204" name="Неисправность по выходному току" access="R" scale="—" page="101" code="C01.04"/>
+  <REGISTER address="2205" name="Неисправность по напряжению на шине" access="R" scale="—" page="101" code="C01.05"/>
+  <REGISTER address="2206" name="Неисправность измерения температуры модуля" access="R" scale="—" page="101" code="C01.06"/>
+  <REGISTER address="2207" name="Неисправность определения состояния преобразователя частоты" access="R" scale="—" page="101" code="C01.07"/>
+  <REGISTER address="2208" name="Неисправность определения состояния входных сигналов" access="R" scale="—" page="101" code="C01.08"/>
+  <REGISTER address="2209" name="Неисправность определения состояния выходных сигналов" access="R" scale="—" page="101" code="C01.09"/>
+  <REGISTER address="220A" name="Тип предыдущего отказа" access="R" scale="—" page="101" code="C01.10"/>
+  <REGISTER address="220B" name="Предыдущая информация об устранении неисправности" access="R" scale="—" page="101" code="C01.11"/>
+  <REGISTER address="220C" name="Частота срабатывания первой неисправности" access="R" scale="—" page="101" code="C01.12"/>
+  <REGISTER address="220D" name="Последняя ошибка по выходному напряжению" access="R" scale="—" page="101" code="C01.13"/>
+  <REGISTER address="220E" name="Последняя ошибка по выходному току" access="R" scale="—" page="101" code="C01.14"/>
+  <REGISTER address="220F" name="Первая неисправность по напряжению на шине" access="R" scale="—" page="101" code="C01.15"/>
+  <REGISTER address="2210" name="Первая неисправность по измерению температуры модуля" access="R" scale="—" page="101" code="C01.16"/>
+  <REGISTER address="2211" name="Первая неисправность определения состояния преобразователя частоты" access="R" scale="—" page="101" code="C01.17"/>
+  <REGISTER address="2212" name="Первая неисправность определения состояния входных сигналов" access="R" scale="—" page="101" code="C01.18"/>
+  <REGISTER address="2213" name="Первая неисправность определения состояния выходных сигналов" access="R" scale="—" page="101" code="C01.19"/>
+  <REGISTER address="2214" name="Два первых типа неисправностей" access="R" scale="—" page="101" code="C01.20"/>
+  <REGISTER address="2215" name="Первые две информации об устранении неполадок" access="R" scale="—" page="101" code="C01.21"/>
+  <REGISTER address="2216" name="Три первых типа неисправностей" access="R" scale="—" page="101" code="C01.22"/>
+  <REGISTER address="2217" name="Первые три информации об устранении неполадок" access="R" scale="—" page="101" code="C01.23"/>
+  <REGISTER address="2300" name="Задаваемое значение ПИД-регулятора" access="R" scale="—" page="101" code="C02.00"/>
+  <REGISTER address="2301" name="Обратная связь ПИД-регулятора" access="R" scale="—" page="102" code="C02.01"/>
+  <REGISTER address="2302" name="Выходное значение ПИД- регулятора" access="R" scale="—" page="102" code="C02.02"/>
+  <REGISTER address="2303" name="Статус ПИД-регулятора" access="R" scale="—" page="102" code="C02.03"/>
+  <REGISTER address="2305" name="Фаза работы ПЛК" access="R" scale="—" page="102" code="C02.05"/>
+  <REGISTER address="2306" name="Частота работы ПЛК" access="R" scale="—" page="102" code="C02.06"/>
+  <REGISTER address="2307" name="Частота повторения фазы ПЛК" access="R" scale="—" page="102" code="C02.07"/>
+  <REGISTER address="2308" name="Заданная команда на пуск" access="R" scale="—" page="102" code="C02.08"/>
+  <REGISTER address="2309" name="Заданная команда на фиксированную скорость" access="R" scale="—" page="102" code="C02.09"/>
+  <REGISTER address="230A" name="Ток перед калибровкой сигнала аналогового сигнала по току" access="R" scale="—" page="102" code="C02.10"/>
+  <REGISTER address="230B" name="Напряжение перед калибровкой сигнала аналогового сигнала по напряжению" access="R" scale="—" page="102" code="C02.11"/>
+  <REGISTER address="2313" name="Счетчик срабатываний ограничения тока в соответствии с формой тока" access="R" scale="—" page="102" code="C02.19"/>
+  <REGISTER address="233E" name="Версия внешней панели управления" access="R" scale="—" page="102" code="C02.62"/>
+  <REGISTER address="2400" name="Время проведенное во включенном состоянии (минуты)" access="R" scale="—" page="102" code="C03.00"/>
+  <REGISTER address="2401" name="Суммарное время работы (часы)" access="R" scale="—" page="102" code="C03.01"/>
+  <REGISTER address="2000" name="Заданная частота" access="RW" scale="0.01 Гц (0.00-320.00)" page="103"/>
+  <REGISTER address="3000" name="Заданная частота" access="RW" scale="0.01 Гц (0.00-320.00)" page="103"/>
+  <REGISTER address="2001" name="Задаваемая команда" access="W" scale="0x0000 (0x0-0x0103)" page="103"/>
+  <REGISTER address="3001" name="Задаваемая команда" access="W" scale="0x0000 (0x0-0x0103)" page="103"/>
+  <REGISTER address="2002" name="Информация о состоянии преобразователя частоты" access="R" scale="Двоичный код" page="104"/>
+  <REGISTER address="3002" name="Информация о состоянии преобразователя частоты" access="R" scale="Двоичный код" page="104"/>
+  <REGISTER address="2003" name="Код неисправности преобразователя частоты" access="R" scale="0 (0-127)" page="104"/>
+  <REGISTER address="3003" name="Код неисправности преобразователя частоты" access="R" scale="0 (0-127)" page="104"/>
+  <REGISTER address="2004" name="Верхний предел частоты" access="RW" scale="0.01 Гц (0.00-320.00)" page="104"/>
+  <REGISTER address="3004" name="Верхний предел частоты" access="RW" scale="0.01 Гц (0.00-320.00)" page="104"/>
+  <REGISTER address="2005" name="Задание крутящего момента" access="RW" scale="0,0 % (0,0-100,0)" page="104"/>
+  <REGISTER address="3005" name="Задание крутящего момента" access="RW" scale="0,0 % (0,0-100,0)" page="104"/>
+  <REGISTER address="2006" name="Ограничение скорости в режиме контроля крутящего момента в прямом направлении" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="3006" name="Ограничение скорости в режиме контроля крутящего момента в прямом направлении" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="2007" name="Ограничение скорости в режиме контроля крутящего момента в обратном направлении" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="3007" name="Ограничение скорости в режиме контроля крутящего момента в обратном направлении" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="2008" name="Задаваемое значение ПИД-регулятора" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="3008" name="Задаваемое значение ПИД-регулятора" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="2009" name="Обратная связь ПИД- регулятора" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="3009" name="Обратная связь ПИД- регулятора" access="RW" scale="0.0 % (0.0-100.0)" page="104"/>
+  <REGISTER address="2010" name="Коды неисправностей и предупреждений" access="R" scale="0 (6-65535)" page="105"/>
+  <REGISTER address="3010" name="Коды неисправностей и предупреждений" access="R" scale="0 (6-65535)" page="105"/>
+  <REGISTER address="2018" name="Контроль клемм выходных сигналов" access="W" scale="Двоичный код" page="105"/>
+  <REGISTER address="3018" name="Контроль клемм выходных сигналов" access="W" scale="Двоичный код" page="105"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pchv0.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+   <PARAM code="Скорость" name="Скорость обмена, бит/с" range="1200…57600" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="F00" name="Настройки F00">
+   <PARAM code="F00.00" name="Уровень доступа" range="0-3" default="0" access="run" page="37" address="0000"/>
+   <PARAM code="F00.03" name="Сброс настроек" range="0-33" default="0" access="stop" page="37" address="0003"/>
+   <PARAM code="F00.04" name="Копирование параметров панели управления" range="0-30" default="0" access="stop" page="37" address="0004"/>
+   <PARAM code="F00.07" name="Пользовательский параметр 1" range="0-65535" default="0" access="run" page="37" address="0007"/>
+   <PARAM code="F00.08" name="Пользовательский параметр 2" range="0-65535" default="0" access="run" page="37" address="0008"/>
+  </GROUP>
+  <GROUP id="F01" name="Настройки F01">
+   <PARAM code="F01.00" name="Режим управления двигателем" range="0-11" default="0" access="stop" page="38" address="0100"/>
+   <PARAM code="F01.01" name="Источник подачи сигнала запуска" range="0-3" default="0" access="run" page="38" address="0101"/>
+   <PARAM code="F01.02" name="Источник задания частоты канала A" range="0-11" default="0" access="run" page="39" address="0102"/>
+   <PARAM code="F01.03" name="Коэффициент масштабирования для источника задания частоты канала A" range="0.0-500.0 %" default="100.0" access="stop" page="39" address="0103"/>
+   <PARAM code="F01.04" name="Источник задания частоты канала B" range="0-11" default="0" access="run" page="39" address="0104"/>
+   <PARAM code="F01.05" name="Коэффициент масштабирования для источника задания частоты канала B" range="0.0-500.0 %" default="100.0" access="stop" page="39" address="0105"/>
+   <PARAM code="F01.06" name="Опорное значение сигнала источника задания частоты канала B" range="0-1" default="0" access="run" page="39" address="0106"/>
+   <PARAM code="F01.07" name="Выбор источника задания частоты" range="0-5" default="0" access="run" page="39" address="0107"/>
+   <PARAM code="F01.08" name="Привязка источника задания частоты для разных источников команды старт" range="0000-DDDD" default="0000" access="run" page="40" address="0108"/>
+   <PARAM code="F01.09" name="Частота, задаваемая посредством цифровой клавиатуры" range="0.00 - верхний предел значения настройки частоты" default="50 Гц" access="run" page="40" address="0109"/>
+   <PARAM code="F01.10" name="Максимальная выходная частота" range="верхний предел частоты- 600 Гц" default="50 Гц" access="stop" page="41" address="010A"/>
+   <PARAM code="F01.11" name="Выбор источника задания верхнего предела частоты" range="0-7" default="0" access="run" page="41" address="010B"/>
+   <PARAM code="F01.12" name="Настройка верхнего предела задания частоты" range="Нижний предел частоты F01.10" default="0.00 Гц" access="run" page="41" address="010C"/>
+   <PARAM code="F01.13" name="Задание нижнего предела частоты" range="0.00-верхний предел частоты" default="0.00 Гц" access="run" page="41" address="010D"/>
+   <PARAM code="F01.14" name="Разрядность и размерность задания частоты" range="0-4" default="0" access="stop" page="41" address="010E"/>
+   <PARAM code="F01.20" name="Опорное значение для рампы разгона/торможения" range="0-2" default="0" access="stop" page="41" address="0114"/>
+   <PARAM code="F01.21" name="Разрядность значения времени разгона" range="0-2" default="2" access="stop" page="41" address="0115"/>
+   <PARAM code="F01.22" name="Время разгона 1" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="0116"/>
+   <PARAM code="F01.23" name="Время торможения 1" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="0117"/>
+   <PARAM code="F01.24" name="Время разгона 2" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="0118"/>
+   <PARAM code="F01.25" name="Время торможения 2" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="0119"/>
+   <PARAM code="F01.26" name="Время разгона 3" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="011A"/>
+   <PARAM code="F01.27" name="Время торможения 3" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="011B"/>
+   <PARAM code="F01.28" name="Время разгона 4" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="011C"/>
+   <PARAM code="F01.29" name="Время торможения 4" range="0.01-650.00 c" default="Зависит от модели" access="run" page="42" address="011D"/>
+   <PARAM code="F01.30" name="Включение S- образной кривой разгона и торможения" range="0-2" default="1" access="stop" page="42" address="011E"/>
+   <PARAM code="F01.31" name="Время начала S-образной кривой разгона" range="0.00-10.00" default="0.20 с" access="stop" page="42" address="011F"/>
+   <PARAM code="F01.32" name="Время конца S- образной кривой разгона" range="0.00-10.00" default="0.20 с" access="stop" page="42" address="0120"/>
+   <PARAM code="F01.33" name="Время начала S- образной кривой торможения" range="0.00-10.00" default="0.20 с" access="stop" page="42" address="0121"/>
+   <PARAM code="F01.34" name="Время конца S- образной кривой торможения" range="0.00-10.00" default="0.20 с" access="stop" page="42" address="0122"/>
+   <PARAM code="F01.35" name="Частота, при которой происходит переключение между кривыми 1 и 2" range="0.00- Максимальная частота" default="0.00 Гц" access="run" page="43" address="0123"/>
+   <PARAM code="F01.40" name="Частота ШИМ" range="2.0-12.0 кГц" default="4.0 кГц" access="run" page="43" address="0128"/>
+   <PARAM code="F01.41" name="Режим ШИМ" range="0000-1211" default="1111" access="run" page="43" address="0129"/>
+   <PARAM code="F01.43" name="Коэффициент компенсации зоны нечувствительности" range="0-512" default="306" access="run" page="43" address="012B"/>
+   <PARAM code="F01.46" name="Интенсивность белого шума ШИМ" range="0-20" default="0" access="run" page="43" address="012E"/>
+  </GROUP>
+  <GROUP id="F02" name="Настройки F02">
+   <PARAM code="F02.00" name="Тип электродвигателя" range="0-1" default="0" access="read" page="44" address="0200"/>
+   <PARAM code="F02.01" name="Количество полюсов" range="2-98" default="4" access="stop" page="44" address="0201"/>
+   <PARAM code="F02.02" name="Номинальная мощность электродвигателя" range="0.1- 1000.0 кВт" default="Параметр зависит от модели" access="stop" page="44" address="0202"/>
+   <PARAM code="F02.03" name="Номинальная частота электродвигателя" range="0.01-Макс. частота" default="Параметр зависит от модели" access="stop" page="44" address="0203"/>
+   <PARAM code="F02.04" name="Номинальная скорость вращения электродвигателя" range="0-65000 об/ мин" default="Параметр зависит от модели" access="stop" page="44" address="0204"/>
+   <PARAM code="F02.05" name="Номинальное напряжение электродвигателя" range="0-1500 В" default="Параметр зависит от модели" access="stop" page="44" address="0205"/>
+   <PARAM code="F02.06" name="Номинальный ток электродвигателя" range="0.1-3000.0 А" default="Параметр зависит от модели" access="stop" page="44" address="0206"/>
+   <PARAM code="F02.07" name="Тип автоподстройки электродвигателя" range="0-3" default="0" access="stop" page="44" address="0207"/>
+   <PARAM code="F02.10" name="Ток холостого хода электродвигателя" range="0.1-3000.0 А" default="Параметр зависит от модели" access="stop" page="45" address="020A"/>
+   <PARAM code="F02.11" name="Сопротивление статора электродвигателя" range="0.01 мОм- 60000 мОм" default="Параметр зависит от модели" access="stop" page="45" address="020B"/>
+   <PARAM code="F02.12" name="Сопротивление ротора электродвигателя" range="0.01 мОм- 60000 мОм" default="Параметр зависит от модели" access="stop" page="45" address="020C"/>
+   <PARAM code="F02.13" name="Индуктивность утечки статора электродвигателя" range="0.01 мГн- 65535 мГн" default="Параметр зависит от модели" access="stop" page="45" address="020D"/>
+   <PARAM code="F02.14" name="Индуктивность статора электродвигателя" range="0.01 мГн- 65535 мГн" default="Параметр зависит от модели" access="stop" page="45" address="020E"/>
+   <PARAM code="F02.15" name="Стандартное значение сопротивление статора" range="0.01-50.00 %" default="Параметр зависит от модели" access="read" page="45" address="020F"/>
+   <PARAM code="F02.16" name="Стандартное значение сопротивление ротора" range="0.01-50.00 %" default="Параметр зависит от модели" access="read" page="45" address="0210"/>
+   <PARAM code="F02.17" name="Стандартное значение индуктивности рассеяния статора" range="0.01-50.00 %" default="Параметр зависит от модели" access="read" page="45" address="0211"/>
+   <PARAM code="F02.18" name="Стандартное значение индуктивности статора" range="0.1-999.00 %" default="Параметр зависит от модели" access="read" page="45" address="0212"/>
+   <PARAM code="F02.19" name="Количество знаков после запятой параметров F02.11- F02.14" range="0x000- 0x2222" default="0x0000" access="stop" page="46" address="0213"/>
+   <PARAM code="F02.20" name="Сопротивление статора СД" range="0.01-60000 мОМ" default="Параметр зависит от модели" access="stop" page="46" address="0214"/>
+   <PARAM code="F02.22" name="Индуктивность q-оси СД" range="0.0-6553.5 мГн" default="Параметр зависит от модели" access="stop" page="46" address="0216"/>
+   <PARAM code="F02.23" name="Значение противоЭДС СД" range="0-1500 В" default="Параметр зависит от модели" access="stop" page="46" address="0217"/>
+   <PARAM code="F02.24" name="Установочный угол энкодера СД" range="0.0-360.0°" default="Параметр зависит от модели" access="run" page="46" address="0218"/>
+   <PARAM code="F02.25" name="Установочный угол энкодера СД" range="0.0-360.0°" default="Параметр зависит от модели" access="read" page="47" address="0219"/>
+   <PARAM code="F02.26" name="Стандартное значение индуктивности d-оси СД" range="0.0-6553.5" default="Параметр зависит от модели" access="read" page="47" address="021A"/>
+   <PARAM code="F02.27" name="Стандартное значение индуктивности q-оси СД" range="0.0-6553.5" default="Параметр зависит от модели" access="read" page="47" address="021B"/>
+   <PARAM code="F02.28" name="Коэффициент ширины импульса синхронного двигателя" range="00.00-99.99" default="Параметр зависит от модели" access="stop" page="47" address="021C"/>
+   <PARAM code="F02.29" name="Количество знаков после запятой параметров F02.20- F02.22" range="0x000- 0x2222" default="Параметр зависит от модели" access="read" page="47" address="021D"/>
+   <PARAM code="F02.50" name="Режим работы автоподстройки сопротивления статора" range="0-3" default="0" access="stop" page="48" address="0232"/>
+   <PARAM code="F02.51" name="Коэффициент 1 автоподстройки сопротивления статора" range="0-1000" default="0" access="run" page="48" address="0233"/>
+   <PARAM code="F02.52" name="Коэффициент 2 автоподстройки сопротивления статора" range="-20.0…+20.0 %" default="0 %" access="run" page="48" address="0234"/>
+   <PARAM code="F02.53" name="Коэффициент 3 автоподстройки сопротивления статора" range="0-65535" default="0" access="run" page="48" address="0235"/>
+   <PARAM code="F02.60" name="Режим поиска полюса СД при старте" range="0000-0222" default="0010" access="stop" page="49" address="023C"/>
+   <PARAM code="F02.61" name="Уровень тока для режим поиска полюса СД при старте" range="0.0-6553.5 %" default="0.0 %" access="stop" page="49" address="023D"/>
+  </GROUP>
+  <GROUP id="F03" name="Настройки F03">
+   <PARAM code="F03.00" name="Уровень жесткости контроля скорости" range="1-128" default="32" access="run" page="50" address="0300"/>
+   <PARAM code="F03.01" name="Режим жесткости контроля скорости" range="0x0000- 0xFFFF" default="0x0000" access="run" page="50" address="0301"/>
+   <PARAM code="F03.02" name="Пропорциональный коэффициент 1" range="0.01-100.00" default="10" access="run" page="50" address="0302"/>
+   <PARAM code="F03.03" name="Постоянная времени интегрирования 1" range="0.000-6.000 с" default="0.100с" access="run" page="50" address="0303"/>
+   <PARAM code="F03.04" name="Время фильтрации 1" range="0.0-100.0 мс" default="0.0мс" access="run" page="50" address="0304"/>
+   <PARAM code="F03.05" name="Частота переключения 1" range="0.00-Максимальная частота" default="0.00 Гц" access="run" page="50" address="0305"/>
+   <PARAM code="F03.06" name="Пропорциональный коэффициент 2" range="0.01-100.00" default="10" access="run" page="50" address="0306"/>
+   <PARAM code="F03.07" name="Постоянная времени интегрирования 2" range="0.000-6.000 с" default="0.100 с" access="run" page="50" address="0307"/>
+   <PARAM code="F03.08" name="Время фильтрации 2" range="0.0-100.0 мс" default="0.0 мс" access="run" page="50" address="0308"/>
+   <PARAM code="F03.09" name="Частота переключения 2" range="0.00-Максимальная частота" default="0.00 Гц" access="run" page="50" address="0309"/>
+   <PARAM code="F03.10" name="Пропорциональный коэффициент продольной составляющей тока" range="0.001-4.000" default="1.000" access="run" page="50" address="030A"/>
+   <PARAM code="F03.11" name="Интегральный коэффициент продольной составляющей тока" range="0.001-4.000" default="1.000" access="run" page="50" address="030B"/>
+   <PARAM code="F03.12" name="Пропорциональный коэффициент поперечной составляющей тока" range="0.001-4.000" default="1.00" access="run" page="51" address="030C"/>
+   <PARAM code="F03.13" name="Интегральный коэффициент поперечной составляющей тока" range="0.001-4.000" default="1.00" access="run" page="51" address="030D"/>
+   <PARAM code="F03.15" name="Ограничение статического электромагнитного момента" range="0.0-400.0 %" default="250.0 %" access="run" page="51" address="030F"/>
+   <PARAM code="F03.16" name="Ограничение момента в генераторном режиме работы" range="0.0-400.0 %" default="250.0%" access="run" page="51" address="0310"/>
+   <PARAM code="F03.17" name="Ограничение момента в генераторном режиме работы на низкой скорости" range="0.0-400.0 %" default="0.0%" access="run" page="51" address="0311"/>
+   <PARAM code="F03.18" name="Предел скорости, до которой активно ограничение F03.17" range="0.00-30.00 Гц" default="6.00 Гц" access="run" page="51" address="0312"/>
+   <PARAM code="F03.19" name="Источник задания ограничения момента" range="0x0000- 0x0177" default="0x0000" access="run" page="51" address="0313"/>
+   <PARAM code="F03.20" name="Уровень втягивающего тока на низких частотах" range="0.0-50.0 %" default="20.0 %" access="run" page="52" address="0314"/>
+   <PARAM code="F03.21" name="Уровень втягивающего тока на высоких частотах" range="0.0-50.0 %" default="10.0 %" access="run" page="52" address="0315"/>
+   <PARAM code="F03.22" name="Частота переключения уровней втягивающего тока" range="0.0-100.0 %" default="10.0%" access="run" page="52" address="0316"/>
+   <PARAM code="F03.24" name="Пусковой момент" range="0.0-250.0 %" default="0.0 %" access="run" page="52" address="0318"/>
+   <PARAM code="F03.30" name="Коэффициент прямой связи ослабления магнитного потока" range="0.0-500.0 %" default="10.0 %" access="run" page="52" address="031E"/>
+   <PARAM code="F03.31" name="Коэффициент усиления по каналу управления ослаблением магнитного потока" range="0.0-500.0 %" default="10.0 %" access="run" page="52" address="031F"/>
+   <PARAM code="F03.32" name="Верхний предел значения тока при ослаблении магнитного потока" range="0.0-250.0 %" default="60.0 %" access="run" page="52" address="0320"/>
+   <PARAM code="F03.33" name="Коэффициент усиления по напряжению при ослаблении магнитного потока" range="0.0-120.0 %" default="90.0 %" access="run" page="52" address="0321"/>
+   <PARAM code="F03.34" name="Ограничение выходной мощности" range="0.0-400.0 %" default="250.0 %" access="run" page="52" address="0322"/>
+   <PARAM code="F03.35" name="Коэффициент усиления по току при торможении магнитным потоком" range="0.0-500.0 %" default="100.0 %" access="run" page="52" address="0323"/>
+   <PARAM code="F03.36" name="Ограничение значения тока при торможении магнитным потоком" range="0.0-250.0 %" default="100.0%" access="run" page="53" address="0324"/>
+   <PARAM code="F03.37" name="Энергоэффективный режим работы" range="0-1" default="0" access="run" page="53" address="0325"/>
+   <PARAM code="F03.38" name="Нижний предел значения возбуждения магнитного поля при энергоэффективном режиме работы" range="0.0-80.0 %" default="50.0 %" access="run" page="53" address="0326"/>
+   <PARAM code="F03.39" name="Коэффициент фильтрации при энергоэффективном режиме работы" range="0.000-6.000 с" default="0.010 с" access="run" page="53" address="0327"/>
+   <PARAM code="F03.40" name="Режим регулирования" range="0-1" default="0" access="run" page="53" address="0328"/>
+   <PARAM code="F03.41" name="Источник задания момента" range="0000-0599" default="0000" access="run" page="53" address="0329"/>
+   <PARAM code="F03.42" name="Задание момента с помощью ЛПО" range="0.0-100.0 %" default="0.0 %" access="run" page="53" address="032A"/>
+   <PARAM code="F03.43" name="Нижний предел входного сигнала задания момента" range="0.00- 100.00 %" default="0.00 %" access="run" page="54" address="032B"/>
+   <PARAM code="F03.44" name="Величина момента соответствующая нижнему пределу входного сигнала задания момента" range="-250.00- 300.00 %" default="0.00 %" access="run" page="54" address="032C"/>
+   <PARAM code="F03.45" name="Верхний предел входного сигнала задания момента" range="0.00- 100.00 %" default="100.00 %" access="run" page="54" address="032D"/>
+   <PARAM code="F03.46" name="Величина момента, соответствующая верхнему пределу входного сигнала задания момента" range="-250.0- 300.0 %" default="100.0 %" access="run" page="54" address="032E"/>
+   <PARAM code="F03.47" name="Коэффициент фильтрации сигнала задания момента" range="0.000-6.000 с" default="0.100 с" access="run" page="54" address="032F"/>
+   <PARAM code="F03.52" name="Верхний предел задания момента" range="0.0-300.0 %" default="150.0 %" access="run" page="54" address="0334"/>
+   <PARAM code="F03.53" name="Нижний предел задания момента" range="0.0-300.0 %" default="0.0 %" access="run" page="54" address="0335"/>
+   <PARAM code="F03.54" name="Источник задания ограничения скорости в режиме управления моментом при прямом направлении вращения" range="0-8" default="0" access="run" page="54" address="0336"/>
+   <PARAM code="F03.55" name="Источник задания ограничения скорости в режиме управления моментом при обратном направлении вращения" range="0-8" default="0" access="run" page="54" address="0337"/>
+   <PARAM code="F03.56" name="Максимальная скорость в режиме управления моментом при прямом направлении вращения" range="0.0-100.0 %" default="100.0 %" access="run" page="55" address="0338"/>
+   <PARAM code="F03.57" name="Максимальная скорость в режиме управления моментом при обратном направлении вращения" range="0.0-100.0 %" default="100.0 %" access="run" page="55" address="0339"/>
+   <PARAM code="F03.58" name="Частота активации коэффициента усиления момента" range="0.00-50.00 Гц" default="1.00 Гц" access="run" page="55" address="033A"/>
+   <PARAM code="F03.59" name="Коэффициент усиления момента" range="0.0-500.0 %" default="100.00 %" access="run" page="55" address="033B"/>
+  </GROUP>
+  <GROUP id="F04" name="Настройки F04">
+   <PARAM code="F04.00" name="Выбор типа кривой U/f" range="0-11" default="0" access="stop" page="55" address="0400"/>
+   <PARAM code="F04.01" name="Повышение крутящего момента" range="0.0-30.0 %" default="0,0 %" access="run" page="55" address="0401"/>
+   <PARAM code="F04.02" name="Граничная частота режима повышения крутящего момента" range="0.0-100.0 %" default="100.0 %" access="run" page="55" address="0402"/>
+   <PARAM code="F04.03" name="Коэффициент компенсации скольжения" range="0.0-200.0 %" default="0.0 %" access="run" page="55" address="0403"/>
+   <PARAM code="F04.04" name="Ограничение компенсации скольжения" range="0.0-300.0 %" default="100,0 %" access="run" page="56" address="0404"/>
+   <PARAM code="F04.05" name="Время фильтрации функции компенсации скольжения" range="0.000-6.000 с" default="0.200 с" access="run" page="56" address="0405"/>
+   <PARAM code="F04.06" name="Коэффициент подавления колебаний" range="0.0-900.0 %" default="100.0 %" access="run" page="56" address="0406"/>
+   <PARAM code="F04.07" name="Время фильтрации функции подавления колебаний" range="0.0-100.0 с" default="1.0 с" access="run" page="56" address="0407"/>
+   <PARAM code="F04.08" name="Процент выходного напряжения" range="25.0-120.0 %" default="100.0 %" access="stop" page="56" address="0408"/>
+   <PARAM code="F04.10" name="Пользовательская настройка напряжения в точке 1 (V1)" range="0.0-100.0 %" default="3.0 %" access="stop" page="56" address="040A"/>
+   <PARAM code="F04.11" name="Пользовательская настройка частоты в точке 1 (F1)" range="0.00- максимальная частота" default="1.00 Гц" access="stop" page="56" address="040B"/>
+   <PARAM code="F04.12" name="Пользовательская настройка напряжения в точке 2 (V2)" range="0.0-100.0 %" default="28.0 %" access="stop" page="56" address="040C"/>
+   <PARAM code="F04.13" name="Пользовательская настройка частоты в точке 2 (F2)" range="0.00- максимальная частота" default="10.00 Гц" access="stop" page="56" address="040D"/>
+   <PARAM code="F04.14" name="Пользовательская настройка напряжения в точке 3 (V3)" range="0.0-100.0 %" default="55.0 %" access="stop" page="56" address="040E"/>
+   <PARAM code="F04.15" name="Пользовательская настройка частоты в точке 3 (F3)" range="0.00- максимальная частота" default="25.00 Гц" access="stop" page="56" address="040F"/>
+   <PARAM code="F04.16" name="Пользовательская настройка напряжения в точке 4 (V4)" range="0.0-900.0 %" default="78.0 %" access="stop" page="56" address="0410"/>
+   <PARAM code="F04.17" name="Пользовательская настройка частоты в точке 4 (F4)" range="0.00- максимальная частота" default="37.50 Гц" access="stop" page="57" address="0411"/>
+   <PARAM code="F04.18" name="Пользовательская настройка напряжения в точке 5 (V5)" range="0.0-100.0 %" default="100.0 %" access="stop" page="57" address="0412"/>
+   <PARAM code="F04.19" name="Пользовательская настройка частоты в точке 5 (F5)" range="0.00- максимальная частота" default="50.00 Гц" access="stop" page="57" address="0413"/>
+   <PARAM code="F04.30" name="Активация режима автоматического энергосбережения" range="0-1" default="0" access="stop" page="57" address="041E"/>
+   <PARAM code="F04.31" name="Нижний предел выходной частоты работы для режима энергосбережения" range="0.0-50.0 Гц" default="15.0 Гц" access="stop" page="57" address="041F"/>
+   <PARAM code="F04.32" name="Нижний предел выходного напряжения работы для режима энергосбережения" range="20.0-100.0 %" default="50.0 %" access="stop" page="57" address="0420"/>
+   <PARAM code="F04.33" name="Скорость понижения напряжения в режиме энергосбережения" range="0.000- 0.200 В/мс" default="0.010 В/мс" access="run" page="57" address="0421"/>
+   <PARAM code="F04.34" name="Скорость повышения напряжения в режиме энергосбережения" range="0.000- 2.000 В/мс" default="0.200 В/мс" access="run" page="57" address="0422"/>
+  </GROUP>
+  <GROUP id="F05" name="Настройки F05">
+   <PARAM code="F05.00" name="Выбор функции клеммы Х1" range="0-95" default="1" access="stop" page="58" address="0500"/>
+   <PARAM code="F05.01" name="Выбор функции клеммы Х2" range="0-95" default="2" access="stop" page="59" address="0501"/>
+   <PARAM code="F05.02" name="Выбор функции клеммы Х3" range="0-95" default="4" access="stop" page="59" address="0502"/>
+   <PARAM code="F05.11" name="Задержка ложного отключения Х1" range="0.000- 6.000с" default="0.010 с" access="run" page="60" address="050B"/>
+   <PARAM code="F05.13" name="Задержка ложного отключения Х2" range="0.000- 6.000 с" default="0.010 с" access="run" page="60" address="050D"/>
+   <PARAM code="F05.14" name="Задержка ложного включения Х3" range="0.000- 6.000 с" default="0.010 с" access="run" page="60" address="050E"/>
+   <PARAM code="F05.15" name="Задержка ложного отключения Х3" range="0.000- 6.000с" default="0.010с" access="run" page="60" address="050F"/>
+   <PARAM code="F05.20" name="Выбор режима управления" range="0-3" default="0" access="stop" page="60" address="0514"/>
+   <PARAM code="F05.22" name="Выбор рабочего сигнала клемм Х1-Х3" range="0000-1111" default="0000" access="run" page="60" address="0516"/>
+   <PARAM code="F05.25" name="Режимы управления цифровым потенциометром" range="0-2" default="0" access="stop" page="60" address="0519"/>
+   <PARAM code="F05.26" name="Темп нарастания или снижения задания цифрового потенциометра" range="0.01- 50.00 Гц/с" default="0.50 Гц/с" access="run" page="61" address="051A"/>
+   <PARAM code="F05.27" name="Настройка времени аварийного останова" range="0.01- 650.00 с" default="1.00 с" access="run" page="61" address="051B"/>
+   <PARAM code="F05.43" name="Выбор кривой аналогового входа" range="0000-2222" default="0000" access="run" page="61" address="052B"/>
+   <PARAM code="F05.50" name="Нижнее ограничение входного аналогового сигнала по току" range="0.0-100.0 %" default="0.0 %" access="run" page="61" address="0532"/>
+   <PARAM code="F05.51" name="Соотношение значения аналогового сигнала по току к значению нижнего ограничения" range="-100.00-100.00 %" default="0.00 %" access="run" page="61" address="0533"/>
+   <PARAM code="F05.52" name="Верхнее ограничение входного аналогового сигнала по току" range="0.0-100.0 %" default="100.0 %" access="run" page="61" address="0534"/>
+   <PARAM code="F05.53" name="Соотношение значения аналогового сигнала по току к значению верхнего ограничения" range="0.0-100.0 %" default="100.0 %" access="run" page="61" address="0535"/>
+   <PARAM code="F05.54" name="Временной фильтр входного аналогового сигнала по току" range="0.000-6.000 с" default="0.100 с" access="run" page="61" address="0536"/>
+   <PARAM code="F05.55" name="Нижнее ограничение входного аналогового сигнала по напряжению" range="0.0-100.0 %" default="0.0 %" access="run" page="62" address="0537"/>
+   <PARAM code="F05.56" name="Соотношение значения аналогового сигнала по напряжению к значению нижнего ограничения" range="-100.00-100.00 %" default="0.00 %" access="run" page="62" address="0538"/>
+   <PARAM code="F05.57" name="Верхнее ограничение входного аналогового сигнала по напряжению" range="0.0-100.0 %" default="100.0 %" access="run" page="62" address="0539"/>
+   <PARAM code="F05.60" name="Нижнее ограничение кривой 1" range="0.0-100.0 %" default="0.0 %" access="run" page="62" address="053C"/>
+   <PARAM code="F05.61" name="Установка нижней границы регулируемой величины для кривой 1" range="-100.00-100.00 %" default="0.00 %" access="run" page="62" address="053D"/>
+   <PARAM code="F05.62" name="Точка перегиба 1 для кривой 1 входного аналогового сигнала" range="0.0-100.0 %" default="30.0 %" access="run" page="62" address="053E"/>
+   <PARAM code="F05.63" name="Установка точки перегиба 1 регулируемой величины для кривой 1" range="-100.00-100.00 %" default="30.0 %" access="run" page="62" address="053F"/>
+   <PARAM code="F05.64" name="Точка перегиба 2 для кривой входного напряжения" range="0.0-100.0 %" default="60.0 %" access="run" page="62" address="0540"/>
+   <PARAM code="F05.65" name="Установка точки перегиба 2 регулируемой величины для кривой 1" range="-100.00-100.00 %" default="60.0 %" access="run" page="63" address="0541"/>
+   <PARAM code="F05.66" name="Верхняя граница кривой 1" range="0.0-100.0 %" default="100.0 %" access="run" page="63" address="0542"/>
+   <PARAM code="F05.67" name="Установка верхней границы регулируемой величины для кривой 1" range="-100.00-100.00 %" default="100.00 %" access="run" page="63" address="0543"/>
+   <PARAM code="F05.70" name="Нижнее ограничение кривой 2" range="0.0-100.0 %" default="0.0 %" access="run" page="63" address="0546"/>
+   <PARAM code="F05.71" name="Установка нижней границы регулируемой величины для кривой 2" range="-100.00-100.00 %" default="0.00 %" access="run" page="63" address="0547"/>
+   <PARAM code="F05.72" name="Точка перегиба 1 для кривой 2 входного аналогового сигнала" range="0.0-100.0 %" default="30.0 %" access="run" page="63" address="0548"/>
+   <PARAM code="F05.73" name="Установка точки перегиба 1 регулируемой величины для кривой 2" range="-100.00-100.00 %" default="30.0 %" access="run" page="63" address="0549"/>
+   <PARAM code="F05.74" name="Точка перегиба 2 для кривой 2 входного аналогового сигнала" range="0.0-100.0 %" default="60.0 %" access="run" page="63" address="054A"/>
+   <PARAM code="F05.75" name="Установка точки перегиба 2 регулируемой величины для кривой 2" range="-100.00-100.00 %" default="60.0 %" access="run" page="63" address="054B"/>
+   <PARAM code="F05.76" name="Верхняя граница кривой 2" range="0.0-100.0 %" default="100.0 %" access="run" page="63" address="054C"/>
+   <PARAM code="F05.77" name="Установка верхней границы регулируемой величины для кривой 2" range="-100.00-100.00 %" default="100.00 %" access="run" page="63" address="054D"/>
+   <PARAM code="F05.80" name="Включение использования аналогового входа в качестве цифрового входа" range="0000-1111" default="0000" access="run" page="64" address="0550"/>
+   <PARAM code="F05.81" name="Выбор функции клемм аналогового входа" range="0-95" default="0" access="stop" page="64" address="0551"/>
+   <PARAM code="F05.82" name="Установка напряжения высокого уровня клемм аналоговых входов" range="0.00-100.00 %" default="70.00 %" access="run" page="64" address="0552"/>
+   <PARAM code="F05.83" name="Установка напряжения низкого уровня клемм аналоговых входов" range="0.00-100.00 %" default="30.00 %" access="run" page="64" address="0553"/>
+   <PARAM code="F05.84" name="Выбор функции клемм аналогового входа по напряжению" range="0-95" default="0" access="stop" page="64" address="0554"/>
+   <PARAM code="F05.85" name="Установка напряжения высокого уровня клемм аналогового входа по напряжению" range="0.00-100.00 %" default="70.00 %" access="run" page="64" address="0555"/>
+   <PARAM code="F05.86" name="Установка напряжения низкого уровня клемм аналогового входа по напряжению" range="0.00-100.00 %" default="30.00 %" access="run" page="64" address="0556"/>
+  </GROUP>
+  <GROUP id="F06" name="Настройки F06">
+   <PARAM code="F06.20" name="Выбор полярности выходного сигнала" range="0000-1111" default="0000" access="run" page="65" address="0614"/>
+   <PARAM code="F06.21" name="Цифровой выход Y" range="0-63" default="1" access="run" page="66" address="0615"/>
+   <PARAM code="F06.22" name="Релейный выход 1 (ТА-TB- TC)" range="0-63" default="4" access="run" page="66" address="0616"/>
+   <PARAM code="F06.25" name="Время задержки включения выхода Y" range="0.000-60.000 с" default="0.010 с" access="run" page="67" address="0619"/>
+   <PARAM code="F06.26" name="Время задержки включения релейного выхода 1" range="0.000-60.000 с" default="0.010 с" access="run" page="67" address="061A"/>
+   <PARAM code="F06.29" name="Время задержки выключения релейного выхода Y" range="0.000-60.000 с" default="0.010 с" access="run" page="67" address="061D"/>
+   <PARAM code="F06.30" name="Время задержки выключения релейного выхода 1" range="0.000-60.000 с" default="0.010 с" access="run" page="67" address="061E"/>
+   <PARAM code="F06.40" name="Граница обнаружения частоты 1" range="0.00- максимальная частота" default="2.00 Гц" access="run" page="67" address="0628"/>
+   <PARAM code="F06.41" name="Диапазон обнаружения частоты 1" range="0.00- максимальная частота" default="1.00 Гц" access="run" page="67" address="0629"/>
+   <PARAM code="F06.42" name="Граница обнаружения частоты 2" range="0.00- максимальная частота" default="2.00 Гц" access="run" page="67" address="062A"/>
+   <PARAM code="F06.43" name="Диапазон обнаружения частоты 2" range="0.00- максимальная частота" default="1.00 Гц" access="run" page="67" address="062B"/>
+   <PARAM code="F06.44" name="Заданная частота достигает диапазона обнаружения" range="0.00- максимальная частота" default="2.00 Гц" access="run" page="67" address="062C"/>
+   <PARAM code="F06.50" name="Настройка контролируемого параметра 1" range="0000-0763" default="0001" access="run" page="67" address="0632"/>
+   <PARAM code="F06.51" name="Верхняя граница компаратора 1" range="0.00-655.35" default="30.00" access="run" page="68" address="0633"/>
+   <PARAM code="F06.52" name="Нижняя граница компаратора 1" range="0.00-655.35" default="0.00" access="run" page="68" address="0634"/>
+   <PARAM code="F06.53" name="Смещение значений компаратора 1" range="0.00-100.00" default="0.00" access="run" page="68" address="0635"/>
+   <PARAM code="F06.54" name="Выбор события" range="0-3" default="0" access="run" page="68" address="0636"/>
+   <PARAM code="F06.55" name="Настройка контролируемого параметра 2" range="0000-0763" default="0002" access="run" page="68" address="0637"/>
+   <PARAM code="F06.56" name="Верхняя граница компаратора 2" range="0.0-6553.5" default="3.0" access="run" page="68" address="0638"/>
+   <PARAM code="F06.57" name="Нижняя граница компаратора 2" range="0.0-6553.5" default="0.0" access="run" page="68" address="0639"/>
+   <PARAM code="F06.58" name="Смещение значений компаратора 2" range="0.0-100.0" default="0.0" access="run" page="68" address="063A"/>
+   <PARAM code="F06.59" name="Выбор события" range="0-3" default="0" access="run" page="68" address="063B"/>
+   <PARAM code="F06.60" name="Выбор функции виртуального входа vX1" range="0-95" default="0" access="stop" page="68" address="063C"/>
+   <PARAM code="F06.61" name="Выбор функции виртуального входа vX2" range="0-95" default="0" access="stop" page="68" address="063D"/>
+   <PARAM code="F06.62" name="Выбор функции виртуального входа vX3" range="0-95" default="0" access="stop" page="68" address="063E"/>
+   <PARAM code="F06.63" name="Выбор функции виртуального входа vX4" range="0-95" default="0" access="stop" page="68" address="063F"/>
+   <PARAM code="F06.64" name="Источник виртуального входа vX" range="0000-2222" default="0000" access="run" page="69" address="0640"/>
+   <PARAM code="F06.65" name="Включение функции виртуального входа vX" range="0000-1111" default="0000" access="run" page="69" address="0641"/>
+   <PARAM code="F06.66" name="Выбор функции виртуального выхода vY1" range="0-63" default="0" access="run" page="69" address="0642"/>
+   <PARAM code="F06.67" name="Выбор функции виртуального выхода vY2" range="0-63" default="0" access="run" page="69" address="0643"/>
+   <PARAM code="F06.68" name="Выбор функции виртуального выхода vY3" range="0-63" default="0" access="run" page="69" address="0644"/>
+   <PARAM code="F06.69" name="Выбор функции виртуального выхода vY4" range="0-63" default="0" access="run" page="69" address="0645"/>
+   <PARAM code="F06.70" name="Время задержки включения выхода vY1" range="0.000-60.000 с" default="0.010 с" access="run" page="69" address="0646"/>
+   <PARAM code="F06.71" name="Время задержки включения выхода vY2" range="0.000-60.000 с" default="0.010 с" access="run" page="69" address="0647"/>
+   <PARAM code="F06.72" name="Время задержки включения выхода vY3" range="0.000-60.000 с" default="0.010 с" access="run" page="69" address="0648"/>
+   <PARAM code="F06.73" name="Время задержки включения выхода vY4" range="0.000-60.000 с" default="0.010 с" access="run" page="69" address="0649"/>
+   <PARAM code="F06.75" name="Время задержки выключения выхода vY2" range="0.000- 60.000с" default="0.010 с" access="run" page="70" address="064B"/>
+   <PARAM code="F06.76" name="Время задержки выключения выхода vY3" range="0.000-60.000 с" default="0.010 с" access="run" page="70" address="064C"/>
+   <PARAM code="F06.77" name="Время задержки выключения выхода vY4" range="0.000-60.000 с" default="0.010 с" access="run" page="70" address="064D"/>
+  </GROUP>
+  <GROUP id="F07" name="Настройки F07">
+   <PARAM code="F07.00" name="Режим запуска" range="0-2" default="0" access="stop" page="70" address="0700"/>
+   <PARAM code="F07.01" name="Время предварительного намагничивания" range="0.00-60.00 с" default="0.00 с" access="stop" page="70" address="0701"/>
+   <PARAM code="F07.02" name="Начальная частота" range="0.00-верхний предел частоты" default="0.50 Гц" access="stop" page="70" address="0702"/>
+   <PARAM code="F07.03" name="Выбор режима защиты пуска" range="0000-1111" default="0111" access="stop" page="71" address="0703"/>
+   <PARAM code="F07.05" name="Направление вращения" range="0000-1121" default="0000" access="stop" page="71" address="0705"/>
+   <PARAM code="F07.06" name="Перезапуск после отключения питания" range="0-2" default="0" access="stop" page="71" address="0706"/>
+   <PARAM code="F07.07" name="Задержка при перезапуске после отключения питания" range="0.00-60.00 с" default="0.50 с" access="stop" page="71" address="0707"/>
+   <PARAM code="F07.11" name="Граничная частота останова с замедлением" range="0.00-верхняя граница частоты" default="0.50 Гц" access="run" page="71" address="070B"/>
+   <PARAM code="F07.12" name="Запрет перезапуска после останова" range="0.000-60.000 с" default="0.000" access="stop" page="72" address="070C"/>
+   <PARAM code="F07.15" name="Выбор действия при снижении частоты меньше нижнего предела частоты" range="0-3" default="2" access="run" page="72" address="070F"/>
+   <PARAM code="F07.16" name="Ток удержания при нулевой скорости" range="0.0-150.0 %" default="60.0 %" access="run" page="72" address="0710"/>
+   <PARAM code="F07.17" name="Время прикладывания тока удержания при нулевой скорости" range="0.0-6000.0 c" default="0.0 c" access="run" page="72" address="0711"/>
+   <PARAM code="F07.18" name="Пауза между переключением направления вращения" range="0.0-120.0 с" default="0.0 с" access="stop" page="72" address="0712"/>
+   <PARAM code="F07.20" name="Ток удержания постоянным током при старте" range="0.0-150.0 %" default="60.0 %" access="stop" page="73" address="0714"/>
+   <PARAM code="F07.21" name="Время удержания постоянным током при старте" range="0.0-60.0 с" default="0.0 с" access="stop" page="73" address="0715"/>
+   <PARAM code="F07.22" name="Начальная частота для удержания постоянным током" range="0.00-50.00 Гц" default="1.00 Гц" access="stop" page="73" address="0716"/>
+   <PARAM code="F07.23" name="Ток удержания постоянным током при останове" range="0.0-150.0 %" default="60.0 %" access="stop" page="73" address="0717"/>
+   <PARAM code="F07.24" name="Длительность удержания постоянным током при останове" range="0.0-60.0 с" default="0.0 с" access="stop" page="73" address="0718"/>
+   <PARAM code="F07.25" name="Режим подхвата скорости" range="0000-0111" default="0000" access="stop" page="73" address="0719"/>
+   <PARAM code="F07.26" name="Частота подхвата скорости" range="0.00-60.00 с" default="0.50 с" access="stop" page="73" address="071A"/>
+   <PARAM code="F07.27" name="Задержка перезапуска" range="0.00-60.00 с" default="1.00 с" access="stop" page="73" address="071B"/>
+   <PARAM code="F07.28" name="Ограничение тока при подхвате скорости" range="0.0-400.0 %" default="120.0 %" access="stop" page="73" address="071C"/>
+   <PARAM code="F07.30" name="Задание частоты в режиме фиксированной скорости" range="0.00- максимальная частота" default="5.00 Гц" access="run" page="74" address="071E"/>
+   <PARAM code="F07.31" name="Время разгона в режиме фиксированной скорости" range="0.00-650.00 с" default="10.00 с" access="run" page="74" address="071F"/>
+   <PARAM code="F07.32" name="Время торможения в режиме фиксированной скорости" range="0.00-650.00 с" default="10.00 с" access="run" page="74" address="0720"/>
+   <PARAM code="F07.33" name="Выбор кривой S в режиме фиксированной скорости" range="0-1" default="0" access="run" page="74" address="0721"/>
+   <PARAM code="F07.34" name="Выбор режима остановки в режиме фиксированной скорости" range="0-1" default="0" access="run" page="74" address="0722"/>
+   <PARAM code="F07.40" name="Удержание частоты при запуске" range="0.00-частота верхней границы" default="0.50 Гц" access="stop" page="74" address="0728"/>
+   <PARAM code="F07.41" name="Длительность удержания частоты при запуске" range="0.00-60.00 с" default="0.00 с" access="stop" page="74" address="0729"/>
+   <PARAM code="F07.43" name="Длительность удержания частоты при останове" range="0.00-60.00 с" default="0.00 с" access="stop" page="74" address="072B"/>
+   <PARAM code="F07.44" name="Пропускаемая частота 1" range="0-максимальная частота" default="0 Гц" access="run" page="74" address="072C"/>
+   <PARAM code="F07.45" name="Пропускаемый частотный диапазон около пропускаемой частоты 1" range="0.00- максимальная частота" default="0.00 Гц" access="run" page="74" address="072D"/>
+   <PARAM code="F07.46" name="Пропускаемая частота 2" range="0.00- максимальная частота" default="0.00 Гц" access="run" page="75" address="072E"/>
+   <PARAM code="F07.47" name="Пропускаемый частотный диапазон около пропускаемой частоты 2" range="0.00- максимальная частота" default="0.00 Гц" access="run" page="75" address="072F"/>
+  </GROUP>
+  <GROUP id="F08" name="Настройки F08">
+   <PARAM code="F08.00" name="Выбор источника входного сигнала для счетчика" range="0-2" default="0" access="run" page="75" address="0800"/>
+   <PARAM code="F08.01" name="Частота счета" range="0-6000" default="0" access="run" page="75" address="0801"/>
+   <PARAM code="F08.02" name="Максимальное значение счетчика" range="0-65000" default="1000" access="run" page="75" address="0802"/>
+   <PARAM code="F08.03" name="Установка значения счетчика" range="0-65000" default="500" access="run" page="75" address="0803"/>
+   <PARAM code="F08.04" name="Количество импульсов на метр" range="0.1-6553.5" default="10.0" access="run" page="75" address="0804"/>
+   <PARAM code="F08.05" name="Установка длины" range="0-65535м" default="1000" access="stop" page="75" address="0805"/>
+   <PARAM code="F08.07" name="Размерность таймера" range="0-2" default="0" access="stop" page="75" address="0807"/>
+   <PARAM code="F08.08" name="Настройка таймера" range="0-65000" default="0" access="stop" page="75" address="0808"/>
+   <PARAM code="F08.30" name="Активация режима намотчик" range="0-1" default="0" access="stop" page="76" address="081E"/>
+   <PARAM code="F08.31" name="Настройка режимов намотчика" range="0000-0111" default="0000" access="stop" page="76" address="081F"/>
+   <PARAM code="F08.32" name="Предустановленная частота в режиме намотчик" range="0.00-верхней граничной частоты" default="0.00 Гц" access="stop" page="76" address="0820"/>
+   <PARAM code="F08.33" name="Временная задержка для предустановленной частоты" range="0.0-3600.0 с" default="0.0 с" access="stop" page="76" address="0821"/>
+   <PARAM code="F08.34" name="Амплитуда качания" range="0.0-50.0 %" default="10.0 %" access="stop" page="76" address="0822"/>
+   <PARAM code="F08.35" name="Фиксированная частота для режима намотчика" range="0.0-50.0 %" default="10.0 %" access="stop" page="76" address="0823"/>
+   <PARAM code="F08.36" name="Время нарастания пилообразного сигнала" range="0.00–650.00" default="5.00 с" access="stop" page="76" address="0824"/>
+   <PARAM code="F08.37" name="Время снижения пилообразного сигнала" range="0.00-650.00 с" default="5.00 с" access="stop" page="76" address="0825"/>
+  </GROUP>
+  <GROUP id="F09" name="Настройки F09">
+   <PARAM code="F09.02" name="Аварийный сигнал о необходимости обслуживания вентилятора охлаждения и шунтирующего реле" range="0000-1111" default="0000" access="run" page="77" address="0902"/>
+   <PARAM code="F09.03" name="Срок эксплуатации вентилятора" range="0-65535" default="0" access="stop" page="77" address="0903"/>
+   <PARAM code="F09.04" name="Срок эксплуатации шунтирующего реле" range="0.0-150.0%" default="0.0%" access="stop" page="77" address="0904"/>
+  </GROUP>
+  <GROUP id="F10" name="Настройки F10">
+   <PARAM code="F10.00" name="Ограничение (подавление) выходного тока при перегрузке" range="0-1" default="0" access="run" page="77" address="0A00"/>
+   <PARAM code="F10.01" name="Уровень тока перегрузки" range="0.0-300.0 %" default="160.0 %" access="run" page="77" address="0A01"/>
+   <PARAM code="F10.02" name="Уровень ограничения при действии подавления перегрузки" range="0.0-500.0 %" default="100.0 %" access="run" page="77" address="0A02"/>
+   <PARAM code="F10.03" name="Защита по превышению тока, параметр 1" range="0000-0221" default="0001" access="stop" page="78" address="0A03"/>
+   <PARAM code="F10.04" name="Защита по превышению тока, параметр 2" range="0000-0001" default="0001" access="stop" page="78" address="0A04"/>
+   <PARAM code="F10.11" name="функция подавления перенапряжения на DC шине" range="0000-0012" default="0011" access="stop" page="79" address="0A0B"/>
+   <PARAM code="F10.12" name="Значения напряжения на DC шине для функции подавления" range="650-760 В) А: 370 В (340-380 В) ПРИМЕЧАНИЕ Следует учитывать ограничения по перенапряжению" default="В: 750 В" access="stop" page="79" address="0A0C"/>
+   <PARAM code="F10.13" name="Коэффициент подавления перенапряжения на DC шине" range="0.0-500.0 %" default="100.0 %" access="run" page="79" address="0A0D"/>
+   <PARAM code="F10.14" name="Функция динамического торможения" range="0-2" default="2" access="run" page="79" address="0A0E"/>
+   <PARAM code="F10.15" name="Значение напряжения срабатывания динамического торможения" range="650-800 В) А: 360 В (350-390 В) ПРИМЕЧАНИЕ Следует учитывать ограничения по перенапряжению" default="В: 740 В" access="run" page="80" address="0A0F"/>
+   <PARAM code="F10.16" name="Защита от пониженного напряжения на DC шине преобразователя частоты" range="0-1" default="0" access="stop" page="80" address="0A10"/>
+   <PARAM code="F10.17" name="Значение напряжения, при котором срабатывает функция защиты от пониженного напряжения на DC шине" range="350-450 В) В: 240 В (180-260 В) ПРИМЕЧАНИЕ Следует учитывать ограничения по перенапряжению" default="А: 430 В" access="stop" page="80" address="0A11"/>
+   <PARAM code="F10.18" name="Значение коэффициента для функции защиты от пониженного напряжения" range="0.0-500.0 %" default="100.0 %" access="run" page="80" address="0A12"/>
+   <PARAM code="F10.19" name="Предельно допустимое значение низкого напряжения DC шине" range="300-400 В) В: 190 В (160-240 В) ПРИМЕЧАНИЕ Следует учитывать ограничения по перенапряжению" default="А: 320 В" access="stop" page="80" address="0A13"/>
+   <PARAM code="F10.20" name="Защита обрыва фазы на входе и выходе преобразователя частоты" range="000-121" default="021" access="stop" page="81" address="0A14"/>
+   <PARAM code="F10.21" name="Уровень отклонения напряжения, при котором срабатывает защита обрыва фазы на входе" range="0.0-30.0 %" default="10.0 %" access="stop" page="81" address="0A15"/>
+   <PARAM code="F10.22" name="Защита от короткого замыкания на землю" range="0000-0001" default="0001" access="stop" page="81" address="0A16"/>
+   <PARAM code="F10.23" name="Режим работы вентилятора охлаждения преобразователя частоты" range="0-2" default="1" access="run" page="81" address="0A17"/>
+   <PARAM code="F10.24" name="Задержка отключения вентилятора охлаждения преобразователя частоты" range="0.00-600.00 с" default="30.00 с" access="stop" page="82" address="0A18"/>
+   <PARAM code="F10.25" name="Порог активации предупреждения о перегреве" range="0.0-100.0 °C" default="80.0 °C" access="run" page="82" address="0A19"/>
+   <PARAM code="F10.32" name="Настройка проверки электродвигателя на перегрузку" range="0000-1414" default="0000" access="stop" page="82" address="0A20"/>
+   <PARAM code="F10.33" name="Уровень перегрузки 1" range="0.0-200.0 %" default="130.0 %" access="stop" page="82" address="0A21"/>
+   <PARAM code="F10.34" name="Время задержки срабатывания перегрузки 1" range="0.0-60.0 с" default="5.0 с" access="stop" page="82" address="0A22"/>
+   <PARAM code="F10.35" name="Уровень перегрузки 1" range="0.0-200.0 %" default="130.0 %" access="stop" page="82" address="0A23"/>
+   <PARAM code="F10.36" name="Время задержки срабатывания перегрузки 2" range="0.0-60.0 с" default="5.0 с" access="stop" page="83" address="0A24"/>
+   <PARAM code="F10.40" name="Защита от отклонения скорости вращения" range="00-12" default="00" access="stop" page="83" address="0A28"/>
+   <PARAM code="F10.41" name="Уровень отклонения скорости, при котором происходит срабатывание защиты от отклонения скорости вращения" range="0.0-60.0 %" default="10.0 %" access="stop" page="83" address="0A29"/>
+   <PARAM code="F10.42" name="Время срабатывания защиты от отклонения скорости вращения" range="0.0-60.0 с" default="2.0 с" access="stop" page="83" address="0A2A"/>
+   <PARAM code="F10.43" name="Защита от превышения скорости вращения" range="00-12" default="02" access="stop" page="83" address="0A2B"/>
+   <PARAM code="F10.44" name="Значение скорости вращения, при котором происходит срабатывание защиты от превышения скорости вращения" range="0.0-150.0 %" default="110.0 %" access="stop" page="84" address="0A2C"/>
+   <PARAM code="F10.45" name="Время срабатывания защиты от превышения скорости вращения" range="0.000-2.000 с" default="0.100 с" access="stop" page="84" address="0A2D"/>
+   <PARAM code="F10.50" name="Количество автосбросов аварий" range="0-10" default="0" access="stop" page="84" address="0A32"/>
+   <PARAM code="F10.51" name="Время задержки между возникновением аварии и автосбросом" range="0.0-100.0 с" default="1.0 с" access="stop" page="84" address="0A33"/>
+   <PARAM code="F10.52" name="Количество произведённых автосбросов (только для чтения)" range="—" default="0" access="run" page="84" address="0A34"/>
+   <PARAM code="F10.55" name="Модель перегрузки двигателя" range="0-3" default="0" access="stop" page="84" address="0A37"/>
+   <PARAM code="F10.56" name="Класс изоляции двигателя" range="0-5" default="3" access="stop" page="84" address="0A38"/>
+   <PARAM code="F10.57" name="Режим работы электродвигателя" range="0-9" default="0" access="stop" page="84" address="0A39"/>
+   <PARAM code="F10.58" name="Порог тока перегрузки двигателя" range="0.0-130.0 %" default="105.0 %" access="stop" page="85" address="0A3A"/>
+   <PARAM code="F10.59" name="Коэффициент тока перегрузки двигателя" range="0.0-250.0 %" default="100.0 %" access="stop" page="85" address="0A3B"/>
+  </GROUP>
+  <GROUP id="F11" name="Настройки F11">
+   <PARAM code="F11.00" name="Выбор блокировки кнопок" range="0-3" default="0" access="run" page="85" address="0B00"/>
+   <PARAM code="F11.01" name="Пароль блокировки кнопок" range="0-65535" default="0" access="run" page="85" address="0B01"/>
+   <PARAM code="F11.02" name="Выбор действия многофункциональной кнопки на панели" range="0-7" default="1" access="stop" page="85" address="0B02"/>
+   <PARAM code="F11.03" name="Настройка кнопки STOP на клавиатуре" range="0-2" default="0" access="stop" page="86" address="0B03"/>
+   <PARAM code="F11.04" name="Функция кнопки «Вверх/Вниз» (ручка) в интерфейсе состояния" range="0000-0213" default="0011" access="stop" page="86" address="0B04"/>
+   <PARAM code="F11.05" name="Быстрое изменение настройки номера параметра с помощью кнопки «Вверх/Вниз»" range="0000-1599" default="0109" access="run" page="86" address="0B05"/>
+   <PARAM code="F11.10" name="Функция левой/правой кнопок в интерфейсе состояния" range="0000-0011" default="0011" access="stop" page="86" address="0B0A"/>
+   <PARAM code="F11.11" name="Циклическое отображение параметра 1 в первой строке панели управления" range="0000-0763" default="0000" access="run" page="87" address="0B0B"/>
+   <PARAM code="F11.12" name="Циклическое отображение параметра 2 в первой строке панели управления" range="0000-0763" default="0001" access="run" page="87" address="0B0C"/>
+   <PARAM code="F11.13" name="Циклическое отображение параметра 3 в первой строке панели управления" range="0000-0763" default="0002" access="run" page="87" address="0B0D"/>
+   <PARAM code="F11.14" name="Циклическое отображение параметра 4 в первой строке панели управления" range="0000-0763" default="0011" access="run" page="87" address="0B0E"/>
+   <PARAM code="F11.15" name="Циклическое отображение параметра 1 во второй строке панели управления" range="0000-0763" default="0002" access="run" page="87" address="0B0F"/>
+   <PARAM code="F11.16" name="Циклическое отображение параметра 2 во второй строке панели управления" range="0000-0763" default="0004" access="run" page="87" address="0B10"/>
+   <PARAM code="F11.17" name="Циклическое отображение параметра 3 во второй строке панели управления" range="0000-0763" default="0010" access="run" page="87" address="0B11"/>
+   <PARAM code="F11.18" name="Циклическое отображение параметра 4 во второй строке панели управления" range="0000-0763" default="0012" access="run" page="87" address="0B12"/>
+   <PARAM code="F11.20" name="Настройки отображения элемента панели управления" range="0x0000- 0x011F" default="0x0002" access="run" page="88" address="0B14"/>
+   <PARAM code="F11.21" name="Коэффициент отображения скорости" range="0.0-500.0 %" default="100.0 %" access="run" page="88" address="0B15"/>
+   <PARAM code="F11.22" name="Коэффициент отображения мощности" range="0.0-500.0 %" default="100.0 %" access="run" page="88" address="0B16"/>
+   <PARAM code="F11.23" name="Выбор отображения группы параметров мониторинга" range="0x0000- 0xFFFF" default="0x0000" access="run" page="88" address="0B17"/>
+   <PARAM code="F11.24" name="Фильтр мониторинга" range="0x0000- 0x000F" default="0x0002" access="run" page="88" address="0B18"/>
+   <PARAM code="F11.25" name="Выбор отображения при автоадаптации двигателя" range="0-1" default="0" access="stop" page="88" address="0B19"/>
+   <PARAM code="F11.27" name="Выбор отображения аварии при автосбросе" range="0x0000- 0x0001" default="0x0001" access="run" page="88" address="0B1B"/>
+   <PARAM code="F11.30" name="Выбор функции последовательного порта ПЧВ" range="0-1" default="0" access="stop" page="89" address="0B1E"/>
+   <PARAM code="F11.31" name="Нижний предел напряжения потенциометра пульта" range="0.00-3.00В" default="0.50В" access="run" page="89" address="0B1F"/>
+   <PARAM code="F11.32" name="Нижний порог частоты, соответствующий нижнему пределу напряжения, которое задается потенциометром пульта" range="0.00-100.00 %" default="0.00 %" access="run" page="89" address="0B20"/>
+   <PARAM code="F11.33" name="Верхний предел напряжения потенциометра пульта" range="0.00-3.00 В" default="2.80 В" access="run" page="89" address="0B21"/>
+   <PARAM code="F11.34" name="Верхний порог частоты, соответствующий верхнему пределу напряжения, которое задается потенциометром пульта" range="0.00-100.00 %" default="100.0 %" access="run" page="89" address="0B22"/>
+  </GROUP>
+  <GROUP id="F12" name="Связь Modbus">
+   <PARAM code="F12.00" name="Выбор ведущего и ведомого" range="0-1" default="0" access="stop" page="89" address="0C00"/>
+   <PARAM code="F12.01" name="Адрес связи по протоколу Modbus" range="1-247" default="1" access="stop" page="89" address="0C01"/>
+   <PARAM code="F12.02" name="Выбор скорости передачи данных" range="0-6" default="3" access="stop" page="90" address="0C02"/>
+   <PARAM code="F12.03" name="Формат данных по протоколу Modbus" range="0-5" default="0" access="stop" page="90" address="0C03"/>
+   <PARAM code="F12.04" name="Обработка ответа на передачу по протоколу Modbus" range="0-1" default="0" access="run" page="90" address="0C04"/>
+   <PARAM code="F12.05" name="Задержка ответа по протоколу Modbus" range="0-500 мс" default="0 мс" access="run" page="90" address="0C05"/>
+   <PARAM code="F12.06" name="Время неисправности таймаута связи по протоколу Modbus" range="0.1-100.0 с" default="1.0 с" access="run" page="90" address="0C06"/>
+   <PARAM code="F12.07" name="Обработка отключения связи" range="0-3" default="0" access="run" page="90" address="0C07"/>
+   <PARAM code="F12.08" name="Нулевое смещение регистра 0x3000" range="-100.00-100.00" default="0.00" access="run" page="90" address="0C08"/>
+   <PARAM code="F12.09" name="Коэффициент масштабирования регистра 0x3000" range="0.0-500.0 %" default="100.0 %" access="run" page="90" address="0C09"/>
+  </GROUP>
+  <GROUP id="F13" name="Настройки F13">
+   <PARAM code="F13.00" name="Выбор способа задания уставки ПИД-регулятора" range="0-9" default="0" access="run" page="91" address="0D00"/>
+   <PARAM code="F13.01" name="Уставка или значение обратной связи панели" range="0.0-100.0 %" default="50.0 %" access="run" page="91" address="0D01"/>
+   <PARAM code="F13.02" name="Время изменения значения уставки" range="—" default="1.00 с 0.00-60.00 с)" access="run" page="91" address="0D02"/>
+   <PARAM code="F13.03" name="Источник обратной связи ПИД-регулятора" range="0-9" default="2" access="run" page="91" address="0D03"/>
+   <PARAM code="F13.04" name="Время фильтра для обратной связи" range="0.000- 6.000 с" default="0.010 с" access="run" page="91" address="0D04"/>
+   <PARAM code="F13.05" name="Усиление сигнала обратной связи" range="0.00-10.00" default="1.00" access="run" page="91" address="0D05"/>
+   <PARAM code="F13.06" name="Диапазон сигнала обратной связи" range="0.0-100.0" default="100.0" access="run" page="91" address="0D06"/>
+   <PARAM code="F13.07" name="Настройка ПИД- регулятора" range="0000-1111" default="0000" access="run" page="92" address="0D07"/>
+   <PARAM code="F13.08" name="Предустановленное значение выхода ПИД- регулятора" range="0.0-100.0 %" default="100.0 %" access="run" page="92" address="0D08"/>
+   <PARAM code="F13.09" name="Длительность формирования предустановленного значения выхода ПИД- регулятора" range="0.0-6500.0 с" default="0.0 с" access="run" page="92" address="0D09"/>
+   <PARAM code="F13.10" name="Ограничение ошибки регулирования ПИД- регулятора" range="0.0-100.0 %" default="0.0 %" access="run" page="92" address="0D0A"/>
+   <PARAM code="F13.11" name="Пропорциональная составляющая P1" range="0.000-4.000" default="0.100" access="run" page="92" address="0D0B"/>
+   <PARAM code="F13.12" name="Время интегрирования I1" range="0.0-600.0 с" default="1.0 с" access="run" page="92" address="0D0C"/>
+   <PARAM code="F13.13" name="Дифференциальная составляющая D1" range="0.000- 6.000 с" default="0.000 с" access="run" page="92" address="0D0D"/>
+   <PARAM code="F13.14" name="Пропорциональная составляющая P2" range="0.000-4.000" default="0.100" access="run" page="92" address="0D0E"/>
+   <PARAM code="F13.15" name="Время интегрирования I2" range="0.0-600.0 c" default="1.0 c" access="run" page="92" address="0D0F"/>
+   <PARAM code="F13.16" name="Дифференциальная составляющая D2" range="0.000- 6.000c" default="0.000c" access="run" page="93" address="0D10"/>
+   <PARAM code="F13.17" name="Условия переключения параметров ПИД- регулятора" range="0-2" default="0" access="run" page="93" address="0D11"/>
+   <PARAM code="F13.18" name="Нижняя граница ошибки регулирования для переключения групп параметров" range="0.0-100.0 %" default="20.0 %" access="run" page="93" address="0D12"/>
+   <PARAM code="F13.19" name="Верхняя граница ошибки регулирования для переключения групп параметров" range="0.0-100.0 %" default="80.0 %" access="run" page="93" address="0D13"/>
+   <PARAM code="F13.21" name="Ограничение дифференциальной составляющей в управляющем сигнале" range="0.0-100.0 %" default="5.0 %" access="run" page="93" address="0D15"/>
+   <PARAM code="F13.22" name="Верхняя граница выходного сигнала ПИД-регулятора" range="0.0-100.0 %" default="100.0 %" access="run" page="93" address="0D16"/>
+   <PARAM code="F13.23" name="Нижняя граница выходного сигнала ПИД-регулятора" range="-100.0- F13.22" default="0.0 %" access="run" page="93" address="0D17"/>
+   <PARAM code="F13.24" name="Время фильтра для выходного сигнала ПИД- регулятора" range="0.000- 6.000 c" default="0.000 с" access="run" page="93" address="0D18"/>
+   <PARAM code="F13.25" name="Выбор действия при обрыве обратной связи" range="0-3" default="0" access="stop" page="93" address="0D19"/>
+   <PARAM code="F13.26" name="Время обнаружения обрыва обратной связи" range="0.0-120.0 с" default="1.0 с" access="run" page="93" address="0D1A"/>
+   <PARAM code="F13.27" name="Верхний предел сигнала обратной связи для определения обрыва" range="0.0-100.0 %" default="100.0" access="run" page="94" address="0D1B"/>
+   <PARAM code="F13.28" name="Нижний предел сигнала обратной связи для определения обрыва" range="0.0-100.0 %" default="0.0 %" access="run" page="94" address="0D1C"/>
+   <PARAM code="F13.29" name="Активация режима сна" range="0-1" default="0" access="run" page="94" address="0D1D"/>
+   <PARAM code="F13.30" name="Частота активации режима сна" range="0.00- Максимальная частота" default="10.00 Гц" access="run" page="94" address="0D1E"/>
+   <PARAM code="F13.31" name="Задержка при переходе в режим сна" range="0.0-3600.0 с" default="60.0 с" access="run" page="94" address="0D1F"/>
+   <PARAM code="F13.32" name="Уровень отклонения обратной связи от уставки для активации режима пробуждения" range="0.0-50.0 %" default="5.0 %" access="run" page="94" address="0D20"/>
+   <PARAM code="F13.33" name="Задержка при активации режима пробуждения" range="0.0-60.0 с" default="1.0 с" access="run" page="94" address="0D21"/>
+  </GROUP>
+  <GROUP id="F14" name="Настройки F14">
+   <PARAM code="F14.00" name="Заданная частота 1" range="0.00-Максимальная частота" default="10.00 Гц" access="run" page="94" address="0E00"/>
+   <PARAM code="F14.01" name="Заданная частота 2" range="0.00-Максимальная частота" default="20.00 Гц" access="run" page="94" address="0E01"/>
+   <PARAM code="F14.02" name="Заданная частота 3" range="0.00-Максимальная частота" default="30.00 Гц" access="run" page="95" address="0E02"/>
+   <PARAM code="F14.03" name="Заданная частота 4" range="0.00-Максимальная частота" default="40.00 Гц" access="run" page="95" address="0E03"/>
+   <PARAM code="F14.04" name="Заданная частота 5" range="0.00-Максимальная частота" default="50.00 Гц" access="run" page="95" address="0E04"/>
+   <PARAM code="F14.05" name="Заданная частота 6" range="0.00-Максимальная частота" default="40.00 Гц" access="run" page="95" address="0E05"/>
+   <PARAM code="F14.06" name="Заданная частота 7" range="0.00-Максимальная частота" default="30.00 Гц" access="run" page="95" address="0E06"/>
+   <PARAM code="F14.07" name="Заданная частота 8" range="0.00-Максимальная частота" default="20.00 Гц" access="run" page="95" address="0E07"/>
+   <PARAM code="F14.08" name="Заданная частота 9" range="0.00-Максимальная частота" default="10.00 Гц" access="run" page="95" address="0E08"/>
+   <PARAM code="F14.09" name="Заданная частота 10" range="0.00-Максимальная частота" default="20.00 Гц" access="run" page="95" address="0E09"/>
+   <PARAM code="F14.10" name="Заданная частота 11" range="0.00-Максимальная частота" default="30.00 Гц" access="run" page="95" address="0E0A"/>
+   <PARAM code="F14.11" name="Заданная частота 12" range="0.00-Максимальная частота" default="40.00 Гц" access="run" page="95" address="0E0B"/>
+   <PARAM code="F14.12" name="Заданная частота 13" range="0.00-Максимальная частота" default="50.00 Гц" access="run" page="95" address="0E0C"/>
+   <PARAM code="F14.13" name="Заданная частота 14" range="0.00-Максимальная частота" default="40.00 Гц" access="run" page="96" address="0E0D"/>
+   <PARAM code="F14.14" name="Заданная частота 15" range="0.00-Максимальная частота" default="30.00 Гц" access="run" page="96" address="0E0E"/>
+   <PARAM code="F14.15" name="Выбор режима работы" range="0000-2122" default="0000" access="run" page="96" address="0E0F"/>
+   <PARAM code="F14.16" name="Длительность 1- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="96" address="0E10"/>
+   <PARAM code="F14.17" name="Длительность 2- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="96" address="0E11"/>
+   <PARAM code="F14.18" name="Длительность 3- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="96" address="0E12"/>
+   <PARAM code="F14.19" name="Длительность 4- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="96" address="0E13"/>
+   <PARAM code="F14.20" name="Длительность 5- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="96" address="0E14"/>
+   <PARAM code="F14.21" name="Длительность 6- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="96" address="0E15"/>
+   <PARAM code="F14.22" name="Длительность 7- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E16"/>
+   <PARAM code="F14.23" name="Длительность 8- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E17"/>
+   <PARAM code="F14.24" name="Длительность 9- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E18"/>
+   <PARAM code="F14.25" name="Длительность 10- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E19"/>
+   <PARAM code="F14.26" name="Длительность 11- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E1A"/>
+   <PARAM code="F14.27" name="Длительность 12- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E1B"/>
+   <PARAM code="F14.28" name="Длительность 13- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E1C"/>
+   <PARAM code="F14.29" name="Длительность 14- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E1D"/>
+   <PARAM code="F14.30" name="Длительность 15- го этапа работы" range="с/мин/ч) (0.0- 6500.0 (с/мин/ч" default="10.0" access="run" page="97" address="0E1E"/>
+   <PARAM code="F14.31" name="Направление вращения, время разгона и торможения во время 1-го этапа" range="0000-0031" default="0000" access="run" page="98" address="0E1F"/>
+   <PARAM code="F14.32" name="Направление вращения, время разгона и торможения во время 2-го этапа" range="0000-0031" default="0000" access="run" page="98" address="0E20"/>
+   <PARAM code="F14.33" name="Направление вращения, время разгона и торможения во время 3-го этапа" range="0000-0031" default="0000" access="run" page="98" address="0E21"/>
+   <PARAM code="F14.34" name="Направление вращения, время разгона и торможения во время 4-го этапа" range="0000-0031" default="0000" access="run" page="98" address="0E22"/>
+   <PARAM code="F14.35" name="Направление вращения, время разгона и торможения во время 5-го этапа" range="0000-0031" default="0000" access="run" page="98" address="0E23"/>
+   <PARAM code="F14.36" name="Направление вращения, время разгона и торможения во время 6-го этапа" range="0000-0031" default="0000" access="run" page="98" address="0E24"/>
+   <PARAM code="F14.37" name="Направление вращения, время разгона и торможения во время 7-го этапа" range="0000-0031" default="0000" access="run" page="98" address="0E25"/>
+   <PARAM code="F14.38" name="Направление вращения, время разгона и торможения во время 8-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E26"/>
+   <PARAM code="F14.39" name="Направление вращения, время разгона и торможения во время 9-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E27"/>
+   <PARAM code="F14.40" name="Направление вращения, время разгона и торможения во время 10-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E28"/>
+   <PARAM code="F14.41" name="Направление вращения, время разгона и торможения во время 11-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E29"/>
+   <PARAM code="F14.42" name="Направление вращения, время разгона и торможения во время 12-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E2A"/>
+   <PARAM code="F14.43" name="Направление вращения, время разгона и торможения во время 13-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E2B"/>
+   <PARAM code="F14.44" name="Направление вращения, время разгона и торможения во время 14-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E2C"/>
+   <PARAM code="F14.45" name="Направление вращения, время разгона и торможения во время 15-го этапа" range="0000-0031" default="0000" access="run" page="99" address="0E2D"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="ПЧВ0-1К5-А">
   <opt value="ПЧВ0-1К5-А" name="ПЧВ0-1К5-А"/>
   <opt value="ПЧВ0-1К5-В" name="ПЧВ0-1К5-В"/>

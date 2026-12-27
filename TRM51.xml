@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Регулирование и запись режимов термообработки ОВЕН ТРМ51">
  <TYPE>прибор</TYPE>
- <SNAME>Регулирование и запись режимов термообработки</SNAME>
+ <SNAME>Регулятор с регистрацией параметров</SNAME>
  <FAMILY>ТРМ51</FAMILY>
  <MARK>ТРМ51</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm51</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/product/trm51/specifications">
+  <NOTE name="Карта регистров">Поддержка протокола подтверждена. Адреса регистров этого исполнения в библиотеке пока не проверены.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/trm51/specifications">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

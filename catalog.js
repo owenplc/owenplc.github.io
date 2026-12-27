@@ -55,6 +55,8 @@ function matchesView(item) {
   if (filter === 'all') return true;
   if (filter === 'spec') return !drawings.length;
   if (filter === 'graphic') return !!drawings.length;
+  if (filter === 'modbus') return item.xml.some(x => x.modbus);
+  if (filter === 'registers') return item.xml.some(x => x.registers);
   return drawings.some(x => x.views.includes(filter));
 }
 const all = {id: '', title: 'Все разделы'};
@@ -105,20 +107,32 @@ function itemRow(item) {
     about.append(details);
   }
   const sources = node('td', '', 'sources');
-  for (const {file, mark, views} of item.xml) {
+  for (const {file, mark, views, modbus} of item.xml) {
     const entry = node('div');
     entry.append(link(file + '.xml', file + '.xml', 'filename'));
     if (mark) entry.append(node('small', mark));
     if (!fromDisk) {
-      const preview = link(views ? 'Схемы' : 'Спецификация', 'View.html?name=' + file, 'preview');
-      entry.append(preview);
+      const url = 'View.html?name=' + file;
+      if (views) entry.append(link('Схемы', url, 'preview'));
       for (const tip of views || []) {
-        entry.append(link(tip, preview.href + '#' + tip, 'tip'));
+        entry.append(link(tip, url + '#' + tip, 'tip'));
+      }
+      const specs = node('div', '', 'reference');
+      specs.append(link('Спецификация', url + '#spec'));
+      if (views?.includes('SP')) specs.append(link('Угловая', url + '#corner'));
+      entry.append(specs);
+      if (modbus) {
+        const refs = node('div', '', 'reference');
+        const protocol = link('Modbus', url + '#protocol');
+        protocol.title = modbus;
+        refs.append(protocol, link('Параметры', url + '#parameters'));
+        entry.append(refs);
       }
     } else if (views) {
       if (publicCopies.has(file)) entry.append(link('Схема ↗', view(file), 'preview'));
       entry.append(node('span', views.join(' · '), 'tip'));
     }
+    if (fromDisk && modbus) entry.append(node('small', modbus));
     sources.append(entry);
   }
   row.append(model, about, sources);
@@ -148,7 +162,7 @@ for (const group of catalog) {
       body.append(row);
       const words = [group.title, section.title, item.model, item.name, item.models,
         ...Object.keys(item.links || {}), ...(item.variants || []),
-        ...item.xml.flatMap(x => [x.file, x.mark])];
+        ...item.xml.flatMap(x => [x.file, x.mark, x.modbus])];
       const index = words.filter(Boolean).map(normalize).join(' ');
       const variants = [...row.querySelectorAll('.variants > *')].map(element => ({
         element, code: normalize(element.textContent)

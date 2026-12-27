@@ -7,6 +7,22 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pvt20</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_pvt20-rs.pdf">
+  <NOTE name="Применимость">Выберите исполнение с интерфейсом RS-485. У аналогового выхода нет собственной карты Modbus.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="F000" name="Название прибора" access="R" scale="STRING[8] · PVT20-RS" page="2" model="ПВТ20-RS"/>
+  <REGISTER address="F010" name="Версия ПО" access="R" scale="STRING[8]" page="2" model="ПВТ20-RS"/>
+  <REGISTER address="F084" name="Заводской номер" access="R" scale="STRING [20]" page="2" model="ПВТ20-RS"/>
+  <REGISTER address="1000" name="Состояние прибора" access="R" scale="UC16" page="2" model="ПВТ20-RS"/>
+  <REGISTER address="1001" name="Значение влажности, %RH" access="R" scale="FLOAT32 · 5,00…95,00" page="2" model="ПВТ20-RS"/>
+  <REGISTER address="1003" name="Значение температуры, °С" access="R" scale="FLOAT32 · 0,00…50,00" page="2" model="ПВТ20-RS"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pvt20-rs.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="ПВТ20-RS.0">
   <opt value="ПВТ20-RS.0" name="ПВТ20-RS.0"/>
   <opt value="ПВТ20-RS.0.Д" name="ПВТ20-RS.0.Д"/>

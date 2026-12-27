@@ -1,10 +1,199 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Контроль и запись температуры по 4 каналам, Ethernet ОВЕН 4ТРМ1-ТР">
  <TYPE>прибор</TYPE>
- <SNAME>Контроль и запись температуры по 4 каналам, Ethernet</SNAME>
+ <SNAME>Регистратор температуры</SNAME>
  <FAMILY>4ТРМ1-ТР</FAMILY>
  <MARK>4ТРМ1-ТР</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/4trm1_tr</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_4trm1-tr.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0384" name="Период архивирования" access="RW" scale="Unsigned 16" page="48"/>
+  <REGISTER address="0385" name="Количество архивов" access="RW" scale="Unsigned 16" page="48"/>
+  <REGISTER address="0386" name="Размер архива" access="RW" scale="Unsigned 16" page="48"/>
+  <REGISTER address="0387" name="Последний индекс архива" access="R" scale="Unsigned 16" page="48"/>
+  <REGISTER address="F07B" name="Время в миллисек" access="R" scale="Unsigned 32" page="48"/>
+  <REGISTER address="F071" name="Время и дата (UTC)" access="RW" scale="Date time 32" page="48"/>
+  <REGISTER address="F073" name="Часовой пояс" access="RW" scale="Enum 38" page="48"/>
+  <REGISTER address="F075" name="Секунды" access="R" scale="Unsigned 8" page="48"/>
+  <REGISTER address="F076" name="Минуты" access="R" scale="Unsigned 8" page="48"/>
+  <REGISTER address="F077" name="Часы" access="R" scale="Unsigned 8" page="48"/>
+  <REGISTER address="F078" name="Дни" access="R" scale="Unsigned 8" page="48"/>
+  <REGISTER address="F079" name="Месяцы" access="R" scale="Unsigned 8" page="48"/>
+  <REGISTER address="F07A" name="Годы" access="R" scale="Unsigned 16" page="48"/>
+  <REGISTER address="F074" name="День недели" access="R" scale="Enum 8" page="48"/>
+  <REGISTER address="0321" name="Напряжение" access="R" scale="Unsigned 16" page="48"/>
+  <REGISTER address="0320" name="Пороговое напряжение" access="R" scale="Unsigned 16" page="49"/>
+  <REGISTER address="0322" name="Состояние" access="R" scale="Enum 2" page="49"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="Unsigned 32" page="49"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="Unsigned 32" page="49"/>
+  <REGISTER address="0014" name="Установить IP адрес" access="RW" scale="Unsigned 32" page="49"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="RW" scale="Unsigned 32" page="49"/>
+  <REGISTER address="0018" name="Установить IP адрес шлюза" access="RW" scale="Unsigned 32" page="49"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 2" page="49"/>
+  <REGISTER address="0021" name="Применить" access="RW" scale="Enum 2" page="49"/>
+  <REGISTER address="0022" name="Статус подключения" access="R" scale="Enum 6" page="49"/>
+  <REGISTER address="F110" name="MAC адрес" access="R" scale="String 144" page="49"/>
+  <REGISTER address="001A" name="Текущий IP адрес" access="R" scale="Unsigned 32" page="49"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="R" scale="Unsigned 32" page="49"/>
+  <REGISTER address="001E" name="Текущий IP адрес шлюза" access="R" scale="Unsigned 32" page="49"/>
+  <REGISTER address="02BC" name="Таймаут перехода в безопасное состояние" access="RW" scale="Unsigned 8" page="49"/>
+  <REGISTER address="D000" name="Отсутствует сетевой обмен по MODBUS" access="R" scale="Enum 2" page="49"/>
+  <REGISTER address="EA56" name="Статус устройства" access="R" scale="Enum 9" page="49"/>
+  <REGISTER address="EA57" name="Имя папки" access="RW" scale="String 128" page="49"/>
+  <REGISTER address="EA5F" name="Процент записи" access="R" scale="Unsigned 8" page="49"/>
+  <REGISTER address="02EE" name="Скорость" access="RW" scale="Enum 6" page="49"/>
+  <REGISTER address="02EF" name="Размер данных" access="RW" scale="Enum 2" page="49"/>
+  <REGISTER address="02F0" name="Контроль чётности" access="RW" scale="Enum 3" page="49"/>
+  <REGISTER address="02F1" name="Кол. стоп-битов" access="RW" scale="Enum 2" page="49"/>
+  <REGISTER address="02F2" name="Slave ID" access="RW" scale="Unsigned 8" page="49"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="Enum 2" page="49"/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="R" scale="Enum 5" page="49"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования" access="RW" scale="Enum 2" page="49"/>
+  <REGISTER address="02BE" name="Управление и запись значений" access="RW" scale="Enum 2" page="49"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus" access="RW" scale="Enum 4" page="49"/>
+  <REGISTER address="0FA0" name="Измеренная величина на Входе (PV)" access="R" scale="Float 32" page="49"/>
+  <REGISTER address="0FA8" name="Тип датчика (TYPE)" access="RW" scale="Enum 4" page="49"/>
+  <REGISTER address="0FAC" name="Полоса фильтра (FIL.B)" access="RW" scale="Float 32" page="50"/>
+  <REGISTER address="0FB4" name="Постоянная времени фильтра (FIL.T)" access="RW" scale="Unsigned 16" page="50"/>
+  <REGISTER address="0FA2" name="Измеренная величина на Входе (PV)" access="R" scale="Float 32" page="50"/>
+  <REGISTER address="0FA9" name="Тип датчика (TYPE)" access="RW" scale="Enum 4" page="50"/>
+  <REGISTER address="0FAE" name="Полоса фильтра (FIL.B)" access="RW" scale="Float 32" page="50"/>
+  <REGISTER address="0FB5" name="Постоянная времени фильтра (FIL.T)" access="RW" scale="Unsigned 16" page="50"/>
+  <REGISTER address="0FA4" name="Измеренная величина на Входе (PV)" access="R" scale="Float 32" page="50"/>
+  <REGISTER address="0FAA" name="Тип датчика (TYPE)" access="RW" scale="Enum 4" page="50"/>
+  <REGISTER address="0FB0" name="Полоса фильтра (FIL.B)" access="RW" scale="Float 32" page="50"/>
+  <REGISTER address="0FB6" name="Постоянная времени фильтра (FIL.T)" access="RW" scale="Unsigned 16" page="50"/>
+  <REGISTER address="0FA6" name="Измеренная величина на Входе (PV)" access="R" scale="Float 32" page="50"/>
+  <REGISTER address="0FAB" name="Тип датчика (TYPE)" access="RW" scale="Enum 4" page="50"/>
+  <REGISTER address="0FB2" name="Полоса фильтра (FIL.B)" access="RW" scale="Float 32" page="50"/>
+  <REGISTER address="0FB7" name="Постоянная времени фильтра (FIL.T)" access="RW" scale="Unsigned 16" page="50"/>
+  <REGISTER address="EAA1" name="Статус питания" access="R" scale="Enum 2" page="50"/>
+  <REGISTER address="EA60" name="Режим работы (CTRL)" access="RW" scale="Enum 3" page="50"/>
+  <REGISTER address="EA61" name="Задержка срабатывания ЛУ 'Тревога' (DL. AL)" access="RW" scale="Unsigned 8" page="50"/>
+  <REGISTER address="EA62" name="Задержка срабатывания ЛУ 'Перегрев' (DL. TR)" access="RW" scale="Unsigned 8" page="50"/>
+  <REGISTER address="EA63" name="Блокировка первого срабатывания ЛУ 'Тревога' (BL.AL)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA64" name="Блокировка первого срабатывания ЛУ 'Перегрев' (BL.AL)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA65" name="Включение канала 1 (INC.1)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA66" name="Включение канала 2 (INC.2)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA67" name="Включение канала 3 (INC.3)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA68" name="Включение канала 4 (INC.4)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA69" name="Положение перекидного контакта ВУ1 (POS.1)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA6A" name="Положение перекидного контакта ВУ2 (POS.2)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA6B" name="Положение перекидного контакта ВУ3 (POS.3)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA6C" name="Положение перекидного контакта ВУ4 (POS.4)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA6D" name="Контроль обрыва датчиков (BRK.C)" access="RW" scale="Enum 2" page="50"/>
+  <REGISTER address="EA6E" name="Контроль аномально быстрого увеличения температуры (T.FST)" access="RW" scale="Unsigned 8" page="50"/>
+  <REGISTER address="EA6F" name="Уставка 'Охлаждение' (SP.FN)" access="RW" scale="Float 32" page="50"/>
+  <REGISTER address="EA71" name="Уставка 'Тревога' (SP.AL)" access="RW" scale="Float 32" page="50"/>
+  <REGISTER address="EA73" name="Уставка 'Перегрев' (SP.TR)" access="RW" scale="Float 32" page="51"/>
+  <REGISTER address="EA75" name="Гистерезис ЛУ 'Охлаждение' (HS.FN)" access="RW" scale="Float 32" page="51"/>
+  <REGISTER address="EA77" name="Гистерезис ЛУ 'Тревога' (HS.AL)" access="RW" scale="Float 32" page="51"/>
+  <REGISTER address="EA79" name="Гистерезис ЛУ 'Перегрев' (HS.TR)" access="RW" scale="Float 32" page="51"/>
+  <REGISTER address="EA7B" name="Таймер принудительного охлаждения (FUN. T)" access="RW" scale="Unsigned 32" page="51"/>
+  <REGISTER address="EA7D" name="Ручное управление ВУ1 (O1.T)" access="RW" scale="Enum 2" page="51"/>
+  <REGISTER address="EA7E" name="Ручное управление ВУ2 (O2.T)" access="RW" scale="Enum 2" page="51"/>
+  <REGISTER address="EA7F" name="Ручное управление ВУ3 (O3.T)" access="RW" scale="Enum 2" page="51"/>
+  <REGISTER address="EA80" name="Ручное управление ВУ4 (O4.T)" access="RW" scale="Enum 2" page="51"/>
+  <REGISTER address="EA81" name="Количество срабатываний ВУ1 (O1.CN)" access="R" scale="Unsigned 16" page="51"/>
+  <REGISTER address="EA82" name="Количество срабатываний ВУ2 (O2.CN)" access="R" scale="Unsigned 16" page="51"/>
+  <REGISTER address="EA83" name="Количество срабатываний ВУ3 (O3.CN)" access="R" scale="Unsigned 16" page="51"/>
+  <REGISTER address="EA84" name="Количество срабатываний ВУ4 (O4.CN)" access="R" scale="Unsigned 16" page="51"/>
+  <REGISTER address="EA85" name="Наработка ВУ1 (O1.TM)" access="R" scale="Unsigned 32" page="51"/>
+  <REGISTER address="EA87" name="Наработка ВУ2 (O2.TM)" access="R" scale="Unsigned 32" page="51"/>
+  <REGISTER address="EA89" name="Наработка ВУ3 (O3.TM)" access="R" scale="Unsigned 32" page="51"/>
+  <REGISTER address="EA8B" name="Наработка ВУ4 (O4.TM)" access="R" scale="Unsigned 32" page="51"/>
+  <REGISTER address="EA8D" name="Максимальная зафиксированная температура (HI.T)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA8F" name="Максимальная температура на канале 1 (HI. T1)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA91" name="Максимальная температура на канале 2 (HI. T2)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA93" name="Максимальная температура на канале 3 (HI. T3)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA95" name="Максимальная температура на канале 4 (HI. T4)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA97" name="Общая наработка устройства (DEV.T)" access="R" scale="Unsigned 32" page="51"/>
+  <REGISTER address="EA99" name="ВУ1 (Опасность)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA9B" name="ВУ2 (Перегрев)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA9D" name="ВУ3 (Ошибка)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="EA9F" name="ВУ4 (Охлаждение)" access="R" scale="Float 32" page="51"/>
+  <REGISTER address="03FC" name="Отображать на нижнем ЦИ (PAR.V)" access="RW" scale="Enum 2" page="51"/>
+  <REGISTER address="03FD" name="Время бездействия (RET.T)" access="RW" scale="Enum 5" page="51"/>
+  <REGISTER address="03FE" name="Время смены экранов пользователя (CHG. T)" access="RW" scale="Enum 6" page="51"/>
+  <REGISTER address="03FF" name="Положение десятичной точки (DP.T)" access="RW" scale="Enum 5" page="51"/>
+  <REGISTER address="0400" name="Масштаб времени (TIM.F)" access="RW" scale="Enum 3" page="51"/>
+  <REGISTER address="0401" name="Яркость (BRGH)" access="RW" scale="Unsigned 8" page="51"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_4trm1-tr.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0384" name="Период архивирования" range="Unsigned 16" default="—" access="RW" page="48"/>
+   <PARAM code="0x0385" name="Количество архивов" range="Unsigned 16" default="—" access="RW" page="48"/>
+   <PARAM code="0x0386" name="Размер архива" range="Unsigned 16" default="—" access="RW" page="48"/>
+   <PARAM code="0xF071" name="Время и дата (UTC)" range="Date time 32" default="—" access="RW" page="48"/>
+   <PARAM code="0xF073" name="Часовой пояс" range="Enum 38" default="—" access="RW" page="48"/>
+   <PARAM code="0x000C" name="DNS сервер 1" range="Unsigned 32" default="—" access="RW" page="49"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="Unsigned 32" default="—" access="RW" page="49"/>
+   <PARAM code="0x0014" name="Установить IP адрес" range="Unsigned 32" default="—" access="RW" page="49"/>
+   <PARAM code="0x0016" name="Установить маску подсети" range="Unsigned 32" default="—" access="RW" page="49"/>
+   <PARAM code="0x0018" name="Установить IP адрес шлюза" range="Unsigned 32" default="—" access="RW" page="49"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 2" default="—" access="RW" page="49"/>
+   <PARAM code="0x0021" name="Применить" range="Enum 2" default="—" access="RW" page="49"/>
+   <PARAM code="0x02BC" name="Таймаут перехода в безопасное состояние" range="Unsigned 8" default="—" access="RW" page="49"/>
+   <PARAM code="0xEA57" name="Имя папки" range="String 128" default="—" access="RW" page="49"/>
+   <PARAM code="0x02EE" name="Скорость" range="Enum 6" default="—" access="RW" page="49"/>
+   <PARAM code="0x02EF" name="Размер данных" range="Enum 2" default="—" access="RW" page="49"/>
+   <PARAM code="0x02F0" name="Контроль чётности" range="Enum 3" default="—" access="RW" page="49"/>
+   <PARAM code="0x02F1" name="Кол. стоп-битов" range="Enum 2" default="—" access="RW" page="49"/>
+   <PARAM code="0x02F2" name="Slave ID" range="Unsigned 8" default="—" access="RW" page="49"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="Enum 2" default="—" access="RW" page="49"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования" range="Enum 2" default="—" access="RW" page="49"/>
+   <PARAM code="0x02BE" name="Управление и запись значений" range="Enum 2" default="—" access="RW" page="49"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus" range="Enum 4" default="—" access="RW" page="49"/>
+   <PARAM code="0x0FA8" name="Тип датчика (TYPE)" range="Enum 4" default="—" access="RW" page="49"/>
+   <PARAM code="0x0FAC" name="Полоса фильтра (FIL.B)" range="Float 32" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FB4" name="Постоянная времени фильтра (FIL.T)" range="Unsigned 16" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FA9" name="Тип датчика (TYPE)" range="Enum 4" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FAE" name="Полоса фильтра (FIL.B)" range="Float 32" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FB5" name="Постоянная времени фильтра (FIL.T)" range="Unsigned 16" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FAA" name="Тип датчика (TYPE)" range="Enum 4" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FB0" name="Полоса фильтра (FIL.B)" range="Float 32" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FB6" name="Постоянная времени фильтра (FIL.T)" range="Unsigned 16" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FAB" name="Тип датчика (TYPE)" range="Enum 4" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FB2" name="Полоса фильтра (FIL.B)" range="Float 32" default="—" access="RW" page="50"/>
+   <PARAM code="0x0FB7" name="Постоянная времени фильтра (FIL.T)" range="Unsigned 16" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA60" name="Режим работы (CTRL)" range="Enum 3" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA61" name="Задержка срабатывания ЛУ 'Тревога' (DL. AL)" range="Unsigned 8" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA62" name="Задержка срабатывания ЛУ 'Перегрев' (DL. TR)" range="Unsigned 8" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA63" name="Блокировка первого срабатывания ЛУ 'Тревога' (BL.AL)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA64" name="Блокировка первого срабатывания ЛУ 'Перегрев' (BL.AL)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA65" name="Включение канала 1 (INC.1)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA66" name="Включение канала 2 (INC.2)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA67" name="Включение канала 3 (INC.3)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA68" name="Включение канала 4 (INC.4)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA69" name="Положение перекидного контакта ВУ1 (POS.1)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA6A" name="Положение перекидного контакта ВУ2 (POS.2)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA6B" name="Положение перекидного контакта ВУ3 (POS.3)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA6C" name="Положение перекидного контакта ВУ4 (POS.4)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA6D" name="Контроль обрыва датчиков (BRK.C)" range="Enum 2" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA6E" name="Контроль аномально быстрого увеличения температуры (T.FST)" range="Unsigned 8" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA6F" name="Уставка 'Охлаждение' (SP.FN)" range="Float 32" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA71" name="Уставка 'Тревога' (SP.AL)" range="Float 32" default="—" access="RW" page="50"/>
+   <PARAM code="0xEA73" name="Уставка 'Перегрев' (SP.TR)" range="Float 32" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA75" name="Гистерезис ЛУ 'Охлаждение' (HS.FN)" range="Float 32" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA77" name="Гистерезис ЛУ 'Тревога' (HS.AL)" range="Float 32" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA79" name="Гистерезис ЛУ 'Перегрев' (HS.TR)" range="Float 32" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA7B" name="Таймер принудительного охлаждения (FUN. T)" range="Unsigned 32" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA7D" name="Ручное управление ВУ1 (O1.T)" range="Enum 2" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA7E" name="Ручное управление ВУ2 (O2.T)" range="Enum 2" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA7F" name="Ручное управление ВУ3 (O3.T)" range="Enum 2" default="—" access="RW" page="51"/>
+   <PARAM code="0xEA80" name="Ручное управление ВУ4 (O4.T)" range="Enum 2" default="—" access="RW" page="51"/>
+   <PARAM code="0x03FC" name="Отображать на нижнем ЦИ (PAR.V)" range="Enum 2" default="—" access="RW" page="51"/>
+   <PARAM code="0x03FD" name="Время бездействия (RET.T)" range="Enum 5" default="—" access="RW" page="51"/>
+   <PARAM code="0x03FE" name="Время смены экранов пользователя (CHG. T)" range="Enum 6" default="—" access="RW" page="51"/>
+   <PARAM code="0x03FF" name="Положение десятичной точки (DP.T)" range="Enum 5" default="—" access="RW" page="51"/>
+   <PARAM code="0x0400" name="Масштаб времени (TIM.F)" range="Enum 3" default="—" access="RW" page="51"/>
+   <PARAM code="0x0401" name="Яркость (BRGH)" range="Unsigned 8" default="—" access="RW" page="51"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

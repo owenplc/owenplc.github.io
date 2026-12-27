@@ -7,4 +7,55 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti/471">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Имя прибора" access="R" scale="Char · MЭ110-1Н"/>
+  <REGISTER address="0004" name="Версия прошивки" access="R" scale="Char"/>
+  <REGISTER address="0006" name="Скорость обмена" access="RW" scale="Unsigned char"/>
+  <REGISTER address="0007" name="Длина слова данных" access="RW" scale="Unsigned char · Byte: 7 или 8"/>
+  <REGISTER address="0008" name="Тип контроля четности слова данных" access="RW" scale="Unsigned char · Byte: 0 – контроля нет; 1 – четность; 2 – нечетность"/>
+  <REGISTER address="0009" name="Количество стоп-битов в посылке" access="RW" scale="Unsigned char · Byte: 0 – 1 стоп-бит; 1 – 2 стоп-бита"/>
+  <REGISTER address="000A" name="Задержка ответа по RS-485" access="RW" scale="Unsigned char · Byte: от 0 до 255 мс"/>
+  <REGISTER address="000B" name="Сетевой тайм-аут" access="RW" scale="Unsigned short · Byte: от 0 до 600 с"/>
+  <REGISTER address="000C" name="Базовый адрес прибора" access="RW" scale="Unsigned short · Word_16: от 1 до 255"/>
+  <REGISTER address="000D" name="Тип протокола" access="RW" scale="Unsigned char · 0 – Modbus ASCII; 1 – Modbus RTU; 2 – ОВЕН; 3 – DCON"/>
+  <REGISTER address="000E" name="Длина сетевого адреса" access="RW" scale="Unsigned char · Byte: 8 – 8 бит; 11 – 11 бит"/>
+  <REGISTER address="000F" name="Код последней сетевой ошибки" access="R" scale="Unsigned char · Чтение: Byte: от 0 до 255 После включения прибора – 0"/>
+  <REGISTER address="0010" name="Байт статуса" access="R" scale="Unsigned char"/>
+  <REGISTER address="0011" name="Режим работы" access="RW" scale="Unsigned char"/>
+  <REGISTER address="0012" name="Положение десятичной точки в целом значении коэффициента трансформации напряжения по входу 1" access="RW" scale="Unsigned char · 0 –(- - - -); 1 – (- - -.-); 2 – (- -.- -); 3 – (-.- - -)"/>
+  <REGISTER address="0013" name="Целое значение коэффициента трансформации напряжения по входу 1 со смещением точки" access="RW" scale="Unsigned long · от 1 до 9 999 999"/>
+  <REGISTER address="0015" name="Положение десятичной точки в целом значение измеренного напряжения по входу 1" access="RW" scale="Unsigned char · 0 – (- - - -); 1 – (- - -.-); 2 – (- -.- -); 3 – (-.- - -)"/>
+  <REGISTER address="0016" name="Целое значение измеренного напряжения по входу 1 со смещением точки" access="R" scale="Signed long · от 0 до 999 999"/>
+  <REGISTER address="0018" name="Положение десятичной в целом значение измеренной частоты сети" access="RW" scale="Unsigned char · 0 – (- - - -); 1 – (- - -.-); 2 – (- -.- -); 3 – (-.- - -)"/>
+  <REGISTER address="0019" name="Целое значение измеренной частоты сети со смещением десятичной точки" access="R" scale="Unsigned long · от 0 до 99 999"/>
+  <REGISTER address="001B" name="Коэффициент трансформации напряжения по входу 1 с плавающей точкой" access="RW" scale="Float · от 0,001 до 9999,000"/>
+  <REGISTER address="001D" name="Измеренное значение напряжения по входу 1 с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="001F" name="Значение измеренной частоты сети с плавающей точкой" access="R" scale="Float"/>
+  <REGISTER address="0021" name="Запись изменений в энергонезависимую память и переход на новые сетевые настройки Aply" access="check" scale="Unsigned char · Для применения и сохранения параметров нужно записать 0x81"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti/471">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0006" name="Скорость обмена" range="Unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0007" name="Длина слова данных" range="Unsigned char · Byte: 7 или 8" default="—" access="RW"/>
+   <PARAM code="0x0008" name="Тип контроля четности слова данных" range="Unsigned char · Byte: 0 – контроля нет; 1 – четность; 2 – нечетность" default="—" access="RW"/>
+   <PARAM code="0x0009" name="Количество стоп-битов в посылке" range="Unsigned char · Byte: 0 – 1 стоп-бит; 1 – 2 стоп-бита" default="—" access="RW"/>
+   <PARAM code="0x000A" name="Задержка ответа по RS-485" range="Unsigned char · Byte: от 0 до 255 мс" default="—" access="RW"/>
+   <PARAM code="0x000B" name="Сетевой тайм-аут" range="Unsigned short · Byte: от 0 до 600 с" default="—" access="RW"/>
+   <PARAM code="0x000C" name="Базовый адрес прибора" range="Unsigned short · Word_16: от 1 до 255" default="—" access="RW"/>
+   <PARAM code="0x000D" name="Тип протокола" range="Unsigned char · 0 – Modbus ASCII; 1 – Modbus RTU; 2 – ОВЕН; 3 – DCON" default="—" access="RW"/>
+   <PARAM code="0x000E" name="Длина сетевого адреса" range="Unsigned char · Byte: 8 – 8 бит; 11 – 11 бит" default="—" access="RW"/>
+   <PARAM code="0x0011" name="Режим работы" range="Unsigned char" default="—" access="RW"/>
+   <PARAM code="0x0012" name="Положение десятичной точки в целом значении коэффициента трансформации напряжения по входу 1" range="Unsigned char · 0 –(- - - -); 1 – (- - -.-); 2 – (- -.- -); 3 – (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x0013" name="Целое значение коэффициента трансформации напряжения по входу 1 со смещением точки" range="Unsigned long · от 1 до 9 999 999" default="—" access="RW"/>
+   <PARAM code="0x0015" name="Положение десятичной точки в целом значение измеренного напряжения по входу 1" range="Unsigned char · 0 – (- - - -); 1 – (- - -.-); 2 – (- -.- -); 3 – (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x0018" name="Положение десятичной в целом значение измеренной частоты сети" range="Unsigned char · 0 – (- - - -); 1 – (- - -.-); 2 – (- -.- -); 3 – (-.- - -)" default="—" access="RW"/>
+   <PARAM code="0x001B" name="Коэффициент трансформации напряжения по входу 1 с плавающей точкой" range="Float · от 0,001 до 9999,000" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

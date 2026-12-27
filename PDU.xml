@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Поплавковая сигнализация уровня, кабельный вывод ОВЕН ПДУ" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Поплавковая сигнализация уровня, кабельный вывод</SNAME>
+ <SNAME>Поплавковый сигнализатор уровня</SNAME>
  <FAMILY>ПДУ</FAMILY>
  <MARK>ПДУ</MARK>
  <MAKER>ОВЕН</MAKER>

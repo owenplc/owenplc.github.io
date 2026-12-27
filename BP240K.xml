@@ -7,4 +7,67 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/bp60k_bp100k_bp120k_bp240k</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://owen.ru/downloads/re_bp240k-24.pdf">
+  <NOTE name="Применимость">Карта для БП240К-24.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="F000" name="Название (имя) прибора для пользователя (DEV)" access="R" scale="Строка, Win1251" page="26"/>
+  <REGISTER address="F010" name="Версия встроенного ПО прибора для пользователя (VER)" access="R" scale="Строка, Win1251" page="26"/>
+  <REGISTER address="F084" name="Заводской номер прибора" access="R" scale="Строка, Win1251" page="26"/>
+  <REGISTER address="F100" name="MAC-адрес" access="R" scale="Unsigned 48" page="27"/>
+  <REGISTER address="001A" name="Текущий IP-адрес" access="R" scale="Unsigned 32" page="27"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="R" scale="Unsigned 32" page="27"/>
+  <REGISTER address="001E" name="Текущий IP-адрес шлюза" access="R" scale="Unsigned 32" page="27"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="Unsigned 32 · 8.8.8.8" page="27"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="Unsigned 32 · 8.8.4.4" page="27"/>
+  <REGISTER address="0014" name="Установить IP-адрес" access="RW" scale="Unsigned 32 · 192.168.1.99" page="27"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="RW" scale="Unsigned 32 · 255.255.255.0" page="27"/>
+  <REGISTER address="0018" name="Установить IP-адрес шлюза" access="RW" scale="Unsigned 32 · 192.168.1.1" page="27"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 3 · 0 – Выкл; 1 – Вкл; 2 – Разовая установка кнопкой" page="28"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="28"/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="RW" scale="Enum 5" page="28"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования" access="RW" scale="Enum 2 · 0 – Заблокировано; 1 – Разрешено" page="28"/>
+  <REGISTER address="02BE" name="Управление и запись значений" access="RW" scale="Enum 2 · 0 – Заблокировано; 1 – Разрешено" page="28"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus" access="RW" scale="Enum 4" page="28"/>
+  <REGISTER address="065C" name="Контроль БП" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="29"/>
+  <REGISTER address="0652" name="Настройка выходного тока" access="RW" scale="Float 32 · 0,010...12 А" page="29"/>
+  <REGISTER address="0654" name="Настройка выходного напряжения" access="RW" scale="Float 32 · 22,5…24...29,0 В" page="29"/>
+  <REGISTER address="0656" name="Падающая выходная характеристика" access="RW" scale="Float 32 · –100…0...100 мВ/А" page="29"/>
+  <REGISTER address="0658" name="Время старта" access="RW" scale="Unsigned 16 · 0…3600 с" page="29"/>
+  <REGISTER address="0659" name="Время перезапуска" access="RW" scale="Unsigned 16 · 1...5...30 с" page="29"/>
+  <REGISTER address="065A" name="Время включения" access="RW" scale="Unsigned 16 · 20…100...5000 мс" page="29"/>
+  <REGISTER address="065B" name="Время работы в КЗ" access="RW" scale="Unsigned 16 · 20…30000 мс" page="30"/>
+  <REGISTER address="0640" name="Напряжение" access="R" scale="Float 32 · 0…31 В" page="30"/>
+  <REGISTER address="0642" name="Ток" access="R" scale="Float 32 · 0…15 А" page="30"/>
+  <REGISTER address="0644" name="Мощность" access="R" scale="Float 32 · 0…300 Вт" page="30"/>
+  <REGISTER address="0646" name="Потребление" access="R" scale="Unsigned 32" page="30"/>
+  <REGISTER address="0648" name="Температура" access="R" scale="Float 32 · – °C" page="30"/>
+  <REGISTER address="064A" name="Статус" access="R" scale="Enum 10" page="30"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_bp240k-24.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x000C" name="DNS сервер 1" range="Unsigned 32 · 8.8.8.8" default="—" access="RW" page="27"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="Unsigned 32 · 8.8.4.4" default="—" access="RW" page="27"/>
+   <PARAM code="0x0014" name="Установить IP-адрес" range="Unsigned 32 · 192.168.1.99" default="—" access="RW" page="27"/>
+   <PARAM code="0x0016" name="Установить маску подсети" range="Unsigned 32 · 255.255.255.0" default="—" access="RW" page="27"/>
+   <PARAM code="0x0018" name="Установить IP-адрес шлюза" range="Unsigned 32 · 192.168.1.1" default="—" access="RW" page="27"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 3 · 0 – Выкл; 1 – Вкл; 2 – Разовая установка кнопкой" default="—" access="RW" page="28"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="28"/>
+   <PARAM code="0x0024" name="Статус подключения к OwenCloud" range="Enum 5" default="—" access="RW" page="28"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования" range="Enum 2 · 0 – Заблокировано; 1 – Разрешено" default="—" access="RW" page="28"/>
+   <PARAM code="0x02BE" name="Управление и запись значений" range="Enum 2 · 0 – Заблокировано; 1 – Разрешено" default="—" access="RW" page="28"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus" range="Enum 4" default="—" access="RW" page="28"/>
+   <PARAM code="0x065C" name="Контроль БП" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="29"/>
+   <PARAM code="0x0652" name="Настройка выходного тока" range="Float 32 · 0,010...12 А" default="—" access="RW" page="29"/>
+   <PARAM code="0x0654" name="Настройка выходного напряжения" range="Float 32 · 22,5…24...29,0 В" default="—" access="RW" page="29"/>
+   <PARAM code="0x0656" name="Падающая выходная характеристика" range="Float 32 · –100…0...100 мВ/А" default="—" access="RW" page="29"/>
+   <PARAM code="0x0658" name="Время старта" range="Unsigned 16 · 0…3600 с" default="—" access="RW" page="29"/>
+   <PARAM code="0x0659" name="Время перезапуска" range="Unsigned 16 · 1...5...30 с" default="—" access="RW" page="29"/>
+   <PARAM code="0x065A" name="Время включения" range="Unsigned 16 · 20…100...5000 мс" default="—" access="RW" page="29"/>
+   <PARAM code="0x065B" name="Время работы в КЗ" range="Unsigned 16 · 20…30000 мс" default="—" access="RW" page="30"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

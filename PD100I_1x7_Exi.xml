@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Погружное измерение уровня ОВЕН ПД100И-1х7-Exi" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Погружное измерение уровня</SNAME>
+ <SNAME>Погружной уровнемер</SNAME>
  <FAMILY>ПД100И-1х7-Exi</FAMILY>
  <MARK>ПД100И-1х7-Exi</MARK>
  <MAKER>ОВЕН</MAKER>

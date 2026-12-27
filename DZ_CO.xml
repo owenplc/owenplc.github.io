@@ -1,10 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Контроль угарного газа на парковках с RS-485 ОВЕН ДЗ-СО">
  <TYPE>прибор</TYPE>
- <SNAME>Контроль угарного газа на парковках с RS-485</SNAME>
+ <SNAME>Сигнализатор угарного газа с RS-485</SNAME>
  <FAMILY>ДЗ-СО</FAMILY>
  <MARK>ДЗ-СО</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/dz_so</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_dz-co.n3.rs.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="03E8" name="Название прибора" access="R" scale="STRING[12]" page="25"/>
+  <REGISTER address="03EE" name="Версия ПО" access="R" scale="STRING[6] · 01.00 … 99.99" page="25"/>
+  <REGISTER address="0450" name="Заводской номер" access="R" scale="STRING[20]" page="25"/>
+  <REGISTER address="0514" name="Состояние прибора" access="R" scale="UC8" page="25"/>
+  <REGISTER address="0578" name="Команда управления" access="W" scale="UC8" page="25"/>
+  <REGISTER address="0834" name="Состояние дискретных выходов" access="R" scale="UC8" page="25"/>
+  <REGISTER address="0898" name="Значение концентрации СО, мг/м3" access="R" scale="FLOAT32 · 0,0…1000,0" page="25"/>
+  <REGISTER address="089A" name="Значение концентрации СО, ppm" access="R" scale="FLOAT32 · 0,0…1000,0" page="26"/>
+  <REGISTER address="08CA" name="Значение температуры, °С" access="R" scale="FLOAT32 · -20,00…50,00" page="26"/>
+  <REGISTER address="1450" name="Значение концентрации включения ПОРОГА I, мг/м3" access="R" scale="FLOAT32 · 0,0…20,0…1000,0" page="26"/>
+  <REGISTER address="1452" name="Значение концентрации выключения ПОРОГА I, мг/м3" access="R" scale="FLOAT32 · 0,0…10,0…1000,0" page="26"/>
+  <REGISTER address="1454" name="Значение концентрации включения ПОРОГА II, мг/м3" access="R" scale="FLOAT32 · 0,0…100,0…1000,0" page="26"/>
+  <REGISTER address="1456" name="Значение концентрации выключения ПОРОГА II, мг/м3" access="R" scale="FLOAT32 · 0,0…50,0…1000,0" page="26"/>
+  <REGISTER address="1458" name="Состояние выходов при отладке" access="RW" scale="UC8" page="26"/>
+  <REGISTER address="14B6" name="Верхний предел измерения концентрации, ppm" access="R" scale="FLOAT32 · 1000,0" page="26"/>
+  <REGISTER address="14B8" name="Нижний предел измерения концентрации, ppm" access="R" scale="FLOAT32 · 0,0" page="26"/>
+  <REGISTER address="14BE" name="Постоянная времени фильтра измерения концентрации, сек" access="RW" scale="UC8 · 3…100" page="26"/>
+  <REGISTER address="14E8" name="Верхний предел измерения температуры, °С" access="R" scale="FLOAT32 · 50,00" page="27"/>
+  <REGISTER address="14EA" name="Нижний предел измерения температуры, °С" access="R" scale="FLOAT32 · -20,00" page="27"/>
+  <REGISTER address="14F0" name="Постоянная времени фильтра измерения температуры, сек" access="RW" scale="UC8 · 0…100" page="27"/>
+  <REGISTER address="15E1" name="Последовательность байт в двухбайтовых данных" access="RW" scale="UC8 · 11 – старший байт первый 12 – младший байт первый" page="27"/>
+  <REGISTER address="15E2" name="Сетевой адрес" access="R" scale="UC8 · 1…16…99" page="27"/>
+  <REGISTER address="15E3" name="Скорость обмена (в бодах)" access="R" scale="UC8" page="27"/>
+  <REGISTER address="15E4" name="Количество бит данных" access="R" scale="UC8 · 7/8" page="27"/>
+  <REGISTER address="15E5" name="Контроль чётности" access="R" scale="UC8 · 0 – нет 1 – чётный 2 – нечётный" page="27"/>
+  <REGISTER address="15E6" name="Количество стоп-битов" access="check" scale="UC8 · 0 – 1 1 – 1,5 2 – 2" page="27"/>
+  <REGISTER address="15E7" name="Таймаут ответа, мс" access="RW" scale="UC16 · 1…10…1000" page="27"/>
+  <REGISTER address="1770" name="Состояние прибора" access="R" scale="UC8" page="28"/>
+  <REGISTER address="1771" name="Состояние дискретных выходов" access="R" scale="UC8" page="28"/>
+  <REGISTER address="1772" name="Значение концентрации СО, мг/м3" access="R" scale="FLOAT32" page="28"/>
+  <REGISTER address="1774" name="Значение концентрации СО, ppm" access="R" scale="FLOAT32" page="28"/>
+  <REGISTER address="1776" name="Значение температуры, °С" access="R" scale="FLOAT32" page="28"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_dz-co.n3.rs.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0578" name="Команда управления" range="UC8" default="—" access="W" page="25"/>
+   <PARAM code="0x1458" name="Состояние выходов при отладке" range="UC8" default="—" access="RW" page="26"/>
+   <PARAM code="0x14BE" name="Постоянная времени фильтра измерения концентрации, сек" range="UC8 · 3…100" default="—" access="RW" page="26"/>
+   <PARAM code="0x14F0" name="Постоянная времени фильтра измерения температуры, сек" range="UC8 · 0…100" default="—" access="RW" page="27"/>
+   <PARAM code="0x15E1" name="Последовательность байт в двухбайтовых данных" range="UC8 · 11 – старший байт первый 12 – младший байт первый" default="—" access="RW" page="27"/>
+   <PARAM code="0x15E6" name="Количество стоп-битов" range="UC8 · 0 – 1 1 – 1,5 2 – 2" default="—" access="check" page="27"/>
+   <PARAM code="0x15E7" name="Таймаут ответа, мс" range="UC16 · 1…10…1000" default="—" access="RW" page="27"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

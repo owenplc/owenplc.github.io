@@ -17,6 +17,9 @@ table { min-width: 450px }
 section:not(.device-ref) .table { font-size: 14px; --bs-table-border-color: #dce3eb; --bs-table-color: #17283d }
 section:not(.device-ref) .table :is(th, td) { padding: 6px 12px }
 section:not(.device-ref) th { background-color: #edf2f7 }
+:is(#spec, #SP) th, #spec > .table-wrap td:nth-child(3) { overflow-wrap: normal }
+.reference-source { display: inline-block; margin-bottom: 12px }
+.corner-example p { margin: 8px 0; color: #596c7f }
 #general .table td:first-child { width: 20%; font-family: Consolas, monospace; color: #596c7f }
 .drawing { margin-top: 20px }
 .drawing svg { width: 100%; max-height: 75vh; display: block; margin: auto }

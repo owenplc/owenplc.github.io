@@ -7,4 +7,51 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/ba12_ba24</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_ba24.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="000C" name="Напряжение входа АКБ" access="R" scale="FLOAT32 · 15.6…28.0 (В)" page="28"/>
+  <REGISTER address="000E" name="Ток АКБ: для БА24–2.4 для БА24–2.8С" access="R" scale="FLOAT32 · -7.2…1.2 (А) -8.4…4.2 (А)" page="28"/>
+  <REGISTER address="0010" name="Температура АКБ" access="R" scale="FLOAT32 · (°C)" page="28"/>
+  <REGISTER address="001C" name="Заряд АКБ" access="R" scale="UINT16 · (%)" page="28"/>
+  <REGISTER address="0012" name="Установка минимального напряжения АКБ" access="RW" scale="FLOAT32 · 16.5…18.0 (В)" page="28"/>
+  <REGISTER address="0014" name="Установка максимального напряжения АКБ" access="RW" scale="FLOAT32 · 24.6…25.2…25.5 (В)" page="28"/>
+  <REGISTER address="0016" name="Установка максимального напряжения на ячейке" access="RW" scale="FLOAT32 · 4.1…4.2…4.25 (В)" page="29"/>
+  <REGISTER address="0018" name="Максимальный ток заряда: для БА24–2.4 для БА24–2.8С" access="RW" scale="FLOAT32 · 0.1…0.8…1.2 (А) 0.1…1.5…4.2 (А)" page="29"/>
+  <REGISTER address="001A" name="Максимальный ток разряда: для БА24–2.4 для БА24–2.8С" access="RW" scale="FLOAT32 · -7.2…-3.6…-0.1 (А) -8.4…-3.6…-0.1 (А)" page="29"/>
+  <REGISTER address="0022" name="Максимальная температура защиты при заряде" access="RW" scale="FLOAT32 · 25…60 (°C)" page="29"/>
+  <REGISTER address="0024" name="Минимальная температура защиты при заряде" access="RW" scale="FLOAT32 · 0…15 (°C)" page="29"/>
+  <REGISTER address="0026" name="Максимальная температура защиты при разряде" access="RW" scale="FLOAT32 · 25…60 (°C)" page="29"/>
+  <REGISTER address="0028" name="Минимальная температура защиты при разряде: для БА24–2.4 для БА24–2.8С" access="RW" scale="FLOAT32 · -20…15 (°C) -40…15 (°C)" page="29"/>
+  <REGISTER address="00FF" name="Установка режима хранения АКБ" access="RW" scale="UINT16 · 0 – Нет 1 – Да" page="29"/>
+  <REGISTER address="002C" name="Режим загрузчика" access="RW" scale="UINT16 · 0 – Нет 1 – Да" page="29"/>
+  <REGISTER address="02EE" name="Скорость" access="RW" scale="UINT16 · 0 – 1200 1 – 2400 2 – 4800 3 – 9600 4 – 19200" page="29"/>
+  <REGISTER address="02EF" name="Размер данных" access="RW" scale="UINT16 · 0 – 8" page="29"/>
+  <REGISTER address="02F0" name="Контроль четности" access="RW" scale="UINT16 · 0 – Нет 1 – Нечет 2 – Чет" page="29"/>
+  <REGISTER address="02F1" name="Кол. стоп-битов" access="RW" scale="UINT16 · 0 – 1 1 – 2" page="29"/>
+  <REGISTER address="02F2" name="Адрес" access="RW" scale="UINT16 · 1…255" page="29"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_ba24.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0012" name="Установка минимального напряжения АКБ" range="FLOAT32 · 16.5…18.0 (В)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0014" name="Установка максимального напряжения АКБ" range="FLOAT32 · 24.6…25.2…25.5 (В)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0016" name="Установка максимального напряжения на ячейке" range="FLOAT32 · 4.1…4.2…4.25 (В)" default="—" access="RW" page="29"/>
+   <PARAM code="0x0018" name="Максимальный ток заряда: для БА24–2.4 для БА24–2.8С" range="FLOAT32 · 0.1…0.8…1.2 (А) 0.1…1.5…4.2 (А)" default="—" access="RW" page="29"/>
+   <PARAM code="0x001A" name="Максимальный ток разряда: для БА24–2.4 для БА24–2.8С" range="FLOAT32 · -7.2…-3.6…-0.1 (А) -8.4…-3.6…-0.1 (А)" default="—" access="RW" page="29"/>
+   <PARAM code="0x0022" name="Максимальная температура защиты при заряде" range="FLOAT32 · 25…60 (°C)" default="—" access="RW" page="29"/>
+   <PARAM code="0x0024" name="Минимальная температура защиты при заряде" range="FLOAT32 · 0…15 (°C)" default="—" access="RW" page="29"/>
+   <PARAM code="0x0026" name="Максимальная температура защиты при разряде" range="FLOAT32 · 25…60 (°C)" default="—" access="RW" page="29"/>
+   <PARAM code="0x0028" name="Минимальная температура защиты при разряде: для БА24–2.4 для БА24–2.8С" range="FLOAT32 · -20…15 (°C) -40…15 (°C)" default="—" access="RW" page="29"/>
+   <PARAM code="0x00FF" name="Установка режима хранения АКБ" range="UINT16 · 0 – Нет 1 – Да" default="—" access="RW" page="29"/>
+   <PARAM code="0x002C" name="Режим загрузчика" range="UINT16 · 0 – Нет 1 – Да" default="—" access="RW" page="29"/>
+   <PARAM code="0x02EE" name="Скорость" range="UINT16 · 0 – 1200 1 – 2400 2 – 4800 3 – 9600 4 – 19200" default="—" access="RW" page="29"/>
+   <PARAM code="0x02EF" name="Размер данных" range="UINT16 · 0 – 8" default="—" access="RW" page="29"/>
+   <PARAM code="0x02F0" name="Контроль четности" range="UINT16 · 0 – Нет 1 – Нечет 2 – Чет" default="—" access="RW" page="29"/>
+   <PARAM code="0x02F1" name="Кол. стоп-битов" range="UINT16 · 0 – 1 1 – 2" default="—" access="RW" page="29"/>
+   <PARAM code="0x02F2" name="Адрес" range="UINT16 · 1…255" default="—" access="RW" page="29"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

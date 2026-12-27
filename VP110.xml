@@ -7,4 +7,13 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/vp110</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://docs.owen.ru/product/vp110/580">
+  <NOTE name="Применимость">Панель работает как ведомое устройство Modbus TCP. Адреса переменных задаются в проекте.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/vp110/580">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

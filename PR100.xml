@@ -7,6 +7,66 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pr100</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/pr100/78">
+  <NOTE name="Применимость">Для дискретных и целочисленных значений используются разные коды функций. Проверьте перечень исполнений в строке.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0100" name="Дискретные входы (входы DI1...DI4)" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1</REGISTER>
+  <REGISTER address="1000" name="Дискретные входы (входы DI1...DI8)" access="R" scale="bit (01, 0 · HEX 1000–1007">ПР100-230.0804.01.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0100" name="Дискретные входы (входы DI1...DI8)" access="R" scale="int16 (03, 04)">ПР100-230.0804.01.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0100" name="Дискретные входы (входы DI1...DI12)" access="R" scale="int16 (03, 04)">ПР100-230.1208.01.1</REGISTER>
+  <REGISTER address="0B00" name="Универсальный вход № 1 (число с плавающей точкой)" access="R" scale="float32 (03, 04) · HEX B00, B01">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0B02" name="Универсальный вход № 2 (число с плавающей точкой)" access="R" scale="float32 (03, 04) · HEX B02, B03">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0B04" name="Универсальный вход № 3 (число с плавающей точкой)" access="R" scale="float32 (03, 04) · HEX B04, B05">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0B06" name="Универсальный вход № 4 (число с плавающей точкой)" access="R" scale="float32 (03, 04) · HEX B06, B07">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0B80" name="Универсальный вход № 1 (целое число = результат измерения × 10 dp )" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0B81" name="Универсальный вход № 2 (целое число = результат измерения × 10 dp )" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0B82" name="Универсальный вход № 3 (целое число = результат измерения × 10 dp )" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0B83" name="Универсальный вход № 4 (целое число = результат измерения × 10 dp )" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0BC0" name="Смещение десятичной точки № 1 (dp)" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0BC1" name="Смещение десятичной точки № 2 (dp)" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0BC2" name="Смещение десятичной точки № 3 (dp)" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0BC3" name="Смещение десятичной точки № 4 (dp)" access="R" scale="int16 (03, 04)">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="1010" name="Универсальный вход AI1 (дискретный режим)" access="R" scale="bit (01, 0">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="1011" name="Универсальный вход AI2 (дискретный режим)" access="R" scale="bit (01, 0">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="1012" name="Универсальный вход AI3 (дискретный режим)" access="R" scale="bit (01, 0">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="1013" name="Универсальный вход AI4 (дискретный режим)" access="R" scale="bit (01, 0">ПР100-24.0804.03.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0000" name="Дискретные выходы (Q1…Q4, F1, F2)" access="RW" scale="bit (01, 02, 05, 0F) · HEX 0–5">ПР100-230.0804.01.1, ПР100-24.0804.03.1</REGISTER>
+  <REGISTER address="0000" name="Дискретные выходы (Q1…Q4, F1, F2)" access="RW" scale="int16 (03, 04, 06, 10)">ПР100-230.0804.01.1, ПР100-24.0804.03.1</REGISTER>
+  <REGISTER address="0000" name="Дискретные выходы (Q1…Q8, F1, F2)" access="RW" scale="bit (01, 02, 05, 0F) · HEX 0–9">ПР100-230.1208.01.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="0000" name="Дискретные выходы (Q1…Q8, F1, F2)" access="RW" scale="int16 (03, 04, 06, 10)">ПР100-230.1208.01.1, ПР100-24.1208.03.1</REGISTER>
+  <REGISTER address="2000" name="Сетевые переменные" access="RW" scale="bit (01, 02, 05, 0F) · HEX 2000–23F0"/>
+  <REGISTER address="0200" name="Сетевые переменные" access="RW" scale="int16 (03, 04, 06, 10) · HEX 200–23F"/>
+  <REGISTER address="0400" name="Секунды" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0401" name="Минуты" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0402" name="Часы" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0403" name="Число" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0404" name="Месяц" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0405" name="Год" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0406" name="День недели" access="R" scale="int16 (03, 04)"/>
+  <REGISTER address="0407" name="Неделя в месяце" access="R" scale="int16 (03, 04)"/>
+  <REGISTER address="0408" name="Неделя в году" access="R" scale="int16 (03, 04)"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/pr100/78">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0000" name="Дискретные выходы (Q1…Q4, F1, F2)" range="bit (01, 02, 05, 0F) · HEX 0–5" default="—" access="RW">ПР100-230.0804.01.1, ПР100-24.0804.03.1</PARAM>
+   <PARAM code="0x0000" name="Дискретные выходы (Q1…Q4, F1, F2)" range="int16 (03, 04, 06, 10)" default="—" access="RW">ПР100-230.0804.01.1, ПР100-24.0804.03.1</PARAM>
+   <PARAM code="0x0000" name="Дискретные выходы (Q1…Q8, F1, F2)" range="bit (01, 02, 05, 0F) · HEX 0–9" default="—" access="RW">ПР100-230.1208.01.1, ПР100-24.1208.03.1</PARAM>
+   <PARAM code="0x0000" name="Дискретные выходы (Q1…Q8, F1, F2)" range="int16 (03, 04, 06, 10)" default="—" access="RW">ПР100-230.1208.01.1, ПР100-24.1208.03.1</PARAM>
+   <PARAM code="0x2000" name="Сетевые переменные" range="bit (01, 02, 05, 0F) · HEX 2000–23F0" default="—" access="RW"/>
+   <PARAM code="0x0200" name="Сетевые переменные" range="int16 (03, 04, 06, 10) · HEX 200–23F" default="—" access="RW"/>
+   <PARAM code="0x0400" name="Секунды" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0401" name="Минуты" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0402" name="Часы" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0403" name="Число" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0404" name="Месяц" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0405" name="Год" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="ПР100-230.0804.01.0">
   <opt value="ПР100-230.0804.01.0" name="ПР100-230.0804.01.0"/>
   <opt value="ПР100-230.0804.01.1" name="ПР100-230.0804.01.1"/>

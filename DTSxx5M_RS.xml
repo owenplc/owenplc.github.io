@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение температуры по RS-485 ОВЕН ДТСхх5М.RS" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение температуры по RS-485</SNAME>
+ <SNAME>Термометр сопротивления с RS-485</SNAME>
  <FAMILY>ДТСхх5М.RS</FAMILY>
  <MARK>ДТСхх5М.RS</MARK>
  <MAKER>ОВЕН</MAKER>
@@ -26,6 +26,41 @@
  <ALIAS>ДТС505М.RS</ALIAS>
  <ALIAS>ДТС515М.RS</ALIAS>
  <FUNC>TT</FUNC>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_dtx-rs.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="03E8" name="Название датчика" access="R" scale="STRING (6)" page="17"/>
+  <REGISTER address="03EE" name="Версия программного обеспечения, STRING(6)" access="R" scale="STRING (6) · 1.00…99.99" page="17"/>
+  <REGISTER address="0514" name="Состояние датчика" access="R" scale="UINT16" page="17"/>
+  <REGISTER address="0578" name="Восстановить заводские сетевые настройки" access="RW" scale="UINT16 · 0/1" page="17"/>
+  <REGISTER address="0898" name="Значение температуры, °С" access="R" scale="FLOAT32 · -213…+1310" page="17"/>
+  <REGISTER address="14B6" name="Верхний предел измерения, °С" access="R" scale="FLOAT32" page="17"/>
+  <REGISTER address="14B8" name="Нижний предел измерения, °С" access="R" scale="FLOAT32" page="18"/>
+  <REGISTER address="14BA" name="Верхний предел регистрации, °С3)" access="RW" scale="FLOAT32 · -213…+1310" page="18"/>
+  <REGISTER address="14BC" name="Нижний предел регистрации, °С3)" access="RW" scale="FLOAT32 · -213…+1310" page="18"/>
+  <REGISTER address="14BE" name="Постоянная фильтра, с4)" access="RW" scale="UINT16 · 0 – фильтр отключен; 1…10" page="18"/>
+  <REGISTER address="14C1" name="Тип сенсора5)" access="R" scale="UINT16" page="18"/>
+  <REGISTER address="15E2" name="Адрес устройства" access="RW" scale="UINT16 · 1…16…247" page="18"/>
+  <REGISTER address="15E3" name="Скорость обмена, бит/с" access="RW" scale="UINT16" page="18"/>
+  <REGISTER address="15E4" name="Количество бит данных" access="R" scale="UINT16 · 8" page="18"/>
+  <REGISTER address="15E5" name="Контроль четности" access="RW" scale="UINT16 · 0 – нет, 1 – четный, 2 – нечетный" page="18"/>
+  <REGISTER address="15E6" name="Количество стопбитов" access="RW" scale="UINT16 · 0 – 1; 1 – 1,5; 2 – 2" page="18"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_dtx-rs.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0578" name="Восстановить заводские сетевые настройки" range="UINT16 · 0/1" default="—" access="RW" page="17"/>
+   <PARAM code="0x14BA" name="Верхний предел регистрации, °С3)" range="FLOAT32 · -213…+1310" default="—" access="RW" page="18"/>
+   <PARAM code="0x14BC" name="Нижний предел регистрации, °С3)" range="FLOAT32 · -213…+1310" default="—" access="RW" page="18"/>
+   <PARAM code="0x14BE" name="Постоянная фильтра, с4)" range="UINT16 · 0 – фильтр отключен; 1…10" default="—" access="RW" page="18"/>
+   <PARAM code="0x15E2" name="Адрес устройства" range="UINT16 · 1…16…247" default="—" access="RW" page="18"/>
+   <PARAM code="0x15E3" name="Скорость обмена, бит/с" range="UINT16" default="—" access="RW" page="18"/>
+   <PARAM code="0x15E5" name="Контроль четности" range="UINT16 · 0 – нет, 1 – четный, 2 – нечетный" default="—" access="RW" page="18"/>
+   <PARAM code="0x15E6" name="Количество стопбитов" range="UINT16 · 0 – 1; 1 – 1,5; 2 – 2" default="—" access="RW" page="18"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
   <Bl0 Name="Font"/>

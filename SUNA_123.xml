@@ -1,12 +1,358 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Насосная группа с прямым пуском или общим преобразователем частоты ОВЕН СУНА-123">
  <TYPE>прибор</TYPE>
- <SNAME>Насосная группа с прямым пуском или общим преобразователем частоты</SNAME>
+ <SNAME>Контроллер группы насосов с прямым пуском или общим преобразователем частоты</SNAME>
  <FAMILY>СУНА-123</FAMILY>
  <MARK>СУНА-123.230.01.00</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/suna_123</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_suna123.pdf">
+  <NOTE name="Применимость">Карты разделены по таблицам 10.3 (01.00–03.00), 10.4 (04.00) и 10.5 (05.00 и 06.00 с ПЧ).</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="4000" name="Битовая маска входов" access="R" scale="word" page="57" model="01.00–03.00"/>
+  <REGISTER address="4001" name="Битовая маска выходов" access="R" scale="word" page="58" model="01.00–03.00"/>
+  <REGISTER address="4002" name="Датчик температуры первого насоса" access="R" scale="float · 0...9999" page="58" model="01.00–03.00"/>
+  <REGISTER address="4004" name="Датчик температуры второго насоса" access="R" scale="float · 0...9999" page="58" model="01.00–03.00"/>
+  <REGISTER address="4006" name="Датчик температуры третьего насоса" access="R" scale="float · 0...9999" page="58" model="01.00–03.00"/>
+  <REGISTER address="4008" name="Аналоговый датчик давления" access="R" scale="float · 0...9999" page="59" model="01.00–03.00"/>
+  <REGISTER address="400A" name="Аналоговый датчик уровня" access="R" scale="float · 0...9999" page="59" model="01.00–03.00"/>
+  <REGISTER address="4010" name="Время наработки насоса 1, ч" access="R" scale="float · 0...65535" page="59" model="01.00–03.00"/>
+  <REGISTER address="4011" name="Время наработки насоса 2, ч" access="R" scale="float · 0...65535" page="59" model="01.00–03.00"/>
+  <REGISTER address="4012" name="Время наработки насоса 3, ч" access="R" scale="float · 0...65535" page="59" model="01.00–03.00"/>
+  <REGISTER address="4013" name="Сброс наработки" access="R" scale="enum · 0 – Нет 1 – Насос 1 2 – Насос 2 3 – Насос 3 4 – Все насосы" page="59" model="01.00–03.00"/>
+  <REGISTER address="4014" name="Статус насоса 1" access="RW" scale="enum · 0 — Основной 1 — Отключен 2 — Резерв" page="59" model="01.00–03.00"/>
+  <REGISTER address="4015" name="Статус насоса 2" access="RW" scale="enum · 0 — Основной 1 — Отключен 2 — Резерв" page="59" model="01.00–03.00"/>
+  <REGISTER address="4016" name="Статус насоса 3" access="RW" scale="enum · 0 — Основной 1 — Отключен 2 — Резерв" page="59" model="01.00–03.00"/>
+  <REGISTER address="4017" name="Период смены насосов по наработке, ч" access="RW" scale="float · 0...9000" page="59" model="01.00–03.00"/>
+  <REGISTER address="4019" name="Пауза переключения насосов при смене, с" access="RW" scale="float · 0...3600" page="59" model="01.00–03.00"/>
+  <REGISTER address="401A" name="Минимальное время нахождения насоса в выключенном состоянии, с" access="RW" scale="float · 1...3600" page="59" model="01.00–03.00"/>
+  <REGISTER address="401B" name="Коэффициент износа насоса 1" access="RW" scale="float · 0.8...1,2" page="59" model="01.00–03.00"/>
+  <REGISTER address="401D" name="Коэффициент износа насоса 2" access="RW" scale="float · 0.8...1,2" page="59" model="01.00–03.00"/>
+  <REGISTER address="401F" name="Коэффициент износа насоса 3" access="RW" scale="float · 0.8...1,2" page="59" model="01.00–03.00"/>
+  <REGISTER address="4025" name="Сопротивление перегрева, Ом" access="RW" scale="word · 0...4000" page="59" model="01.00–03.00"/>
+  <REGISTER address="4026" name="Сопротивление остывания, Ом" access="RW" scale="word · 0...4000" page="59" model="01.00–03.00"/>
+  <REGISTER address="4027" name="Время ожидания сигнала с датчика перепада при включении насоса, с" access="RW" scale="word · 0...4000" page="59" model="01.00–03.00"/>
+  <REGISTER address="4028" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" access="RW" scale="word · 0...4000" page="59" model="01.00–03.00"/>
+  <REGISTER address="4029" name="Назначение датчика перепада давления" access="RW" scale="enum" page="59" model="01.00–03.00"/>
+  <REGISTER address="402A" name="Перезапуск насосов при аварии" access="RW" scale="enum · 0– Нет 1 — Есть" page="60" model="01.00–03.00"/>
+  <REGISTER address="402B" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" access="RW" scale="word · 0...3600" page="60" model="01.00–03.00"/>
+  <REGISTER address="402C" name="Время залипания PDS, с" access="RW" scale="word · 0...3600" page="60" model="01.00–03.00"/>
+  <REGISTER address="402D" name="Допустимое время пропадания сигнала от датчика сухого хода, с" access="RW" scale="word · 0...3600" page="60" model="01.00–03.00"/>
+  <REGISTER address="402E" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" access="RW" scale="word · 0...10000" page="60" model="01.00–03.00"/>
+  <REGISTER address="402F" name="Аврийное давление" access="RW" scale="word · 0...100" page="60" model="01.00–03.00"/>
+  <REGISTER address="4031" name="Допустимое время пропадания сигнала от реле максимального давления, с" access="RW" scale="word · 0...3600" page="60" model="01.00–03.00"/>
+  <REGISTER address="4032" name="Задержка возвращения системы в работу при нормализации давления, с" access="RW" scale="word · 0...10000" page="60" model="01.00–03.00"/>
+  <REGISTER address="4033" name="Тип датчика перегрева" access="RW" scale="enum · 0 – NTC 1 — PTC" page="60" model="01.00–03.00"/>
+  <REGISTER address="4034" name="Длительность тестового прогона насосов, с" access="RW" scale="word · 1...3600" page="60" model="01.00–03.00"/>
+  <REGISTER address="4035" name="Дистанционное управление" access="RW" scale="enum · 0 — Всегда 1 — По разрешению" page="60" model="01.00–03.00"/>
+  <REGISTER address="4036" name="Тип сигнала на DI8" access="RW" scale="enum · 0 — ДСХ 1 — Старт/Стоп 2 — Сброс Аварий 3 — Рмах" page="60" model="01.00–03.00"/>
+  <REGISTER address="4037" name="Задержка срабатывания аварии дискретного датчика давления, с" access="RW" scale="float · 0...9" page="60" model="01.00–03.00"/>
+  <REGISTER address="4043" name="Перейти в режим &quot;Старт&quot;" access="RW" scale="enum · 0 — Ручн 1 — Авто" page="60" model="01.00–03.00"/>
+  <REGISTER address="4044" name="Перейти в режим &quot;Стоп&quot;" access="RW" scale="enum · 0 — Ручн 1 — Авто" page="60" model="01.00–03.00"/>
+  <REGISTER address="4045" name="Сброс аварий" access="RW" scale="enum · 0 — Нет 1 — Да" page="60" model="01.00–03.00"/>
+  <REGISTER address="4046" name="Включение тестового прогона насосов" access="RW" scale="enum · 0 — Нет 1 — Да" page="60" model="01.00–03.00"/>
+  <REGISTER address="4047" name="Режим работы с емкостью" access="R" scale="enum · 0 — Заполнение 1 — Осушение" page="60" model="01.00–03.00"/>
+  <REGISTER address="4048" name="Режим теста входов/выходов" access="R" scale="enum · 0 – Выкл 1 – Вкл" page="61" model="01.00–03.00"/>
+  <REGISTER address="4049" name="Битовая маска состояния команд" access="R" scale="enum" page="61" model="01.00–03.00"/>
+  <REGISTER address="404A" name="Давление после насосной группы, бар" access="R" scale="enum · 0 — Норма 1 — Меньше 2 — Больше 3 — Авария" page="61" model="01.00–03.00"/>
+  <REGISTER address="404B" name="Код состояния насоса 1" access="R" scale="enum" page="61" model="01.00–03.00"/>
+  <REGISTER address="404C" name="Код состояния насоса 2" access="R" scale="enum" page="61" model="01.00–03.00"/>
+  <REGISTER address="404D" name="Код состояния насоса 3" access="R" scale="enum" page="61" model="01.00–03.00"/>
+  <REGISTER address="404E" name="Минимальное количество одновременно работающих насосов" access="RW" scale="word · 0...1 0...2" page="61" model="01.00–03.00"/>
+  <REGISTER address="404F" name="Максимальное количество одновременно работающих насосов" access="RW" scale="word · 1...2 2...3" page="61" model="01.00–03.00"/>
+  <REGISTER address="4050" name="Задержка подключения дополнительного насоса, с" access="RW" scale="word · 0...999" page="61" model="01.00–03.00"/>
+  <REGISTER address="4051" name="Время стабилизации давления после подключения/отключения насоса, с" access="RW" scale="word · 0...7200" page="62" model="01.00–03.00"/>
+  <REGISTER address="4052" name="Задержка отключения работающего насоса, с" access="RW" scale="Long · 0...3600" page="62" model="01.00–03.00"/>
+  <REGISTER address="4053" name="Минимальное давление, при котором включается дополнительный насос/ Показания датчика соответствующие минимальному уровню" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="4055" name="Показания датчика, соответствующие уровню №1" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="4057" name="Показания датчика, соответствующие уровню №2" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="4059" name="Показания датчика, соответствующие уровню №3" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="405B" name="Показания датчика, соответствующие уровню №4" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="405D" name="Время простоя насосов, дни" access="RW" scale="word · 1...365" page="62" model="01.00–03.00"/>
+  <REGISTER address="405E" name="Тип сигнала на DI7" access="RW" scale="enum · 0 — ДСХ 1 — Старт/Стоп 2 — Сброс Аварий" page="62" model="01.00–03.00"/>
+  <REGISTER address="405F" name="Тип датчика давления/уровня" access="RW" scale="enum · 0 — Дискретный 1 — Аналоговый" page="62" model="01.00–03.00"/>
+  <REGISTER address="4060" name="Верхняя граница измерения, (бар)" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="4062" name="Нижняя граница измерения, (бар)" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="4064" name="Время фильтра дискретных входов, с" access="RW" scale="float · 1,5...5" page="62" model="01.00–03.00"/>
+  <REGISTER address="4066" name="Максимальное давление, при котором отключается насос/ Показания датчика, соответствующие максимальному уровню" access="RW" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="4068" name="Показание, соответсвующее текущему уровню" access="R" scale="float · 0...100" page="62" model="01.00–03.00"/>
+  <REGISTER address="4069" name="Пауза при быстром отключении насосов, с" access="RW" scale="float · 0...3600" page="62" model="01.00–03.00"/>
+  <REGISTER address="406A" name="Битовая маска аварий" access="R" scale="word" page="62" model="01.00–03.00"/>
+  <REGISTER address="406B" name="Битовая маска аварий 2" access="R" scale="word" page="63" model="01.00–03.00"/>
+  <REGISTER address="4001" name="Битовая маска выходов" access="R" scale="word" page="64" model="04.00"/>
+  <REGISTER address="4002" name="Датчик температуры первого насоса" access="R" scale="float · 0...100" page="64" model="04.00"/>
+  <REGISTER address="4004" name="Датчик температуры второго насоса" access="R" scale="float · 0...100" page="64" model="04.00"/>
+  <REGISTER address="4006" name="Аналоговый датчик уровня" access="R" scale="float · 0...100" page="64" model="04.00"/>
+  <REGISTER address="4010" name="Время наработки насоса 1, ч" access="R" scale="word · 0...65535" page="64" model="04.00"/>
+  <REGISTER address="4011" name="Время наработки насоса 2, ч" access="R" scale="word · 0...65535" page="64" model="04.00"/>
+  <REGISTER address="4012" name="Статус насоса 1" access="RW" scale="enum · 0 — Основной 1 — Отключен 2 — Резерв" page="64" model="04.00"/>
+  <REGISTER address="4013" name="Статус насоса 2" access="RW" scale="enum · 0 — Основной 1 — Отключен 2 — Резерв" page="64" model="04.00"/>
+  <REGISTER address="4014" name="Период смены насосов по наработке, ч" access="RW" scale="float · 0...9000" page="64" model="04.00"/>
+  <REGISTER address="4016" name="Пауза переключения насосов при смене, с" access="RW" scale="float · 0...3600" page="64" model="04.00"/>
+  <REGISTER address="4017" name="Минимальное время нахождения насоса в Выключенном состоянии, с" access="RW" scale="float · 1...3600" page="65" model="04.00"/>
+  <REGISTER address="4018" name="Коэффициент износа насоса 1" access="RW" scale="float · 0.8...1.2" page="65" model="04.00"/>
+  <REGISTER address="401A" name="Коэффициент износа насоса 2" access="RW" scale="float · 0.8...1.2" page="65" model="04.00"/>
+  <REGISTER address="401C" name="Тип датчика перегрева" access="RW" scale="enum · 0 – NTC 1 — PTC" page="65" model="04.00"/>
+  <REGISTER address="401D" name="Cопротивление перегрева, Ом" access="RW" scale="word · 0...4000" page="65" model="04.00"/>
+  <REGISTER address="401E" name="Cопротивления остывания, Ом" access="RW" scale="word · 0...4000" page="65" model="04.00"/>
+  <REGISTER address="401F" name="Сброс наработки" access="R" scale="enum · 0 – Нет 1 – Насос 1 2 – Насос 2 3 – Насос 3 4 – Все насосы" page="65" model="04.00"/>
+  <REGISTER address="402A" name="Верхняя рабочая граница показаний силы тока" access="RW" scale="float · 0...999" page="65" model="04.00"/>
+  <REGISTER address="402C" name="Нижняя рабочая граница показаний силы тока" access="RW" scale="float · 0...999" page="65" model="04.00"/>
+  <REGISTER address="402E" name="Активация защиты по току" access="RW" scale="enum · 0 – Выкл 1 – Вкл" page="65" model="04.00"/>
+  <REGISTER address="402F" name="Дистанционное управление" access="R" scale="enum · 0 – Всегда 1 – По разрешению" page="65" model="04.00"/>
+  <REGISTER address="4038" name="Текущее состояние системы" access="R" scale="enum" page="65" model="04.00"/>
+  <REGISTER address="4039" name="Перейти в режим &quot;Старт&quot;" access="RW" scale="enum · 0 — Стоп 1 — Старт" page="65" model="04.00"/>
+  <REGISTER address="403A" name="Перейти в режим &quot;Стоп&quot;" access="RW" scale="enum · 0 — Старт 1 — Стоп" page="65" model="04.00"/>
+  <REGISTER address="403B" name="Сброс аварий" access="RW" scale="enum · 0 — Нет 1 — Да" page="65" model="04.00"/>
+  <REGISTER address="4040" name="Код состояния насоса 1" access="R" scale="enum" page="66" model="04.00"/>
+  <REGISTER address="4041" name="Код состояния насоса 2" access="R" scale="enum" page="66" model="04.00"/>
+  <REGISTER address="4042" name="Показание датчика, соответствующие уровню №1" access="RW" scale="float · 0...100" page="66" model="04.00"/>
+  <REGISTER address="4044" name="Показание датчика, соответствующие уровню №2" access="RW" scale="float · 0...100" page="66" model="04.00"/>
+  <REGISTER address="4046" name="Показание датчика, соответствующие уровню №3" access="RW" scale="float · 0...100" page="66" model="04.00"/>
+  <REGISTER address="4048" name="Сила тока насоса 1" access="RW" scale="float · 0...999" page="66" model="04.00"/>
+  <REGISTER address="404A" name="Сила тока насоса 2" access="RW" scale="float · 0...999" page="66" model="04.00"/>
+  <REGISTER address="404C" name="Период включения режима очистки, дни" access="RW" scale="float · 1...30" page="66" model="04.00"/>
+  <REGISTER address="404D" name="Время очистки от коржа отходов, мин" access="RW" scale="word · 1...5" page="66" model="04.00"/>
+  <REGISTER address="404E" name="Время задержки включения насоса при аварийном регулировании, с" access="RW" scale="word · 0...3600" page="66" model="04.00"/>
+  <REGISTER address="404F" name="Время работы насоса при аварийном регулировании, с" access="RW" scale="word · 0...3600" page="66" model="04.00"/>
+  <REGISTER address="4050" name="Время паузы между работой насосов при аварийном регулировании, с" access="RW" scale="word · 0...3600" page="66" model="04.00"/>
+  <REGISTER address="4051" name="Пауза при быстром отключении насосов, с" access="RW" scale="word · 0...3600" page="66" model="04.00"/>
+  <REGISTER address="4056" name="Тип контакта для датчика перелива" access="RW" scale="enum · 0 – NO 1 – NC" page="66" model="04.00"/>
+  <REGISTER address="4057" name="Тип датчика уровня" access="RW" scale="enum · 0 — Дискретный 1 — Аналоговый" page="66" model="04.00"/>
+  <REGISTER address="4058" name="Дополнительные дискретные датчики уровня (на случай выхода из строя аналогового датчика)" access="RW" scale="enum · 0 — Нет 1 — Да" page="66" model="04.00"/>
+  <REGISTER address="4059" name="Верхняя граница измерения" access="RW" scale="float · 0...100" page="66" model="04.00"/>
+  <REGISTER address="405B" name="Нижняя граница измерения" access="RW" scale="float · 0...100" page="66" model="04.00"/>
+  <REGISTER address="4069" name="Время фильтра дискретных входов, с" access="RW" scale="float · 1,5...5" page="66" model="04.00"/>
+  <REGISTER address="406B" name="Задержка активации контроля тока насоса при запуске, с" access="RW" scale="float · 2...600" page="66" model="04.00"/>
+  <REGISTER address="4074" name="Битовая маска аварий" access="R" scale="word" page="67" model="04.00"/>
+  <REGISTER address="4000" name="Битовая маска входов" access="R" scale="word" page="67" model="05.00–06.00"/>
+  <REGISTER address="4001" name="Битовая маска дискретных выходов" access="R" scale="word" page="68" model="05.00–06.00"/>
+  <REGISTER address="4002" name="Давление до насосной группы (обратной воды), бар" access="R" scale="float · 0...200" page="69" model="05.00–06.00"/>
+  <REGISTER address="4004" name="Давление после насосной группы (прямая вода), бар" access="R" scale="float · 0...200" page="69" model="05.00–06.00"/>
+  <REGISTER address="4006" name="Уровень жидкости в емкости" access="R" scale="float · 0...100" page="69" model="05.00–06.00"/>
+  <REGISTER address="4010" name="Производительность насосной группы, %" access="R" scale="float · 0...100" page="69" model="05.00–06.00"/>
+  <REGISTER address="4014" name="Время наработки насоса 1, ч" access="R" scale="float · 0...65535" page="69" model="05.00–06.00"/>
+  <REGISTER address="4016" name="Время наработки насоса 3, ч" access="R" scale="float · 0...65535" page="69" model="05.00–06.00"/>
+  <REGISTER address="401A" name="Статус насоса 1" access="RW" scale="enum · 0 – Отключен 1 — Основной 2 — Резерв" page="69" model="05.00–06.00"/>
+  <REGISTER address="401B" name="Статус насоса 2" access="RW" scale="enum · 0 – Отключен 1 — Основной 2 — Резерв" page="69" model="05.00–06.00"/>
+  <REGISTER address="401C" name="Статус насоса 3" access="RW" scale="enum · 0 – Отключен 1 — Основной 2 — Резерв" page="69" model="05.00–06.00"/>
+  <REGISTER address="401D" name="Коэффициент износа насоса 1" access="RW" scale="float · 0.8...1.2" page="69" model="05.00–06.00"/>
+  <REGISTER address="401F" name="Коэффициент износа насоса 2" access="RW" scale="float · 0.8...1.2" page="69" model="05.00–06.00"/>
+  <REGISTER address="4021" name="Коэффициент износа насоса 3" access="RW" scale="float · 0.8...1.2" page="69" model="05.00–06.00"/>
+  <REGISTER address="4029" name="Период смены насосов по наработке, ч" access="RW" scale="float · 0...9000" page="69" model="05.00–06.00"/>
+  <REGISTER address="402B" name="Пауза переключения насосов при смене, с" access="RW" scale="word · 0...3600" page="69" model="05.00–06.00"/>
+  <REGISTER address="402C" name="Минимальное время нахождения насоса в выключенном состоянии, с" access="RW" scale="word · 1...3600" page="69" model="05.00–06.00"/>
+  <REGISTER address="4033" name="Назначение датчика перепада давления" access="RW" scale="enum" page="69" model="05.00–06.00"/>
+  <REGISTER address="4034" name="Время ожидания сигнала с датчика перепада при включении насоса, с" access="RW" scale="word · 0...3600" page="69" model="05.00–06.00"/>
+  <REGISTER address="4035" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" access="RW" scale="word · 0...3600" page="70" model="05.00–06.00"/>
+  <REGISTER address="4036" name="Перезапуск насосов при аварии" access="RW" scale="enum · 0– Нет 1 — Есть" page="70" model="05.00–06.00"/>
+  <REGISTER address="4037" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" access="RW" scale="word · 0...3600" page="70" model="05.00–06.00"/>
+  <REGISTER address="4038" name="Время залипания, в течение которого отслеживается залипание реле, с" access="RW" scale="word · 0...3600" page="70" model="05.00–06.00"/>
+  <REGISTER address="4039" name="Допустимое время пропадания сигнала от датчика сухого хода, с" access="RW" scale="word · 0...10000" page="70" model="05.00–06.00"/>
+  <REGISTER address="403A" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" access="RW" scale="word · 0...100" page="70" model="05.00–06.00"/>
+  <REGISTER address="403B" name="Аварийное давление минимальное, бар" access="RW" scale="word · 0...100" page="70" model="05.00–06.00"/>
+  <REGISTER address="403C" name="Аврийное давление, бар" access="RW" scale="word · 0...100" page="70" model="05.00–06.00"/>
+  <REGISTER address="403D" name="Допустимое время пропадания сигнала от реле максимального давления, с" access="RW" scale="word · 0...3600" page="70" model="05.00–06.00"/>
+  <REGISTER address="403E" name="Задержка возвращения системы в работу при нормализации давления, с" access="RW" scale="word · 0...10000" page="70" model="05.00–06.00"/>
+  <REGISTER address="403F" name="Длительность тестового прогона насосов, с" access="RW" scale="word · 1...3600" page="70" model="05.00–06.00"/>
+  <REGISTER address="4040" name="Время простоя насосов, дни" access="RW" scale="word · 1...365" page="70" model="05.00–06.00"/>
+  <REGISTER address="4041" name="Тип мастера" access="RW" scale="enum" page="70" model="05.00–06.00"/>
+  <REGISTER address="4046" name="Тип сигнала на DI8" access="RW" scale="enum · 0 — ДСХ 1 — Старт/Стоп, 2 — Сброс Аварий, 3 – Pmax" page="70" model="05.00–06.00"/>
+  <REGISTER address="4047" name="Производительность насоса-мастера, %" access="R" scale="enum" page="70" model="05.00–06.00"/>
+  <REGISTER address="4048" name="Дистанционное управление" access="R" scale="enum · 0 — Всегда 1 — По разрешению" page="70" model="05.00–06.00"/>
+  <REGISTER address="4049" name="Текущее состояние системы" access="R" scale="enum · 0 — Стоп 1 — Тест 2 — Работа 3 — Авария" page="70" model="05.00–06.00"/>
+  <REGISTER address="404A" name="Номер ведущего насоса" access="R" scale="enum" page="70" model="05.00–06.00"/>
+  <REGISTER address="404C" name="Код состояния насоса 2" access="R" scale="enum" page="71" model="05.00–06.00"/>
+  <REGISTER address="404D" name="Код состояния насоса 3" access="R" scale="enum" page="71" model="05.00–06.00"/>
+  <REGISTER address="404E" name="Перейти в режим &quot;Старт&quot;" access="RW" scale="enum · 0 — Стоп 1 — Старт" page="71" model="05.00–06.00"/>
+  <REGISTER address="404F" name="Перейти в режим &quot;Стоп&quot;" access="RW" scale="enum · 0 — Старт 1 — Стоп" page="71" model="05.00–06.00"/>
+  <REGISTER address="4050" name="Сброс аварий" access="RW" scale="enum · 0 — Нет 1 — Да" page="71" model="05.00–06.00"/>
+  <REGISTER address="4051" name="Включение тестового прогона насосов" access="RW" scale="enum · 0 — Нет 1 — Да" page="71" model="05.00–06.00"/>
+  <REGISTER address="4052" name="Режим работы с емкостью" access="R" scale="enum · 0 — Заполнение 1 — Осушение" page="71" model="05.00–06.00"/>
+  <REGISTER address="4053" name="Режим теста входов/выходов" access="R" scale="enum · 0 – Выкл 1 – Вкл" page="71" model="05.00–06.00"/>
+  <REGISTER address="4054" name="Тип датчика СХ" access="RW" scale="enum · 0 – Дискр 1 – Робр 2 – Дискр+Робр" page="71" model="05.00–06.00"/>
+  <REGISTER address="4056" name="Битовая маска состояния команд" access="R" scale="enum" page="71" model="05.00–06.00"/>
+  <REGISTER address="4057" name="Время фильтра дискретных входов, с" access="RW" scale="float · 1,5...5" page="72" model="05.00–06.00"/>
+  <REGISTER address="4059" name="Сброс аварии ПЧ" access="RW" scale="enum · 0 — Ручн 1 — Авто" page="72" model="05.00–06.00"/>
+  <REGISTER address="4060" name="Задержка подключения дополнительного насоса, с" access="RW" scale="word · 0...999" page="72" model="05.00–06.00"/>
+  <REGISTER address="4061" name="Время стабилизации давления после подключения/ отключения насоса, с (Аварийная стратегия)" access="RW" scale="word · 0...7200" page="72" model="05.00–06.00"/>
+  <REGISTER address="4062" name="Задержка отключения работающего насоса, с (Аварийная стратегия)" access="RW" scale="word · 1...3600" page="72" model="05.00–06.00"/>
+  <REGISTER address="4063" name="Минимальное давление, при котором включается дополнительный насос (Аварийная стратегия), бар" access="RW" scale="float · 0...200" page="72" model="05.00–06.00"/>
+  <REGISTER address="406B" name="Показания датчика соответствующие уровню №3" access="RW" scale="float · 0...100" page="72" model="05.00–06.00"/>
+  <REGISTER address="406D" name="Зона нечувствительности" access="RW" scale="float · 0...9" page="72" model="05.00–06.00"/>
+  <REGISTER address="406F" name="Пропорциональный коэффициент ПИД-регулятора" access="RW" scale="float · 0...9999" page="72" model="05.00–06.00"/>
+  <REGISTER address="4071" name="Время интегрирования ПИД-регулятора, в секундах" access="RW" scale="float · 0...9999" page="72" model="05.00–06.00"/>
+  <REGISTER address="4072" name="Время дифференцирования ПИД-регулятора, в секундах" access="RW" scale="word · 0...9999" page="72" model="05.00–06.00"/>
+  <REGISTER address="4073" name="Уставка давления прямой воды/Уставка уровня жидкости в емкости" access="RW" scale="word · 0...100 0...200" page="72" model="05.00–06.00"/>
+  <REGISTER address="4074" name="Верхняя граница измерения датчика давления Рпр, (бар)" access="RW" scale="word · 0...100" page="72" model="05.00–06.00"/>
+  <REGISTER address="4076" name="Нижняя граница измерения датчика давления Рпр, (бар)" access="RW" scale="float · 0...100" page="72" model="05.00–06.00"/>
+  <REGISTER address="4078" name="Верхняя граница измерения датчика давления Робр, (бар)" access="RW" scale="float · 0...100" page="72" model="05.00–06.00"/>
+  <REGISTER address="407A" name="Нижняя граница измерения датчика давления Робр, (бар)" access="RW" scale="float · 0...100" page="72" model="05.00–06.00"/>
+  <REGISTER address="407C" name="Минимальная частота питания насоса от ПЧВ, Гц" access="RW" scale="float · 15...50" page="72" model="05.00–06.00"/>
+  <REGISTER address="407E" name="Верхняя граница измерения датчика уровня" access="RW" scale="float · 0...100" page="72" model="05.00–06.00"/>
+  <REGISTER address="4080" name="Нижняя граница измерения датчика уровня" access="RW" scale="float · 0...100" page="72" model="05.00–06.00"/>
+  <REGISTER address="4081" name="Задержка отключения насоса-мастера при работе на минимальной частоте, с" access="RW" scale="float · 0...3600" page="72" model="05.00–06.00"/>
+  <REGISTER address="4082" name="Мощность, при которой ПЧ уходит в сон, %" access="RW" scale="float · 0.1...30" page="72" model="05.00–06.00"/>
+  <REGISTER address="4084" name="Мощность, при которой ПЧ выходит из режима Сон, %" access="RW" scale="float · 0.1...50" page="72" model="05.00–06.00"/>
+  <REGISTER address="4086" name="Минимальный порог давления для аварийного запуска насосов, бар" access="RW" scale="float · 0...100" page="73" model="05.00–06.00"/>
+  <REGISTER address="4088" name="Задержка отключ. насоса мастера от ПЧ, с" access="RW" scale="float · 0...3600" page="73" model="05.00–06.00"/>
+  <REGISTER address="408B" name="Номинальное значение тока перегрузки" access="RW" scale="float · 0...1000" page="73" model="05.00–06.00"/>
+  <REGISTER address="408C" name="Порог превышения тока (в % от Iном.перегр)." access="RW" scale="float · 0...100" page="73" model="05.00–06.00"/>
+  <REGISTER address="408D" name="Задержка срабатывания сигнализации при превышении порогового значения тока, с" access="RW" scale="float · 0...3600" page="73" model="05.00–06.00"/>
+  <REGISTER address="408E" name="Тип управления ПЧ" access="RW" scale="enum · 0 – АО 1 — RS" page="73" model="05.00–06.00"/>
+  <REGISTER address="409C" name="Битовая маска аварий" access="R" scale="word" page="73" model="05.00–06.00"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_suna123.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x4014" name="Статус насоса 1" range="enum · 0 — Основной 1 — Отключен 2 — Резерв" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4015" name="Статус насоса 2" range="enum · 0 — Основной 1 — Отключен 2 — Резерв" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4016" name="Статус насоса 3" range="enum · 0 — Основной 1 — Отключен 2 — Резерв" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4017" name="Период смены насосов по наработке, ч" range="float · 0...9000" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4019" name="Пауза переключения насосов при смене, с" range="float · 0...3600" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x401A" name="Минимальное время нахождения насоса в выключенном состоянии, с" range="float · 1...3600" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x401B" name="Коэффициент износа насоса 1" range="float · 0.8...1,2" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x401D" name="Коэффициент износа насоса 2" range="float · 0.8...1,2" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x401F" name="Коэффициент износа насоса 3" range="float · 0.8...1,2" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4025" name="Сопротивление перегрева, Ом" range="word · 0...4000" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4026" name="Сопротивление остывания, Ом" range="word · 0...4000" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4027" name="Время ожидания сигнала с датчика перепада при включении насоса, с" range="word · 0...4000" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4028" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" range="word · 0...4000" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x4029" name="Назначение датчика перепада давления" range="enum" default="—" access="RW" page="59" model="01.00–03.00"/>
+   <PARAM code="0x402A" name="Перезапуск насосов при аварии" range="enum · 0– Нет 1 — Есть" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x402B" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" range="word · 0...3600" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x402C" name="Время залипания PDS, с" range="word · 0...3600" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x402D" name="Допустимое время пропадания сигнала от датчика сухого хода, с" range="word · 0...3600" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x402E" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" range="word · 0...10000" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x402F" name="Аврийное давление" range="word · 0...100" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4031" name="Допустимое время пропадания сигнала от реле максимального давления, с" range="word · 0...3600" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4032" name="Задержка возвращения системы в работу при нормализации давления, с" range="word · 0...10000" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4033" name="Тип датчика перегрева" range="enum · 0 – NTC 1 — PTC" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4034" name="Длительность тестового прогона насосов, с" range="word · 1...3600" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4035" name="Дистанционное управление" range="enum · 0 — Всегда 1 — По разрешению" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4036" name="Тип сигнала на DI8" range="enum · 0 — ДСХ 1 — Старт/Стоп 2 — Сброс Аварий 3 — Рмах" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4037" name="Задержка срабатывания аварии дискретного датчика давления, с" range="float · 0...9" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4043" name="Перейти в режим &quot;Старт&quot;" range="enum · 0 — Ручн 1 — Авто" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4044" name="Перейти в режим &quot;Стоп&quot;" range="enum · 0 — Ручн 1 — Авто" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4045" name="Сброс аварий" range="enum · 0 — Нет 1 — Да" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x4046" name="Включение тестового прогона насосов" range="enum · 0 — Нет 1 — Да" default="—" access="RW" page="60" model="01.00–03.00"/>
+   <PARAM code="0x404E" name="Минимальное количество одновременно работающих насосов" range="word · 0...1 0...2" default="—" access="RW" page="61" model="01.00–03.00"/>
+   <PARAM code="0x404F" name="Максимальное количество одновременно работающих насосов" range="word · 1...2 2...3" default="—" access="RW" page="61" model="01.00–03.00"/>
+   <PARAM code="0x4050" name="Задержка подключения дополнительного насоса, с" range="word · 0...999" default="—" access="RW" page="61" model="01.00–03.00"/>
+   <PARAM code="0x4051" name="Время стабилизации давления после подключения/отключения насоса, с" range="word · 0...7200" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4052" name="Задержка отключения работающего насоса, с" range="Long · 0...3600" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4053" name="Минимальное давление, при котором включается дополнительный насос/ Показания датчика соответствующие минимальному уровню" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4055" name="Показания датчика, соответствующие уровню №1" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4057" name="Показания датчика, соответствующие уровню №2" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4059" name="Показания датчика, соответствующие уровню №3" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x405B" name="Показания датчика, соответствующие уровню №4" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x405D" name="Время простоя насосов, дни" range="word · 1...365" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x405E" name="Тип сигнала на DI7" range="enum · 0 — ДСХ 1 — Старт/Стоп 2 — Сброс Аварий" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x405F" name="Тип датчика давления/уровня" range="enum · 0 — Дискретный 1 — Аналоговый" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4060" name="Верхняя граница измерения, (бар)" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4062" name="Нижняя граница измерения, (бар)" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4064" name="Время фильтра дискретных входов, с" range="float · 1,5...5" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4066" name="Максимальное давление, при котором отключается насос/ Показания датчика, соответствующие максимальному уровню" range="float · 0...100" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4069" name="Пауза при быстром отключении насосов, с" range="float · 0...3600" default="—" access="RW" page="62" model="01.00–03.00"/>
+   <PARAM code="0x4012" name="Статус насоса 1" range="enum · 0 — Основной 1 — Отключен 2 — Резерв" default="—" access="RW" page="64" model="04.00"/>
+   <PARAM code="0x4013" name="Статус насоса 2" range="enum · 0 — Основной 1 — Отключен 2 — Резерв" default="—" access="RW" page="64" model="04.00"/>
+   <PARAM code="0x4014" name="Период смены насосов по наработке, ч" range="float · 0...9000" default="—" access="RW" page="64" model="04.00"/>
+   <PARAM code="0x4016" name="Пауза переключения насосов при смене, с" range="float · 0...3600" default="—" access="RW" page="64" model="04.00"/>
+   <PARAM code="0x4017" name="Минимальное время нахождения насоса в Выключенном состоянии, с" range="float · 1...3600" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x4018" name="Коэффициент износа насоса 1" range="float · 0.8...1.2" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x401A" name="Коэффициент износа насоса 2" range="float · 0.8...1.2" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x401C" name="Тип датчика перегрева" range="enum · 0 – NTC 1 — PTC" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x401D" name="Cопротивление перегрева, Ом" range="word · 0...4000" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x401E" name="Cопротивления остывания, Ом" range="word · 0...4000" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x402A" name="Верхняя рабочая граница показаний силы тока" range="float · 0...999" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x402C" name="Нижняя рабочая граница показаний силы тока" range="float · 0...999" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x402E" name="Активация защиты по току" range="enum · 0 – Выкл 1 – Вкл" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x4039" name="Перейти в режим &quot;Старт&quot;" range="enum · 0 — Стоп 1 — Старт" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x403A" name="Перейти в режим &quot;Стоп&quot;" range="enum · 0 — Старт 1 — Стоп" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x403B" name="Сброс аварий" range="enum · 0 — Нет 1 — Да" default="—" access="RW" page="65" model="04.00"/>
+   <PARAM code="0x4042" name="Показание датчика, соответствующие уровню №1" range="float · 0...100" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4044" name="Показание датчика, соответствующие уровню №2" range="float · 0...100" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4046" name="Показание датчика, соответствующие уровню №3" range="float · 0...100" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4048" name="Сила тока насоса 1" range="float · 0...999" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x404A" name="Сила тока насоса 2" range="float · 0...999" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x404C" name="Период включения режима очистки, дни" range="float · 1...30" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x404D" name="Время очистки от коржа отходов, мин" range="word · 1...5" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x404E" name="Время задержки включения насоса при аварийном регулировании, с" range="word · 0...3600" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x404F" name="Время работы насоса при аварийном регулировании, с" range="word · 0...3600" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4050" name="Время паузы между работой насосов при аварийном регулировании, с" range="word · 0...3600" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4051" name="Пауза при быстром отключении насосов, с" range="word · 0...3600" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4056" name="Тип контакта для датчика перелива" range="enum · 0 – NO 1 – NC" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4057" name="Тип датчика уровня" range="enum · 0 — Дискретный 1 — Аналоговый" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4058" name="Дополнительные дискретные датчики уровня (на случай выхода из строя аналогового датчика)" range="enum · 0 — Нет 1 — Да" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4059" name="Верхняя граница измерения" range="float · 0...100" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x405B" name="Нижняя граница измерения" range="float · 0...100" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x4069" name="Время фильтра дискретных входов, с" range="float · 1,5...5" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x406B" name="Задержка активации контроля тока насоса при запуске, с" range="float · 2...600" default="—" access="RW" page="66" model="04.00"/>
+   <PARAM code="0x401A" name="Статус насоса 1" range="enum · 0 – Отключен 1 — Основной 2 — Резерв" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x401B" name="Статус насоса 2" range="enum · 0 – Отключен 1 — Основной 2 — Резерв" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x401C" name="Статус насоса 3" range="enum · 0 – Отключен 1 — Основной 2 — Резерв" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x401D" name="Коэффициент износа насоса 1" range="float · 0.8...1.2" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x401F" name="Коэффициент износа насоса 2" range="float · 0.8...1.2" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x4021" name="Коэффициент износа насоса 3" range="float · 0.8...1.2" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x4029" name="Период смены насосов по наработке, ч" range="float · 0...9000" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x402B" name="Пауза переключения насосов при смене, с" range="word · 0...3600" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x402C" name="Минимальное время нахождения насоса в выключенном состоянии, с" range="word · 1...3600" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x4033" name="Назначение датчика перепада давления" range="enum" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x4034" name="Время ожидания сигнала с датчика перепада при включении насоса, с" range="word · 0...3600" default="—" access="RW" page="69" model="05.00–06.00"/>
+   <PARAM code="0x4035" name="Допустимое время пропадания сигнала от датчика перепада давления во время работы насоса, с" range="word · 0...3600" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x4036" name="Перезапуск насосов при аварии" range="enum · 0– Нет 1 — Есть" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x4037" name="Время стабилизации после отключения насоса, при котором не считывается сигнал с датчика PDS, с" range="word · 0...3600" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x4038" name="Время залипания, в течение которого отслеживается залипание реле, с" range="word · 0...3600" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x4039" name="Допустимое время пропадания сигнала от датчика сухого хода, с" range="word · 0...10000" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x403A" name="Задержка возвращения системы в работу при нормализации сигнала от датчика сухого хода, с" range="word · 0...100" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x403B" name="Аварийное давление минимальное, бар" range="word · 0...100" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x403C" name="Аврийное давление, бар" range="word · 0...100" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x403D" name="Допустимое время пропадания сигнала от реле максимального давления, с" range="word · 0...3600" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x403E" name="Задержка возвращения системы в работу при нормализации давления, с" range="word · 0...10000" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x403F" name="Длительность тестового прогона насосов, с" range="word · 1...3600" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x4040" name="Время простоя насосов, дни" range="word · 1...365" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x4041" name="Тип мастера" range="enum" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x4046" name="Тип сигнала на DI8" range="enum · 0 — ДСХ 1 — Старт/Стоп, 2 — Сброс Аварий, 3 – Pmax" default="—" access="RW" page="70" model="05.00–06.00"/>
+   <PARAM code="0x404E" name="Перейти в режим &quot;Старт&quot;" range="enum · 0 — Стоп 1 — Старт" default="—" access="RW" page="71" model="05.00–06.00"/>
+   <PARAM code="0x404F" name="Перейти в режим &quot;Стоп&quot;" range="enum · 0 — Старт 1 — Стоп" default="—" access="RW" page="71" model="05.00–06.00"/>
+   <PARAM code="0x4050" name="Сброс аварий" range="enum · 0 — Нет 1 — Да" default="—" access="RW" page="71" model="05.00–06.00"/>
+   <PARAM code="0x4051" name="Включение тестового прогона насосов" range="enum · 0 — Нет 1 — Да" default="—" access="RW" page="71" model="05.00–06.00"/>
+   <PARAM code="0x4054" name="Тип датчика СХ" range="enum · 0 – Дискр 1 – Робр 2 – Дискр+Робр" default="—" access="RW" page="71" model="05.00–06.00"/>
+   <PARAM code="0x4057" name="Время фильтра дискретных входов, с" range="float · 1,5...5" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4059" name="Сброс аварии ПЧ" range="enum · 0 — Ручн 1 — Авто" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4060" name="Задержка подключения дополнительного насоса, с" range="word · 0...999" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4061" name="Время стабилизации давления после подключения/ отключения насоса, с (Аварийная стратегия)" range="word · 0...7200" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4062" name="Задержка отключения работающего насоса, с (Аварийная стратегия)" range="word · 1...3600" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4063" name="Минимальное давление, при котором включается дополнительный насос (Аварийная стратегия), бар" range="float · 0...200" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x406B" name="Показания датчика соответствующие уровню №3" range="float · 0...100" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x406D" name="Зона нечувствительности" range="float · 0...9" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x406F" name="Пропорциональный коэффициент ПИД-регулятора" range="float · 0...9999" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4071" name="Время интегрирования ПИД-регулятора, в секундах" range="float · 0...9999" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4072" name="Время дифференцирования ПИД-регулятора, в секундах" range="word · 0...9999" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4073" name="Уставка давления прямой воды/Уставка уровня жидкости в емкости" range="word · 0...100 0...200" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4074" name="Верхняя граница измерения датчика давления Рпр, (бар)" range="word · 0...100" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4076" name="Нижняя граница измерения датчика давления Рпр, (бар)" range="float · 0...100" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4078" name="Верхняя граница измерения датчика давления Робр, (бар)" range="float · 0...100" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x407A" name="Нижняя граница измерения датчика давления Робр, (бар)" range="float · 0...100" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x407C" name="Минимальная частота питания насоса от ПЧВ, Гц" range="float · 15...50" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x407E" name="Верхняя граница измерения датчика уровня" range="float · 0...100" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4080" name="Нижняя граница измерения датчика уровня" range="float · 0...100" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4081" name="Задержка отключения насоса-мастера при работе на минимальной частоте, с" range="float · 0...3600" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4082" name="Мощность, при которой ПЧ уходит в сон, %" range="float · 0.1...30" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4084" name="Мощность, при которой ПЧ выходит из режима Сон, %" range="float · 0.1...50" default="—" access="RW" page="72" model="05.00–06.00"/>
+   <PARAM code="0x4086" name="Минимальный порог давления для аварийного запуска насосов, бар" range="float · 0...100" default="—" access="RW" page="73" model="05.00–06.00"/>
+   <PARAM code="0x4088" name="Задержка отключ. насоса мастера от ПЧ, с" range="float · 0...3600" default="—" access="RW" page="73" model="05.00–06.00"/>
+   <PARAM code="0x408B" name="Номинальное значение тока перегрузки" range="float · 0...1000" default="—" access="RW" page="73" model="05.00–06.00"/>
+   <PARAM code="0x408C" name="Порог превышения тока (в % от Iном.перегр)." range="float · 0...100" default="—" access="RW" page="73" model="05.00–06.00"/>
+   <PARAM code="0x408D" name="Задержка срабатывания сигнализации при превышении порогового значения тока, с" range="float · 0...3600" default="—" access="RW" page="73" model="05.00–06.00"/>
+   <PARAM code="0x408E" name="Тип управления ПЧ" range="enum · 0 – АО 1 — RS" default="—" access="RW" page="73" model="05.00–06.00"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="СУНА-123.230.01.00">
   <opt value="СУНА-123.230.01.00" name="СУНА-123.230.01.00"/>
   <opt value="СУНА-123.230.02.00" name="СУНА-123.230.02.00"/>

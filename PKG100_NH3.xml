@@ -1,10 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Контроль концентрации аммиака ОВЕН ПКГ100-NH3">
  <TYPE>прибор</TYPE>
- <SNAME>Контроль концентрации аммиака</SNAME>
+ <SNAME>Датчик концентрации аммиака</SNAME>
  <FAMILY>ПКГ100-NH3</FAMILY>
  <MARK>ПКГ100-NH3</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pkg100_nh3</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://docs.owen.ru/product/pkg100-nh3-promyslennyj-datcik-preobrazovatel-koncentracii-ammiaka-v-vozduhe/927/53396">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0001" name="Название прибора" access="R" scale="—"/>
+  <REGISTER address="0004" name="Сетевой адрес прибора" access="RW" scale="1… 16 …247"/>
+  <REGISTER address="0005" name="Скорость обмена, бит/с" access="RW" scale="1200, 2400, 4800, 9600 , 19200, 38400, 57600"/>
+  <REGISTER address="0006" name="Задержка ответа прибора, мс" access="RW" scale="10 …255"/>
+  <REGISTER address="0007" name="Количество стоп-битов, бит" access="RW" scale="1 , 2"/>
+  <REGISTER address="0011" name="Программная перезагрузка прибора" access="RW" scale="Записать число 42330"/>
+  <REGISTER address="00A8" name="Постоянная времени фильтра, с" access="RW" scale="1…32000, 0 – без фильтра"/>
+  <REGISTER address="00FF" name="Состояние прибора" access="RW" scale="—"/>
+  <REGISTER address="0103" name="Измеренное значение концентрации газа, ppm" access="R" scale="0…100"/>
+  <REGISTER address="0105" name="Нижняя граница преобразования для выхода 1, ppm" access="RW" scale="0 …100"/>
+  <REGISTER address="0106" name="Верхняя граница преобразования для выхода 1, ppm" access="RW" scale="0… 100"/>
+  <REGISTER address="0107" name="Нижняя граница преобразования для выхода 2, ppm" access="RW" scale="0 …100"/>
+  <REGISTER address="0108" name="Верхняя граница преобразования для выхода 2, ppm" access="RW" scale="0… 100"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/pkg100-nh3-promyslennyj-datcik-preobrazovatel-koncentracii-ammiaka-v-vozduhe/927/53396">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0004" name="Сетевой адрес прибора" range="1… 16 …247" default="—" access="RW"/>
+   <PARAM code="0x0005" name="Скорость обмена, бит/с" range="1200, 2400, 4800, 9600 , 19200, 38400, 57600" default="—" access="RW"/>
+   <PARAM code="0x0006" name="Задержка ответа прибора, мс" range="10 …255" default="—" access="RW"/>
+   <PARAM code="0x0007" name="Количество стоп-битов, бит" range="1 , 2" default="—" access="RW"/>
+   <PARAM code="0x0011" name="Программная перезагрузка прибора" range="Записать число 42330" default="—" access="RW"/>
+   <PARAM code="0x00A8" name="Постоянная времени фильтра, с" range="1…32000, 0 – без фильтра" default="—" access="RW"/>
+   <PARAM code="0x00FF" name="Состояние прибора" range="—" default="—" access="RW"/>
+   <PARAM code="0x0105" name="Нижняя граница преобразования для выхода 1, ppm" range="0 …100" default="—" access="RW"/>
+   <PARAM code="0x0106" name="Верхняя граница преобразования для выхода 1, ppm" range="0… 100" default="—" access="RW"/>
+   <PARAM code="0x0107" name="Нижняя граница преобразования для выхода 2, ppm" range="0 …100" default="—" access="RW"/>
+   <PARAM code="0x0108" name="Верхняя граница преобразования для выхода 2, ppm" range="0… 100" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение по восьми каналам с сигнализацией ОВЕН УКТ38">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение по восьми каналам с сигнализацией</SNAME>
+ <SNAME>Измеритель восьмиканальный</SNAME>
  <FAMILY>УКТ38</FAMILY>
  <MARK>УКТ38</MARK>
  <MAKER>ОВЕН</MAKER>

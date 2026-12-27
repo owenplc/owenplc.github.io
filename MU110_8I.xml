@@ -7,4 +7,52 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_analogovogo_vivoda_s_interfejsom_rs_485</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_analogovogo_vivoda_s_interfejsom_rs_485/467">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Значение на выходе 1" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0001" name="Значение на выходе 2" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0002" name="Значение на выходе 3" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0003" name="Значение на выходе 4" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0004" name="Значение на выходе 5" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0005" name="Значение на выходе 6" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0006" name="Значение на выходе 7" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0007" name="Значение на выходе 8" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0010" name="Безопасное состояние выхода 1" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0011" name="Безопасное состояние выхода 2" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0012" name="Безопасное состояние выхода 3" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0013" name="Безопасное состояние выхода 4" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0014" name="Безопасное состояние выхода 5" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0015" name="Безопасное состояние выхода 6" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0016" name="Безопасное состояние выхода 7" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0017" name="Безопасное состояние выхода 8" access="check" scale="Uint16 · 0…1000 [0,1 %]"/>
+  <REGISTER address="0020" name="Значение выхода 1 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="0021" name="Значение выхода 2 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="0022" name="Значение выхода 3 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="0023" name="Значение выхода 4 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="0024" name="Значение выхода 5 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="0025" name="Значение выхода 6 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="0026" name="Значение выхода 7 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="0027" name="Значение выхода 8 в мкА" access="check" scale="Uint16 · 4000…20000 [мкА]"/>
+  <REGISTER address="F000" name="Имя прибора" access="check" scale="String8"/>
+  <REGISTER address="F010" name="Версия прошивки" access="check" scale="String8"/>
+  <REGISTER address="0209" name="Скорость обмена, кбит/с" access="check" scale="Uint16"/>
+  <REGISTER address="020A" name="Размер данных, бит" access="check" scale="Uint16 · 0 – 7; 1 – 8"/>
+  <REGISTER address="020B" name="Количество стоп-бит" access="check" scale="Uint16 · 0 – 1 стоп-бит ; 1 – 2 стоп-бита"/>
+  <REGISTER address="020C" name="Контроль четности" access="check" scale="Uint16"/>
+  <REGISTER address="020F" name="Адрес прибора" access="check" scale="Uint16 · 1…255"/>
+  <REGISTER address="020D" name="Задержка ответа, мс" access="check" scale="Uint16 · 0…45 мс"/>
+  <REGISTER address="0030" name="Максимальный сетевой тайм-аут, мс" access="check" scale="Uint16 · 0…600 с"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_analogovogo_vivoda_s_interfejsom_rs_485/467">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0209" name="Скорость обмена, кбит/с" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020C" name="Контроль четности" range="Uint16" default="—" access="check"/>
+   <PARAM code="0x020D" name="Задержка ответа, мс" range="Uint16 · 0…45 мс" default="—" access="check"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

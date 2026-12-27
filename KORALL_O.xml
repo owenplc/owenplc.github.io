@@ -1,10 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Контроль органических загрязнений по ХПК, БПК и ООУ ОВЕН КОРАЛЛ-О">
  <TYPE>прибор</TYPE>
- <SNAME>Контроль органических загрязнений по ХПК, БПК и ООУ</SNAME>
+ <SNAME>Датчик органических загрязнений</SNAME>
  <FAMILY>КОРАЛЛ-О</FAMILY>
  <MARK>КОРАЛЛ-О</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/korall_o</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/kr_korall-o.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="3003" name="Статус калибровки" access="R" scale="uint8_t" page="2"/>
+  <REGISTER address="3004" name="Выход из калибровки" access="W" scale="uint8_t · запись 1" page="2"/>
+  <REGISTER address="3005" name="Эталонное значение" access="W" scale="float" page="2"/>
+  <REGISTER address="3007" name="Измеренное значение" access="R" scale="float" page="2"/>
+  <REGISTER address="1100" name="Адрес устройства" access="RW" scale="uint8_t · 1...247, по умолчанию 1" page="2"/>
+  <REGISTER address="1101" name="Скорость (бод)" access="RW" scale="uint8_t" page="2"/>
+  <REGISTER address="1102" name="Формат порта" access="RW" scale="uint8_t" page="2"/>
+  <REGISTER address="1200" name="Кол-во параметров" access="R" scale="uint8_t · 1...10" page="2"/>
+  <REGISTER address="1201" name="Параметр 1 (ХПК)" access="R" scale="uint16_t · 0x0E08 (тип 0x0E – ХПК, ед. 0x08 – мг/ л)" page="2"/>
+  <REGISTER address="1202" name="Нижн. предел 1" access="R" scale="float · 0 мг/л" page="2"/>
+  <REGISTER address="1204" name="Верхн. предел 1" access="R" scale="float · 2500 мг/л" page="2"/>
+  <REGISTER address="1206" name="Параметр 2 (БПК)" access="R" scale="uint16_t · 0x2B08" page="2"/>
+  <REGISTER address="1207" name="Нижн. предел 2" access="R" scale="float · 0 мг/л" page="2"/>
+  <REGISTER address="1209" name="Верхн. предел 2" access="R" scale="float · 2000 мг/л" page="2"/>
+  <REGISTER address="120B" name="Параметр 3 (ТОС)" access="R" scale="uint16_t · 0x0D08" page="2"/>
+  <REGISTER address="120C" name="Нижн. предел 3" access="R" scale="float · 0 мг/л" page="2"/>
+  <REGISTER address="120E" name="Верхн. предел 3" access="R" scale="float · 1000 мг/л" page="2"/>
+  <REGISTER address="1210" name="Параметр 4 (TSS)" access="R" scale="uint16_t · 0x2C08" page="2"/>
+  <REGISTER address="1211" name="Нижн. предел 4" access="R" scale="float · 0 мг/л" page="2"/>
+  <REGISTER address="1213" name="Верхн. предел 4" access="R" scale="float · 12000 мг/л" page="2"/>
+  <REGISTER address="1215" name="Параметр 5 (мутность)" access="R" scale="uint16_t · 0x0A10 (ед. 0x10 – ЕМ/литр)" page="2"/>
+  <REGISTER address="1216" name="Нижн. предел 5" access="R" scale="float · 0 ЕМ/литр" page="2"/>
+  <REGISTER address="1218" name="Верхн. предел 5" access="R" scale="float · 1200 ЕМ/литр" page="2"/>
+  <REGISTER address="2000" name="Версия + тип" access="R" scale="uint16_t · 0x2012 (0x20 – версия, 0x12 – электрод ХПК)" page="2"/>
+  <REGISTER address="2001" name="Резерв" access="R" scale="uint16_t · 0" page="2"/>
+  <REGISTER address="2002" name="Значение ХПК" access="R" scale="float" page="2"/>
+  <REGISTER address="2004" name="Температура" access="R" scale="float · °C" page="2"/>
+  <REGISTER address="2006" name="Значение БПК" access="R" scale="float" page="2"/>
+  <REGISTER address="2008" name="Значение ТОС" access="R" scale="float" page="2"/>
+  <REGISTER address="200A" name="Значение TSS" access="R" scale="float" page="2"/>
+  <REGISTER address="200C" name="Значение мутности" access="R" scale="float" page="2"/>
+  <REGISTER address="2100" name="Исходное ХПК" access="R" scale="float" page="2"/>
+  <REGISTER address="2102" name="Исходная температура" access="R" scale="float" page="2"/>
+  <REGISTER address="2104" name="Исходное БПК" access="R" scale="float" page="2"/>
+  <REGISTER address="2106" name="Исходное ТОС" access="R" scale="float" page="2"/>
+  <REGISTER address="2108" name="Исходное TSS" access="R" scale="float" page="2"/>
+  <REGISTER address="210A" name="Исходная мутность" access="R" scale="float" page="2"/>
+  <REGISTER address="2200" name="Код ошибки" access="R" scale="long" page="2"/>
+  <REGISTER address="2300" name="Коэфф. ХПК" access="RW" scale="float" page="2"/>
+  <REGISTER address="2302" name="Смещение ХПК" access="RW" scale="float" page="2"/>
+  <REGISTER address="2304" name="Коэфф. БПК" access="RW" scale="float" page="2"/>
+  <REGISTER address="2306" name="Смещение БПК" access="RW" scale="float" page="2"/>
+  <REGISTER address="2308" name="Коэфф. ТОС" access="RW" scale="float" page="2"/>
+  <REGISTER address="230A" name="Смещение ТОС" access="RW" scale="float" page="2"/>
+  <REGISTER address="230C" name="Коэфф. TSS" access="RW" scale="float" page="2"/>
+  <REGISTER address="230E" name="Смещение TSS" access="RW" scale="float" page="2"/>
+  <REGISTER address="2310" name="Коэфф. мутности" access="RW" scale="float" page="2"/>
+  <REGISTER address="2312" name="Смещение мутности" access="RW" scale="float" page="2"/>
+  <REGISTER address="240E" name="Ручная очистка" access="W" scale="uint8_t · запись 1 – однократная очистка" page="2"/>
+  <REGISTER address="240F" name="Интервал автоочистки" access="W" scale="uint16_t · минуты (1,5,15,30,60,240,7- 20,1440,4320,1008- 0)" page="2"/>
+  <REGISTER address="2410" name="Сброс к заводским" access="W" scale="uint8_t · запись 1" page="2"/>
+  <REGISTER address="3000" name="Кол-во точек" access="R" scale="uint8_t · до 5" page="2"/>
+  <REGISTER address="3001" name="Текущая точка" access="RW" scale="uint8_t · 1–m" page="2"/>
+  <REGISTER address="3002" name="Тип параметра" access="RW" scale="uint8_t · 0 темп., 1 ХПК," page="2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/kr_korall-o.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x3004" name="Выход из калибровки" range="uint8_t · запись 1" default="—" access="W" page="2"/>
+   <PARAM code="0x3005" name="Эталонное значение" range="float" default="—" access="W" page="2"/>
+   <PARAM code="0x1100" name="Адрес устройства" range="uint8_t · 1...247, по умолчанию 1" default="—" access="RW" page="2"/>
+   <PARAM code="0x1101" name="Скорость (бод)" range="uint8_t" default="—" access="RW" page="2"/>
+   <PARAM code="0x1102" name="Формат порта" range="uint8_t" default="—" access="RW" page="2"/>
+   <PARAM code="0x2300" name="Коэфф. ХПК" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x2302" name="Смещение ХПК" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x2304" name="Коэфф. БПК" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x2306" name="Смещение БПК" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x2308" name="Коэфф. ТОС" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x230A" name="Смещение ТОС" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x230C" name="Коэфф. TSS" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x230E" name="Смещение TSS" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x2310" name="Коэфф. мутности" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x2312" name="Смещение мутности" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x240E" name="Ручная очистка" range="uint8_t · запись 1 – однократная очистка" default="—" access="W" page="2"/>
+   <PARAM code="0x240F" name="Интервал автоочистки" range="uint16_t · минуты (1,5,15,30,60,240,7- 20,1440,4320,1008- 0)" default="—" access="W" page="2"/>
+   <PARAM code="0x2410" name="Сброс к заводским" range="uint8_t · запись 1" default="—" access="W" page="2"/>
+   <PARAM code="0x3001" name="Текущая точка" range="uint8_t · 1–m" default="—" access="RW" page="2"/>
+   <PARAM code="0x3002" name="Тип параметра" range="uint8_t · 0 темп., 1 ХПК," default="—" access="RW" page="2"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

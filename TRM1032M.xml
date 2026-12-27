@@ -1,10 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление несколькими контурами отопления и ГВС ОВЕН ТРМ1032М">
  <TYPE>прибор</TYPE>
- <SNAME>Управление несколькими контурами отопления и ГВС</SNAME>
+ <SNAME>Многоконтурный регулятор отопления</SNAME>
  <FAMILY>ТРМ1032М</FAMILY>
  <MARK>ТРМ1032М</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm1032</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_trm1032m_x1.pdf">
+  <NOTE name="Применимость">Приведена карта ТРМ1032М из руководства для исполнения x1.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="0000" name="Битовая маска дискретных выходов контроллера" access="R" scale="word" page="55"/>
+  <REGISTER address="0100" name="Битовая маска дискретных входов контроллера" access="R" scale="word" page="56"/>
+  <REGISTER address="0A00" name="AO1 Сигнал управления КЗР первого контура" access="R" scale="0...1" page="56"/>
+  <REGISTER address="0A02" name="AO2 Сигнал управления КЗР второго контура" access="R" scale="0...1" page="56"/>
+  <REGISTER address="0200" name="AI1 Датчик температуры первого контура" access="R" scale="word · 0...200" page="56"/>
+  <REGISTER address="0201" name="AI2 Датчик температуры второго контура" access="R" scale="word · 0...200" page="56"/>
+  <REGISTER address="0202" name="AI3 Датчик температуры наружного воздуха" access="R" scale="real · -100...100" page="56"/>
+  <REGISTER address="0204" name="AI4 Датчик температуры контура обратки" access="R" scale="word · 0...200" page="56"/>
+  <REGISTER address="0205" name="Битовая маска дискретных входов ПРМ-1" access="R" scale="word" page="56"/>
+  <REGISTER address="0207" name="AI1 Датчик давления первого контура" access="R" scale="real · 0...100" page="57"/>
+  <REGISTER address="0209" name="AI2 Датчик давления второго контура" access="R" scale="real · 0...100" page="57"/>
+  <REGISTER address="020B" name="AI3 Датчик температуры подачи коллектора" access="R" scale="word · 0...200" page="57"/>
+  <REGISTER address="020C" name="AI4 Датчик температуры обратки второго контура" access="R" scale="word · 0...200" page="57"/>
+  <REGISTER address="020D" name="Битовая маска аварий первого контура" access="R" scale="word" page="57"/>
+  <REGISTER address="020E" name="Битовая маска аварий второго контура" access="R" scale="word" page="58"/>
+  <REGISTER address="020F" name="Битовая маска общих аварий" access="R" scale="word" page="59"/>
+  <REGISTER address="0210" name="Текущее состояние первого контура" access="R" scale="word" page="60"/>
+  <REGISTER address="0211" name="Текущее состояние второго контура" access="R" scale="word" page="60"/>
+  <REGISTER address="0212" name="Текущее значение уставки в первом контуре" access="R" scale="word · 0...200" page="60"/>
+  <REGISTER address="0213" name="Текущее значение уставки во втором контуре" access="R" scale="word · 0...200" page="60"/>
+  <REGISTER address="0214" name="Номер конфигурируемого контура" access="RW" scale="word · 1...2" page="60"/>
+  <REGISTER address="0215" name="Битовая маска командного слова 1 контура [n]" access="RW" scale="word" page="60"/>
+  <REGISTER address="0216" name="Битовая маска командного слова 2 контура [n]" access="RW" scale="word" page="61"/>
+  <REGISTER address="0217" name="Тип контура [n]" access="RW" scale="word · 0 - ГВС, 1 - Отоп, 2 - Откл" page="61"/>
+  <REGISTER address="0218" name="Уставка в контуре [n]" access="RW" scale="word · 0...200" page="62"/>
+  <REGISTER address="0219" name="Зона нечувствительности в контуре [n]" access="RW" scale="real · 0...20" page="62"/>
+  <REGISTER address="021B" name="ПИД Кп в контуре [n]" access="RW" scale="real · 0,1...999" page="62"/>
+  <REGISTER address="021D" name="ПИД Ти в контуре [n]" access="RW" scale="word · 0...999" page="62"/>
+  <REGISTER address="021E" name="ПИД Тд в контуре [n]" access="RW" scale="word · 0...999" page="62"/>
+  <REGISTER address="021F" name="Уставка нижней границы давления (авария) в контуре [n]" access="RW" scale="real · 0...100" page="62"/>
+  <REGISTER address="0221" name="Уставка верхней границы давления (авария) в контуре [n]" access="RW" scale="real · 0...100" page="62"/>
+  <REGISTER address="0223" name="Точка 1 графика контура [n] (наружка)" access="RW" scale="real · -100...100" page="62"/>
+  <REGISTER address="0225" name="Точка 2 графика контура [n] (наружка)" access="RW" scale="real · -100...100" page="62"/>
+  <REGISTER address="0227" name="Точка 3 графика контура [n] (наружка)" access="RW" scale="real · -100...100" page="62"/>
+  <REGISTER address="0229" name="Точка 4 графика контура [n] (наружка)" access="RW" scale="real · -100...100" page="62"/>
+  <REGISTER address="022B" name="Точка 1 графика контура [n] (подача)" access="RW" scale="word · 0...200" page="62"/>
+  <REGISTER address="022C" name="Точка 2 графика контура [n] (подача)" access="RW" scale="word · 0...200" page="62"/>
+  <REGISTER address="022D" name="Точка 3 графика контура [n] (подача)" access="RW" scale="word · 0...200" page="62"/>
+  <REGISTER address="022E" name="Точка 4 графика контура [n] (подача)" access="RW" scale="word · 0...200" page="62"/>
+  <REGISTER address="022F" name="Смещение графика контура [n]" access="RW" scale="real · -20...20" page="62"/>
+  <REGISTER address="0231" name="Статус первого насоса циркуляции контура [n]" access="RW" scale="word · 0 - Откл, 1 - Основной, 2 - Резерв" page="62"/>
+  <REGISTER address="0232" name="Статус второго насоса циркуляции контура [n]" access="RW" scale="word · 0 - Откл, 1 - Основной, 2 - Резерв" page="62"/>
+  <REGISTER address="0233" name="Статус первого насоса подпитки контура [n]" access="RW" scale="word · 0 - Откл, 1 - Основной, 2 - Резерв" page="62"/>
+  <REGISTER address="0234" name="Статус второго насоса подпитки контура [n]" access="RW" scale="word · 0 - Откл, 1 - Основной, 2 - Резерв" page="62"/>
+  <REGISTER address="0235" name="Верхняя рабочая граница подпитки в контуре [n]" access="RW" scale="real · 0...100" page="62"/>
+  <REGISTER address="0237" name="Нижняя рабочая граница подпитки в контуре [n]" access="RW" scale="real · 0...100" page="62"/>
+  <REGISTER address="0239" name="Сдвиг уставки в выходные в контуре [n]" access="RW" scale="word · -40...0" page="62"/>
+  <REGISTER address="023A" name="Сдвиг уставки ночью в контуре [n]" access="RW" scale="word · -40...0" page="62"/>
+  <REGISTER address="023C" name="Сдвиг уставки в режиме &quot;Натоп&quot; в контуре [n]" access="RW" scale="word · 0...40" page="62"/>
+  <REGISTER address="023D" name="Сдвиг уставки днем в контуре [n]" access="RW" scale="word · -40...0" page="62"/>
+  <REGISTER address="023E" name="Уставка для смены сезона в контуре [n]" access="RW" scale="word · -40...40" page="63"/>
+  <REGISTER address="0400" name="Секунды" access="RW" scale="word · 0...60" page="63"/>
+  <REGISTER address="0401" name="Минуты" access="RW" scale="word · 0...60" page="63"/>
+  <REGISTER address="0402" name="Часы" access="RW" scale="word · 0...24" page="63"/>
+  <REGISTER address="0403" name="Число" access="RW" scale="word · 1...31" page="63"/>
+  <REGISTER address="0404" name="Месяц" access="RW" scale="word · 1...12" page="63"/>
+  <REGISTER address="0405" name="Год" access="RW" scale="word · 0...99" page="63"/>
+  <REGISTER address="0406" name="День недели" access="R" scale="word · 1...7" page="63"/>
+  <REGISTER address="0407" name="Неделя в месяце" access="R" scale="word · 1...4" page="63"/>
+  <REGISTER address="0408" name="Неделя в году" access="R" scale="word · 1...52" page="63"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_trm1032m_x1.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0214" name="Номер конфигурируемого контура" range="word · 1...2" default="—" access="RW" page="60"/>
+   <PARAM code="0x0215" name="Битовая маска командного слова 1 контура [n]" range="word" default="—" access="RW" page="60"/>
+   <PARAM code="0x0216" name="Битовая маска командного слова 2 контура [n]" range="word" default="—" access="RW" page="61"/>
+   <PARAM code="0x0217" name="Тип контура [n]" range="word · 0 - ГВС, 1 - Отоп, 2 - Откл" default="—" access="RW" page="61"/>
+   <PARAM code="0x0218" name="Уставка в контуре [n]" range="word · 0...200" default="—" access="RW" page="62"/>
+   <PARAM code="0x0219" name="Зона нечувствительности в контуре [n]" range="real · 0...20" default="—" access="RW" page="62"/>
+   <PARAM code="0x021B" name="ПИД Кп в контуре [n]" range="real · 0,1...999" default="—" access="RW" page="62"/>
+   <PARAM code="0x021D" name="ПИД Ти в контуре [n]" range="word · 0...999" default="—" access="RW" page="62"/>
+   <PARAM code="0x021E" name="ПИД Тд в контуре [n]" range="word · 0...999" default="—" access="RW" page="62"/>
+   <PARAM code="0x021F" name="Уставка нижней границы давления (авария) в контуре [n]" range="real · 0...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x0221" name="Уставка верхней границы давления (авария) в контуре [n]" range="real · 0...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x0223" name="Точка 1 графика контура [n] (наружка)" range="real · -100...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x0225" name="Точка 2 графика контура [n] (наружка)" range="real · -100...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x0227" name="Точка 3 графика контура [n] (наружка)" range="real · -100...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x0229" name="Точка 4 графика контура [n] (наружка)" range="real · -100...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x022B" name="Точка 1 графика контура [n] (подача)" range="word · 0...200" default="—" access="RW" page="62"/>
+   <PARAM code="0x022C" name="Точка 2 графика контура [n] (подача)" range="word · 0...200" default="—" access="RW" page="62"/>
+   <PARAM code="0x022D" name="Точка 3 графика контура [n] (подача)" range="word · 0...200" default="—" access="RW" page="62"/>
+   <PARAM code="0x022E" name="Точка 4 графика контура [n] (подача)" range="word · 0...200" default="—" access="RW" page="62"/>
+   <PARAM code="0x022F" name="Смещение графика контура [n]" range="real · -20...20" default="—" access="RW" page="62"/>
+   <PARAM code="0x0231" name="Статус первого насоса циркуляции контура [n]" range="word · 0 - Откл, 1 - Основной, 2 - Резерв" default="—" access="RW" page="62"/>
+   <PARAM code="0x0232" name="Статус второго насоса циркуляции контура [n]" range="word · 0 - Откл, 1 - Основной, 2 - Резерв" default="—" access="RW" page="62"/>
+   <PARAM code="0x0233" name="Статус первого насоса подпитки контура [n]" range="word · 0 - Откл, 1 - Основной, 2 - Резерв" default="—" access="RW" page="62"/>
+   <PARAM code="0x0234" name="Статус второго насоса подпитки контура [n]" range="word · 0 - Откл, 1 - Основной, 2 - Резерв" default="—" access="RW" page="62"/>
+   <PARAM code="0x0235" name="Верхняя рабочая граница подпитки в контуре [n]" range="real · 0...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x0237" name="Нижняя рабочая граница подпитки в контуре [n]" range="real · 0...100" default="—" access="RW" page="62"/>
+   <PARAM code="0x0239" name="Сдвиг уставки в выходные в контуре [n]" range="word · -40...0" default="—" access="RW" page="62"/>
+   <PARAM code="0x023A" name="Сдвиг уставки ночью в контуре [n]" range="word · -40...0" default="—" access="RW" page="62"/>
+   <PARAM code="0x023C" name="Сдвиг уставки в режиме &quot;Натоп&quot; в контуре [n]" range="word · 0...40" default="—" access="RW" page="62"/>
+   <PARAM code="0x023D" name="Сдвиг уставки днем в контуре [n]" range="word · -40...0" default="—" access="RW" page="62"/>
+   <PARAM code="0x023E" name="Уставка для смены сезона в контуре [n]" range="word · -40...40" default="—" access="RW" page="63"/>
+   <PARAM code="0x0400" name="Секунды" range="word · 0...60" default="—" access="RW" page="63"/>
+   <PARAM code="0x0401" name="Минуты" range="word · 0...60" default="—" access="RW" page="63"/>
+   <PARAM code="0x0402" name="Часы" range="word · 0...24" default="—" access="RW" page="63"/>
+   <PARAM code="0x0403" name="Число" range="word · 1...31" default="—" access="RW" page="63"/>
+   <PARAM code="0x0404" name="Месяц" range="word · 1...12" default="—" access="RW" page="63"/>
+   <PARAM code="0x0405" name="Год" range="word · 0...99" default="—" access="RW" page="63"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

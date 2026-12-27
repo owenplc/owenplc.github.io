@@ -13,6 +13,15 @@
  <PIN>3</PIN>
  <PIN>2</PIN>
  <PIN>ETH</PIN>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_pe210.pdf">
+  <NOTE name="Применимость">Шлюз передаёт данные подключённых приборов. Карта измерений и формат значений зависят от подключённого оборудования.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pe210.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" type="s" default="A1"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SV" viewBox="-1 -1 34.914 44.661">
   <Bl0 Name="Font"/>

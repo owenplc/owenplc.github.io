@@ -1,12 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление котельной ОВЕН КТР-121">
  <TYPE>прибор</TYPE>
- <SNAME>Управление котельной</SNAME>
+ <SNAME>Контроллер котельной</SNAME>
  <FAMILY>КТР-121</FAMILY>
  <MARK>КТР-121.220.01.10</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/ktr121</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_ktr-121.01.10_m02.pdf">
+  <NOTE name="Применимость">Приведены регистры алгоритма КТР-121.01.10 [М02]. Для других алгоритмов используйте соответствующее руководство.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="0000" name="Дискретные выходы контроллера" access="R" scale="word" page="63" model="01.10"/>
+  <REGISTER address="0100" name="Дискретные входы контроллера" access="R" scale="word" page="63" model="01.10"/>
+  <REGISTER address="020D" name="AI1 - Температура подачи в общем коллекторе" access="R" scale="real" page="64" model="01.10"/>
+  <REGISTER address="020F" name="AI2 - Температура обратки в общем коллекторе" access="R" scale="real" page="64" model="01.10"/>
+  <REGISTER address="0211" name="AI3 - Давление подачи в общем коллекторе" access="R" scale="real" page="64" model="01.10"/>
+  <REGISTER address="0213" name="AI4 - Температура уходящих газов" access="R" scale="real" page="64" model="01.10"/>
+  <REGISTER address="0215" name="Тип горелки" access="RW" scale="word · 0 – Мод, 1 – 1 ступ, 2 – 2 ступ, 3 – 3 ступ" page="64" model="01.10"/>
+  <REGISTER address="0216" name="Регулирование температуры обратного теплоносителя" access="RW" scale="word · 0 – Нет, 1 – НасРец, 2 – КЗР" page="64" model="01.10"/>
+  <REGISTER address="021D" name="Дельта включения котла" access="RW" scale="word · -40...0" page="64" model="01.10"/>
+  <REGISTER address="021E" name="Коррекция уставки для работы в каскаде" access="RW" scale="real · -10...10" page="64" model="01.10"/>
+  <REGISTER address="0221" name="Верхняя рабочая граница температуры подачи в общем коллекторе" access="RW" scale="word · 0...500" page="65" model="01.10"/>
+  <REGISTER address="0222" name="Нижняя рабочая граница температуры подачи в общем коллекторе" access="RW" scale="word · 0...500" page="65" model="01.10"/>
+  <REGISTER address="0223" name="Температурно-временной интеграл на подключение ступени в общем коллекторе" access="RW" scale="word · 0…9999" page="65" model="01.10"/>
+  <REGISTER address="0224" name="Температурно-временной интеграл на отключение ступени в общем коллекторе" access="RW" scale="word · 0…9999" page="65" model="01.10"/>
+  <REGISTER address="0225" name="Время стабилизации после подключения ступени в общем коллекторе" access="RW" scale="word · 0…1800" page="65" model="01.10"/>
+  <REGISTER address="0226" name="Время стабилизации после отключения ступени в общем коллекторе" access="RW" scale="word · 0…1800" page="65" model="01.10"/>
+  <REGISTER address="0227" name="Уставка температуры подачи (мод)" access="RW" scale="word · 0...500" page="65" model="01.10"/>
+  <REGISTER address="0228" name="Зона нечувствительности (или гистерезис) температуры подачи" access="RW" scale="real · 0...9" page="65" model="01.10"/>
+  <REGISTER address="022A" name="Коэффициент ПИД Кп общего коллектора" access="RW" scale="real · 0…9999" page="65" model="01.10"/>
+  <REGISTER address="022C" name="Коэффициент ПИД Ти общего коллектора" access="RW" scale="word · 0…9999" page="65" model="01.10"/>
+  <REGISTER address="022D" name="Коэффициент ПИД Тд общего коллектора" access="RW" scale="word · 0…9999" page="65" model="01.10"/>
+  <REGISTER address="022E" name="Минимальная мощность горения" access="RW" scale="word · 0…50" page="65" model="01.10"/>
+  <REGISTER address="027C" name="Опасно высокая температура подачи в общем коллекторе" access="RW" scale="word · 60...500" page="65" model="01.10"/>
+  <REGISTER address="027D" name="Аварийно высокая температура подачи в общем коллекторе" access="RW" scale="word · 60...500" page="65" model="01.10"/>
+  <REGISTER address="027E" name="Минимальное рабочее (аварийное) давление" access="RW" scale="real · 0...100" page="65" model="01.10"/>
+  <REGISTER address="0280" name="Максимальное рабочее (аварийное) давление" access="RW" scale="real · 0...100" page="65" model="01.10"/>
+  <REGISTER address="0282" name="Задержка фиксации аварии по давлению, с" access="RW" scale="word · 0...180" page="65" model="01.10"/>
+  <REGISTER address="0283" name="Уставка замерзания" access="RW" scale="word · 0...180" page="65" model="01.10"/>
+  <REGISTER address="0284" name="Зона замерзания, точка 1" access="RW" scale="real · –80...0" page="65" model="01.10"/>
+  <REGISTER address="0286" name="Зона замерзания, точка 2" access="RW" scale="real · –80...0" page="65" model="01.10"/>
+  <REGISTER address="028A" name="Время хода КЗР (полное)" access="RW" scale="word · 10...500" page="65" model="01.10"/>
+  <REGISTER address="028B" name="Время хода КЗР (минимальное)" access="RW" scale="real · 0,3...100" page="65" model="01.10"/>
+  <REGISTER address="028D" name="ПИД Кп (контур обратки)" access="RW" scale="real · 0...9999" page="65" model="01.10"/>
+  <REGISTER address="028F" name="ПИД Ти (контур обратки)" access="RW" scale="word · 0...9999" page="65" model="01.10"/>
+  <REGISTER address="0290" name="ПИД Тд (контур обратки)" access="RW" scale="word · 0...9999" page="65" model="01.10"/>
+  <REGISTER address="0291" name="Статус котлового насоса №1" access="RW" scale="word · 0 – Откл, 1 – Основной, 2 – Резерв" page="65" model="01.10"/>
+  <REGISTER address="0292" name="Статус котлового насоса №2" access="RW" scale="word · 0 – Откл, 1 – Основной, 2 – Резерв" page="65" model="01.10"/>
+  <REGISTER address="0299" name="Сдвиг уставки температуры обратки относительно температуры подачи" access="RW" scale="word · 0...20" page="66" model="01.10"/>
+  <REGISTER address="029A" name="Гистерезис ИЛИ зона нечувствительности температуры обратки" access="RW" scale="real · 0...20" page="66" model="01.10"/>
+  <REGISTER address="029C" name="Минимально допустимая уставка температуры обратки в общем коллекторе" access="RW" scale="word · 0…100" page="66" model="01.10"/>
+  <REGISTER address="02C6" name="Код аварии 1" access="R" scale="word" page="66" model="01.10"/>
+  <REGISTER address="02C7" name="Код аварии 2" access="R" scale="word" page="66" model="01.10"/>
+  <REGISTER address="02C8" name="Код аварии 3" access="R" scale="word" page="67" model="01.10"/>
+  <REGISTER address="02C9" name="Код аварии 4" access="R" scale="word" page="67" model="01.10"/>
+  <REGISTER address="02D0" name="Текущее состояние котлового контура" access="R" scale="word" page="67" model="01.10"/>
+  <REGISTER address="02D1" name="Текущее состояние котла №1" access="R" scale="word" page="67" model="01.10"/>
+  <REGISTER address="02D5" name="Производительность котла №1" access="R" scale="word · 0...3 или 0...100" page="68" model="01.10"/>
+  <REGISTER address="02E3" name="Текущая уставка температуры подачи в общем коллекторе" access="R" scale="word · 0…500" page="68" model="01.10"/>
+  <REGISTER address="02E4" name="Текущая уставка температуры обратки в общем коллекторе" access="R" scale="real · 0...100" page="68" model="01.10"/>
+  <REGISTER address="02E6" name="Текущее значение нижней границы регулирования Тпод в общем коллекторе" access="R" scale="word · 0...500" page="68" model="01.10"/>
+  <REGISTER address="02E7" name="Текущее значение верхней границы регулирования Тпод в общем коллекторе" access="R" scale="word · 0...500" page="68" model="01.10"/>
+  <REGISTER address="02EC" name="Расчетное положение клапана регулирования Тобр" access="R" scale="word · 0...100" page="68" model="01.10"/>
+  <REGISTER address="02F1" name="Выходная мощность горелки (для модулируемой), %" access="R" scale="word · 0...100" page="68" model="01.10"/>
+  <REGISTER address="02F2" name="Код состояния системы 1" access="R" scale="word" page="68" model="01.10"/>
+  <REGISTER address="02F3" name="Код состояния системы 2" access="R" scale="word" page="68" model="01.10"/>
+  <REGISTER address="02F8" name="Командное слово 1" access="W" scale="word" page="68" model="01.10"/>
+  <REGISTER address="02F9" name="Командное слово 2" access="W" scale="word" page="69" model="01.10"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_ktr-121.01.10_m02.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0215" name="Тип горелки" range="word · 0 – Мод, 1 – 1 ступ, 2 – 2 ступ, 3 – 3 ступ" default="—" access="RW" page="64" model="01.10"/>
+   <PARAM code="0x0216" name="Регулирование температуры обратного теплоносителя" range="word · 0 – Нет, 1 – НасРец, 2 – КЗР" default="—" access="RW" page="64" model="01.10"/>
+   <PARAM code="0x021D" name="Дельта включения котла" range="word · -40...0" default="—" access="RW" page="64" model="01.10"/>
+   <PARAM code="0x021E" name="Коррекция уставки для работы в каскаде" range="real · -10...10" default="—" access="RW" page="64" model="01.10"/>
+   <PARAM code="0x0221" name="Верхняя рабочая граница температуры подачи в общем коллекторе" range="word · 0...500" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0222" name="Нижняя рабочая граница температуры подачи в общем коллекторе" range="word · 0...500" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0223" name="Температурно-временной интеграл на подключение ступени в общем коллекторе" range="word · 0…9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0224" name="Температурно-временной интеграл на отключение ступени в общем коллекторе" range="word · 0…9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0225" name="Время стабилизации после подключения ступени в общем коллекторе" range="word · 0…1800" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0226" name="Время стабилизации после отключения ступени в общем коллекторе" range="word · 0…1800" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0227" name="Уставка температуры подачи (мод)" range="word · 0...500" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0228" name="Зона нечувствительности (или гистерезис) температуры подачи" range="real · 0...9" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x022A" name="Коэффициент ПИД Кп общего коллектора" range="real · 0…9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x022C" name="Коэффициент ПИД Ти общего коллектора" range="word · 0…9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x022D" name="Коэффициент ПИД Тд общего коллектора" range="word · 0…9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x022E" name="Минимальная мощность горения" range="word · 0…50" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x027C" name="Опасно высокая температура подачи в общем коллекторе" range="word · 60...500" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x027D" name="Аварийно высокая температура подачи в общем коллекторе" range="word · 60...500" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x027E" name="Минимальное рабочее (аварийное) давление" range="real · 0...100" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0280" name="Максимальное рабочее (аварийное) давление" range="real · 0...100" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0282" name="Задержка фиксации аварии по давлению, с" range="word · 0...180" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0283" name="Уставка замерзания" range="word · 0...180" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0284" name="Зона замерзания, точка 1" range="real · –80...0" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0286" name="Зона замерзания, точка 2" range="real · –80...0" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x028A" name="Время хода КЗР (полное)" range="word · 10...500" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x028B" name="Время хода КЗР (минимальное)" range="real · 0,3...100" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x028D" name="ПИД Кп (контур обратки)" range="real · 0...9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x028F" name="ПИД Ти (контур обратки)" range="word · 0...9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0290" name="ПИД Тд (контур обратки)" range="word · 0...9999" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0291" name="Статус котлового насоса №1" range="word · 0 – Откл, 1 – Основной, 2 – Резерв" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0292" name="Статус котлового насоса №2" range="word · 0 – Откл, 1 – Основной, 2 – Резерв" default="—" access="RW" page="65" model="01.10"/>
+   <PARAM code="0x0299" name="Сдвиг уставки температуры обратки относительно температуры подачи" range="word · 0...20" default="—" access="RW" page="66" model="01.10"/>
+   <PARAM code="0x029A" name="Гистерезис ИЛИ зона нечувствительности температуры обратки" range="real · 0...20" default="—" access="RW" page="66" model="01.10"/>
+   <PARAM code="0x029C" name="Минимально допустимая уставка температуры обратки в общем коллекторе" range="word · 0…100" default="—" access="RW" page="66" model="01.10"/>
+   <PARAM code="0x02F8" name="Командное слово 1" range="word" default="—" access="W" page="68" model="01.10"/>
+   <PARAM code="0x02F9" name="Командное слово 2" range="word" default="—" access="W" page="69" model="01.10"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="КТР-121.220.01.10">
   <opt value="КТР-121.220.01.10" name="КТР-121.220.01.10"/>
   <opt value="КТР-121.220.02.20" name="КТР-121.220.02.20"/>

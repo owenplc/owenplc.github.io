@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Кондуктометрический контроль уровня ОВЕН ДС" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Кондуктометрический контроль уровня</SNAME>
+ <SNAME>Кондуктометрический датчик уровня</SNAME>
  <FAMILY>ДС</FAMILY>
  <MARK>ДС.П</MARK>
  <MAKER>ОВЕН</MAKER>

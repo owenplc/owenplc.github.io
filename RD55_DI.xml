@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Контроль избыточного давления ОВЕН РД55-ДИ" xml:base="https://pravtru.github.io/">
  <TYPE>электроаппарат</TYPE>
- <SNAME>Контроль избыточного давления</SNAME>
+ <SNAME>Реле избыточного давления</SNAME>
  <FAMILY>РД55-ДИ</FAMILY>
  <MARK>РД55-ДИ0,3-1,65-1</MARK>
  <MAKER>ОВЕН</MAKER>

@@ -7,4 +7,22 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/rif_ep1</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/uploads/630/re_rif-ep1_1-ru-168805-1.4.pdf">
+  <NOTE name="Исполнение">Режимы RTU и ASCII приведены по карточке ОВЕН. Сверьте доступность нужного режима с руководством вашей версии прибора.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0000" name="Измеренное значение ЭП" access="R" scale="unsigned long" page="25"/>
+  <REGISTER address="0002" name="Измеренное значение температуры" access="R" scale="short" page="25"/>
+  <REGISTER address="0003" name="Адрес прибора" access="RW" scale="unsigned char" page="25"/>
+  <REGISTER address="0004" name="Скорость обмена" access="RW" scale="unsigned char · Скорость обмена: 0 = 2400, 1 = 4800, 2 = 9600, 3 = 19200 бод" page="25"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/uploads/630/re_rif-ep1_1-ru-168805-1.4.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0003" name="Адрес прибора" range="unsigned char" default="—" access="RW" page="25"/>
+   <PARAM code="0x0004" name="Скорость обмена" range="unsigned char · Скорость обмена: 0 = 2400, 1 = 4800, 2 = 9600, 3 = 19200 бод" default="—" access="RW" page="25"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -7,4 +7,42 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485/461">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Скорость обмена" access="check" scale="WORD (2 байта)/Char (1 байт) · 0–8"/>
+  <REGISTER address="0001" name="Длина слова данных" access="check" scale="WORD/Char · 0–1"/>
+  <REGISTER address="0002" name="Четность" access="check" scale="WORD/Char · 0–2"/>
+  <REGISTER address="0003" name="Количество стоп-битов" access="check" scale="WORD/Char · 0–1"/>
+  <REGISTER address="0004" name="Длина сетевого адреса" access="check" scale="WORD/Char · 0–1"/>
+  <REGISTER address="0005" name="Базовый адрес прибора" access="check" scale="WORD · 1–255/ 1–2047"/>
+  <REGISTER address="0006" name="Задержка ответа от прибора по RS-485" access="check" scale="WORD/Char · 0–45 мс"/>
+  <REGISTER address="0007" name="Максимальный сетевой тайм-аут" access="check" scale="WORD · 0–600 c"/>
+  <REGISTER address="0008" name="Безопасное состояние дискретных выходов" access="check" scale="WORD · 0 – 0x000F"/>
+  <REGISTER address="000F" name="Код сетевой ошибки при последнем обращении к прибору" access="check" scale="WORD/Char · 0–255"/>
+  <REGISTER address="0010" name="Режим работы" access="check" scale="WORD · 0–0x00F3"/>
+  <REGISTER address="0011" name="Состояние дискретных входов" access="check" scale="WORD · 0–0x000F"/>
+  <REGISTER address="0012" name="Состояние дискретных выходов" access="check" scale="WORD · 0–0x000F"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485/461">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0000" name="Скорость обмена" range="WORD (2 байта)/Char (1 байт) · 0–8" default="2" access="check"/>
+   <PARAM code="0x0001" name="Длина слова данных" range="WORD/Char · 0–1" default="1" access="check"/>
+   <PARAM code="0x0002" name="Четность" range="WORD/Char · 0–2" default="0" access="check"/>
+   <PARAM code="0x0003" name="Количество стоп-битов" range="WORD/Char · 0–1" default="0" access="check"/>
+   <PARAM code="0x0004" name="Длина сетевого адреса" range="WORD/Char · 0–1" default="0" access="check"/>
+   <PARAM code="0x0005" name="Базовый адрес прибора" range="WORD · 1–255/ 1–2047" default="16" access="check"/>
+   <PARAM code="0x0006" name="Задержка ответа от прибора по RS-485" range="WORD/Char · 0–45 мс" default="2" access="check"/>
+   <PARAM code="0x0007" name="Максимальный сетевой тайм-аут" range="WORD · 0–600 c" default="0" access="check"/>
+   <PARAM code="0x0008" name="Безопасное состояние дискретных выходов" range="WORD · 0 – 0x000F" default="0" access="check"/>
+   <PARAM code="0x000F" name="Код сетевой ошибки при последнем обращении к прибору" range="WORD/Char · 0–255" default="0" access="check"/>
+   <PARAM code="0x0010" name="Режим работы" range="WORD · 0–0x00F3" default="0" access="check"/>
+   <PARAM code="0x0011" name="Состояние дискретных входов" range="WORD · 0–0x000F" default="–" access="check"/>
+   <PARAM code="0x0012" name="Состояние дискретных выходов" range="WORD · 0–0x000F" default="–" access="check"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

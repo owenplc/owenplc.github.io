@@ -8,6 +8,43 @@
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pd200_visokotochnii_intelektualnii_datchik_davleniay_ex</SOURCE>
  <FUNC>PT</FUNC>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://docs.owen.ru/product/pd200-vysokotocnyj-intellektualnyj-datcik-davlenia/1158/83498">
+  <NOTE name="Применимость">Для исполнения RS-485. Сверьте маркировку взрывозащиты и способ передачи данных.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0000" name="Текущее значение давления" access="R" scale="FLOAT">Функция 0x03</REGISTER>
+  <REGISTER address="0004" name="Текущее значение температуры сенсора" access="R" scale="FLOAT">Функция 0x03</REGISTER>
+  <REGISTER address="0004" name="Нижняя граница диапазона давления е.и." access="R" scale="FLOAT">Функция 0x04</REGISTER>
+  <REGISTER address="0008" name="Верхняя граница диапазона давления е.и." access="R" scale="FLOAT">Функция 0x04</REGISTER>
+  <REGISTER address="0000" name="Корректировка нуля" access="W" scale="UINT16 · 0">Функция 0x06</REGISTER>
+  <REGISTER address="0002" name="Перезагрузка прибора" access="W" scale="UINT16 · 222">Функция 0x06</REGISTER>
+  <REGISTER address="0004" name="Возврат к заводским настройкам" access="W" scale="UINT16 · 165">Функция 0x06</REGISTER>
+  <REGISTER address="0028" name="Скорость обмена" access="R" scale="FLOAT">Функция 0x04</REGISTER>
+  <REGISTER address="002C" name="Адрес преобразователя" access="R" scale="FLOAT · 1.0…247">Функция 0x04</REGISTER>
+  <REGISTER address="0030" name="Контроль четности" access="R" scale="FLOAT · 0.0 - нет 1.0 - четный 2.0 - нечетный">Функция 0x04</REGISTER>
+  <REGISTER address="0034" name="Кол-во стоп-битов" access="R" scale="FLOAT · 1.0 - 1 2.0 - 2">Функция 0x04</REGISTER>
+  <REGISTER address="003C" name="Порядок байт во FLOAT" access="R" scale="FLOAT · 0.0 – ABCD 1.0 – CDAB 2.0 – BADC 3.0 – DCBA">Функция 0x04</REGISTER>
+  <REGISTER address="0028" name="Скорость обмена" access="W" scale="FLOAT">Функция 0x10</REGISTER>
+  <REGISTER address="002C" name="Адрес преобразователя" access="W" scale="FLOAT · 1.0…247">Функция 0x10</REGISTER>
+  <REGISTER address="0030" name="Контроль четности" access="W" scale="FLOAT · 0.0 - нет 1.0 - четный 2.0 - нечетный">Функция 0x10</REGISTER>
+  <REGISTER address="0034" name="Кол-во стоп-битов" access="W" scale="FLOAT · 1.0 - 1 2.0 - 2">Функция 0x10</REGISTER>
+  <REGISTER address="003C" name="Порядок байт во FLOAT" access="W" scale="FLOAT · 0.0 – ABCD 1.0 – CDAB 2.0 – BADC 3.0 – DCBA">Функция 0x10</REGISTER>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/pd200-vysokotocnyj-intellektualnyj-datcik-davlenia/1158/83498">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0000" name="Корректировка нуля" range="UINT16 · 0" default="—" access="W">Функция 0x06</PARAM>
+   <PARAM code="0x0002" name="Перезагрузка прибора" range="UINT16 · 222" default="—" access="W">Функция 0x06</PARAM>
+   <PARAM code="0x0004" name="Возврат к заводским настройкам" range="UINT16 · 165" default="—" access="W">Функция 0x06</PARAM>
+   <PARAM code="0x0028" name="Скорость обмена" range="FLOAT" default="—" access="W">Функция 0x10</PARAM>
+   <PARAM code="0x002C" name="Адрес преобразователя" range="FLOAT · 1.0…247" default="—" access="W">Функция 0x10</PARAM>
+   <PARAM code="0x0030" name="Контроль четности" range="FLOAT · 0.0 - нет 1.0 - четный 2.0 - нечетный" default="—" access="W">Функция 0x10</PARAM>
+   <PARAM code="0x0034" name="Кол-во стоп-битов" range="FLOAT · 1.0 - 1 2.0 - 2" default="—" access="W">Функция 0x10</PARAM>
+   <PARAM code="0x003C" name="Порядок байт во FLOAT" range="FLOAT · 0.0 – ABCD 1.0 – CDAB 2.0 – BADC 3.0 – DCBA" default="—" access="W">Функция 0x10</PARAM>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
   <Bl0 Name="Font"/>

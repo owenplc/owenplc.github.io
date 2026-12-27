@@ -7,4 +7,149 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/smi2_m</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/smi2-m/778">
+  <NOTE name="Применимость">Устройство поддерживает режимы Master, Slave и Spy. Параметры опроса зависят от выбранного режима.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0209" name="Скорость COM-порта" access="RW" scale="Enum 14"/>
+  <REGISTER address="020A" name="Размер данных" access="RW" scale="Enum 2 · 0 – 8 бит"/>
+  <REGISTER address="020B" name="Количество стоп-бит" access="RW" scale="Enum 2 · 0 – 1 стоп-бит , 1 – 2 стоп-бита"/>
+  <REGISTER address="020C" name="Контроль четности" access="RW" scale="Enum 3 · 0 – Нет , 1 – Чет, 2– Нечет"/>
+  <REGISTER address="0210" name="Признак конца кадра" access="RW" scale="Unsigned 8 · 0 – IDLE frame , 1 – 3.5 char (Modbus spec)"/>
+  <REGISTER address="0FA0" name="Режим работы устройства" access="RW" scale="Enum 3 · 0 – SLAVE , 1 – MASTER, 2 – SPY"/>
+  <REGISTER address="1388" name="Сохранить настройки во flash-память по RS" access="RW" scale="Enum 2 · 0 - Отсутствие команды 1 - Сохранить"/>
+  <REGISTER address="0FB4" name="Протокол" access="RW" scale="Enum 2 · 0 – RTU , 1 – ASCII"/>
+  <REGISTER address="0FB5" name="Адрес устройства" access="RW" scale="Unsigned 8 · 1 …255"/>
+  <REGISTER address="0FB6" name="Таймаут ответа" access="RW" scale="Unsigned 16 · 300… 1000 …10000 мс"/>
+  <REGISTER address="0FB7" name="Функция Modbus" access="RW" scale="Enum 2"/>
+  <REGISTER address="0FB8" name="Адрес регистра" access="RW" scale="Unsigned 16 · 0"/>
+  <REGISTER address="0FB9" name="Период опроса" access="RW" scale="Unsigned 16 · 100… 200 …65535 мс"/>
+  <REGISTER address="0FC8" name="Адрес устройства" access="RW" scale="Unsigned 8 · 0… 1 …255"/>
+  <REGISTER address="0FC9" name="Номер функции" access="RW" scale="Enum 4"/>
+  <REGISTER address="0FCA" name="Адрес регистра" access="RW" scale="Unsigned 16 · 0… 1 …65535"/>
+  <REGISTER address="020F" name="Slave ID индикатора" access="RW" scale="Unsigned 8 · 1 …255"/>
+  <REGISTER address="0FDD" name="Порядок байт" access="RW" scale="Enum 4"/>
+  <REGISTER address="0FDE" name="Таймаут безопасного состояния" access="RW" scale="Unsigned 16 · 0 …60 с"/>
+  <REGISTER address="0FDF" name="Битовая маска безопасного состояния" access="RW" scale="Unsigned 32 · 0… 70404046 …4294967295"/>
+  <REGISTER address="0FE1" name="Цвет безопасного состояния" access="RW" scale="Enum 3 · 0 – Зеленый , 1 – Красный, 2 – Желтый"/>
+  <REGISTER address="0FE2" name="Мигание безопасного состояния" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="1004" name="Цвет" access="RW" scale="Enum 3 · 0 – Зеленый , 1 – Красный, 2 – Желтый"/>
+  <REGISTER address="1005" name="Яркость" access="RW" scale="Unsigned 8 · 0… 75 …100 %"/>
+  <REGISTER address="1006" name="Мигание" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="1007" name="Период мигания" access="RW" scale="Unsigned 16 · 250… 1000 …3000 мс"/>
+  <REGISTER address="1008" name="Число ведущих нулей" access="RW" scale="Enum 4 · 0 – «0» , 1 – «1», 2 – «2», 3 – «3»"/>
+  <REGISTER address="1009" name="Период сдвига бегущей строки" access="RW" scale="Unsigned 16 · 100 …1500 мс"/>
+  <REGISTER address="100A" name="Режим отображения" access="RW" scale="Enum 3 · 0 – Статичный , 1 – Бегущая строка 2 – Числовая бегущая строка"/>
+  <REGISTER address="100B" name="Тип переменной" access="RW" scale="Enum 8"/>
+  <REGISTER address="100C" name="Положение десятичной точки" access="RW" scale="Enum 4"/>
+  <REGISTER address="100D" name="Коэффициент сдвига" access="RW" scale="Float 32 · –999.0… 0.0 …9999.0"/>
+  <REGISTER address="100F" name="Коэффициент наклона" access="RW" scale="Float 32 · –999.0… 1.0 …9999.0"/>
+  <REGISTER address="1068" name="INT" access="RW" scale="Signed 16 · –32768… 0 …32767"/>
+  <REGISTER address="1069" name="UINT" access="RW" scale="Unsigned 16 · 0 …65535"/>
+  <REGISTER address="106A" name="DINT" access="RW" scale="Signed 32 · –2147483648… 0 …2147483647"/>
+  <REGISTER address="106C" name="UDINT" access="RW" scale="Unsigned 32 · 0 …4294967295"/>
+  <REGISTER address="106E" name="REAL" access="RW" scale="Float 32 · –-3.402823E+38… 0 …3.402823E+38"/>
+  <REGISTER address="1070" name="STRING" access="RW" scale="String 256 · 4…32"/>
+  <REGISTER address="1099" name="Длина строки" access="RW" scale="Unsigned 8 · 4 …32"/>
+  <REGISTER address="109A" name="Портрет" access="RW" scale="Unsigned 32 · 0 …4294967295"/>
+  <REGISTER address="109C" name="Время" access="RW" scale="Unsigned 32 · 0 …4294967295"/>
+  <REGISTER address="10CC" name="Встроенная логика" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="10CD" name="Цвет" access="RW" scale="Enum 3 · 0 – Зеленый , 1 – Красный, 2 – Желтый"/>
+  <REGISTER address="10CE" name="Мигание" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="10D6" name="Задействовать" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="10D7" name="Верхняя граница" access="RW" scale="Float 32 · –999.0… 0.0 …9999.0"/>
+  <REGISTER address="10D9" name="Гистерезис" access="RW" scale="Float 32 · 0.0 …9999.0"/>
+  <REGISTER address="10DB" name="Цвет" access="RW" scale="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый"/>
+  <REGISTER address="10DC" name="Мигание" access="RW" scale="Enum 2 · 0 – Выключено, 1 – Включено"/>
+  <REGISTER address="10E0" name="Задействовать" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="10E1" name="Верхняя граница" access="RW" scale="Float 32 · –999.0… 0.0 …9999.0"/>
+  <REGISTER address="10E3" name="Гистерезис" access="RW" scale="Float 32 · 0.0 …9999.0"/>
+  <REGISTER address="10E5" name="Цвет" access="RW" scale="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый"/>
+  <REGISTER address="10E6" name="Мигание" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="10EA" name="Задействовать" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="10EB" name="Верхняя граница" access="RW" scale="Float 32 · –999.0… 0.0 …9999.0"/>
+  <REGISTER address="10ED" name="Гистерезис" access="RW" scale="Float 32 · 0.0 …9999.0"/>
+  <REGISTER address="10EF" name="Цвет" access="RW" scale="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый"/>
+  <REGISTER address="10F0" name="Мигание" access="RW" scale="Enum 2 · 0 – Выключено, 1 – Включено"/>
+  <REGISTER address="10F4" name="Задействовать" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="10F5" name="Верхняя граница" access="RW" scale="Float 32 · –999.0… 0.0 …9999.0"/>
+  <REGISTER address="10F7" name="Гистерезис" access="RW" scale="Float 32 · 0.0 …9999.0"/>
+  <REGISTER address="10F9" name="Цвет" access="RW" scale="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый"/>
+  <REGISTER address="10FA" name="Мигание" access="RW" scale="Enum 2 · 0 – Выключено , 1 – Включено"/>
+  <REGISTER address="F0B4" name="Статус" access="R" scale="Unsigned 32 · 0 …4294967295"/>
+  <REGISTER address="F0B8" name="Остаток ресурса flash-памяти" access="R" scale="Unsigned 16 · 0...100"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/smi2-m/778">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave / Spy" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0209" name="Скорость COM-порта" range="Enum 14" default="—" access="RW"/>
+   <PARAM code="0x020A" name="Размер данных" range="Enum 2 · 0 – 8 бит" default="—" access="RW"/>
+   <PARAM code="0x020B" name="Количество стоп-бит" range="Enum 2 · 0 – 1 стоп-бит , 1 – 2 стоп-бита" default="—" access="RW"/>
+   <PARAM code="0x020C" name="Контроль четности" range="Enum 3 · 0 – Нет , 1 – Чет, 2– Нечет" default="—" access="RW"/>
+   <PARAM code="0x0210" name="Признак конца кадра" range="Unsigned 8 · 0 – IDLE frame , 1 – 3.5 char (Modbus spec)" default="—" access="RW"/>
+   <PARAM code="0x0FA0" name="Режим работы устройства" range="Enum 3 · 0 – SLAVE , 1 – MASTER, 2 – SPY" default="—" access="RW"/>
+   <PARAM code="0x1388" name="Сохранить настройки во flash-память по RS" range="Enum 2 · 0 - Отсутствие команды 1 - Сохранить" default="—" access="RW"/>
+   <PARAM code="0x0FB4" name="Протокол" range="Enum 2 · 0 – RTU , 1 – ASCII" default="—" access="RW"/>
+   <PARAM code="0x0FB5" name="Адрес устройства" range="Unsigned 8 · 1 …255" default="—" access="RW"/>
+   <PARAM code="0x0FB6" name="Таймаут ответа" range="Unsigned 16 · 300… 1000 …10000 мс" default="—" access="RW"/>
+   <PARAM code="0x0FB7" name="Функция Modbus" range="Enum 2" default="—" access="RW"/>
+   <PARAM code="0x0FB8" name="Адрес регистра" range="Unsigned 16 · 0" default="—" access="RW"/>
+   <PARAM code="0x0FB9" name="Период опроса" range="Unsigned 16 · 100… 200 …65535 мс" default="—" access="RW"/>
+   <PARAM code="0x0FC8" name="Адрес устройства" range="Unsigned 8 · 0… 1 …255" default="—" access="RW"/>
+   <PARAM code="0x0FC9" name="Номер функции" range="Enum 4" default="—" access="RW"/>
+   <PARAM code="0x0FCA" name="Адрес регистра" range="Unsigned 16 · 0… 1 …65535" default="—" access="RW"/>
+   <PARAM code="0x020F" name="Slave ID индикатора" range="Unsigned 8 · 1 …255" default="—" access="RW"/>
+   <PARAM code="0x0FDD" name="Порядок байт" range="Enum 4" default="—" access="RW"/>
+   <PARAM code="0x0FDE" name="Таймаут безопасного состояния" range="Unsigned 16 · 0 …60 с" default="—" access="RW"/>
+   <PARAM code="0x0FDF" name="Битовая маска безопасного состояния" range="Unsigned 32 · 0… 70404046 …4294967295" default="—" access="RW"/>
+   <PARAM code="0x0FE1" name="Цвет безопасного состояния" range="Enum 3 · 0 – Зеленый , 1 – Красный, 2 – Желтый" default="—" access="RW"/>
+   <PARAM code="0x0FE2" name="Мигание безопасного состояния" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x1004" name="Цвет" range="Enum 3 · 0 – Зеленый , 1 – Красный, 2 – Желтый" default="—" access="RW"/>
+   <PARAM code="0x1005" name="Яркость" range="Unsigned 8 · 0… 75 …100 %" default="—" access="RW"/>
+   <PARAM code="0x1006" name="Мигание" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x1007" name="Период мигания" range="Unsigned 16 · 250… 1000 …3000 мс" default="—" access="RW"/>
+   <PARAM code="0x1008" name="Число ведущих нулей" range="Enum 4 · 0 – «0» , 1 – «1», 2 – «2», 3 – «3»" default="—" access="RW"/>
+   <PARAM code="0x1009" name="Период сдвига бегущей строки" range="Unsigned 16 · 100 …1500 мс" default="—" access="RW"/>
+   <PARAM code="0x100A" name="Режим отображения" range="Enum 3 · 0 – Статичный , 1 – Бегущая строка 2 – Числовая бегущая строка" default="—" access="RW"/>
+   <PARAM code="0x100B" name="Тип переменной" range="Enum 8" default="—" access="RW"/>
+   <PARAM code="0x100C" name="Положение десятичной точки" range="Enum 4" default="—" access="RW"/>
+   <PARAM code="0x100D" name="Коэффициент сдвига" range="Float 32 · –999.0… 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x100F" name="Коэффициент наклона" range="Float 32 · –999.0… 1.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x1068" name="INT" range="Signed 16 · –32768… 0 …32767" default="—" access="RW"/>
+   <PARAM code="0x1069" name="UINT" range="Unsigned 16 · 0 …65535" default="—" access="RW"/>
+   <PARAM code="0x106A" name="DINT" range="Signed 32 · –2147483648… 0 …2147483647" default="—" access="RW"/>
+   <PARAM code="0x106C" name="UDINT" range="Unsigned 32 · 0 …4294967295" default="—" access="RW"/>
+   <PARAM code="0x106E" name="REAL" range="Float 32 · –-3.402823E+38… 0 …3.402823E+38" default="—" access="RW"/>
+   <PARAM code="0x1070" name="STRING" range="String 256 · 4…32" default="—" access="RW"/>
+   <PARAM code="0x1099" name="Длина строки" range="Unsigned 8 · 4 …32" default="—" access="RW"/>
+   <PARAM code="0x109A" name="Портрет" range="Unsigned 32 · 0 …4294967295" default="—" access="RW"/>
+   <PARAM code="0x109C" name="Время" range="Unsigned 32 · 0 …4294967295" default="—" access="RW"/>
+   <PARAM code="0x10CC" name="Встроенная логика" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10CD" name="Цвет" range="Enum 3 · 0 – Зеленый , 1 – Красный, 2 – Желтый" default="—" access="RW"/>
+   <PARAM code="0x10CE" name="Мигание" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10D6" name="Задействовать" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10D7" name="Верхняя граница" range="Float 32 · –999.0… 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10D9" name="Гистерезис" range="Float 32 · 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10DB" name="Цвет" range="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый" default="—" access="RW"/>
+   <PARAM code="0x10DC" name="Мигание" range="Enum 2 · 0 – Выключено, 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10E0" name="Задействовать" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10E1" name="Верхняя граница" range="Float 32 · –999.0… 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10E3" name="Гистерезис" range="Float 32 · 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10E5" name="Цвет" range="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый" default="—" access="RW"/>
+   <PARAM code="0x10E6" name="Мигание" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10EA" name="Задействовать" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10EB" name="Верхняя граница" range="Float 32 · –999.0… 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10ED" name="Гистерезис" range="Float 32 · 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10EF" name="Цвет" range="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый" default="—" access="RW"/>
+   <PARAM code="0x10F0" name="Мигание" range="Enum 2 · 0 – Выключено, 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10F4" name="Задействовать" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+   <PARAM code="0x10F5" name="Верхняя граница" range="Float 32 · –999.0… 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10F7" name="Гистерезис" range="Float 32 · 0.0 …9999.0" default="—" access="RW"/>
+   <PARAM code="0x10F9" name="Цвет" range="Enum 3 · 0 – Зеленый, 1 – Красный , 2 – Желтый" default="—" access="RW"/>
+   <PARAM code="0x10FA" name="Мигание" range="Enum 2 · 0 – Выключено , 1 – Включено" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -11,6 +11,15 @@
  <!-- Показан только интерфейс RS-485 у МВ110-224.8АС. Проверяйте исполнение прибора. -->
  <PIN>14</PIN>
  <PIN>13</PIN>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485">
+  <NOTE name="Применимость">Для марки МВ110-224.8АС сверяйте версию модуля. Карта другой модификации сюда не перенесена.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" type="s" default="A1"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SV" viewBox="-1 -1 42.609 38.081">
   <Bl0 Name="Font"/>

@@ -1,10 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение содержания хлора и озона ОВЕН КОРАЛЛ-ХЛ">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение содержания хлора и озона</SNAME>
+ <SNAME>Датчик хлора и озона</SNAME>
  <FAMILY>КОРАЛЛ-ХЛ</FAMILY>
  <MARK>КОРАЛЛ-ХЛ</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/korall_hl</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/kr_korall-hl.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0001" name="Адрес устройства" access="RW" scale="uint16_t · 1...247, по умолчанию 1" page="2"/>
+  <REGISTER address="0141" name="Восстановление заводской калибровки" access="W" scale="uint16_t · запись 1 для сброса к заводским настройкам" page="2"/>
+  <REGISTER address="020E" name="Значение дезинфектанта" access="R" scale="float" page="2"/>
+  <REGISTER address="0210" name="Напряжение электрода" access="R" scale="float" page="2"/>
+  <REGISTER address="0212" name="Температура" access="R" scale="float · °C" page="2"/>
+  <REGISTER address="0214" name="Напряжение (температура)" access="R" scale="float" page="2"/>
+  <REGISTER address="0216" name="Низкая точка калибровки (значение)" access="RW" scale="float" page="2"/>
+  <REGISTER address="0218" name="Низкая точка (напряжение)" access="RW" scale="float" page="2"/>
+  <REGISTER address="021E" name="Высокая точка (значение)" access="RW" scale="float" page="2"/>
+  <REGISTER address="0220" name="Высокая точка (напряжение)" access="RW" scale="float" page="2"/>
+  <REGISTER address="0222" name="Чувствительность" access="R" scale="float" page="2"/>
+  <REGISTER address="0224" name="Заводская низкая точка (знач.)" access="R" scale="float" page="2"/>
+  <REGISTER address="0226" name="Заводская низкая точка (напр.)" access="R" scale="float" page="2"/>
+  <REGISTER address="022C" name="Заводская высокая точка (знач.)" access="R" scale="float" page="2"/>
+  <REGISTER address="022E" name="Заводская высокая точка (напр.)" access="R" scale="float" page="2"/>
+  <REGISTER address="0230" name="Заводская чувствительность" access="R" scale="float" page="2"/>
+  <REGISTER address="0232" name="Запись низкой точки калибровки" access="RW" scale="float" page="2"/>
+  <REGISTER address="0234" name="Запись высокой точки калибровки" access="RW" scale="float" page="2"/>
+  <REGISTER address="0236" name="Волатильность" access="R" scale="float" page="2"/>
+  <REGISTER address="0238" name="Время выборки флуктуаций" access="RW" scale="uint16_t" page="2"/>
+  <REGISTER address="0239" name="Калибровка температуры (одна точка)" access="RW" scale="float · °C" page="2"/>
+  <REGISTER address="023B" name="Сценарий использования" access="RW" scale="uint16_t" page="2"/>
+  <REGISTER address="1101" name="Скорость порта" access="RW" scale="uint16_t · 1=4800, 2=9600 (по умолч.), 3=19200, 4=38400, 5=57600" page="2"/>
+  <REGISTER address="1102" name="Настройки порта" access="RW" scale="uint16_t · 1=N81 (по умолч.), 2=N82, 3=E81, 4=O81" page="2"/>
+  <REGISTER address="1388" name="Серийный номер" access="R" scale="string" page="2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/kr_korall-hl.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0001" name="Адрес устройства" range="uint16_t · 1...247, по умолчанию 1" default="—" access="RW" page="2"/>
+   <PARAM code="0x0141" name="Восстановление заводской калибровки" range="uint16_t · запись 1 для сброса к заводским настройкам" default="—" access="W" page="2"/>
+   <PARAM code="0x0216" name="Низкая точка калибровки (значение)" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x0218" name="Низкая точка (напряжение)" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x021E" name="Высокая точка (значение)" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x0220" name="Высокая точка (напряжение)" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x0232" name="Запись низкой точки калибровки" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x0234" name="Запись высокой точки калибровки" range="float" default="—" access="RW" page="2"/>
+   <PARAM code="0x0238" name="Время выборки флуктуаций" range="uint16_t" default="—" access="RW" page="2"/>
+   <PARAM code="0x0239" name="Калибровка температуры (одна точка)" range="float · °C" default="—" access="RW" page="2"/>
+   <PARAM code="0x023B" name="Сценарий использования" range="uint16_t" default="—" access="RW" page="2"/>
+   <PARAM code="0x1101" name="Скорость порта" range="uint16_t · 1=4800, 2=9600 (по умолч.), 3=19200, 4=38400, 5=57600" default="—" access="RW" page="2"/>
+   <PARAM code="0x1102" name="Настройки порта" range="uint16_t · 1=N81 (по умолч.), 2=N82, 3=E81, 4=O81" default="—" access="RW" page="2"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

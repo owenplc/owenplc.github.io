@@ -7,4 +7,159 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_analogovogo_vivoda_ethernet_mu210</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://owen.ru/downloads/re_mu210-502_hw.pdf">
+  <NOTE name="Применимость">Использовано руководство для аппаратной версии, указанной в источнике.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="0BB8" name="Значение выхода 1 в ‰" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="24"/>
+  <REGISTER address="0BB9" name="Значение выхода 2 в ‰" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BBA" name="Значение выхода 3 в ‰" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BBB" name="Значение выхода 4 в ‰" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BBC" name="Значение выхода 5 в ‰" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BBD" name="Значение выхода 6 в ‰" access="RW" scale="UINT16" page="24"/>
+  <REGISTER address="0BD8" name="Безопасное значение выхода 1" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="24"/>
+  <REGISTER address="0BD9" name="Безопасное значение выхода 2" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BDA" name="Безопасное значение выхода 3" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BDB" name="Безопасное значение выхода 4" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BDC" name="Безопасное значение выхода 5" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BDD" name="Безопасное значение выхода 6" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BF8" name="Значение выхода 1 в мкА/мВ" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BF9" name="Значение выхода 2 в мкА/мВ" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BFA" name="Значение выхода 3 в мкА/мВ" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BFB" name="Значение выхода 4 в мкА/мВ" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0BFC" name="Значение выхода 5 в мкА/мВ" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0BFD" name="Значение выхода 6 в мкА/мВ" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0C38" name="Состояние выхода 1" access="R" scale="UINT 16" page="25"/>
+  <REGISTER address="0C39" name="Состояние выхода 2" access="R" scale="UINT 16" page="25"/>
+  <REGISTER address="0C3A" name="Состояние выхода 3" access="R" scale="UINT 16" page="25"/>
+  <REGISTER address="0C3B" name="Состояние выхода 4" access="R" scale="UINT 16" page="25"/>
+  <REGISTER address="0C3C" name="Состояние выхода 5" access="R" scale="UINT 16" page="25"/>
+  <REGISTER address="0C3D" name="Состояние выхода 6" access="R" scale="UINT 16" page="25"/>
+  <REGISTER address="0C58" name="Режим работы выхода 1" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0C59" name="Режим работы выхода 2" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0C5A" name="Режим работы выхода 3" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0C5B" name="Режим работы выхода 4" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0C5C" name="Режим работы выхода 5" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0C5D" name="Режим работы выхода 6" access="RW" scale="UINT 16" page="25"/>
+  <REGISTER address="0C78" name="Состояние диагностики выходов" access="R" scale="UINT 8 · 0…FF" page="25"/>
+  <REGISTER address="0FA1" name="Состояние выходов после завершения перегрева" access="RW" scale="UINT 16 · 0 - отключены, 1 - восстановить предыдущие значения" page="25"/>
+  <REGISTER address="F0B8" name="Температура модуля" access="R" scale="FLOAT 32 · -200 до 200" page="25"/>
+  <REGISTER address="F07B" name="Время в миллисекундах" access="R" scale="UINT 32" page="25"/>
+  <REGISTER address="F07D" name="Новое время" access="RW" scale="UINT 32 · Дата/Время в секундах с 1 января 2000 г." page="25"/>
+  <REGISTER address="F07F" name="Записать новое время" access="RW" scale="UINT 16 · 0 – не записывать; 1 – записать" page="25"/>
+  <REGISTER address="F080" name="Время и дата (UTC)" access="R" scale="UINT 32 · Дата/Время в секундах с 1 января 2000 г." page="25"/>
+  <REGISTER address="F082" name="Часовой пояс" access="RW" scale="INT 16" page="25"/>
+  <REGISTER address="F100" name="MAC адрес" access="R" scale="UINT 48" page="25"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="UINT 32" page="25"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="UINT 32" page="25"/>
+  <REGISTER address="0014" name="Установить IP-адрес" access="RW" scale="UINT 32" page="26"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="RW" scale="UINT 32" page="26"/>
+  <REGISTER address="0018" name="Установить IP-адрес шлюза" access="RW" scale="UINT 32" page="26"/>
+  <REGISTER address="001A" name="Текущий IP-адрес" access="R" scale="UINT 32" page="26"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="R" scale="UINT 32" page="26"/>
+  <REGISTER address="001E" name="Текущий IP-адрес шлюза" access="R" scale="UINT 32" page="26"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл.; 2 – разовая установка кнопкой" page="26"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="26"/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="RW" scale="UINT 16" page="26"/>
+  <REGISTER address="02BC" name="Тайм-аут перехода в безопасное состояние" access="RW" scale="UINT 8" page="26"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования" access="RW" scale="UINT 8 · 0 – заблокировано; 1– разрешено" page="26"/>
+  <REGISTER address="02BE" name="Управление и запись значений" access="RW" scale="UINT 8 · 0 – заблокировано; 1– разрешено" page="26"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus" access="RW" scale="UINT 8 · 0 – запрет; 1– чтение; 2– запись; 3– доступ" page="26"/>
+  <REGISTER address="0321" name="Состояние батареи (напряжение)" access="R" scale="UINT 16 · 0…3300 (мВ)" page="26"/>
+  <REGISTER address="0384" name="Период архивирования" access="RW" scale="UINT 16 · 10…3600 (секунд); заводская настройка — 30" page="26"/>
+  <REGISTER address="1600" name="Включение/Отключение NTP" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="26"/>
+  <REGISTER address="1601" name="Пул NTP серверов" access="RW" scale="STRING 256" page="26"/>
+  <REGISTER address="1641" name="NTP сервер 1" access="RW" scale="UINT 32" page="26"/>
+  <REGISTER address="1645" name="Период синхронизации NTP" access="RW" scale="UINT 16 · 5…65535 с" page="26"/>
+  <REGISTER address="1646" name="Статус NTP" access="RW" scale="UINT 16 · 0 – отключено; 1 – опрос; 2 – синхронизировано" page="26"/>
+  <REGISTER address="1700" name="Подключение к брокеру MQTT" access="R" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="27"/>
+  <REGISTER address="1728" name="Логин MQTT" access="RW" scale="STRING 256" page="27"/>
+  <REGISTER address="1748" name="Пароль MQTT" access="RW" scale="STRING 256" page="27"/>
+  <REGISTER address="1708" name="Имя устройства MQTT" access="RW" scale="STRING 256" page="27"/>
+  <REGISTER address="1769" name="Адрес брокера MQTT" access="RW" scale="STRING 256" page="27"/>
+  <REGISTER address="1703" name="Порт MQTT" access="RW" scale="UINT 16 · 0…65535" page="27"/>
+  <REGISTER address="1707" name="Хранение последнего сообщения MQTT" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="27"/>
+  <REGISTER address="1704" name="Интервал публикации MQTT" access="RW" scale="UINT 16 · 5…600 с" page="27"/>
+  <REGISTER address="1705" name="Качество обслуживания MQTT" access="RW" scale="UINT 16 · 0 – QoS0; 1 – QoS1; 2 – QoS2" page="27"/>
+  <REGISTER address="1768" name="Интервал Keep Alive MQTT" access="RW" scale="UINT 16 · 0…600 с" page="27"/>
+  <REGISTER address="1789" name="Статус MQTT" access="R" scale="UINT 16 · 0 – отключено; 1 – подключено; 2 – ошибка соединения" page="27"/>
+  <REGISTER address="178A" name="Включить (MQTTstatus)" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="27"/>
+  <REGISTER address="1400" name="Включение/Отключение SNMP" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="27"/>
+  <REGISTER address="1771" name="Сообщество для чтения SNMP" access="RW" scale="STRING 256" page="27"/>
+  <REGISTER address="1781" name="Сообщество для записи SNMP" access="RW" scale="STRING 256" page="27"/>
+  <REGISTER address="1401" name="IP адрес для ловушки SNMP" access="RW" scale="UINT 32" page="27"/>
+  <REGISTER address="1403" name="Номер порта для ловушки" access="RW" scale="UINT 16 · 0…65535" page="27"/>
+  <REGISTER address="1404" name="Версия SNMP" access="RW" scale="UINT 16 · 0 – SNMPv1; 1 – SNMPv2" page="27"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_mu210-502_hw.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+   <PARAM code="TCP" name="Одновременные соединения, не более" range="4" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0BB8" name="Значение выхода 1 в ‰" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BB9" name="Значение выхода 2 в ‰" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BBA" name="Значение выхода 3 в ‰" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BBB" name="Значение выхода 4 в ‰" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BBC" name="Значение выхода 5 в ‰" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BBD" name="Значение выхода 6 в ‰" range="UINT16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BD8" name="Безопасное значение выхода 1" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BD9" name="Безопасное значение выхода 2" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BDA" name="Безопасное значение выхода 3" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BDB" name="Безопасное значение выхода 4" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BDC" name="Безопасное значение выхода 5" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BDD" name="Безопасное значение выхода 6" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BF8" name="Значение выхода 1 в мкА/мВ" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BF9" name="Значение выхода 2 в мкА/мВ" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BFA" name="Значение выхода 3 в мкА/мВ" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BFB" name="Значение выхода 4 в мкА/мВ" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0BFC" name="Значение выхода 5 в мкА/мВ" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0BFD" name="Значение выхода 6 в мкА/мВ" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0C58" name="Режим работы выхода 1" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0C59" name="Режим работы выхода 2" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0C5A" name="Режим работы выхода 3" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0C5B" name="Режим работы выхода 4" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0C5C" name="Режим работы выхода 5" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0C5D" name="Режим работы выхода 6" range="UINT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x0FA1" name="Состояние выходов после завершения перегрева" range="UINT 16 · 0 - отключены, 1 - восстановить предыдущие значения" default="—" access="RW" page="25"/>
+   <PARAM code="0xF07D" name="Новое время" range="UINT 32 · Дата/Время в секундах с 1 января 2000 г." default="—" access="RW" page="25"/>
+   <PARAM code="0xF07F" name="Записать новое время" range="UINT 16 · 0 – не записывать; 1 – записать" default="—" access="RW" page="25"/>
+   <PARAM code="0xF082" name="Часовой пояс" range="INT 16" default="—" access="RW" page="25"/>
+   <PARAM code="0x000C" name="DNS сервер 1" range="UINT 32" default="—" access="RW" page="25"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="UINT 32" default="—" access="RW" page="25"/>
+   <PARAM code="0x0014" name="Установить IP-адрес" range="UINT 32" default="—" access="RW" page="26"/>
+   <PARAM code="0x0016" name="Установить маску подсети" range="UINT 32" default="—" access="RW" page="26"/>
+   <PARAM code="0x0018" name="Установить IP-адрес шлюза" range="UINT 32" default="—" access="RW" page="26"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="UINT 16 · 0 – выкл.; 1 – вкл.; 2 – разовая установка кнопкой" default="—" access="RW" page="26"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="26"/>
+   <PARAM code="0x0024" name="Статус подключения к OwenCloud" range="UINT 16" default="—" access="RW" page="26"/>
+   <PARAM code="0x02BC" name="Тайм-аут перехода в безопасное состояние" range="UINT 8" default="—" access="RW" page="26"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования" range="UINT 8 · 0 – заблокировано; 1– разрешено" default="—" access="RW" page="26"/>
+   <PARAM code="0x02BE" name="Управление и запись значений" range="UINT 8 · 0 – заблокировано; 1– разрешено" default="—" access="RW" page="26"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus" range="UINT 8 · 0 – запрет; 1– чтение; 2– запись; 3– доступ" default="—" access="RW" page="26"/>
+   <PARAM code="0x0384" name="Период архивирования" range="UINT 16 · 10…3600 (секунд); заводская настройка — 30" default="—" access="RW" page="26"/>
+   <PARAM code="0x1600" name="Включение/Отключение NTP" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="26"/>
+   <PARAM code="0x1601" name="Пул NTP серверов" range="STRING 256" default="—" access="RW" page="26"/>
+   <PARAM code="0x1641" name="NTP сервер 1" range="UINT 32" default="—" access="RW" page="26"/>
+   <PARAM code="0x1645" name="Период синхронизации NTP" range="UINT 16 · 5…65535 с" default="—" access="RW" page="26"/>
+   <PARAM code="0x1646" name="Статус NTP" range="UINT 16 · 0 – отключено; 1 – опрос; 2 – синхронизировано" default="—" access="RW" page="26"/>
+   <PARAM code="0x1728" name="Логин MQTT" range="STRING 256" default="—" access="RW" page="27"/>
+   <PARAM code="0x1748" name="Пароль MQTT" range="STRING 256" default="—" access="RW" page="27"/>
+   <PARAM code="0x1708" name="Имя устройства MQTT" range="STRING 256" default="—" access="RW" page="27"/>
+   <PARAM code="0x1769" name="Адрес брокера MQTT" range="STRING 256" default="—" access="RW" page="27"/>
+   <PARAM code="0x1703" name="Порт MQTT" range="UINT 16 · 0…65535" default="—" access="RW" page="27"/>
+   <PARAM code="0x1707" name="Хранение последнего сообщения MQTT" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="27"/>
+   <PARAM code="0x1704" name="Интервал публикации MQTT" range="UINT 16 · 5…600 с" default="—" access="RW" page="27"/>
+   <PARAM code="0x1705" name="Качество обслуживания MQTT" range="UINT 16 · 0 – QoS0; 1 – QoS1; 2 – QoS2" default="—" access="RW" page="27"/>
+   <PARAM code="0x1768" name="Интервал Keep Alive MQTT" range="UINT 16 · 0…600 с" default="—" access="RW" page="27"/>
+   <PARAM code="0x178A" name="Включить (MQTTstatus)" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="27"/>
+   <PARAM code="0x1400" name="Включение/Отключение SNMP" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="27"/>
+   <PARAM code="0x1771" name="Сообщество для чтения SNMP" range="STRING 256" default="—" access="RW" page="27"/>
+   <PARAM code="0x1781" name="Сообщество для записи SNMP" range="STRING 256" default="—" access="RW" page="27"/>
+   <PARAM code="0x1401" name="IP адрес для ловушки SNMP" range="UINT 32" default="—" access="RW" page="27"/>
+   <PARAM code="0x1403" name="Номер порта для ловушки" range="UINT 16 · 0…65535" default="—" access="RW" page="27"/>
+   <PARAM code="0x1404" name="Версия SNMP" range="UINT 16 · 0 – SNMPv1; 1 – SNMPv2" default="—" access="RW" page="27"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

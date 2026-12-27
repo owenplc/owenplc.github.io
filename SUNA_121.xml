@@ -7,6 +7,86 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/suna_121</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_suna121.01.00-08.00.pdf">
+  <NOTE name="Применимость">Приведены регистры алгоритмов 01.00–08.00. Для 00.00 и 09.00 карта по этому источнику не подтверждена.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0200" name="Битовая маска входов" access="R" scale="word" page="38" model="01.00–08.00"/>
+  <REGISTER address="0202" name="Битовая маска выходов" access="R" scale="word" page="39" model="01.00–08.00"/>
+  <REGISTER address="0204" name="Аналоговый датчик давления" access="R" scale="real · 0…100" page="39" model="01.00–08.00"/>
+  <REGISTER address="0206" name="Аналоговый датчик уровня" access="R" scale="real · 0…100" page="40" model="01.00–08.00"/>
+  <REGISTER address="020C" name="Время наработки насоса 1" access="R" scale="word" page="40" model="01.00–08.00"/>
+  <REGISTER address="020D" name="Время наработки насоса 2" access="R" scale="word" page="40" model="01.00–08.00"/>
+  <REGISTER address="020E" name="Время наработки насоса 3" access="R" scale="word" page="40" model="01.00–08.00"/>
+  <REGISTER address="020F" name="Период смены насосов по наработке, ч" access="RW" scale="real · 0...900" page="40" model="01.00–08.00"/>
+  <REGISTER address="0211" name="Пауза переключения насосов при смене, с" access="RW" scale="word · 0...3600" page="40" model="01.00–08.00"/>
+  <REGISTER address="0212" name="Минимальное время нахождения насоса в выключенном состоянии, с" access="RW" scale="word · 1...3600" page="40" model="01.00–08.00"/>
+  <REGISTER address="0213" name="Источник сигнала PDS" access="RW" scale="word · 0 - Индивидульно, 1 - PDS1, 2 - PDS2, 3 - PDS3" page="40" model="01.00–08.00"/>
+  <REGISTER address="0214" name="Командное слово &quot;Включить&quot;" access="W" scale="word" page="40" model="01.00–08.00"/>
+  <REGISTER address="0215" name="Командное слово &quot;Выключить&quot;" access="W" scale="word" page="40" model="01.00–08.00"/>
+  <REGISTER address="0216" name="Текущее состояние системы" access="R" scale="word · 0 - Стоп, 1 - Тест, 2 - Работа, 3 - Авария" page="40" model="01.00–08.00"/>
+  <REGISTER address="0217" name="Битовая маска состояния команд" access="R" scale="word" page="40" model="01.00–08.00"/>
+  <REGISTER address="0218" name="Давление после насосной группы" access="R" scale="word · 0 – Норма, 1 – Меньше, 2 – Больше, 3 - Авария" page="41" model="01.00–08.00"/>
+  <REGISTER address="0219" name="Уровень жидкости (дискретный)" access="R" scale="word · 0 - Ниже Ур1, 1 - Выше Ур1, 2 - Выше Ур2" page="41" model="01.00–08.00"/>
+  <REGISTER address="021A" name="Код состояния насоса 1" access="R" scale="word" page="41" model="01.00–08.00"/>
+  <REGISTER address="021B" name="Код состояния насоса 2" access="R" scale="word" page="41" model="01.00–08.00"/>
+  <REGISTER address="021C" name="Код состояния насоса 3" access="R" scale="word" page="41" model="01.00–08.00"/>
+  <REGISTER address="021D" name="Назначение дополнительного сигнала аварии" access="RW" scale="word · 0 - Отключен, 1 - Сигнализация, 2 - Авария" page="41" model="01.00–08.00"/>
+  <REGISTER address="021E" name="Cопротивление перегрева, Ом" access="RW" scale="word · 0...4000" page="41" model="01.00–08.00"/>
+  <REGISTER address="021F" name="Cопротивление остывания, Ом" access="RW" scale="word · 0...4000" page="41" model="01.00–08.00"/>
+  <REGISTER address="0220" name="Битовая маска аварий" access="R" scale="word" page="41" model="01.00–08.00"/>
+  <REGISTER address="0221" name="Битовая маска аварий" access="R" scale="word" page="42" model="01.00–08.00"/>
+  <REGISTER address="0222" name="Минимальное количество одновременно работающих насосов" access="RW" scale="word · 0...1" page="42" model="01.00–08.00"/>
+  <REGISTER address="0223" name="Максимальное количество одновременно работающих насосов" access="RW" scale="word · 1...3" page="42" model="01.00–08.00"/>
+  <REGISTER address="0224" name="Статус первого насоса" access="RW" scale="word · 0 - Отключен, 1 - Основной, 2 - Резерв" page="42" model="01.00–08.00"/>
+  <REGISTER address="0225" name="Статус второго насоса" access="RW" scale="word · 0 - Отключен, 1 - Основной, 2 - Резерв" page="42" model="01.00–08.00"/>
+  <REGISTER address="0226" name="Статус третьего насоса" access="RW" scale="word · 0 - Отключен, 1 - Основной, 2 - Резерв" page="42" model="01.00–08.00"/>
+  <REGISTER address="0227" name="Задержка подключения дополнительного насоса, с" access="RW" scale="word · 0...3600" page="42" model="01.00–08.00"/>
+  <REGISTER address="0228" name="Время стабилизации давления после подключения/отключения насоса, с" access="RW" scale="word · 0...7200" page="42" model="01.00–08.00"/>
+  <REGISTER address="0229" name="Задержка отключения работающего насоса, с" access="RW" scale="word · 0...3600" page="42" model="01.00–08.00"/>
+  <REGISTER address="022A" name="Минимальное давление, при котором включается дополнительный насос/ Показания датчика соответствующие минимальному уровню" access="RW" scale="real · 0...100" page="42" model="01.00–08.00"/>
+  <REGISTER address="022C" name="Максимальное давление при котором отключается насос/ Показания датчика соответствующие максимальному уровню" access="RW" scale="real · 0...100" page="42" model="01.00–08.00"/>
+  <REGISTER address="022E" name="Показание датчика, соответствующие уровню №1" access="RW" scale="real · 0...100" page="42" model="01.00–08.00"/>
+  <REGISTER address="0230" name="Показание датчика, соответствующие уровню №2" access="RW" scale="real · 0...100" page="42" model="01.00–08.00"/>
+  <REGISTER address="0232" name="Показание датчика, соответствующие уровню №3" access="RW" scale="real · 0...100" page="42" model="01.00–08.00"/>
+  <REGISTER address="0234" name="Показание датчика, соответствующие уровню №4" access="RW" scale="real · 0...100" page="42" model="01.00–08.00"/>
+  <REGISTER address="023A" name="Коэффициент износа насоса 1" access="RW" scale="real · 0,8...1,2" page="42" model="01.00–08.00"/>
+  <REGISTER address="023C" name="Коэффициент износа насоса 2" access="RW" scale="real · 0,8...1,3" page="43" model="01.00–08.00"/>
+  <REGISTER address="023E" name="Коэффициент износа насоса 3" access="RW" scale="real · 0,8...1,4" page="43" model="01.00–08.00"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_suna121.01.00-08.00.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x020F" name="Период смены насосов по наработке, ч" range="real · 0...900" default="—" access="RW" page="40" model="01.00–08.00"/>
+   <PARAM code="0x0211" name="Пауза переключения насосов при смене, с" range="word · 0...3600" default="—" access="RW" page="40" model="01.00–08.00"/>
+   <PARAM code="0x0212" name="Минимальное время нахождения насоса в выключенном состоянии, с" range="word · 1...3600" default="—" access="RW" page="40" model="01.00–08.00"/>
+   <PARAM code="0x0213" name="Источник сигнала PDS" range="word · 0 - Индивидульно, 1 - PDS1, 2 - PDS2, 3 - PDS3" default="—" access="RW" page="40" model="01.00–08.00"/>
+   <PARAM code="0x0214" name="Командное слово &quot;Включить&quot;" range="word" default="—" access="W" page="40" model="01.00–08.00"/>
+   <PARAM code="0x0215" name="Командное слово &quot;Выключить&quot;" range="word" default="—" access="W" page="40" model="01.00–08.00"/>
+   <PARAM code="0x021D" name="Назначение дополнительного сигнала аварии" range="word · 0 - Отключен, 1 - Сигнализация, 2 - Авария" default="—" access="RW" page="41" model="01.00–08.00"/>
+   <PARAM code="0x021E" name="Cопротивление перегрева, Ом" range="word · 0...4000" default="—" access="RW" page="41" model="01.00–08.00"/>
+   <PARAM code="0x021F" name="Cопротивление остывания, Ом" range="word · 0...4000" default="—" access="RW" page="41" model="01.00–08.00"/>
+   <PARAM code="0x0222" name="Минимальное количество одновременно работающих насосов" range="word · 0...1" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0223" name="Максимальное количество одновременно работающих насосов" range="word · 1...3" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0224" name="Статус первого насоса" range="word · 0 - Отключен, 1 - Основной, 2 - Резерв" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0225" name="Статус второго насоса" range="word · 0 - Отключен, 1 - Основной, 2 - Резерв" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0226" name="Статус третьего насоса" range="word · 0 - Отключен, 1 - Основной, 2 - Резерв" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0227" name="Задержка подключения дополнительного насоса, с" range="word · 0...3600" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0228" name="Время стабилизации давления после подключения/отключения насоса, с" range="word · 0...7200" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0229" name="Задержка отключения работающего насоса, с" range="word · 0...3600" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x022A" name="Минимальное давление, при котором включается дополнительный насос/ Показания датчика соответствующие минимальному уровню" range="real · 0...100" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x022C" name="Максимальное давление при котором отключается насос/ Показания датчика соответствующие максимальному уровню" range="real · 0...100" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x022E" name="Показание датчика, соответствующие уровню №1" range="real · 0...100" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0230" name="Показание датчика, соответствующие уровню №2" range="real · 0...100" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0232" name="Показание датчика, соответствующие уровню №3" range="real · 0...100" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x0234" name="Показание датчика, соответствующие уровню №4" range="real · 0...100" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x023A" name="Коэффициент износа насоса 1" range="real · 0,8...1,2" default="—" access="RW" page="42" model="01.00–08.00"/>
+   <PARAM code="0x023C" name="Коэффициент износа насоса 2" range="real · 0,8...1,3" default="—" access="RW" page="43" model="01.00–08.00"/>
+   <PARAM code="0x023E" name="Коэффициент износа насоса 3" range="real · 0,8...1,4" default="—" access="RW" page="43" model="01.00–08.00"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="СУНА-121.220.00.00">
   <opt value="СУНА-121.220.00.00" name="СУНА-121.220.00.00"/>
   <opt value="СУНА-121.220.01.00" name="СУНА-121.220.01.00"/>

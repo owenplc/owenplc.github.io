@@ -7,4 +7,99 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm1032_old</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/trm1032/524">
+  <NOTE name="Применимость">Приведена карта исполнения ТРМ1032-01. У ТРМ1032-02 отдельное руководство.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0100" name="Битовая маска входов" access="R" scale="word"/>
+  <REGISTER address="0000" name="Битовая маска выходов" access="R" scale="word"/>
+  <REGISTER address="0200" name="Температура прямой воды контура № 1" access="R" scale="word"/>
+  <REGISTER address="0201" name="Температура прямой воды контура № 2" access="R" scale="word"/>
+  <REGISTER address="0202" name="Температура наружного воздуха" access="R" scale="real"/>
+  <REGISTER address="0204" name="Температура обратной воды" access="R" scale="word"/>
+  <REGISTER address="0205" name="Процент открытия КЗР контура № 1" access="R" scale="word · 0...100"/>
+  <REGISTER address="0206" name="Процент открытия КЗР контура № 2" access="R" scale="word · 0...100"/>
+  <REGISTER address="0207" name="Командное слово № 1" access="W" scale="word"/>
+  <REGISTER address="0208" name="Командное слово № 2" access="W" scale="word"/>
+  <REGISTER address="0209" name="Код состояния системы № 2" access="R" scale="word"/>
+  <REGISTER address="020A" name="Код состояния контура № 1" access="R" scale="word"/>
+  <REGISTER address="020B" name="Код состояния контура № 1" access="R" scale="word"/>
+  <REGISTER address="020C" name="Текущее значение уставки температуры воды контура № 1" access="R" scale="int · 0...100"/>
+  <REGISTER address="020D" name="Текущее значение уставки температуры воды контура № 2" access="R" scale="int · 0...100"/>
+  <REGISTER address="020E" name="Код состояния аварий в контуре № 1" access="R" scale="word"/>
+  <REGISTER address="020F" name="Код состояния аварий в контуре № 2" access="R" scale="word"/>
+  <REGISTER address="0210" name="Уставка температуры воды в контуре № 1" access="RW" scale="word · 45...90"/>
+  <REGISTER address="0211" name="Зона нечувствительности температуры воды в контуре № 1" access="RW" scale="real · 0...20"/>
+  <REGISTER address="0213" name="Величина снижения уставки в контуре № 1 регулирования в ночное время" access="RW" scale="int · 0 – Нет, 1...40"/>
+  <REGISTER address="0214" name="Величина снижения уставки в контуре № 1 регулирования в дневное время" access="RW" scale="int · 0 – Нет, 1...40"/>
+  <REGISTER address="0215" name="Величина снижения уставки в контуре № 1 регулирования в выходные дни" access="RW" scale="int · 0 – Нет, 1...40"/>
+  <REGISTER address="0216" name="Уставка температуры воды в контуре № 2" access="RW" scale="word · 45...90"/>
+  <REGISTER address="0217" name="Зона нечувствительности температуры воды в контуре № 2" access="RW" scale="real · 0...20"/>
+  <REGISTER address="0219" name="Величина снижения уставки в контуре № 2 регулирования в ночное время" access="RW" scale="int · 0 – Нет, 1...40"/>
+  <REGISTER address="021A" name="Величина снижения уставки в контуре № 2 регулирования в дневное время" access="RW" scale="int · 0 – Нет, 1...40"/>
+  <REGISTER address="021B" name="Величина снижения уставки в контуре № 2 регулирования в выходные дни" access="RW" scale="int · 0 – Нет, 1...40"/>
+  <REGISTER address="021C" name="Пропорциональный коэффициент ПИД-регулятора контура № 1" access="RW" scale="real · 0...999"/>
+  <REGISTER address="021E" name="Время интегрирования ПИД- регулятора контура № 1" access="RW" scale="int · 0...999"/>
+  <REGISTER address="021F" name="Пропорциональный коэффициент ПИД-регулятора контура № 2" access="RW" scale="real · 0...999"/>
+  <REGISTER address="0221" name="Время интегрирования ПИД- регулятора контура № 2" access="RW" scale="int · 0...999"/>
+  <REGISTER address="0222" name="Температура наружного воздуха, точка №1" access="RW" scale="real · -60...40"/>
+  <REGISTER address="0224" name="Уставка температуры контура отопления, Точка №1" access="RW" scale="word · 0...100"/>
+  <REGISTER address="0225" name="Температура наружного воздуха, точка №2" access="RW" scale="real · -60...40"/>
+  <REGISTER address="0227" name="Уставка температуры контура отопления, Точка №2" access="RW" scale="word · 0...100"/>
+  <REGISTER address="0228" name="Температура наружного воздуха, точка №3" access="RW" scale="real · -60...40"/>
+  <REGISTER address="022A" name="Уставка температуры контура отопления, Точка №3" access="RW" scale="word · 0...100"/>
+  <REGISTER address="022B" name="Температура наружного воздуха, точка №4" access="RW" scale="real · -60...40"/>
+  <REGISTER address="022D" name="Уставка температуры контура отопления, Точка №4" access="RW" scale="word · 0...100"/>
+  <REGISTER address="022E" name="Смещение графика" access="RW" scale="real · -10...10"/>
+  <REGISTER address="0230" name="Температура наружного воздуха, точка №1" access="RW" scale="real · -60...40"/>
+  <REGISTER address="0232" name="Уставка температуры контура отопления, Точка №1" access="RW" scale="word · 0...100"/>
+  <REGISTER address="0233" name="Температура наружного воздуха, точка №2" access="RW" scale="real · -60...40"/>
+  <REGISTER address="0235" name="Уставка температуры контура отопления, Точка №2" access="RW" scale="word · 0...100"/>
+  <REGISTER address="0236" name="Температура наружного воздуха, точка №3" access="RW" scale="real · -60...40"/>
+  <REGISTER address="0238" name="Уставка температуры контура отопления, Точка №3" access="RW" scale="word · 0...100"/>
+  <REGISTER address="0239" name="Температура наружного воздуха, точка №4" access="RW" scale="real · -60...40"/>
+  <REGISTER address="023B" name="Уставка температуры контура отопления, Точка №4" access="RW" scale="word · 0...100"/>
+  <REGISTER address="023C" name="Смещение графика" access="RW" scale="real · -10...10"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/trm1032/524">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0207" name="Командное слово № 1" range="word" default="—" access="W"/>
+   <PARAM code="0x0208" name="Командное слово № 2" range="word" default="—" access="W"/>
+   <PARAM code="0x0210" name="Уставка температуры воды в контуре № 1" range="word · 45...90" default="—" access="RW"/>
+   <PARAM code="0x0211" name="Зона нечувствительности температуры воды в контуре № 1" range="real · 0...20" default="—" access="RW"/>
+   <PARAM code="0x0213" name="Величина снижения уставки в контуре № 1 регулирования в ночное время" range="int · 0 – Нет, 1...40" default="—" access="RW"/>
+   <PARAM code="0x0214" name="Величина снижения уставки в контуре № 1 регулирования в дневное время" range="int · 0 – Нет, 1...40" default="—" access="RW"/>
+   <PARAM code="0x0215" name="Величина снижения уставки в контуре № 1 регулирования в выходные дни" range="int · 0 – Нет, 1...40" default="—" access="RW"/>
+   <PARAM code="0x0216" name="Уставка температуры воды в контуре № 2" range="word · 45...90" default="—" access="RW"/>
+   <PARAM code="0x0217" name="Зона нечувствительности температуры воды в контуре № 2" range="real · 0...20" default="—" access="RW"/>
+   <PARAM code="0x0219" name="Величина снижения уставки в контуре № 2 регулирования в ночное время" range="int · 0 – Нет, 1...40" default="—" access="RW"/>
+   <PARAM code="0x021A" name="Величина снижения уставки в контуре № 2 регулирования в дневное время" range="int · 0 – Нет, 1...40" default="—" access="RW"/>
+   <PARAM code="0x021B" name="Величина снижения уставки в контуре № 2 регулирования в выходные дни" range="int · 0 – Нет, 1...40" default="—" access="RW"/>
+   <PARAM code="0x021C" name="Пропорциональный коэффициент ПИД-регулятора контура № 1" range="real · 0...999" default="—" access="RW"/>
+   <PARAM code="0x021E" name="Время интегрирования ПИД- регулятора контура № 1" range="int · 0...999" default="—" access="RW"/>
+   <PARAM code="0x021F" name="Пропорциональный коэффициент ПИД-регулятора контура № 2" range="real · 0...999" default="—" access="RW"/>
+   <PARAM code="0x0221" name="Время интегрирования ПИД- регулятора контура № 2" range="int · 0...999" default="—" access="RW"/>
+   <PARAM code="0x0222" name="Температура наружного воздуха, точка №1" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x0224" name="Уставка температуры контура отопления, Точка №1" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x0225" name="Температура наружного воздуха, точка №2" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x0227" name="Уставка температуры контура отопления, Точка №2" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x0228" name="Температура наружного воздуха, точка №3" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x022A" name="Уставка температуры контура отопления, Точка №3" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x022B" name="Температура наружного воздуха, точка №4" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x022D" name="Уставка температуры контура отопления, Точка №4" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x022E" name="Смещение графика" range="real · -10...10" default="—" access="RW"/>
+   <PARAM code="0x0230" name="Температура наружного воздуха, точка №1" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x0232" name="Уставка температуры контура отопления, Точка №1" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x0233" name="Температура наружного воздуха, точка №2" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x0235" name="Уставка температуры контура отопления, Точка №2" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x0236" name="Температура наружного воздуха, точка №3" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x0238" name="Уставка температуры контура отопления, Точка №3" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x0239" name="Температура наружного воздуха, точка №4" range="real · -60...40" default="—" access="RW"/>
+   <PARAM code="0x023B" name="Уставка температуры контура отопления, Точка №4" range="word · 0...100" default="—" access="RW"/>
+   <PARAM code="0x023C" name="Смещение графика" range="real · -10...10" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

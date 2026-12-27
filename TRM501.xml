@@ -7,4 +7,13 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm501</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/product/trm501">
+  <NOTE name="Применимость">Поддержка RS-485 относится к обновлённому исполнению с USB Type-C.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/product/trm501">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

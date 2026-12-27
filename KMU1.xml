@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление пастеризатором или сырной ванной ОВЕН КМУ1">
  <TYPE>прибор</TYPE>
- <SNAME>Управление пастеризатором или сырной ванной</SNAME>
+ <SNAME>Контроллер пастеризатора или сырной ванны</SNAME>
  <FAMILY>КМУ1</FAMILY>
  <MARK>КМУ1</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/kmu1</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="2 × RS-485" source="https://shop.owen.ru/products/otraslevye-kontrollery/kmu1-avtomatika-dlya-upravleniya-pasterizatorami-i-syrnymi-vannami?tab=description">
+  <NOTE name="Применимость">По карточке ОВЕН предусмотрены два порта RS-485. Подтверждённой карты адресов для исполнений КМУ1 в библиотеке пока нет.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://shop.owen.ru/products/otraslevye-kontrollery/kmu1-avtomatika-dlya-upravleniya-pasterizatorami-i-syrnymi-vannami?tab=description">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="2 × RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

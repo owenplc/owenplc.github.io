@@ -7,6 +7,259 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pr205</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://docs.owen.ru/product/pr205-programmiruemoe-rele-s-graficeskim-displeem-i-ethernet/1116/77722">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="F07B" name="Время в миллисек" access="R" scale="Unsigned 32">Часы реального времени</REGISTER>
+  <REGISTER address="F071" name="Время и дата (UTC)" access="RW" scale="Date time 32">Часы реального времени</REGISTER>
+  <REGISTER address="F073" name="Часовой пояс" access="RW" scale="Enum 38">Часы реального времени</REGISTER>
+  <REGISTER address="F075" name="Секунды" access="R" scale="Unsigned 8">Переменные даты и времени</REGISTER>
+  <REGISTER address="F076" name="Минуты" access="R" scale="Unsigned 8">Переменные даты и времени</REGISTER>
+  <REGISTER address="F077" name="Часы" access="R" scale="Unsigned 8">Переменные даты и времени</REGISTER>
+  <REGISTER address="F078" name="Дни" access="R" scale="Unsigned 8">Переменные даты и времени</REGISTER>
+  <REGISTER address="F079" name="Месяцы" access="R" scale="Unsigned 8">Переменные даты и времени</REGISTER>
+  <REGISTER address="F07A" name="Годы" access="R" scale="Unsigned 16">Переменные даты и времени</REGISTER>
+  <REGISTER address="F074" name="День недели" access="R" scale="Enum 8">Переменные даты и времени</REGISTER>
+  <REGISTER address="F110" name="MAC адрес" access="R" scale="String 144">Сетевые настройки</REGISTER>
+  <REGISTER address="0014" name="IP адрес" access="RW" scale="Unsigned 32">Сетевые настройки</REGISTER>
+  <REGISTER address="0016" name="Маска подсети" access="RW" scale="Unsigned 32">Сетевые настройки</REGISTER>
+  <REGISTER address="0018" name="IP адрес шлюза" access="RW" scale="Unsigned 32">Сетевые настройки</REGISTER>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="Unsigned 32">Сетевые настройки</REGISTER>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="Unsigned 32">Сетевые настройки</REGISTER>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 2">Сетевые настройки</REGISTER>
+  <REGISTER address="0021" name="Применить сейчас" access="RW" scale="Enum 2">Сетевые настройки</REGISTER>
+  <REGISTER address="0022" name="Статус подключения" access="R" scale="Enum 4">Сетевые настройки</REGISTER>
+  <REGISTER address="0321" name="Напряжение" access="R" scale="Unsigned 16">Батарея</REGISTER>
+  <REGISTER address="0320" name="Пороговое напряжение" access="R" scale="Unsigned 16">Батарея</REGISTER>
+  <REGISTER address="0322" name="Состояние" access="R" scale="Enum 2">Батарея</REGISTER>
+  <REGISTER address="F0B8" name="Период обновления информации" access="RW" scale="Unsigned 8">Статус прибора</REGISTER>
+  <REGISTER address="F0B4" name="Статус" access="R" scale="Unsigned 32">Статус прибора</REGISTER>
+  <REGISTER address="1770" name="ПРМ Слот 1. Название модуля" access="R" scale="String 128">Статус прибора</REGISTER>
+  <REGISTER address="1780" name="ПРМ Слот 1. Версия ПО модуля" access="R" scale="String 64">Статус прибора</REGISTER>
+  <REGISTER address="1790" name="ПРМ Слот 2. Название модуля" access="R" scale="String 128">Статус прибора</REGISTER>
+  <REGISTER address="17A0" name="ПРМ Слот 2. Версия ПО модуля" access="R" scale="String 64">Статус прибора</REGISTER>
+  <REGISTER address="F0BA" name="Ошибки" access="R" scale="Unsigned 16">Статус прибора</REGISTER>
+  <REGISTER address="F0BB" name="Предупреждения" access="R" scale="Unsigned 16">Статус прибора</REGISTER>
+  <REGISTER address="0384" name="Период архивирования" access="RW" scale="Unsigned 16">Архив</REGISTER>
+  <REGISTER address="0385" name="Количество архивов" access="RW" scale="Unsigned 16">Архив</REGISTER>
+  <REGISTER address="0386" name="Размер архива" access="RW" scale="Unsigned 16">Архив</REGISTER>
+  <REGISTER address="0387" name="Последний индекс архива" access="R" scale="Unsigned 16">Архив</REGISTER>
+  <REGISTER address="0033" name="Состояние" access="R" scale="Unsigned 8">Дискретные входы</REGISTER>
+  <REGISTER address="0039" name="Инверсия" access="RW" scale="Unsigned 8">Дискретные входы</REGISTER>
+  <REGISTER address="0060" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 1</REGISTER>
+  <REGISTER address="0061" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 2</REGISTER>
+  <REGISTER address="0062" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 3</REGISTER>
+  <REGISTER address="0063" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 4</REGISTER>
+  <REGISTER address="0064" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 5</REGISTER>
+  <REGISTER address="0065" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 6</REGISTER>
+  <REGISTER address="0034" name="Состояние" access="R" scale="Unsigned 8">Быстрые дискретные входы</REGISTER>
+  <REGISTER address="003A" name="Инверсия" access="RW" scale="Unsigned 8">Быстрые дискретные входы</REGISTER>
+  <REGISTER address="0040" name="Режим работы" access="RW" scale="Enum 3">Вход 1</REGISTER>
+  <REGISTER address="0068" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 1</REGISTER>
+  <REGISTER address="0050" name="Фронт захвата импульса" access="RW" scale="Enum 2">Вход 1</REGISTER>
+  <REGISTER address="00E0" name="Сброс счётчика импульсов" access="RW" scale="Enum 2">Вход 1</REGISTER>
+  <REGISTER address="0100" name="Диагностика" access="R" scale="Enum 2">Вход 1</REGISTER>
+  <REGISTER address="0041" name="Режим работы" access="RW" scale="Enum 2">Вход 2</REGISTER>
+  <REGISTER address="0069" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Вход 2</REGISTER>
+  <REGISTER address="0051" name="Фронт захвата импульса" access="RW" scale="Enum 2">Вход 2</REGISTER>
+  <REGISTER address="00E1" name="Сброс счётчика импульсов" access="RW" scale="Enum 2">Вход 2</REGISTER>
+  <REGISTER address="0101" name="Диагностика" access="R" scale="Enum 2">Вход 2</REGISTER>
+  <REGISTER address="00A0" name="Вход 1" access="R" scale="Unsigned 32">Измеренные значения</REGISTER>
+  <REGISTER address="00A2" name="Вход 2" access="R" scale="Unsigned 32">Измеренные значения</REGISTER>
+  <REGISTER address="0FA0" name="Состояние" access="R" scale="Unsigned 8">Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1105" name="Инверсия" access="RW" scale="Unsigned 8">Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1004" name="Режим работы" access="RW" scale="Enum 2">Вход 1</REGISTER>
+  <REGISTER address="100C" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Дискретный режим</REGISTER>
+  <REGISTER address="100F" name="Уровень логического нуля" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="100D" name="Уровень логической единицы" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="1005" name="Тип датчика" access="RW" scale="Enum 28">Аналоговый режим</REGISTER>
+  <REGISTER address="100A" name="Постоянная времени фильтра" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1008" name="Нижняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1006" name="Верхняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1014" name="Режим работы" access="RW" scale="Enum 2">Вход 2</REGISTER>
+  <REGISTER address="101C" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Дискретный режим</REGISTER>
+  <REGISTER address="101F" name="Уровень логического нуля" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="101D" name="Уровень логической единицы" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="1015" name="Тип датчика" access="RW" scale="Enum 28">Аналоговый режим</REGISTER>
+  <REGISTER address="101A" name="Постоянная времени фильтра" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1018" name="Нижняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1016" name="Верхняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1024" name="Режим работы" access="RW" scale="Enum 2">Вход 3</REGISTER>
+  <REGISTER address="102C" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Дискретный режим</REGISTER>
+  <REGISTER address="102F" name="Уровень логического нуля" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="102D" name="Уровень логической единицы" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="1025" name="Тип датчика" access="RW" scale="Enum 28">Аналоговый режим</REGISTER>
+  <REGISTER address="102A" name="Постоянная времени фильтра" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1028" name="Нижняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1026" name="Верхняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1034" name="Режим работы" access="RW" scale="Enum 2">Вход 4</REGISTER>
+  <REGISTER address="103C" name="Фильтр антидребезга" access="RW" scale="Unsigned 8">Дискретный режим</REGISTER>
+  <REGISTER address="103F" name="Уровень логического нуля" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="103D" name="Уровень логической единицы" access="RW" scale="Float 32">Дискретный режим</REGISTER>
+  <REGISTER address="1035" name="Тип датчика" access="RW" scale="Enum 28">Аналоговый режим</REGISTER>
+  <REGISTER address="103A" name="Постоянная времени фильтра" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1038" name="Нижняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="1036" name="Верхняя граница измерения" access="RW" scale="Float 32">Аналоговый режим</REGISTER>
+  <REGISTER address="0FA2" name="Вход 1" access="R" scale="Float 32">Измеренные значения</REGISTER>
+  <REGISTER address="0FA4" name="Вход 2" access="R" scale="Float 32">Измеренные значения</REGISTER>
+  <REGISTER address="0FA6" name="Вход 3" access="R" scale="Float 32">Измеренные значения</REGISTER>
+  <REGISTER address="0FA8" name="Вход 4" access="R" scale="Float 32">Измеренные значения</REGISTER>
+  <REGISTER address="0FAE" name="Вход 1" access="R" scale="Enum 11">Состояния аналоговых входов</REGISTER>
+  <REGISTER address="0FAF" name="Вход 2" access="R" scale="Enum 11">Состояния аналоговых входов</REGISTER>
+  <REGISTER address="0FB0" name="Вход 3" access="R" scale="Enum 11">Состояния аналоговых входов</REGISTER>
+  <REGISTER address="0FB1" name="Вход 4" access="R" scale="Enum 11">Состояния аналоговых входов</REGISTER>
+  <REGISTER address="01D6" name="Изменить состояние" access="RW" scale="Unsigned 8">Дискретные выходы</REGISTER>
+  <REGISTER address="01D4" name="Состояние" access="R" scale="Unsigned 8">Дискретные выходы</REGISTER>
+  <REGISTER address="01DA" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 1</REGISTER>
+  <REGISTER address="01DB" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 2</REGISTER>
+  <REGISTER address="01DC" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 3</REGISTER>
+  <REGISTER address="01DD" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 4</REGISTER>
+  <REGISTER address="01DE" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 5</REGISTER>
+  <REGISTER address="01DF" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 6</REGISTER>
+  <REGISTER address="01E0" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 7</REGISTER>
+  <REGISTER address="01E1" name="Безопасное состояние" access="RW" scale="Enum 3">Выход 8</REGISTER>
+  <REGISTER address="0C58" name="Вид сигнала" access="RW" scale="Enum 3">Выход 1</REGISTER>
+  <REGISTER address="0C38" name="Состояние" access="R" scale="Enum 6">Выход 1</REGISTER>
+  <REGISTER address="0BD8" name="Безопасное состояние" access="RW" scale="Float 32">Выход 1</REGISTER>
+  <REGISTER address="0C59" name="Вид сигнала" access="RW" scale="Enum 3">Выход 2</REGISTER>
+  <REGISTER address="0C39" name="Состояние" access="R" scale="Enum 6">Выход 2</REGISTER>
+  <REGISTER address="0BDA" name="Безопасное состояние" access="RW" scale="Float 32">Выход 2</REGISTER>
+  <REGISTER address="0C5A" name="Вид сигнала" access="RW" scale="Enum 3">Выход 3</REGISTER>
+  <REGISTER address="0C3A" name="Состояние" access="R" scale="Enum 6">Выход 3</REGISTER>
+  <REGISTER address="0BDC" name="Безопасное состояние" access="RW" scale="Float 32">Выход 3</REGISTER>
+  <REGISTER address="0BB8" name="Выход 1" access="RW" scale="Float 32">Значения сигнала</REGISTER>
+  <REGISTER address="0BBA" name="Выход 2" access="RW" scale="Float 32">Значения сигнала</REGISTER>
+  <REGISTER address="0BBC" name="Выход 3" access="RW" scale="Float 32">Значения сигнала</REGISTER>
+  <REGISTER address="0259" name="Состояние" access="R" scale="Unsigned 8">Пользовательские светодиоды (Fn)</REGISTER>
+  <REGISTER address="0258" name="Изменить состояние" access="RW" scale="Unsigned 8">Пользовательские светодиоды (Fn)</REGISTER>
+  <REGISTER address="02BC" name="Таймаут перехода в безопасное состояние" access="RW" scale="Unsigned 8">Modbus Slave</REGISTER>
+  <REGISTER address="02EE" name="Скорость" access="RW" scale="Enum 6">Настройки порта RS-485 1</REGISTER>
+  <REGISTER address="02EF" name="Размер данных" access="RW" scale="Enum 2">Настройки порта RS-485 1</REGISTER>
+  <REGISTER address="02F0" name="Контроль чётности" access="RW" scale="Enum 3">Настройки порта RS-485 1</REGISTER>
+  <REGISTER address="02F1" name="Кол. стоп-битов" access="RW" scale="Enum 2">Настройки порта RS-485 1</REGISTER>
+  <REGISTER address="02F2" name="Slave ID" access="RW" scale="Unsigned 8">Настройки порта RS-485 1</REGISTER>
+  <REGISTER address="02F8" name="Скорость" access="RW" scale="Enum 6">Настройки порта RS-485 2</REGISTER>
+  <REGISTER address="02F9" name="Размер данных" access="RW" scale="Enum 2">Настройки порта RS-485 2</REGISTER>
+  <REGISTER address="02FA" name="Контроль чётности" access="RW" scale="Enum 3">Настройки порта RS-485 2</REGISTER>
+  <REGISTER address="02FB" name="Кол. стоп-битов" access="RW" scale="Enum 2">Настройки порта RS-485 2</REGISTER>
+  <REGISTER address="02FC" name="Slave ID" access="RW" scale="Unsigned 8">Настройки порта RS-485 2</REGISTER>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="Enum 2">OwenCloud</REGISTER>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="R" scale="Enum 5">OwenCloud</REGISTER>
+  <REGISTER address="02BD" name="Разрешение конфигурирования" access="RW" scale="Enum 2">Права удалённого доступа из OwenCloud</REGISTER>
+  <REGISTER address="02BE" name="Управление и запись значений" access="RW" scale="Enum 2">Права удалённого доступа из OwenCloud</REGISTER>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus" access="RW" scale="Enum 4">Права удалённого доступа из OwenCloud</REGISTER>
+  <REGISTER address="07D8" name="Наличие обмена" access="R" scale="Unsigned 32">Обмен с устройствами</REGISTER>
+  <REGISTER address="07DA" name="Включить обмен" access="RW" scale="Unsigned 32">Обмен с устройствами</REGISTER>
+  <REGISTER address="F0F0" name="Время цикла" access="R" scale="Unsigned 32">Логика</REGISTER>
+  <REGISTER address="F0F2" name="Состояние логики" access="R" scale="Enum 2">Логика</REGISTER>
+  <REGISTER address="0300" name="Подсветка экрана" access="RW" scale="Enum 5">Настройки прибора</REGISTER>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/pr205-programmiruemoe-rele-s-graficeskim-displeem-i-ethernet/1116/77722">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0xF071" name="Время и дата (UTC)" range="Date time 32" default="—" access="RW">Часы реального времени</PARAM>
+   <PARAM code="0xF073" name="Часовой пояс" range="Enum 38" default="—" access="RW">Часы реального времени</PARAM>
+   <PARAM code="0x0014" name="IP адрес" range="Unsigned 32" default="—" access="RW">Сетевые настройки</PARAM>
+   <PARAM code="0x0016" name="Маска подсети" range="Unsigned 32" default="—" access="RW">Сетевые настройки</PARAM>
+   <PARAM code="0x0018" name="IP адрес шлюза" range="Unsigned 32" default="—" access="RW">Сетевые настройки</PARAM>
+   <PARAM code="0x000C" name="DNS сервер 1" range="Unsigned 32" default="—" access="RW">Сетевые настройки</PARAM>
+   <PARAM code="0x000E" name="DNS сервер 2" range="Unsigned 32" default="—" access="RW">Сетевые настройки</PARAM>
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 2" default="—" access="RW">Сетевые настройки</PARAM>
+   <PARAM code="0x0021" name="Применить сейчас" range="Enum 2" default="—" access="RW">Сетевые настройки</PARAM>
+   <PARAM code="0xF0B8" name="Период обновления информации" range="Unsigned 8" default="—" access="RW">Статус прибора</PARAM>
+   <PARAM code="0x0384" name="Период архивирования" range="Unsigned 16" default="—" access="RW">Архив</PARAM>
+   <PARAM code="0x0385" name="Количество архивов" range="Unsigned 16" default="—" access="RW">Архив</PARAM>
+   <PARAM code="0x0386" name="Размер архива" range="Unsigned 16" default="—" access="RW">Архив</PARAM>
+   <PARAM code="0x0039" name="Инверсия" range="Unsigned 8" default="—" access="RW">Дискретные входы</PARAM>
+   <PARAM code="0x0060" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 1</PARAM>
+   <PARAM code="0x0061" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 2</PARAM>
+   <PARAM code="0x0062" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 3</PARAM>
+   <PARAM code="0x0063" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 4</PARAM>
+   <PARAM code="0x0064" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 5</PARAM>
+   <PARAM code="0x0065" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 6</PARAM>
+   <PARAM code="0x003A" name="Инверсия" range="Unsigned 8" default="—" access="RW">Быстрые дискретные входы</PARAM>
+   <PARAM code="0x0040" name="Режим работы" range="Enum 3" default="—" access="RW">Вход 1</PARAM>
+   <PARAM code="0x0068" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 1</PARAM>
+   <PARAM code="0x0050" name="Фронт захвата импульса" range="Enum 2" default="—" access="RW">Вход 1</PARAM>
+   <PARAM code="0x00E0" name="Сброс счётчика импульсов" range="Enum 2" default="—" access="RW">Вход 1</PARAM>
+   <PARAM code="0x0041" name="Режим работы" range="Enum 2" default="—" access="RW">Вход 2</PARAM>
+   <PARAM code="0x0069" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Вход 2</PARAM>
+   <PARAM code="0x0051" name="Фронт захвата импульса" range="Enum 2" default="—" access="RW">Вход 2</PARAM>
+   <PARAM code="0x00E1" name="Сброс счётчика импульсов" range="Enum 2" default="—" access="RW">Вход 2</PARAM>
+   <PARAM code="0x1105" name="Инверсия" range="Unsigned 8" default="—" access="RW">Дискретно-аналоговые входы</PARAM>
+   <PARAM code="0x1004" name="Режим работы" range="Enum 2" default="—" access="RW">Вход 1</PARAM>
+   <PARAM code="0x100C" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x100F" name="Уровень логического нуля" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x100D" name="Уровень логической единицы" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x1005" name="Тип датчика" range="Enum 28" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x100A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1008" name="Нижняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1006" name="Верхняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1014" name="Режим работы" range="Enum 2" default="—" access="RW">Вход 2</PARAM>
+   <PARAM code="0x101C" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x101F" name="Уровень логического нуля" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x101D" name="Уровень логической единицы" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x1015" name="Тип датчика" range="Enum 28" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x101A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1018" name="Нижняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1016" name="Верхняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1024" name="Режим работы" range="Enum 2" default="—" access="RW">Вход 3</PARAM>
+   <PARAM code="0x102C" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x102F" name="Уровень логического нуля" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x102D" name="Уровень логической единицы" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x1025" name="Тип датчика" range="Enum 28" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x102A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1028" name="Нижняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1026" name="Верхняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1034" name="Режим работы" range="Enum 2" default="—" access="RW">Вход 4</PARAM>
+   <PARAM code="0x103C" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x103F" name="Уровень логического нуля" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x103D" name="Уровень логической единицы" range="Float 32" default="—" access="RW">Дискретный режим</PARAM>
+   <PARAM code="0x1035" name="Тип датчика" range="Enum 28" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x103A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1038" name="Нижняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x1036" name="Верхняя граница измерения" range="Float 32" default="—" access="RW">Аналоговый режим</PARAM>
+   <PARAM code="0x01D6" name="Изменить состояние" range="Unsigned 8" default="—" access="RW">Дискретные выходы</PARAM>
+   <PARAM code="0x01DA" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 1</PARAM>
+   <PARAM code="0x01DB" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 2</PARAM>
+   <PARAM code="0x01DC" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 3</PARAM>
+   <PARAM code="0x01DD" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 4</PARAM>
+   <PARAM code="0x01DE" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 5</PARAM>
+   <PARAM code="0x01DF" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 6</PARAM>
+   <PARAM code="0x01E0" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 7</PARAM>
+   <PARAM code="0x01E1" name="Безопасное состояние" range="Enum 3" default="—" access="RW">Выход 8</PARAM>
+   <PARAM code="0x0C58" name="Вид сигнала" range="Enum 3" default="—" access="RW">Выход 1</PARAM>
+   <PARAM code="0x0BD8" name="Безопасное состояние" range="Float 32" default="—" access="RW">Выход 1</PARAM>
+   <PARAM code="0x0C59" name="Вид сигнала" range="Enum 3" default="—" access="RW">Выход 2</PARAM>
+   <PARAM code="0x0BDA" name="Безопасное состояние" range="Float 32" default="—" access="RW">Выход 2</PARAM>
+   <PARAM code="0x0C5A" name="Вид сигнала" range="Enum 3" default="—" access="RW">Выход 3</PARAM>
+   <PARAM code="0x0BDC" name="Безопасное состояние" range="Float 32" default="—" access="RW">Выход 3</PARAM>
+   <PARAM code="0x0BB8" name="Выход 1" range="Float 32" default="—" access="RW">Значения сигнала</PARAM>
+   <PARAM code="0x0BBA" name="Выход 2" range="Float 32" default="—" access="RW">Значения сигнала</PARAM>
+   <PARAM code="0x0BBC" name="Выход 3" range="Float 32" default="—" access="RW">Значения сигнала</PARAM>
+   <PARAM code="0x0258" name="Изменить состояние" range="Unsigned 8" default="—" access="RW">Пользовательские светодиоды (Fn)</PARAM>
+   <PARAM code="0x02BC" name="Таймаут перехода в безопасное состояние" range="Unsigned 8" default="—" access="RW">Modbus Slave</PARAM>
+   <PARAM code="0x02EE" name="Скорость" range="Enum 6" default="—" access="RW">Настройки порта RS-485 1</PARAM>
+   <PARAM code="0x02EF" name="Размер данных" range="Enum 2" default="—" access="RW">Настройки порта RS-485 1</PARAM>
+   <PARAM code="0x02F0" name="Контроль чётности" range="Enum 3" default="—" access="RW">Настройки порта RS-485 1</PARAM>
+   <PARAM code="0x02F1" name="Кол. стоп-битов" range="Enum 2" default="—" access="RW">Настройки порта RS-485 1</PARAM>
+   <PARAM code="0x02F2" name="Slave ID" range="Unsigned 8" default="—" access="RW">Настройки порта RS-485 1</PARAM>
+   <PARAM code="0x02F8" name="Скорость" range="Enum 6" default="—" access="RW">Настройки порта RS-485 2</PARAM>
+   <PARAM code="0x02F9" name="Размер данных" range="Enum 2" default="—" access="RW">Настройки порта RS-485 2</PARAM>
+   <PARAM code="0x02FA" name="Контроль чётности" range="Enum 3" default="—" access="RW">Настройки порта RS-485 2</PARAM>
+   <PARAM code="0x02FB" name="Кол. стоп-битов" range="Enum 2" default="—" access="RW">Настройки порта RS-485 2</PARAM>
+   <PARAM code="0x02FC" name="Slave ID" range="Unsigned 8" default="—" access="RW">Настройки порта RS-485 2</PARAM>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="Enum 2" default="—" access="RW">OwenCloud</PARAM>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования" range="Enum 2" default="—" access="RW">Права удалённого доступа из OwenCloud</PARAM>
+   <PARAM code="0x02BE" name="Управление и запись значений" range="Enum 2" default="—" access="RW">Права удалённого доступа из OwenCloud</PARAM>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus" range="Enum 4" default="—" access="RW">Права удалённого доступа из OwenCloud</PARAM>
+   <PARAM code="0x07DA" name="Включить обмен" range="Unsigned 32" default="—" access="RW">Обмен с устройствами</PARAM>
+   <PARAM code="0x0300" name="Подсветка экрана" range="Enum 5" default="—" access="RW">Настройки прибора</PARAM>
+  </GROUP>
+ </PARAMETERS>
  <var id="pins" name="Видимые клеммы через пробел (auto — без Ethernet, * — все)" default="auto"/>
  <var id="device_layout" name="Компоновка корпуса" default="standard">
   <opt value="standard" name="Обычная"/>

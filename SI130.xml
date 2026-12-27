@@ -7,4 +7,146 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/si130</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_si130.pdf">
+  <NOTE name="USB Type-C">Для настройки по USB Type-C предусмотрен Modbus RTU. Сетевой интерфейс прибора указан отдельно.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0384" name="Период архивирования" access="check" scale="Unsigned 16" page="53"/>
+  <REGISTER address="0385" name="Количество архивов" access="check" scale="Unsigned 32" page="53"/>
+  <REGISTER address="038C" name="Размер архива" access="check" scale="Unsigned 32" page="53"/>
+  <REGISTER address="038E" name="Последний индекс архива" access="check" scale="Unsigned 32" page="53"/>
+  <REGISTER address="F07B" name="Время в миллисек" access="check" scale="Unsigned 32" page="53"/>
+  <REGISTER address="F071" name="Время и дата (UTC)" access="check" scale="Date time 32" page="53"/>
+  <REGISTER address="F073" name="Часовой пояс" access="check" scale="Enum 38" page="53"/>
+  <REGISTER address="F075" name="Секунды" access="check" scale="Unsigned 8" page="53"/>
+  <REGISTER address="F076" name="Минуты" access="check" scale="Unsigned 8" page="53"/>
+  <REGISTER address="F077" name="Часы" access="check" scale="Unsigned 8" page="53"/>
+  <REGISTER address="F078" name="Дни" access="check" scale="Unsigned 8" page="53"/>
+  <REGISTER address="F079" name="Месяцы" access="check" scale="Unsigned 8" page="53"/>
+  <REGISTER address="F07A" name="Годы" access="check" scale="Unsigned 16" page="54"/>
+  <REGISTER address="F074" name="День недели" access="check" scale="Enum 8" page="54"/>
+  <REGISTER address="0321" name="Напряжение" access="check" scale="Unsigned 16" page="54"/>
+  <REGISTER address="0320" name="Пороговое напряжение" access="check" scale="Unsigned 16" page="54"/>
+  <REGISTER address="0322" name="Состояние" access="check" scale="Enum 2" page="54"/>
+  <REGISTER address="F110" name="MAC адрес" access="check" scale="String 144" page="54"/>
+  <REGISTER address="0014" name="Установить IP адрес" access="check" scale="Unsigned 32" page="54"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="check" scale="Unsigned 32" page="54"/>
+  <REGISTER address="0018" name="Установить IP адрес шлюза" access="check" scale="Unsigned 32" page="54"/>
+  <REGISTER address="0020" name="Режим DHCP" access="check" scale="Enum 2" page="54"/>
+  <REGISTER address="0021" name="Применить" access="check" scale="Enum 2" page="54"/>
+  <REGISTER address="0022" name="Статус подключения" access="check" scale="Enum 6" page="54"/>
+  <REGISTER address="001A" name="Текущий IP адрес" access="check" scale="Unsigned 32" page="54"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="check" scale="Unsigned 32" page="54"/>
+  <REGISTER address="001E" name="Текущий IP адрес шлюза" access="check" scale="Unsigned 32" page="55"/>
+  <REGISTER address="02EE" name="Скорость" access="check" scale="Enum 6" page="55"/>
+  <REGISTER address="02EF" name="Размер данных" access="check" scale="Enum 2" page="55"/>
+  <REGISTER address="02F0" name="Контроль четности" access="check" scale="Enum 3" page="55"/>
+  <REGISTER address="02F1" name="Кол. стоп-битов" access="check" scale="Enum 2" page="55"/>
+  <REGISTER address="02F2" name="Slave ID" access="check" scale="Unsigned 8" page="55"/>
+  <REGISTER address="02BC" name="Таймаут перехода в безопасное состояние" access="check" scale="Unsigned 8" page="55"/>
+  <REGISTER address="D000" name="Отсутствует сетевой обмен по Modbus" access="check" scale="Enum 2" page="55"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования" access="check" scale="Enum 2" page="55"/>
+  <REGISTER address="02BE" name="Управление и запись значений" access="check" scale="Enum 2" page="56"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus" access="check" scale="Enum 4" page="56"/>
+  <REGISTER address="EA56" name="Статус устройства" access="check" scale="Enum 9" page="56"/>
+  <REGISTER address="EA57" name="Имя папки" access="check" scale="String 128" page="56"/>
+  <REGISTER address="EA5F" name="Процент записи" access="check" scale="Unsigned 8" page="56"/>
+  <REGISTER address="03FC" name="Экран 1" access="check" scale="Enum 9" page="56"/>
+  <REGISTER address="03FE" name="Экран 2" access="check" scale="Enum 9" page="56"/>
+  <REGISTER address="0400" name="Экран 3" access="check" scale="Enum 9" page="56"/>
+  <REGISTER address="0402" name="Время бездействия" access="check" scale="Enum 5" page="56"/>
+  <REGISTER address="0404" name="Смена экранов" access="check" scale="Enum 6" page="56"/>
+  <REGISTER address="0406" name="Режим ВУ" access="check" scale="Enum 2" page="56"/>
+  <REGISTER address="EA78" name="Тип датчика" access="check" scale="Enum 5" page="56"/>
+  <REGISTER address="EA79" name="Множитель" access="check" scale="Float 32" page="56"/>
+  <REGISTER address="EA62" name="Измеренное значение" access="check" scale="Float 32" page="57"/>
+  <REGISTER address="EA7B" name="Положение десятичной точки" access="check" scale="Enum 7" page="57"/>
+  <REGISTER address="EA7C" name="Работа при уставке" access="check" scale="Enum 3" page="57"/>
+  <REGISTER address="EA7D" name="Работа при сбросе" access="check" scale="Enum 3" page="57"/>
+  <REGISTER address="EA7E" name="Блокировка сброса с кнопки" access="check" scale="Enum 2" page="57"/>
+  <REGISTER address="EA7F" name="Вход 1" access="check" scale="Enum 12" page="57"/>
+  <REGISTER address="EA80" name="Вход 2" access="check" scale="Enum 12" page="57"/>
+  <REGISTER address="EA81" name="Вход 3" access="check" scale="Enum 12" page="57"/>
+  <REGISTER address="EA82" name="Вход 4" access="check" scale="Enum 12" page="57"/>
+  <REGISTER address="EA83" name="Вход 5" access="check" scale="Enum 12" page="57"/>
+  <REGISTER address="EA64" name="Состояние" access="check" scale="Enum 6" page="57"/>
+  <REGISTER address="EA65" name="Маска событий" access="check" scale="Unsigned 16" page="57"/>
+  <REGISTER address="EACF" name="Сброс" access="check" scale="Unsigned 8" page="57"/>
+  <REGISTER address="EA72" name="Режим" access="check" scale="Enum 5" page="57"/>
+  <REGISTER address="EA73" name="Начальное значение" access="check" scale="Signed 32" page="57"/>
+  <REGISTER address="EA75" name="Масштаб тахометра 1" access="check" scale="Enum 4" page="58"/>
+  <REGISTER address="EA76" name="Масштаб счетчика наработки" access="check" scale="Enum 3" page="58"/>
+  <REGISTER address="EA60" name="Число срабатываний счетчика наработки 1" access="check" scale="Unsigned 32" page="58"/>
+  <REGISTER address="EA77" name="Старт работы счетчика наработки" access="check" scale="Enum 2" page="58"/>
+  <REGISTER address="EA8A" name="Тип датчика" access="check" scale="Enum 5" page="58"/>
+  <REGISTER address="EA8B" name="Множитель" access="check" scale="Float 32" page="58"/>
+  <REGISTER address="EA6B" name="Измеренное значение" access="check" scale="Float 32" page="58"/>
+  <REGISTER address="EA8D" name="Положение десятичной точки" access="check" scale="Enum 7" page="58"/>
+  <REGISTER address="EA8E" name="Работа при уставке" access="check" scale="Enum 3" page="59"/>
+  <REGISTER address="EA8F" name="Работа при сбросе" access="check" scale="Enum 3" page="59"/>
+  <REGISTER address="EA90" name="Блокировка сброса с кнопки" access="check" scale="Enum 2" page="59"/>
+  <REGISTER address="EA91" name="Вход 1" access="check" scale="Enum 12" page="59"/>
+  <REGISTER address="EA92" name="Вход 2" access="check" scale="Enum 12" page="59"/>
+  <REGISTER address="EA93" name="Вход 3" access="check" scale="Enum 12" page="59"/>
+  <REGISTER address="EA94" name="Вход 4" access="check" scale="Enum 12" page="59"/>
+  <REGISTER address="EA95" name="Вход 5" access="check" scale="Enum 12" page="59"/>
+  <REGISTER address="EA6D" name="Состояние" access="check" scale="Enum 6" page="59"/>
+  <REGISTER address="EA6E" name="Маска событий" access="check" scale="Unsigned 16" page="59"/>
+  <REGISTER address="EAD0" name="Сброс" access="check" scale="Unsigned 8" page="59"/>
+  <REGISTER address="EA84" name="Режим" access="check" scale="Enum 5" page="59"/>
+  <REGISTER address="EA85" name="Начальное значение" access="check" scale="Signed 32" page="59"/>
+  <REGISTER address="EA87" name="Масштаб тахометра 2" access="check" scale="Enum 4" page="59"/>
+  <REGISTER address="EA88" name="Масштаб счетчика наработки" access="check" scale="Enum 3" page="60"/>
+  <REGISTER address="EA69" name="Число срабатываний счетчика наработки 2" access="check" scale="Unsigned 32" page="60"/>
+  <REGISTER address="EA89" name="Старт работы счетчика наработки" access="check" scale="Enum 2" page="60"/>
+  <REGISTER address="EA96" name="Логический уровень" access="check" scale="Enum 4" page="60"/>
+  <REGISTER address="EA97" name="Минимальная длительность импульса, мкс" access="check" scale="Unsigned 32" page="60"/>
+  <REGISTER address="EA99" name="Минимальная длительность паузы, мкс" access="check" scale="Unsigned 32" page="60"/>
+  <REGISTER address="EA9B" name="Логический уровень" access="check" scale="Enum 4" page="60"/>
+  <REGISTER address="EA9C" name="Минимальная длительность импульса, мкс" access="check" scale="Unsigned 32" page="60"/>
+  <REGISTER address="EA9E" name="Минимальная длительность паузы, мкс" access="check" scale="Unsigned 32" page="61"/>
+  <REGISTER address="EAA0" name="Логический уровень" access="check" scale="Enum 4" page="61"/>
+  <REGISTER address="EAA1" name="Минимальная длительность импульса, мкс" access="check" scale="Unsigned 32" page="61"/>
+  <REGISTER address="EAA3" name="Минимальная длительность паузы, мкс" access="check" scale="Unsigned 32" page="61"/>
+  <REGISTER address="EAA5" name="Логический уровень" access="check" scale="Enum 4" page="61"/>
+  <REGISTER address="EAA6" name="Минимальная длительность импульса, мкс" access="check" scale="Unsigned 32" page="61"/>
+  <REGISTER address="EAA8" name="Минимальная длительность паузы, мкс" access="check" scale="Unsigned 32" page="61"/>
+  <REGISTER address="EAAA" name="Логический уровень" access="check" scale="Enum 4" page="61"/>
+  <REGISTER address="EAAB" name="Минимальная длительность импульса, мкс" access="check" scale="Unsigned 32" page="62"/>
+  <REGISTER address="EAAD" name="Минимальная длительность паузы, мкс" access="check" scale="Unsigned 32" page="62"/>
+  <REGISTER address="EAAF" name="Уставка S" access="check" scale="Float 32" page="62"/>
+  <REGISTER address="EAB1" name="Уставка Н" access="check" scale="Time 32" page="62"/>
+  <REGISTER address="EABE" name="Состояние ВУ по умолчанию" access="check" scale="Enum 2" page="62"/>
+  <REGISTER address="EA66" name="Тип выхода" access="check" scale="Enum 4" page="62"/>
+  <REGISTER address="EA67" name="Значение" access="check" scale="Float 32" page="62"/>
+  <REGISTER address="EAB3" name="Режим регистратора" access="check" scale="Enum 4" page="62"/>
+  <REGISTER address="EAB4" name="Нижнее значение" access="check" scale="Float 32" page="62"/>
+  <REGISTER address="EAB6" name="Верхнее значение" access="check" scale="Float 32" page="62"/>
+  <REGISTER address="EAB8" name="Дельта" access="check" scale="Float 32" page="62"/>
+  <REGISTER address="EABA" name="Гистерезис" access="check" scale="Unsigned 32" page="62"/>
+  <REGISTER address="EABC" name="Режим выхода" access="check" scale="Enum 3" page="62"/>
+  <REGISTER address="EABD" name="Время удержания ВУ, с" access="check" scale="Unsigned 16" page="62"/>
+  <REGISTER address="EABF" name="Уставка S" access="check" scale="Float 32" page="63"/>
+  <REGISTER address="EAC1" name="Уставка Н" access="check" scale="Time 32" page="63"/>
+  <REGISTER address="EACE" name="Состояние ВУ по умолчанию" access="check" scale="Enum 2" page="63"/>
+  <REGISTER address="EA6F" name="Тип выхода" access="check" scale="Enum 4" page="63"/>
+  <REGISTER address="EA70" name="Значение" access="check" scale="Float 32" page="63"/>
+  <REGISTER address="EAC3" name="Режим регистратора" access="check" scale="Enum 4" page="63"/>
+  <REGISTER address="EAC4" name="Нижнее значение" access="check" scale="Float 32" page="63"/>
+  <REGISTER address="EAC6" name="Верхнее значение" access="check" scale="Float 32" page="63"/>
+  <REGISTER address="EAC8" name="Дельта" access="check" scale="Float 32" page="63"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_si130.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Slave" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x02EE" name="Скорость" range="Enum 6" default="—" access="check" page="55"/>
+   <PARAM code="0x02F0" name="Контроль четности" range="Enum 3" default="—" access="check" page="55"/>
+   <PARAM code="0x02F1" name="Кол. стоп-битов" range="Enum 2" default="—" access="check" page="55"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -7,4 +7,22 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_analogovogo_vvoda_s_universal_nimi_vhodami_s_interfejsom_rs_485</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_universal_nimi_vhodami_s_interfejsom_rs_485/642">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Положение десятичной точки в целом значении для входа 1 (значение DP )" access="check" scale="Int16"/>
+  <REGISTER address="0001" name="Целое значение измерение входа 1 со смещением точки" access="check" scale="Int16"/>
+  <REGISTER address="0002" name="Статус измерения входа 1 (код исключительной ситуации)" access="check" scale="Int16"/>
+  <REGISTER address="0003" name="Циклическое время измерения входа 1" access="check" scale="Int16"/>
+  <REGISTER address="0006" name="Положение десятичной точки в целом значении для входа 2 (значение DP )" access="check" scale="Int16"/>
+  <REGISTER address="0007" name="Целое значение измерение входа 2 со смещением точки" access="check" scale="Int16"/>
+  <REGISTER address="0008" name="Статус измерения входа 2 (код исключительной ситуации)" access="check" scale="Int16"/>
+  <REGISTER address="0009" name="Циклическое время измерения входа 2" access="check" scale="Int16"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_universal_nimi_vhodami_s_interfejsom_rs_485/642">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

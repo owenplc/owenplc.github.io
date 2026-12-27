@@ -7,4 +7,48 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/korall_ep</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/kr_korall-ep2.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0016" name="Коэффициент температурной компенсации" access="RW" scale="uint16_t · 150…250 (0.01 %/°C)" page="2"/>
+  <REGISTER address="0017" name="Эталонная температура компенсации" access="RW" scale="uint16_t · 0…600 (0.1 °C)" page="2"/>
+  <REGISTER address="0018" name="Коэффициент преобразования солёности" access="RW" scale="uint16_t · 100…1000 (0.01)" page="2"/>
+  <REGISTER address="0019" name="Коэффициент преобразования TDS" access="RW" scale="uint16_t · 100…1000 (0.01)" page="2"/>
+  <REGISTER address="0000" name="Температура" access="R" scale="uint16_t · °C, коэффициент 0.1 °C, диапазон 0– 600" page="2"/>
+  <REGISTER address="0001" name="Проводимость (мСм)" access="R" scale="uint16_t · мСм, коэффициент 0.01 мСм, диапазон 0– 7000" page="2"/>
+  <REGISTER address="0002" name="Проводимость (мкСм)" access="R" scale="uint16_t · мкСм, коэффициент 1 мкСм, диапазон 0– 9999" page="2"/>
+  <REGISTER address="0003" name="TDS" access="R" scale="uint16_t · ppm, коэффициент 1 ppm, диапазон 0–10000" page="2"/>
+  <REGISTER address="0004" name="Солёность" access="R" scale="uint16_t · ppt, коэффициент 0.01 ppt, диапазон 0– 4000" page="2"/>
+  <REGISTER address="0005" name="Удельное сопротивление" access="R" scale="float · кОм/см, формат ABCD (32-битное число с плавающей запятой)" page="2"/>
+  <REGISTER address="0006" name="Резерв" access="check" scale="–" page="2"/>
+  <REGISTER address="0007" name="Команда пользователя" access="RW" scale="uint16_t" page="2"/>
+  <REGISTER address="0009" name="Код ошибки" access="R" scale="uint16_t" page="2"/>
+  <REGISTER address="000B" name="Адрес устройства" access="RW" scale="uint16_t · 1–247" page="2"/>
+  <REGISTER address="000E" name="Смещение температуры" access="RW" scale="uint16_t · –50 … +50 (0.1 °C)" page="2"/>
+  <REGISTER address="000F" name="Ручная компенсация температуры" access="RW" scale="uint16_t · 0…600 (0.1 °C)" page="2"/>
+  <REGISTER address="0012" name="Коэффициент датчика" access="RW" scale="uint16_t · 850…1150 (0.001)" page="2"/>
+  <REGISTER address="0013" name="Пользовательская проводимость (мСм)" access="RW" scale="uint16_t · 100…7000 (0.01 мСм)" page="2"/>
+  <REGISTER address="0014" name="Пользовательская проводимость (мкСм)" access="RW" scale="uint16_t · 1…9999 (1 мкСм)" page="2"/>
+  <REGISTER address="0015" name="Пользовательская солёность" access="RW" scale="uint16_t · 100…4000 (0.01 ppt)" page="2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/kr_korall-ep2.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0016" name="Коэффициент температурной компенсации" range="uint16_t · 150…250 (0.01 %/°C)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0017" name="Эталонная температура компенсации" range="uint16_t · 0…600 (0.1 °C)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0018" name="Коэффициент преобразования солёности" range="uint16_t · 100…1000 (0.01)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0019" name="Коэффициент преобразования TDS" range="uint16_t · 100…1000 (0.01)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0007" name="Команда пользователя" range="uint16_t" default="—" access="RW" page="2"/>
+   <PARAM code="0x000B" name="Адрес устройства" range="uint16_t · 1–247" default="—" access="RW" page="2"/>
+   <PARAM code="0x000E" name="Смещение температуры" range="uint16_t · –50 … +50 (0.1 °C)" default="—" access="RW" page="2"/>
+   <PARAM code="0x000F" name="Ручная компенсация температуры" range="uint16_t · 0…600 (0.1 °C)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0012" name="Коэффициент датчика" range="uint16_t · 850…1150 (0.001)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0013" name="Пользовательская проводимость (мСм)" range="uint16_t · 100…7000 (0.01 мСм)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0014" name="Пользовательская проводимость (мкСм)" range="uint16_t · 1…9999 (1 мкСм)" default="—" access="RW" page="2"/>
+   <PARAM code="0x0015" name="Пользовательская солёность" range="uint16_t · 100…4000 (0.01 ppt)" default="—" access="RW" page="2"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

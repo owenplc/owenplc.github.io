@@ -7,4 +7,32 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/rif_u1</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/e_rif-u1.pdf">
+  <NOTE name="Исполнение">Режимы RTU и ASCII приведены по карточке ОВЕН. Сверьте доступность нужного режима с руководством вашей версии прибора.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="2004" name="Статус доступа датчика" access="R" scale="uint16_t" page="50"/>
+  <REGISTER address="2005" name="Зарезервировано (для выравнивания)" access="R" scale="uint16_t" page="50"/>
+  <REGISTER address="2006" name="Тип измерения и единицы" access="R" scale="uint16_t" page="50"/>
+  <REGISTER address="2007" name="Зарезервировано (для выравнивания)" access="R" scale="uint16_t" page="50"/>
+  <REGISTER address="2008" name="Измеренное значение" access="R" scale="float" page="50"/>
+  <REGISTER address="200A" name="Значение верхнего предела" access="R" scale="float" page="50"/>
+  <REGISTER address="200C" name="Значение нижнего предела" access="R" scale="float" page="50"/>
+  <REGISTER address="200E" name="Зарезервировано" access="R" scale="float" page="50"/>
+  <REGISTER address="2010" name="Зарезервировано" access="R" scale="float" page="50"/>
+  <REGISTER address="2012" name="Зарезервировано" access="R" scale="float" page="51"/>
+  <REGISTER address="4602" name="Системная дата" access="check" scale="uint32_t" page="51"/>
+  <REGISTER address="4604" name="Системное время" access="RW" scale="uint32_t" page="51"/>
+  <REGISTER address="4606" name="Порядок байтов при передаче" access="RW" scale="uint16_t" page="51"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/e_rif-u1.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x4604" name="Системное время" range="uint32_t" default="—" access="RW" page="51"/>
+   <PARAM code="0x4606" name="Порядок байтов при передаче" range="uint16_t" default="—" access="RW" page="51"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -1,13 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Ёмкостное измерение уровня ОВЕН ДУ31" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Ёмкостное измерение уровня</SNAME>
+ <SNAME>Ёмкостный уровнемер</SNAME>
  <FAMILY>ДУ31</FAMILY>
  <MARK>ДУ31</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/emkostnoj_urovnemer_du311</SOURCE>
  <FUNC>LT</FUNC>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://docs.owen.ru/product/du31-emkostnoj-urovnemer-dla-tazelyh-uslovij/1163/84612">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="15B3" name="Значение, 0,001 пФ" access="R" scale="UINT32"/>
+  <REGISTER address="15B5" name="Температура, 0,1 °C" access="R" scale="INT16"/>
+  <REGISTER address="15B6" name="Уровень, 0,1 %" access="R" scale="INT16"/>
+  <REGISTER address="15B7" name="Уровень, ед. изм." access="R" scale="INT32"/>
+  <REGISTER address="15B2" name="Состояние" access="R" scale="UINT8"/>
+  <REGISTER address="15C8" name="Фильтр, с" access="RW" scale="UINT16"/>
+  <REGISTER address="15BB" name="Верхний уровень, 0,1 %" access="RW" scale="UINT16"/>
+  <REGISTER address="15BC" name="Верхний уровень, 0,001 пФ" access="RW" scale="UINT32"/>
+  <REGISTER address="15BE" name="Нижний уровень, 0,1 %" access="RW" scale="UINT16"/>
+  <REGISTER address="15BF" name="Нижний уровень, 0,001 пФ" access="RW" scale="UINT32"/>
+  <REGISTER address="15C1" name="При 100 %, мм" access="RW" scale="INT32"/>
+  <REGISTER address="15C3" name="При 0 %, мм" access="RW" scale="INT32"/>
+  <REGISTER address="15C5" name="Для значения выхода 100 %" access="RW" scale="INT16"/>
+  <REGISTER address="15C6" name="Для значения выхода 0 %" access="RW" scale="INT16"/>
+  <REGISTER address="15C7" name="Режим работы" access="RW" scale="UINT8"/>
+  <REGISTER address="0C38" name="Состояние" access="R" scale="UINT8"/>
+  <REGISTER address="0C58" name="Режим работы" access="RW" scale="UINT8"/>
+  <REGISTER address="0BD8" name="Безопасное значение выхода" access="RW" scale="UINT16"/>
+  <REGISTER address="0209" name="Скорость COM-порта" access="RW" scale="UINT8"/>
+  <REGISTER address="020A" name="Размер данных" access="RW" scale="UINT8"/>
+  <REGISTER address="020B" name="Кол. стоп-битов" access="RW" scale="UINT8"/>
+  <REGISTER address="020C" name="Контроль четности" access="RW" scale="UINT8"/>
+  <REGISTER address="020E" name="Modbus адрес" access="RW" scale="UINT8"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/du31-emkostnoj-urovnemer-dla-tazelyh-uslovij/1163/84612">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x15C8" name="Фильтр, с" range="UINT16" default="—" access="RW"/>
+   <PARAM code="0x15BB" name="Верхний уровень, 0,1 %" range="UINT16" default="—" access="RW"/>
+   <PARAM code="0x15BC" name="Верхний уровень, 0,001 пФ" range="UINT32" default="—" access="RW"/>
+   <PARAM code="0x15BE" name="Нижний уровень, 0,1 %" range="UINT16" default="—" access="RW"/>
+   <PARAM code="0x15BF" name="Нижний уровень, 0,001 пФ" range="UINT32" default="—" access="RW"/>
+   <PARAM code="0x15C1" name="При 100 %, мм" range="INT32" default="—" access="RW"/>
+   <PARAM code="0x15C3" name="При 0 %, мм" range="INT32" default="—" access="RW"/>
+   <PARAM code="0x15C5" name="Для значения выхода 100 %" range="INT16" default="—" access="RW"/>
+   <PARAM code="0x15C6" name="Для значения выхода 0 %" range="INT16" default="—" access="RW"/>
+   <PARAM code="0x15C7" name="Режим работы" range="UINT8" default="—" access="RW"/>
+   <PARAM code="0x0C58" name="Режим работы" range="UINT8" default="—" access="RW"/>
+   <PARAM code="0x0BD8" name="Безопасное значение выхода" range="UINT16" default="—" access="RW"/>
+   <PARAM code="0x0209" name="Скорость COM-порта" range="UINT8" default="—" access="RW"/>
+   <PARAM code="0x020A" name="Размер данных" range="UINT8" default="—" access="RW"/>
+   <PARAM code="0x020B" name="Кол. стоп-битов" range="UINT8" default="—" access="RW"/>
+   <PARAM code="0x020C" name="Контроль четности" range="UINT8" default="—" access="RW"/>
+   <PARAM code="0x020E" name="Modbus адрес" range="UINT8" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
   <Bl0 Name="Font"/>

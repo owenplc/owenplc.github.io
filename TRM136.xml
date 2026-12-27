@@ -1,10 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Двухпозиционное регулирование, 6 каналов ОВЕН ТРМ136">
  <TYPE>прибор</TYPE>
- <SNAME>Двухпозиционное регулирование, 6 каналов</SNAME>
+ <SNAME>Регулятор двухпозиционный шестиканальный</SNAME>
  <FAMILY>ТРМ136</FAMILY>
  <MARK>ТРМ136</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm136</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/trm136/28">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0000" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0001" name="значение температуры int" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0002" name="код ошибки" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0003" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0004" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 1 измерителя</REGISTER>
+  <REGISTER address="0005" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0006" name="значение температуры int" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0007" name="код ошибки" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0008" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0009" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 2 измерителя</REGISTER>
+  <REGISTER address="0019" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 6 измерителя</REGISTER>
+  <REGISTER address="001A" name="значение температуры int" access="R" scale="—">Код функции 04 · Канал 6 измерителя</REGISTER>
+  <REGISTER address="001B" name="код ошибки" access="R" scale="—">Код функции 04 · Канал 6 измерителя</REGISTER>
+  <REGISTER address="001C" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 6 измерителя</REGISTER>
+  <REGISTER address="001D" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 6 измерителя</REGISTER>
+  <REGISTER address="0040" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 1 вычислителя</REGISTER>
+  <REGISTER address="0041" name="Значение на входе ЛУ int" access="R" scale="—">Код функции 04 · Канал 1 вычислителя</REGISTER>
+  <REGISTER address="0043" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 1 вычислителя</REGISTER>
+  <REGISTER address="0044" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 1 вычислителя</REGISTER>
+  <REGISTER address="0045" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 2 вычислителя</REGISTER>
+  <REGISTER address="0046" name="Значение на входе ЛУ int" access="R" scale="—">Код функции 04 · Канал 2 вычислителя</REGISTER>
+  <REGISTER address="0048" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 2 вычислителя</REGISTER>
+  <REGISTER address="0049" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 2 вычислителя</REGISTER>
+  <REGISTER address="0059" name="положение десятичной точки" access="R" scale="—">Код функции 04 · Канал 6 вычислителя</REGISTER>
+  <REGISTER address="005A" name="Значение на входе ЛУ int" access="R" scale="—">Код функции 04 · Канал 6 вычислителя</REGISTER>
+  <REGISTER address="005C" name="значение температуры float ст. слово" access="R" scale="—">Код функции 04 · Канал 6 вычислителя</REGISTER>
+  <REGISTER address="005D" name="значение температуры float мл. слово" access="R" scale="—">Код функции 04 · Канал 6 вычислителя</REGISTER>
+  <REGISTER address="0000" name="Входной сигнал ЛУ1" access="RW" scale="—" code="r.Cin">Код функции 03/06</REGISTER>
+  <REGISTER address="0001" name="Входной сигнал ЛУ2" access="RW" scale="—" code="r.Cin">Код функции 03/06</REGISTER>
+  <REGISTER address="0005" name="Входной сигнал ЛУ6" access="RW" scale="—" code="r.Cin">Код функции 03/06</REGISTER>
+  <REGISTER address="0010" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 1 Уставка</REGISTER>
+  <REGISTER address="0011" name="значение уставки int" access="RW" scale="—">Код функции 03/06 · Канал 1 Уставка</REGISTER>
+  <REGISTER address="0012" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 1 Уставка оперативная суммарная</REGISTER>
+  <REGISTER address="0013" name="значение уставки int" access="RW" scale="—">Код функции 03/06 · Канал 1 Уставка оперативная суммарная</REGISTER>
+  <REGISTER address="0014" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 2 Уставка</REGISTER>
+  <REGISTER address="0015" name="значение уставки int" access="RW" scale="—">Код функции 03/06 · Канал 2 Уставка</REGISTER>
+  <REGISTER address="0016" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 2 Уставка оперативная суммарная</REGISTER>
+  <REGISTER address="0017" name="значение уставки int" access="RW" scale="—">Код функции 03/06 · Канал 2 Уставка оперативная суммарная</REGISTER>
+  <REGISTER address="002C" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 6 Уставка</REGISTER>
+  <REGISTER address="002D" name="значение уставки int" access="RW" scale="—">Код функции 03/06 · Канал 6 Уставка</REGISTER>
+  <REGISTER address="002E" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 6 Уставка оперативная суммарная</REGISTER>
+  <REGISTER address="002F" name="значение уставки int" access="RW" scale="—">Код функции 03/06 · Канал 6 Уставка оперативная суммарная</REGISTER>
+  <REGISTER address="0030" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 1 зона гистерезиса</REGISTER>
+  <REGISTER address="0031" name="значение гистерезиса int" access="RW" scale="—">Код функции 03/06 · Канал 1 зона гистерезиса</REGISTER>
+  <REGISTER address="0032" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 2 зона гистерезиса</REGISTER>
+  <REGISTER address="0033" name="значение гистерезиса int" access="RW" scale="—">Код функции 03/06 · Канал 2 зона гистерезиса</REGISTER>
+  <REGISTER address="003E" name="положение десятичной точки" access="RW" scale="—">Код функции 03/06 · Канал 6 зона гистерезиса</REGISTER>
+  <REGISTER address="003F" name="значение гистерезиса int" access="RW" scale="—">Код функции 03/06 · Канал 6 зона гистерезиса</REGISTER>
+  <REGISTER address="0000" name="Состояние ВУ 1" access="RW" scale="—">Код функции 01/05</REGISTER>
+  <REGISTER address="0001" name="Состояние ВУ 2" access="RW" scale="—">Код функции 01/05</REGISTER>
+  <REGISTER address="0005" name="Состояние ВУ 6" access="RW" scale="—">Код функции 01/05</REGISTER>
+  <REGISTER address="FF00" name="Переход на протокол ОВЕН" access="RW" scale="—">Код функции 01/05</REGISTER>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/trm136/28">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="r.Cin" name="Входной сигнал ЛУ1" range="—" default="—" access="RW">Код функции 03/06 · HEX 0000</PARAM>
+   <PARAM code="r.Cin" name="Входной сигнал ЛУ2" range="—" default="—" access="RW">Код функции 03/06 · HEX 0001</PARAM>
+   <PARAM code="r.Cin" name="Входной сигнал ЛУ6" range="—" default="—" access="RW">Код функции 03/06 · HEX 0005</PARAM>
+   <PARAM code="0x0010" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 1 Уставка</PARAM>
+   <PARAM code="0x0011" name="значение уставки int" range="—" default="—" access="RW">Код функции 03/06 · Канал 1 Уставка</PARAM>
+   <PARAM code="0x0012" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 1 Уставка оперативная суммарная</PARAM>
+   <PARAM code="0x0013" name="значение уставки int" range="—" default="—" access="RW">Код функции 03/06 · Канал 1 Уставка оперативная суммарная</PARAM>
+   <PARAM code="0x0014" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 2 Уставка</PARAM>
+   <PARAM code="0x0015" name="значение уставки int" range="—" default="—" access="RW">Код функции 03/06 · Канал 2 Уставка</PARAM>
+   <PARAM code="0x0016" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 2 Уставка оперативная суммарная</PARAM>
+   <PARAM code="0x0017" name="значение уставки int" range="—" default="—" access="RW">Код функции 03/06 · Канал 2 Уставка оперативная суммарная</PARAM>
+   <PARAM code="0x002C" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 6 Уставка</PARAM>
+   <PARAM code="0x002D" name="значение уставки int" range="—" default="—" access="RW">Код функции 03/06 · Канал 6 Уставка</PARAM>
+   <PARAM code="0x002E" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 6 Уставка оперативная суммарная</PARAM>
+   <PARAM code="0x002F" name="значение уставки int" range="—" default="—" access="RW">Код функции 03/06 · Канал 6 Уставка оперативная суммарная</PARAM>
+   <PARAM code="0x0030" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 1 зона гистерезиса</PARAM>
+   <PARAM code="0x0031" name="значение гистерезиса int" range="—" default="—" access="RW">Код функции 03/06 · Канал 1 зона гистерезиса</PARAM>
+   <PARAM code="0x0032" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 2 зона гистерезиса</PARAM>
+   <PARAM code="0x0033" name="значение гистерезиса int" range="—" default="—" access="RW">Код функции 03/06 · Канал 2 зона гистерезиса</PARAM>
+   <PARAM code="0x003E" name="положение десятичной точки" range="—" default="—" access="RW">Код функции 03/06 · Канал 6 зона гистерезиса</PARAM>
+   <PARAM code="0x003F" name="значение гистерезиса int" range="—" default="—" access="RW">Код функции 03/06 · Канал 6 зона гистерезиса</PARAM>
+   <PARAM code="0x0000" name="Состояние ВУ 1" range="—" default="—" access="RW">Код функции 01/05</PARAM>
+   <PARAM code="0x0001" name="Состояние ВУ 2" range="—" default="—" access="RW">Код функции 01/05</PARAM>
+   <PARAM code="0x0005" name="Состояние ВУ 6" range="—" default="—" access="RW">Код функции 01/05</PARAM>
+   <PARAM code="0xFF00" name="Переход на протокол ОВЕН" range="—" default="—" access="RW">Код функции 01/05</PARAM>
+  </GROUP>
+ </PARAMETERS>
 </El>

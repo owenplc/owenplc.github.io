@@ -50,6 +50,35 @@ def check_device(root, device):
             check(not missing, f"У клеммы {number} нет связанных клемм {missing}")
 
 
+def check_reference(root, entry):
+    protocol = root.find("PROTOCOL")
+    settings = root.find("PARAMETERS")
+    check((protocol is not None) == (settings is not None) == bool(entry.get("modbus")),
+          "Сверьте PROTOCOL и PARAMETERS с каталогом")
+    if protocol is None:
+        check("registers" not in entry, "Указано число регистров без протокола")
+        return
+    check(protocol.get("name") == entry["modbus"] and protocol.get("interface"),
+          "Проверьте название протокола и интерфейс")
+    for section in (protocol, settings):
+        check(re.match(r"https://(?:(?:docs|shop)\.)?owen\.ru/.+", section.get("source", "")),
+              f"Нет источника ОВЕН для {section.tag}")
+    params = settings.findall("GROUP/PARAM")
+    registers = protocol.findall("REGISTER")
+    check(params and all(p.get("code") for p in params), "Не заданы параметры настройки")
+    check(all(r.get("address") or r.get("check") == "true" for r in registers),
+          "Не отмечен регистр без подтверждённого адреса")
+    count = 0
+    for node in registers + params:
+        check(node.get("name") and node.get("access"), "Нет названия или режима доступа")
+        for attr in ("address", "ram"):
+            if attr in node.attrib:
+                check(re.fullmatch("[0-9A-F]{4}", node.get(attr)),
+                      f"Ожидается HEX для {node.get('name')}")
+        count += "address" in node.attrib
+    check(count == entry.get("registers", 0), "Число строк с адресами расходится с каталогом")
+
+
 def check_element(path, item, entry):
     root = ET.parse(path).getroot()
     check(root.tag == "El" and root.get("Name"), "Ожидается именованный элемент El")
@@ -59,6 +88,7 @@ def check_element(path, item, entry):
     check(root.findtext("FAMILY") == item["model"], "Неверное семейство")
     check(root.findtext("SOURCE") == item["url"] and item["url"].startswith("https://owen.ru/"),
           "Источник расходится с каталогом")
+    check_reference(root, entry)
     views = [svg.get("tip") for svg in root.findall(SVG + "svg")]
     check(views == entry.get("views", []) and set(views) <= {"SA", "SP", "SV", "PL"},
           "Виды схем расходятся с каталогом")
@@ -101,7 +131,11 @@ def main():
         check(not missing, f"{item['model']} — пропущены исполнения {missing}")
     mismatch = filenames ^ {path.name for path in ROOT.glob("*.xml")}
     check(not mismatch, f"Расхождения в списке файлов {mismatch}")
+    entries = [entry for item in items for entry in item["xml"]]
     print(f"Проверено {len(filenames)} XML для {len(items)} позиций. Со схемами {drawings}.")
+    print(f"Видов схем {sum(len(e.get('views', [])) for e in entries)}. "
+          f"XML с Modbus {sum('modbus' in e for e in entries)}, "
+          f"с адресами {sum(bool(e.get('registers')) for e in entries)}.")
 
 
 if __name__ == "__main__":

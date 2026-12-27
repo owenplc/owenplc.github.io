@@ -1,12 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Промышленное измерение влажности и температуры воздуха ОВЕН ПВТ110">
  <TYPE>прибор</TYPE>
- <SNAME>Промышленное измерение влажности и температуры воздуха</SNAME>
+ <SNAME>Промышленный преобразователь влажности и температуры</SNAME>
  <FAMILY>ПВТ110</FAMILY>
  <MARK>ПВТ110-Н4.RS</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pvt110</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://docs.owen.ru/product/pvt110/1096/76283">
+  <NOTE name="Применимость">Только исполнение ПВТ110-RS.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="03E8" name="Название датчика" access="R" scale="STRING[12] · PVT110" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="03EE" name="Версия ПО" access="R" scale="STRING[6] · 01.00 … 99.99" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="0450" name="Заводской номер" access="R" scale="STRING[20]" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="0514" name="Состояние датчика" access="R" scale="UC8" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="0578" name="Команда управления" access="W" scale="UC8" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="14E8" name="Верхний предел измерения температуры, °С" access="R" scale="FLOAT32 · 80,00" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="14EA" name="Нижний предел измерения температуры, °С" access="R" scale="FLOAT32 · -40,00" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="14F0" name="Постоянная времени фильтра температуры, сек" access="RW" scale="UC8 · 0 …100" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="14F3" name="Аварийное значение температуры, °С" access="RW" scale="FLOAT32 · -100… 0 …100" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="15E1" name="Последовательность байт в двухбайтовых данных" access="RW" scale="UC8 · 11 – старший байт первый 12 – младший байт первый" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="15E2" name="Сетевой адрес" access="R" scale="UC8 · 1… 16 …99" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="15E3" name="Скорость обмена (в бодах)" access="R" scale="UC8" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="15E4" name="Количество бит данных" access="R" scale="UC8 · 7/ 8" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="15E5" name="Контроль чётности" access="R" scale="UC8 · 0 – нет 1 – чётный 2 – нечётный" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="15E6" name="Количество стоп-битов" access="check" scale="UC8 · 0 – 1 1 – 1,5 2 – 2" model="ПВТ110-Нх.RS"/>
+  <REGISTER address="15E7" name="Таймаут ответа, мс" access="RW" scale="UC16 · 1… 100 …1000" model="ПВТ110-Нх.RS"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/pvt110/1096/76283">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0578" name="Команда управления" range="UC8" default="—" access="W" model="ПВТ110-Нх.RS"/>
+   <PARAM code="0x14F0" name="Постоянная времени фильтра температуры, сек" range="UC8 · 0 …100" default="—" access="RW" model="ПВТ110-Нх.RS"/>
+   <PARAM code="0x14F3" name="Аварийное значение температуры, °С" range="FLOAT32 · -100… 0 …100" default="—" access="RW" model="ПВТ110-Нх.RS"/>
+   <PARAM code="0x15E1" name="Последовательность байт в двухбайтовых данных" range="UC8 · 11 – старший байт первый 12 – младший байт первый" default="—" access="RW" model="ПВТ110-Нх.RS"/>
+   <PARAM code="0x15E6" name="Количество стоп-битов" range="UC8 · 0 – 1 1 – 1,5 2 – 2" default="—" access="check" model="ПВТ110-Нх.RS"/>
+   <PARAM code="0x15E7" name="Таймаут ответа, мс" range="UC16 · 1… 100 …1000" default="—" access="RW" model="ПВТ110-Нх.RS"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="ПВТ110-Н4.RS">
   <opt value="ПВТ110-Н4.RS" name="ПВТ110-Н4.RS"/>
   <opt value="ПВТ110-Н4.А" name="ПВТ110-Н4.А"/>

@@ -8,6 +8,45 @@
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pdu_rs_urovnemer_rs485</SOURCE>
  <FUNC>LT</FUNC>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_pdu-rs.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="03E8" name="Название датчика" access="R" scale="STRING(6)" page="3"/>
+  <REGISTER address="03EE" name="Версия ПО" access="R" scale="STRING(3) · «1.00»…«99.99»" page="3"/>
+  <REGISTER address="0514" name="Состояние датчика" access="R" scale="WORD" page="3"/>
+  <REGISTER address="0578" name="Восстановить заводские сетевые настройки" access="RW" scale="WORD · 0/1" page="3"/>
+  <REGISTER address="057A" name="Записать параметры в Flash-память" access="RW" scale="WORD · 0/1" page="3"/>
+  <REGISTER address="0898" name="Значение уровня, мм" access="R" scale="WORD · 0…4000" page="3"/>
+  <REGISTER address="14B6" name="Верхний предел измерения, мм" access="R" scale="WORD · 0…4000" page="3"/>
+  <REGISTER address="14B7" name="Нижний предел измерения, мм" access="R" scale="WORD · 0…4000" page="3"/>
+  <REGISTER address="14B8" name="Верхний предел регистрации, мм(3)" access="RW" scale="WORD · 0…4000" page="3"/>
+  <REGISTER address="14B9" name="Нижний предел регистрации, мм(3)" access="RW" scale="WORD · 0…4000" page="3"/>
+  <REGISTER address="14BA" name="Постоянная времени фильтра, с(4)" access="RW" scale="WORD · 0 – фильтр отключен; 1…10" page="3"/>
+  <REGISTER address="15E1" name="Тип протокола обмена" access="R" scale="WORD · 1 – Modbus RTU" page="3"/>
+  <REGISTER address="15E2" name="Адрес датчика" access="RW" scale="WORD · 1…16…247" page="3"/>
+  <REGISTER address="15E3" name="Скорость обмена, бит/с" access="RW" scale="WORD" page="3"/>
+  <REGISTER address="15E4" name="Количество бит данных" access="R" scale="WORD · 8 – 8 бит" page="3"/>
+  <REGISTER address="15E5" name="Контроль четности" access="RW" scale="WORD · 0 – нет; 1 – четный; 2 – нечетный" page="3"/>
+  <REGISTER address="15E6" name="Количество стопбитов" access="RW" scale="WORD · 0 – 1 бит; 1 – 1,5 бита; 2 – 2 бита" page="3"/>
+  <REGISTER address="15EB" name="Применить новые сетевые параметры" access="RW" scale="WORD · 0/1" page="3"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pdu-rs.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0578" name="Восстановить заводские сетевые настройки" range="WORD · 0/1" default="—" access="RW" page="3"/>
+   <PARAM code="0x057A" name="Записать параметры в Flash-память" range="WORD · 0/1" default="—" access="RW" page="3"/>
+   <PARAM code="0x14B8" name="Верхний предел регистрации, мм(3)" range="WORD · 0…4000" default="—" access="RW" page="3"/>
+   <PARAM code="0x14B9" name="Нижний предел регистрации, мм(3)" range="WORD · 0…4000" default="—" access="RW" page="3"/>
+   <PARAM code="0x14BA" name="Постоянная времени фильтра, с(4)" range="WORD · 0 – фильтр отключен; 1…10" default="—" access="RW" page="3"/>
+   <PARAM code="0x15E2" name="Адрес датчика" range="WORD · 1…16…247" default="—" access="RW" page="3"/>
+   <PARAM code="0x15E3" name="Скорость обмена, бит/с" range="WORD" default="—" access="RW" page="3"/>
+   <PARAM code="0x15E5" name="Контроль четности" range="WORD · 0 – нет; 1 – четный; 2 – нечетный" default="—" access="RW" page="3"/>
+   <PARAM code="0x15E6" name="Количество стопбитов" range="WORD · 0 – 1 бит; 1 – 1,5 бита; 2 – 2 бита" default="—" access="RW" page="3"/>
+   <PARAM code="0x15EB" name="Применить новые сетевые параметры" range="WORD · 0/1" default="—" access="RW" page="3"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="POS" name="Позиционное обозначение" default="1a" type="s"/>
  <svg xmlns="http://www.w3.org/2000/svg" tip="SA" viewBox="-7 -7 14 14">
   <Bl0 Name="Font"/>

@@ -1,10 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение содержания аммония ОВЕН КОРАЛЛ-А">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение содержания аммония</SNAME>
+ <SNAME>Датчик содержания аммония</SNAME>
  <FAMILY>КОРАЛЛ-А</FAMILY>
  <MARK>КОРАЛЛ-А</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/korall_a</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/kr_korall-a.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="1100" name="Адрес устройства" access="RW" scale="uint8_t · 1-247, по умолчанию 1" page="1"/>
+  <REGISTER address="1101" name="Скорость передачи (Baud rate)" access="RW" scale="uint8_t" page="1"/>
+  <REGISTER address="1102" name="Формат последовательного порта" access="RW" scale="uint8_t" page="1"/>
+  <REGISTER address="1200" name="Количество параметров измерения" access="R" scale="uint8 · Диапазон: 1-10" page="2"/>
+  <REGISTER address="1201" name="Параметр измерения 1" access="R" scale="uint16" page="2"/>
+  <REGISTER address="1202" name="Нижний предел диапазона 1" access="R" scale="float" page="2"/>
+  <REGISTER address="1204" name="Верхний предел диапазона 1" access="R" scale="float" page="2"/>
+  <REGISTER address="1206" name="Дополнительный параметр измерения 2" access="R" scale="uint16" page="2"/>
+  <REGISTER address="1207" name="Нижний предел диапазона 2" access="R" scale="float" page="2"/>
+  <REGISTER address="1209" name="Верхний предел диапазона 2" access="R" scale="float" page="2"/>
+  <REGISTER address="120B" name="Дополнительный параметр измерения 3" access="R" scale="uint16" page="2"/>
+  <REGISTER address="120C" name="Нижний предел диапазона 3" access="R" scale="float" page="2"/>
+  <REGISTER address="120E" name="Верхний предел диапазона 3" access="R" scale="float" page="2"/>
+  <REGISTER address="1210" name="Дополнительный параметр измерения 4" access="R" scale="uint16" page="2"/>
+  <REGISTER address="1211" name="Нижний предел диапазона 4" access="R" scale="float" page="2"/>
+  <REGISTER address="1213" name="Верхний предел диапазона 4" access="R" scale="float" page="2"/>
+  <REGISTER address="1215" name="Дополнительный параметр измерения 5" access="R" scale="uint16" page="2"/>
+  <REGISTER address="1216" name="Нижний предел диапазона 5" access="R" scale="float" page="2"/>
+  <REGISTER address="1218" name="Верхний предел диапазона 5" access="R" scale="float" page="2"/>
+  <REGISTER address="2000" name="Версия протокола + тип устройства" access="R" scale="uint16" page="2"/>
+  <REGISTER address="2001" name="Дополнительный тип протокола" access="R" scale="uint16" page="2"/>
+  <REGISTER address="2002" name="Значение параметра 1" access="R" scale="float" page="2"/>
+  <REGISTER address="2004" name="Значение температуры" access="R" scale="float" page="2"/>
+  <REGISTER address="2006" name="Значение параметра 2" access="R" scale="float" page="2"/>
+  <REGISTER address="2008" name="Значение параметра 3" access="R" scale="float" page="2"/>
+  <REGISTER address="200A" name="Значение параметра 4" access="R" scale="float" page="2"/>
+  <REGISTER address="200C" name="Значение параметра 5" access="R" scale="float" page="2"/>
+  <REGISTER address="240E" name="Ручная очистка (Manual wiper)" access="W" scale="uint8_t · Запишите 1 для выполнения одной очистки зонда" page="2"/>
+  <REGISTER address="240F" name="Время автоматической очистки" access="W" scale="uint16_t" page="2"/>
+  <REGISTER address="2410" name="Восстановление заводских настроек" access="W" scale="uint8_t" page="2"/>
+  <REGISTER address="3000" name="Чтение количества точек калибровки" access="R" scale="uint8_t" page="2"/>
+  <REGISTER address="3001" name="Текущая точка калибровки" access="RW" scale="uint8_t · Текущий диапазон: 1-m" page="2"/>
+  <REGISTER address="3002" name="Тип калибруемого параметра" access="RW" scale="uint8_t" page="2"/>
+  <REGISTER address="3003" name="Статус калибровки датчика" access="R" scale="uint8_t" page="2"/>
+  <REGISTER address="3004" name="Выход из режима калибровки" access="W" scale="uint8_t · Запишите 1 для выхода из режима калибровки" page="2"/>
+  <REGISTER address="3005" name="Эталонное стандартное значение" access="W" scale="float" page="2"/>
+  <REGISTER address="3007" name="Измеренное значение" access="R" scale="float" page="2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/kr_korall-a.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x1100" name="Адрес устройства" range="uint8_t · 1-247, по умолчанию 1" default="—" access="RW" page="1"/>
+   <PARAM code="0x1101" name="Скорость передачи (Baud rate)" range="uint8_t" default="—" access="RW" page="1"/>
+   <PARAM code="0x1102" name="Формат последовательного порта" range="uint8_t" default="—" access="RW" page="1"/>
+   <PARAM code="0x240E" name="Ручная очистка (Manual wiper)" range="uint8_t · Запишите 1 для выполнения одной очистки зонда" default="—" access="W" page="2"/>
+   <PARAM code="0x240F" name="Время автоматической очистки" range="uint16_t" default="—" access="W" page="2"/>
+   <PARAM code="0x2410" name="Восстановление заводских настроек" range="uint8_t" default="—" access="W" page="2"/>
+   <PARAM code="0x3001" name="Текущая точка калибровки" range="uint8_t · Текущий диапазон: 1-m" default="—" access="RW" page="2"/>
+   <PARAM code="0x3002" name="Тип калибруемого параметра" range="uint8_t" default="—" access="RW" page="2"/>
+   <PARAM code="0x3004" name="Выход из режима калибровки" range="uint8_t · Запишите 1 для выхода из режима калибровки" default="—" access="W" page="2"/>
+   <PARAM code="0x3005" name="Эталонное стандартное значение" range="float" default="—" access="W" page="2"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

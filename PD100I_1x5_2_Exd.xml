@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение давления с местной индикацией ОВЕН ПД100И · 1х5-2 Exd">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение давления с местной индикацией</SNAME>
+ <SNAME>Преобразователь давления с индикацией</SNAME>
  <FAMILY>ПД100И · 1х5-2 Exd</FAMILY>
  <MARK>ПД100И · 1х5-2 Exd</MARK>
  <MAKER>ОВЕН</MAKER>

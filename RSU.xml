@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Ротационная сигнализация уровня ОВЕН РСУ" xml:base="https://pravtru.github.io/">
  <TYPE>прибор</TYPE>
- <SNAME>Ротационная сигнализация уровня</SNAME>
+ <SNAME>Ротационный сигнализатор уровня</SNAME>
  <FAMILY>РСУ</FAMILY>
  <MARK>РСУ</MARK>
  <MAKER>ОВЕН</MAKER>

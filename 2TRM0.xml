@@ -7,4 +7,140 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/2trm0</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/2trm0/901/55389">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="1000" name="Тип прибора" access="R" scale="CHAR[8]" code="DEVICE"/>
+  <REGISTER address="1004" name="Версия встраиваемого ПО" access="R" scale="CHAR[8]" code="VERSION"/>
+  <REGISTER address="1008" name="Статус прибора (битовая маска)" access="R" scale="UINT16" code="STATUS"/>
+  <REGISTER address="1009" name="Входная величина на входе 1 (до функции)" access="R" scale="FLOAT32" code="PV1"/>
+  <REGISTER address="100B" name="Входная величина на входе 2 (до функции)" access="R" scale="FLOAT32" code="PV2"/>
+  <REGISTER address="100D" name="Измеренная величина на входе 1 (после функции)" access="R" scale="FLOAT32" code="Fun1"/>
+  <REGISTER address="100F" name="Измеренная величина на входе 2 (после функции)" access="R" scale="FLOAT32" code="Fun2"/>
+  <REGISTER address="1011" name="Удаленная перезагрузка прибора" access="W" scale="UINT16" code="RESET"/>
+  <REGISTER address="0000" name="Измеренная величина на входе (после функции)" access="R" scale="FLOAT32" code="Fun1"/>
+  <REGISTER address="0002" name="Входная величина на входе (до функции)" access="R" scale="FLOAT32" code="PV1"/>
+  <REGISTER address="0004" name="Тип датчика на входе" access="RW" scale="UINT16" code="tYPE"/>
+  <REGISTER address="0005" name="Полоса фильтра" access="RW" scale="FLOAT32" code="FiL.b"/>
+  <REGISTER address="0007" name="Постоянная времени фильтра" access="RW" scale="UINT16 · oFF, 1...999" code="FiL.t"/>
+  <REGISTER address="0008" name="Положение десятичной точки" access="RW" scale="UINT16 · 0" code="dPt"/>
+  <REGISTER address="0009" name="Верхний порог приведения значения входа" access="RW" scale="FLOAT32 · –1999...9999" code="Ind.L"/>
+  <REGISTER address="000B" name="Нижний порог приведения значения входа" access="RW" scale="FLOAT32 · –1999...9999" code="Ind.H"/>
+  <REGISTER address="000D" name="Тип математической функции" access="RW" scale="UINT16" code="FunC"/>
+  <REGISTER address="000E" name="Коэффициент 1 взвешенной суммы" access="RW" scale="FLOAT32 · –100.0...100.0" code="CF.1"/>
+  <REGISTER address="0010" name="Коэффициент 2 взвешенной суммы" access="RW" scale="FLOAT32 · –100.0...100.0" code="CF.2"/>
+  <REGISTER address="0012" name="Период анализа динамики изменения сигнала" access="RW" scale="UINT16 · 0...30" code="dIn.t"/>
+  <REGISTER address="0013" name="Дельта динамики сигнала" access="RW" scale="FLOAT32 · 0.2...DeltaSens" code="dIn.d"/>
+  <REGISTER address="0015" name="Подключение барьера искрозащиты" access="RW" scale="UINT16" code="bArr"/>
+  <REGISTER address="0016" name="Значение точки 1 корректировки входа" access="RW" scale="FLOAT32" code="Cor1.poInt"/>
+  <REGISTER address="0018" name="Смещение для точки 1 корректировки входа" access="RW" scale="FLOAT32" code="Cor1.oFFSET"/>
+  <REGISTER address="001A" name="Сброс коррекции точки 1" access="RW" scale="UINT16 · 0" code="Cor1.cLr"/>
+  <REGISTER address="001B" name="Значение точки 2 корректировки входа" access="RW" scale="FLOAT32" code="Cor2.poInt"/>
+  <REGISTER address="001D" name="Смещение для точки 2 корректировки входа" access="RW" scale="FLOAT32" code="Cor2.oFFSET"/>
+  <REGISTER address="001F" name="Сброс коррекции точки 2" access="RW" scale="UINT16 · 0" code="Cor2.cLr"/>
+  <REGISTER address="0020" name="Значение точки 3 корректировки входа" access="RW" scale="FLOAT32" code="Cor3.PoInt"/>
+  <REGISTER address="0022" name="Смещение для точки 3 корректировки входа" access="RW" scale="FLOAT32" code="Cor3.oFFSEt"/>
+  <REGISTER address="0024" name="Сброс коррекции точки 3" access="RW" scale="UINT16 · 0" code="Cor3.cLr"/>
+  <REGISTER address="0100" name="Измеренная величина на входе (после функции)" access="R" scale="FLOAT32" code="Fun2"/>
+  <REGISTER address="0102" name="Входная величина на входе (до функции)" access="R" scale="FLOAT32" code="PV2"/>
+  <REGISTER address="0104" name="Тип датчика на входе" access="RW" scale="UINT16" code="tYPE"/>
+  <REGISTER address="0105" name="Полоса фильтра" access="RW" scale="FLOAT32" code="FiL.b"/>
+  <REGISTER address="0107" name="Постоянная времени фильтра" access="RW" scale="UINT16 · oFF, 1...999" code="FiL.t"/>
+  <REGISTER address="0108" name="Положение десятичной точки" access="RW" scale="UINT16 · 0" code="dPt"/>
+  <REGISTER address="0109" name="Верхний порог приведения значения входа" access="RW" scale="FLOAT32 · –1999...9999" code="Ind.L"/>
+  <REGISTER address="010B" name="Нижний порог приведения значения входа" access="RW" scale="FLOAT32 · –1999...9999" code="Ind.H"/>
+  <REGISTER address="010D" name="Тип математической функции" access="RW" scale="UINT16" code="FunC"/>
+  <REGISTER address="0112" name="Период анализа динамики изменения сигнала" access="RW" scale="UINT16 · 0...30" code="dIn.t"/>
+  <REGISTER address="0113" name="Дельта динамики сигнала" access="RW" scale="FLOAT32 · 0.2...DeltaSens" code="dIn.d"/>
+  <REGISTER address="0115" name="Подключение барьера искрозащиты" access="RW" scale="UINT16" code="bArr"/>
+  <REGISTER address="0116" name="Значение точки 1 корректировки входа" access="RW" scale="FLOAT32" code="Cor1.poInt"/>
+  <REGISTER address="0118" name="Смещение для точки 1 корректировки входа" access="RW" scale="FLOAT32" code="Cor1.oFFSET"/>
+  <REGISTER address="011A" name="Сброс коррекции точки 1" access="RW" scale="UINT16 · 0" code="Cor1.cLr"/>
+  <REGISTER address="011B" name="Значение точки 2 корректировки входа" access="RW" scale="FLOAT32" code="Cor2.poInt"/>
+  <REGISTER address="011D" name="Смещение для точки 2 корректировки входа" access="RW" scale="FLOAT32" code="Cor2.oFFSET"/>
+  <REGISTER address="011F" name="Сброс коррекции точки 2" access="RW" scale="UINT16 · 0" code="Cor2.cLr"/>
+  <REGISTER address="0120" name="Значение точки 3 корректировки входа" access="RW" scale="FLOAT32" code="Cor3.PoInt"/>
+  <REGISTER address="0122" name="Смещение для точки 3 корректировки входа" access="RW" scale="FLOAT32" code="Cor3.oFFSEt"/>
+  <REGISTER address="0124" name="Сброс коррекции точки 3" access="RW" scale="UINT16 · 0" code="Cor3.cLr"/>
+  <REGISTER address="0400" name="Пользовательский экран 1" access="RW" scale="UINT16 · P1D1" code="SCr1"/>
+  <REGISTER address="0401" name="Пользовательский экран 2...6" access="RW" scale="UINT16 · oFF P1D1 F1D1 P2D2 F2D2 P1P2 P1F2 F1P2 F1F2" code="SCr2"/>
+  <REGISTER address="0406" name="Настройка вывода параметра мощности" access="RW" scale="UINT16" code="oUt.S"/>
+  <REGISTER address="0407" name="Время автоматического возврата из меню настроек" access="RW" scale="UINT16" code="rEt.t"/>
+  <REGISTER address="0408" name="Автоматическая смена экранов отображения параметров" access="RW" scale="UINT16" code="CHG.t"/>
+  <REGISTER address="0500" name="Протокол связи" access="RW" scale="UINT16" code="Prot"/>
+  <REGISTER address="0501" name="Адрес прибора в сети Modbus" access="RW" scale="UINT16 · 1...247" code="Addr"/>
+  <REGISTER address="0502" name="Скорость обмена данными" access="RW" scale="UINT16 · 2,4" code="bAUd"/>
+  <REGISTER address="0503" name="Формат посылки данных" access="RW" scale="UINT16 · 8N1" code="dPS"/>
+  <REGISTER address="0504" name="Задержка ответа от прибора" access="RW" scale="UINT16 · 0...20" code="IdLE"/>
+  <REGISTER address="0505" name="Порядок байт в регистре" access="RW" scale="UINT16" code="b.ord"/>
+  <REGISTER address="0506" name="Применение текущих настроек порта RS-485" access="RW" scale="UINT16 · 0" code="APLY"/>
+  <REGISTER address="0800" name="Пароль доступа к меню" access="RW" scale="UINT16 · 0...9999" code="PASS"/>
+  <REGISTER address="0801" name="Защита от редактирования значений параметров" access="RW" scale="UINT16" code="Prt.E"/>
+  <REGISTER address="0802" name="Включение атрибутов скрытия параметров" access="RW" scale="UINT16" code="Atr.E"/>
+  <REGISTER address="0803" name="Включение/отключение ДХС" access="RW" scale="UINT16" code="CJS.E"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/2trm0/901/55389">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="RESET" name="Удаленная перезагрузка прибора" range="UINT16" default="—" access="W">HEX 1011</PARAM>
+   <PARAM code="tYPE" name="Тип датчика на входе" range="UINT16" default="—" access="RW">HEX 0004</PARAM>
+   <PARAM code="FiL.b" name="Полоса фильтра" range="FLOAT32" default="—" access="RW">HEX 0005</PARAM>
+   <PARAM code="FiL.t" name="Постоянная времени фильтра" range="UINT16 · oFF, 1...999" default="—" access="RW">HEX 0007</PARAM>
+   <PARAM code="dPt" name="Положение десятичной точки" range="UINT16 · 0" default="—" access="RW">HEX 0008</PARAM>
+   <PARAM code="Ind.L" name="Верхний порог приведения значения входа" range="FLOAT32 · –1999...9999" default="—" access="RW">HEX 0009</PARAM>
+   <PARAM code="Ind.H" name="Нижний порог приведения значения входа" range="FLOAT32 · –1999...9999" default="—" access="RW">HEX 000B</PARAM>
+   <PARAM code="FunC" name="Тип математической функции" range="UINT16" default="—" access="RW">HEX 000D</PARAM>
+   <PARAM code="CF.1" name="Коэффициент 1 взвешенной суммы" range="FLOAT32 · –100.0...100.0" default="—" access="RW">HEX 000E</PARAM>
+   <PARAM code="CF.2" name="Коэффициент 2 взвешенной суммы" range="FLOAT32 · –100.0...100.0" default="—" access="RW">HEX 0010</PARAM>
+   <PARAM code="dIn.t" name="Период анализа динамики изменения сигнала" range="UINT16 · 0...30" default="—" access="RW">HEX 0012</PARAM>
+   <PARAM code="dIn.d" name="Дельта динамики сигнала" range="FLOAT32 · 0.2...DeltaSens" default="—" access="RW">HEX 0013</PARAM>
+   <PARAM code="bArr" name="Подключение барьера искрозащиты" range="UINT16" default="—" access="RW">HEX 0015</PARAM>
+   <PARAM code="Cor1.poInt" name="Значение точки 1 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0016</PARAM>
+   <PARAM code="Cor1.oFFSET" name="Смещение для точки 1 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0018</PARAM>
+   <PARAM code="Cor1.cLr" name="Сброс коррекции точки 1" range="UINT16 · 0" default="—" access="RW">HEX 001A</PARAM>
+   <PARAM code="Cor2.poInt" name="Значение точки 2 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 001B</PARAM>
+   <PARAM code="Cor2.oFFSET" name="Смещение для точки 2 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 001D</PARAM>
+   <PARAM code="Cor2.cLr" name="Сброс коррекции точки 2" range="UINT16 · 0" default="—" access="RW">HEX 001F</PARAM>
+   <PARAM code="Cor3.PoInt" name="Значение точки 3 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0020</PARAM>
+   <PARAM code="Cor3.oFFSEt" name="Смещение для точки 3 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0022</PARAM>
+   <PARAM code="Cor3.cLr" name="Сброс коррекции точки 3" range="UINT16 · 0" default="—" access="RW">HEX 0024</PARAM>
+   <PARAM code="tYPE" name="Тип датчика на входе" range="UINT16" default="—" access="RW">HEX 0104</PARAM>
+   <PARAM code="FiL.b" name="Полоса фильтра" range="FLOAT32" default="—" access="RW">HEX 0105</PARAM>
+   <PARAM code="FiL.t" name="Постоянная времени фильтра" range="UINT16 · oFF, 1...999" default="—" access="RW">HEX 0107</PARAM>
+   <PARAM code="dPt" name="Положение десятичной точки" range="UINT16 · 0" default="—" access="RW">HEX 0108</PARAM>
+   <PARAM code="Ind.L" name="Верхний порог приведения значения входа" range="FLOAT32 · –1999...9999" default="—" access="RW">HEX 0109</PARAM>
+   <PARAM code="Ind.H" name="Нижний порог приведения значения входа" range="FLOAT32 · –1999...9999" default="—" access="RW">HEX 010B</PARAM>
+   <PARAM code="FunC" name="Тип математической функции" range="UINT16" default="—" access="RW">HEX 010D</PARAM>
+   <PARAM code="dIn.t" name="Период анализа динамики изменения сигнала" range="UINT16 · 0...30" default="—" access="RW">HEX 0112</PARAM>
+   <PARAM code="dIn.d" name="Дельта динамики сигнала" range="FLOAT32 · 0.2...DeltaSens" default="—" access="RW">HEX 0113</PARAM>
+   <PARAM code="bArr" name="Подключение барьера искрозащиты" range="UINT16" default="—" access="RW">HEX 0115</PARAM>
+   <PARAM code="Cor1.poInt" name="Значение точки 1 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0116</PARAM>
+   <PARAM code="Cor1.oFFSET" name="Смещение для точки 1 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0118</PARAM>
+   <PARAM code="Cor1.cLr" name="Сброс коррекции точки 1" range="UINT16 · 0" default="—" access="RW">HEX 011A</PARAM>
+   <PARAM code="Cor2.poInt" name="Значение точки 2 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 011B</PARAM>
+   <PARAM code="Cor2.oFFSET" name="Смещение для точки 2 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 011D</PARAM>
+   <PARAM code="Cor2.cLr" name="Сброс коррекции точки 2" range="UINT16 · 0" default="—" access="RW">HEX 011F</PARAM>
+   <PARAM code="Cor3.PoInt" name="Значение точки 3 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0120</PARAM>
+   <PARAM code="Cor3.oFFSEt" name="Смещение для точки 3 корректировки входа" range="FLOAT32" default="—" access="RW">HEX 0122</PARAM>
+   <PARAM code="Cor3.cLr" name="Сброс коррекции точки 3" range="UINT16 · 0" default="—" access="RW">HEX 0124</PARAM>
+   <PARAM code="SCr1" name="Пользовательский экран 1" range="UINT16 · P1D1" default="—" access="RW">HEX 0400</PARAM>
+   <PARAM code="SCr2" name="Пользовательский экран 2...6" range="UINT16 · oFF P1D1 F1D1 P2D2 F2D2 P1P2 P1F2 F1P2 F1F2" default="—" access="RW">HEX 0401</PARAM>
+   <PARAM code="oUt.S" name="Настройка вывода параметра мощности" range="UINT16" default="—" access="RW">HEX 0406</PARAM>
+   <PARAM code="rEt.t" name="Время автоматического возврата из меню настроек" range="UINT16" default="—" access="RW">HEX 0407</PARAM>
+   <PARAM code="CHG.t" name="Автоматическая смена экранов отображения параметров" range="UINT16" default="—" access="RW">HEX 0408</PARAM>
+   <PARAM code="Prot" name="Протокол связи" range="UINT16" default="—" access="RW">HEX 0500</PARAM>
+   <PARAM code="Addr" name="Адрес прибора в сети Modbus" range="UINT16 · 1...247" default="—" access="RW">HEX 0501</PARAM>
+   <PARAM code="bAUd" name="Скорость обмена данными" range="UINT16 · 2,4" default="—" access="RW">HEX 0502</PARAM>
+   <PARAM code="dPS" name="Формат посылки данных" range="UINT16 · 8N1" default="—" access="RW">HEX 0503</PARAM>
+   <PARAM code="IdLE" name="Задержка ответа от прибора" range="UINT16 · 0...20" default="—" access="RW">HEX 0504</PARAM>
+   <PARAM code="b.ord" name="Порядок байт в регистре" range="UINT16" default="—" access="RW">HEX 0505</PARAM>
+   <PARAM code="APLY" name="Применение текущих настроек порта RS-485" range="UINT16 · 0" default="—" access="RW">HEX 0506</PARAM>
+   <PARAM code="PASS" name="Пароль доступа к меню" range="UINT16 · 0...9999" default="—" access="RW">HEX 0800</PARAM>
+   <PARAM code="Prt.E" name="Защита от редактирования значений параметров" range="UINT16" default="—" access="RW">HEX 0801</PARAM>
+   <PARAM code="Atr.E" name="Включение атрибутов скрытия параметров" range="UINT16" default="—" access="RW">HEX 0802</PARAM>
+   <PARAM code="CJS.E" name="Включение/отключение ДХС" range="UINT16" default="—" access="RW">HEX 0803</PARAM>
+  </GROUP>
+ </PARAMETERS>
 </El>

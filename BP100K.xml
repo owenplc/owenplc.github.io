@@ -7,4 +7,68 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/bp60k_bp100k_bp120k_bp240k</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://docs.owen.ru/product/bp100k/771">
+  <NOTE name="Применимость">Карта для БП100К-12.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="065C" name="Контроль БП" access="RW" scale="UINT16 · 0 – Выкл.; 1 – Вкл."/>
+  <REGISTER address="0651" name="Контроль реле" access="RW" scale="UINT16 · 0 – Выкл.; 1 – Вкл.; 2 – Автомат"/>
+  <REGISTER address="0652" name="Настройка выходного тока" access="RW" scale="FLOAT32 · 0,010… 10,5 ...10,5 (А)"/>
+  <REGISTER address="0654" name="Настройка выходного напряжения" access="RW" scale="FLOAT32 · 11,5… 12 ...14,5 (В)"/>
+  <REGISTER address="0656" name="Падающая выходная характеристика" access="RW" scale="FLOAT32 · –100… 0 ...100 (мВ/А)"/>
+  <REGISTER address="0658" name="Время старта" access="RW" scale="UINT16 · 0 …3600 (секунды)"/>
+  <REGISTER address="0659" name="Время перезапуска" access="RW" scale="UINT16 · 1... 5 ...30 (секунды)"/>
+  <REGISTER address="065A" name="Время включения" access="RW" scale="UINT16 · 20… 100 ...5000 (миллисекунды)"/>
+  <REGISTER address="065B" name="Время работы в КЗ" access="RW" scale="UINT16 · 20… 30000 (миллисекунды)"/>
+  <REGISTER address="0640" name="Напряжение" access="R" scale="FLOAT32 · 0…15 (В)"/>
+  <REGISTER address="0642" name="Ток" access="R" scale="FLOAT32 · 0…15 (А)"/>
+  <REGISTER address="0644" name="Мощность" access="R" scale="FLOAT32 · 0…200 (Вт)"/>
+  <REGISTER address="0646" name="Потребление" access="R" scale="FLOAT32"/>
+  <REGISTER address="0648" name="Температура" access="R" scale="FLOAT32 · – (°C)"/>
+  <REGISTER address="064A" name="Статус" access="R" scale="UINT16"/>
+  <REGISTER address="001A" name="Текущий IP-адрес" access="R" scale="UINT32"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="R" scale="UINT32"/>
+  <REGISTER address="001E" name="Текущий IP-адрес шлюза" access="R" scale="UINT32"/>
+  <REGISTER address="0014" name="Установить IP-адрес" access="RW" scale="UINT32 · 192.168.1.99"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="RW" scale="UINT32 · 255.255.255.0"/>
+  <REGISTER address="0018" name="Установить IP-адрес шлюза" access="RW" scale="UINT32 · 192.168.1.1"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="UINT16 · 0 – выкл; 1 – вкл; 2 – разовая установка кнопкой"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="UINT16 · 0 – выкл. ; 1 – вкл."/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="R" scale="UINT16"/>
+  <REGISTER address="02BC" name="Тайм-аут перехода в безопасное состояние" access="RW" scale="UINT8 · 0... 30 ...60 (секунд)"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования из удаленного облачного сервиса" access="RW" scale="UINT16 · 0 – заблокировано ; 1 – разрешено"/>
+  <REGISTER address="02BE" name="Управление и запись значений из удаленного облачного сервиса" access="RW" scale="UINT16 · 0 – заблокировано ; 1 – разрешено"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus из удаленного облачного сервиса" access="RW" scale="UINT16"/>
+  <REGISTER address="F0B4" name="Статус прибора" access="R" scale="UINT32"/>
+  <REGISTER address="F100" name="MAC-адрес" access="R" scale="UINT48"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="UINT32 · 10.2.1.11"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="UINT32 · 77.88.8.8"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/bp100k/771">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x065C" name="Контроль БП" range="UINT16 · 0 – Выкл.; 1 – Вкл." default="—" access="RW"/>
+   <PARAM code="0x0651" name="Контроль реле" range="UINT16 · 0 – Выкл.; 1 – Вкл.; 2 – Автомат" default="—" access="RW"/>
+   <PARAM code="0x0652" name="Настройка выходного тока" range="FLOAT32 · 0,010… 10,5 ...10,5 (А)" default="—" access="RW"/>
+   <PARAM code="0x0654" name="Настройка выходного напряжения" range="FLOAT32 · 11,5… 12 ...14,5 (В)" default="—" access="RW"/>
+   <PARAM code="0x0656" name="Падающая выходная характеристика" range="FLOAT32 · –100… 0 ...100 (мВ/А)" default="—" access="RW"/>
+   <PARAM code="0x0658" name="Время старта" range="UINT16 · 0 …3600 (секунды)" default="—" access="RW"/>
+   <PARAM code="0x0659" name="Время перезапуска" range="UINT16 · 1... 5 ...30 (секунды)" default="—" access="RW"/>
+   <PARAM code="0x065A" name="Время включения" range="UINT16 · 20… 100 ...5000 (миллисекунды)" default="—" access="RW"/>
+   <PARAM code="0x065B" name="Время работы в КЗ" range="UINT16 · 20… 30000 (миллисекунды)" default="—" access="RW"/>
+   <PARAM code="0x0014" name="Установить IP-адрес" range="UINT32 · 192.168.1.99" default="—" access="RW"/>
+   <PARAM code="0x0016" name="Установить маску подсети" range="UINT32 · 255.255.255.0" default="—" access="RW"/>
+   <PARAM code="0x0018" name="Установить IP-адрес шлюза" range="UINT32 · 192.168.1.1" default="—" access="RW"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="UINT16 · 0 – выкл; 1 – вкл; 2 – разовая установка кнопкой" default="—" access="RW"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="UINT16 · 0 – выкл. ; 1 – вкл." default="—" access="RW"/>
+   <PARAM code="0x02BC" name="Тайм-аут перехода в безопасное состояние" range="UINT8 · 0... 30 ...60 (секунд)" default="—" access="RW"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования из удаленного облачного сервиса" range="UINT16 · 0 – заблокировано ; 1 – разрешено" default="—" access="RW"/>
+   <PARAM code="0x02BE" name="Управление и запись значений из удаленного облачного сервиса" range="UINT16 · 0 – заблокировано ; 1 – разрешено" default="—" access="RW"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus из удаленного облачного сервиса" range="UINT16" default="—" access="RW"/>
+   <PARAM code="0x000C" name="DNS сервер 1" range="UINT32 · 10.2.1.11" default="—" access="RW"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="UINT32 · 77.88.8.8" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

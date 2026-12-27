@@ -1,10 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Автоматика установки обратного осмоса ОВЕН КосМастер">
  <TYPE>прибор</TYPE>
- <SNAME>Автоматика установки обратного осмоса</SNAME>
+ <SNAME>Контроллер установки обратного осмоса</SNAME>
  <FAMILY>КосМастер</FAMILY>
  <MARK>КосМастер</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/blok_obratnogo_osmosa_kosmaster</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://owen.ru/downloads/re_kosmaster.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0200" name="Битовая маска входов" access="R" scale="word" page="53"/>
+  <REGISTER address="0201" name="Битовая маска выходов" access="R" scale="word" page="53"/>
+  <REGISTER address="0202" name="Состояние системы" access="R" scale="word" page="54"/>
+  <REGISTER address="0203" name="Битовая маска опций" access="RW" scale="word" page="54"/>
+  <REGISTER address="0204" name="Битовая маска настроек промывки" access="RW" scale="word" page="55"/>
+  <REGISTER address="0205" name="Аварийная граница электропроводности в линии чистой воды" access="RW" scale="word · 0…200, 0 - Защита отключена" page="55"/>
+  <REGISTER address="0206" name="Аварийная граница электропроводности в накопительной емкости" access="RW" scale="word · 0…200, 0 - Защита отключена" page="55"/>
+  <REGISTER address="0207" name="Время провала для датчика ДСХ, с" access="RW" scale="word · 0…3600" page="55"/>
+  <REGISTER address="0208" name="Время возврата системы в работу после появления сигнала ДСХ, с" access="RW" scale="word · 0…10000" page="55"/>
+  <REGISTER address="0209" name="Время ожидания сигнала от реле давления за насосом НД при запуске, с" access="RW" scale="word · 0…10000" page="55"/>
+  <REGISTER address="020A" name="Время провала для реле давления за насосом НД, с" access="RW" scale="word · 0…3600" page="55"/>
+  <REGISTER address="020B" name="Время ожидания сигнала от реле давления на входе системы при запуске, с" access="RW" scale="word · 0…10000" page="55"/>
+  <REGISTER address="020C" name="Время провала для реле давления на входе системы, с" access="RW" scale="word · 0…3600" page="55"/>
+  <REGISTER address="0210" name="Нижняя аварийная граница давления в линии чистой воды" access="RW" scale="real · 0…100" page="55"/>
+  <REGISTER address="0212" name="Верхняя аварийная граница давления в линии чистой воды" access="RW" scale="real · 0…100" page="56"/>
+  <REGISTER address="0214" name="Нижняя аварийная граница температуры воды" access="RW" scale="word · 0…100" page="56"/>
+  <REGISTER address="0215" name="Верхняя аварийная граница температуры воды" access="RW" scale="word · 0…100, 0 - Контроль отключен" page="56"/>
+  <REGISTER address="0216" name="Период промывки в наполнении, с" access="RW" scale="word · 1…10000" page="56"/>
+  <REGISTER address="0217" name="Длительность промывки в наполнении, с" access="RW" scale="word · 1…10000" page="56"/>
+  <REGISTER address="0218" name="Период промывки в ожидании, с" access="RW" scale="word · 1…10000" page="56"/>
+  <REGISTER address="0219" name="Длительность промывки в ожидании, с" access="RW" scale="word · 1…10000" page="56"/>
+  <REGISTER address="021A" name="Время наработки насоса НД, ч" access="R" scale="word · 0…99999" page="56"/>
+  <REGISTER address="021B" name="Время наработки насоса ВД, ч" access="R" scale="word · 0…99999" page="56"/>
+  <REGISTER address="021C" name="Время наработки насоса ДН, ч" access="R" scale="word · 0…99999" page="56"/>
+  <REGISTER address="021D" name="Количество включений насоса НД" access="R" scale="word · 0…99999" page="56"/>
+  <REGISTER address="021E" name="Количество включений насоса ВД" access="R" scale="word · 0…99999" page="56"/>
+  <REGISTER address="021F" name="Количество включений насоса ДН" access="R" scale="word · 0…99999" page="56"/>
+  <REGISTER address="0220" name="Сброс статистики наработки насосов" access="W" scale="word · 0 - Нет, 1 - Да" page="56"/>
+  <REGISTER address="0221" name="Задержка подключения насоса НД, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="0222" name="Задержка подключения насоса ВД, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="0223" name="Задержка подключения насоса ДН, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="0224" name="Период автослива воды из накопительной емкости, мин" access="RW" scale="word · 1...9000" page="56"/>
+  <REGISTER address="0225" name="Задержка отключения насоса НД, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="0226" name="Задержка отключения насоса ВД, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="0227" name="Задержка отключения насоса ДН, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="0228" name="Задержка закрытия впускного клапана, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="0229" name="Задержка закрытия сбросного клапана, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="022A" name="Задержка закрытия сливного клапана 1, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="022B" name="Задержка закрытия сливного клапана 2, с" access="RW" scale="word · 0…10000" page="56"/>
+  <REGISTER address="022C" name="Селективность мембраны, %" access="RW" scale="real · 0…100" page="56"/>
+  <REGISTER address="022E" name="Значение проводимости исходной воды" access="R" scale="real · 0…4000" page="57"/>
+  <REGISTER address="0230" name="Значение проводимости чистой воды" access="R" scale="real · 0…4000" page="57"/>
+  <REGISTER address="0232" name="Значение проводимости в емкости" access="R" scale="real · 0…4000" page="57"/>
+  <REGISTER address="0234" name="Давление в линии чистой воды" access="R" scale="real · 0…100" page="57"/>
+  <REGISTER address="0236" name="Температура исходной воды" access="R" scale="real · 0…100" page="57"/>
+  <REGISTER address="0238" name="Температура в линии чистой воды" access="R" scale="real · 0…100" page="57"/>
+  <REGISTER address="023A" name="Температура в накопительной емкости" access="R" scale="real · 0…100" page="57"/>
+  <REGISTER address="023C" name="Битовая маска аварий 1" access="R" scale="word" page="57"/>
+  <REGISTER address="023D" name="Битовая маска аварий 2" access="R" scale="word · 0 - Норма, 1 - Авария" page="58"/>
+  <REGISTER address="023E" name="Время до следующей промывки, с" access="R" scale="word · 0…10000" page="58"/>
+  <REGISTER address="023F" name="Время до следующего слива воды из накопительной емкости, мин" access="R" scale="word · 1...9000" page="58"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_kosmaster.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0203" name="Битовая маска опций" range="word" default="—" access="RW" page="54"/>
+   <PARAM code="0x0204" name="Битовая маска настроек промывки" range="word" default="—" access="RW" page="55"/>
+   <PARAM code="0x0205" name="Аварийная граница электропроводности в линии чистой воды" range="word · 0…200, 0 - Защита отключена" default="—" access="RW" page="55"/>
+   <PARAM code="0x0206" name="Аварийная граница электропроводности в накопительной емкости" range="word · 0…200, 0 - Защита отключена" default="—" access="RW" page="55"/>
+   <PARAM code="0x0207" name="Время провала для датчика ДСХ, с" range="word · 0…3600" default="—" access="RW" page="55"/>
+   <PARAM code="0x0208" name="Время возврата системы в работу после появления сигнала ДСХ, с" range="word · 0…10000" default="—" access="RW" page="55"/>
+   <PARAM code="0x0209" name="Время ожидания сигнала от реле давления за насосом НД при запуске, с" range="word · 0…10000" default="—" access="RW" page="55"/>
+   <PARAM code="0x020A" name="Время провала для реле давления за насосом НД, с" range="word · 0…3600" default="—" access="RW" page="55"/>
+   <PARAM code="0x020B" name="Время ожидания сигнала от реле давления на входе системы при запуске, с" range="word · 0…10000" default="—" access="RW" page="55"/>
+   <PARAM code="0x020C" name="Время провала для реле давления на входе системы, с" range="word · 0…3600" default="—" access="RW" page="55"/>
+   <PARAM code="0x0210" name="Нижняя аварийная граница давления в линии чистой воды" range="real · 0…100" default="—" access="RW" page="55"/>
+   <PARAM code="0x0212" name="Верхняя аварийная граница давления в линии чистой воды" range="real · 0…100" default="—" access="RW" page="56"/>
+   <PARAM code="0x0214" name="Нижняя аварийная граница температуры воды" range="word · 0…100" default="—" access="RW" page="56"/>
+   <PARAM code="0x0215" name="Верхняя аварийная граница температуры воды" range="word · 0…100, 0 - Контроль отключен" default="—" access="RW" page="56"/>
+   <PARAM code="0x0216" name="Период промывки в наполнении, с" range="word · 1…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0217" name="Длительность промывки в наполнении, с" range="word · 1…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0218" name="Период промывки в ожидании, с" range="word · 1…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0219" name="Длительность промывки в ожидании, с" range="word · 1…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0220" name="Сброс статистики наработки насосов" range="word · 0 - Нет, 1 - Да" default="—" access="W" page="56"/>
+   <PARAM code="0x0221" name="Задержка подключения насоса НД, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0222" name="Задержка подключения насоса ВД, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0223" name="Задержка подключения насоса ДН, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0224" name="Период автослива воды из накопительной емкости, мин" range="word · 1...9000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0225" name="Задержка отключения насоса НД, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0226" name="Задержка отключения насоса ВД, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0227" name="Задержка отключения насоса ДН, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0228" name="Задержка закрытия впускного клапана, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x0229" name="Задержка закрытия сбросного клапана, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x022A" name="Задержка закрытия сливного клапана 1, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x022B" name="Задержка закрытия сливного клапана 2, с" range="word · 0…10000" default="—" access="RW" page="56"/>
+   <PARAM code="0x022C" name="Селективность мембраны, %" range="real · 0…100" default="—" access="RW" page="56"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

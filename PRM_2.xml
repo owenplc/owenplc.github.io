@@ -9,6 +9,351 @@
  <SOURCE>https://owen.ru/product/prm2</SOURCE>
  <MANUAL>https://docs.owen.ru/product/prm/doc/rukovodstvo-po-ekspluatacii-prm-2</MANUAL>
  <!-- Контакты по разделу «Подключение» руководства ОВЕН. Выбор марки задаёт питание модуля. -->
+ <PROTOCOL name="Modbus через головное устройство" interface="Внутренняя шина ПРМ" source="https://docs.owen.ru/product/prm/876">
+  <NOTE name="Применимость">Регистры приведены по слотам расширения. Модуль работает на внутренней шине реле. Отдельный сетевой адрес RS-485 ему не назначается.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="1A70" name="Статус" access="R" scale="Enum 2" model="ПРМ-220.2">ПРМ-220.2, Слот 1</REGISTER>
+  <REGISTER address="1A71" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-220.2">ПРМ-220.2, Слот 1</REGISTER>
+  <REGISTER address="1A68" name="Состояние" access="R" scale="Unsigned 8" model="ПРМ-220.2">Слот 1 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1A6A" name="Инверсия" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 1 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1A2C" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 1 · Вход 1</REGISTER>
+  <REGISTER address="1A4C" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A58" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A50" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A30" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A44" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A3C" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A34" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A2D" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 1 · Вход 2</REGISTER>
+  <REGISTER address="1A4D" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A5A" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A52" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A31" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A46" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A3E" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A36" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A2E" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 1 · Вход 3</REGISTER>
+  <REGISTER address="1A4E" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A5C" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A54" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A32" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A48" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A40" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A38" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A2F" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 1 · Вход 4</REGISTER>
+  <REGISTER address="1A4F" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A5E" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A56" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A33" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A4A" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A42" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A3A" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A60" name="Вход 1" access="R" scale="Float 32" model="ПРМ-220.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A62" name="Вход 2" access="R" scale="Float 32" model="ПРМ-220.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A64" name="Вход 3" access="R" scale="Float 32" model="ПРМ-220.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A66" name="Вход 4" access="R" scale="Float 32" model="ПРМ-220.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A6F" name="Изменить состояние" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 1 · Дискретные выходы</REGISTER>
+  <REGISTER address="1A6B" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1A6C" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1A6D" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1A6E" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB6" name="Статус" access="R" scale="Enum 2" model="ПРМ-220.2">ПРМ-220.2, Слот 2</REGISTER>
+  <REGISTER address="1AB7" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-220.2">ПРМ-220.2, Слот 2</REGISTER>
+  <REGISTER address="1AAE" name="Состояние" access="R" scale="Unsigned 8" model="ПРМ-220.2">Слот 2 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1AB0" name="Инверсия" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 2 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1A72" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 2 · Вход 1</REGISTER>
+  <REGISTER address="1A92" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A9E" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A96" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A76" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A8A" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A82" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A7A" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A73" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 2 · Вход 2</REGISTER>
+  <REGISTER address="1A93" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1AA0" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A98" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A77" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A8C" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A84" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A7C" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A74" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 2 · Вход 3</REGISTER>
+  <REGISTER address="1A94" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1AA2" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A9A" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A78" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A8E" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A86" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A7E" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A75" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-220.2">Слот 2 · Вход 4</REGISTER>
+  <REGISTER address="1A95" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1AA4" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A9C" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A79" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A90" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A88" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A80" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-220.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1AA6" name="Вход 1" access="R" scale="Float 32" model="ПРМ-220.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AA8" name="Вход 2" access="R" scale="Float 32" model="ПРМ-220.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AAA" name="Вход 3" access="R" scale="Float 32" model="ПРМ-220.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AAC" name="Вход 4" access="R" scale="Float 32" model="ПРМ-220.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AB5" name="Изменить состояние" access="RW" scale="Unsigned 8" model="ПРМ-220.2">Слот 2 · Дискретные выходы</REGISTER>
+  <REGISTER address="1AB1" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB2" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB3" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB4" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-220.2">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1A70" name="Статус" access="R" scale="Enum 2" model="ПРМ-24.2">ПРМ-24.2, Слот 1</REGISTER>
+  <REGISTER address="1A71" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-24.2">ПРМ-24.2, Слот 1</REGISTER>
+  <REGISTER address="1A68" name="Состояние" access="R" scale="Unsigned 8" model="ПРМ-24.2">Слот 1 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1A6A" name="Инверсия" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 1 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1A2C" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 1 · Вход 1</REGISTER>
+  <REGISTER address="1A4C" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A58" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A50" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A30" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A44" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A3C" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A34" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A2D" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 1 · Вход 2</REGISTER>
+  <REGISTER address="1A4D" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A5A" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A52" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A31" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A46" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A3E" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A36" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A2E" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 1 · Вход 3</REGISTER>
+  <REGISTER address="1A4E" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A5C" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A54" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A32" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A48" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A40" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A38" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A2F" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 1 · Вход 4</REGISTER>
+  <REGISTER address="1A4F" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A5E" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A56" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Дискретный режим</REGISTER>
+  <REGISTER address="1A33" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A4A" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A42" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A3A" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 1 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A60" name="Вход 1" access="R" scale="Float 32" model="ПРМ-24.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A62" name="Вход 2" access="R" scale="Float 32" model="ПРМ-24.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A64" name="Вход 3" access="R" scale="Float 32" model="ПРМ-24.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A66" name="Вход 4" access="R" scale="Float 32" model="ПРМ-24.2">Слот 1 · Измеренные значения</REGISTER>
+  <REGISTER address="1A6F" name="Изменить состояние" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 1 · Дискретные выходы</REGISTER>
+  <REGISTER address="1A6B" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1A6C" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1A6D" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1A6E" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 1 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB6" name="Статус" access="R" scale="Enum 2" model="ПРМ-24.2">ПРМ-24.2, Слот 2</REGISTER>
+  <REGISTER address="1AB7" name="Состояние подключения" access="R" scale="Enum 6" model="ПРМ-24.2">ПРМ-24.2, Слот 2</REGISTER>
+  <REGISTER address="1AAE" name="Состояние" access="R" scale="Unsigned 8" model="ПРМ-24.2">Слот 2 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1AB0" name="Инверсия" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 2 · Дискретно-аналоговые входы</REGISTER>
+  <REGISTER address="1A72" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 2 · Вход 1</REGISTER>
+  <REGISTER address="1A92" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A9E" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A96" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A76" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A8A" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A82" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A7A" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A73" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 2 · Вход 2</REGISTER>
+  <REGISTER address="1A93" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1AA0" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A98" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A77" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A8C" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A84" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A7C" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A74" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 2 · Вход 3</REGISTER>
+  <REGISTER address="1A94" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1AA2" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A9A" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A78" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A8E" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A86" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A7E" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A75" name="Режим работы" access="RW" scale="Enum 2" model="ПРМ-24.2">Слот 2 · Вход 4</REGISTER>
+  <REGISTER address="1A95" name="Фильтр антидребезга" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1AA4" name="Уровень логического нуля" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A9C" name="Уровень логической единицы" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Дискретный режим</REGISTER>
+  <REGISTER address="1A79" name="Тип датчика" access="RW" scale="Enum 28" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A90" name="Постоянная времени фильтра" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A88" name="Нижняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1A80" name="Верхняя граница измерения" access="RW" scale="Float 32" model="ПРМ-24.2">Слот 2 · Аналоговый режим</REGISTER>
+  <REGISTER address="1AA6" name="Вход 1" access="R" scale="Float 32" model="ПРМ-24.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AA8" name="Вход 2" access="R" scale="Float 32" model="ПРМ-24.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AAA" name="Вход 3" access="R" scale="Float 32" model="ПРМ-24.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AAC" name="Вход 4" access="R" scale="Float 32" model="ПРМ-24.2">Слот 2 · Измеренные значения</REGISTER>
+  <REGISTER address="1AB5" name="Изменить состояние" access="RW" scale="Unsigned 8" model="ПРМ-24.2">Слот 2 · Дискретные выходы</REGISTER>
+  <REGISTER address="1AB1" name="Выход 1" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB2" name="Выход 2" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB3" name="Выход 3" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 2 · Безопасное состояние</REGISTER>
+  <REGISTER address="1AB4" name="Выход 4" access="RW" scale="Enum 3" model="ПРМ-24.2">Слот 2 · Безопасное состояние</REGISTER>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/prm/876">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Внутренняя шина ПРМ" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus через головное устройство" default="—" access="—"/>
+   <PARAM code="Слот" name="Место подключения к реле" range="1, 2" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x1A6A" name="Инверсия" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретно-аналоговые входы</PARAM>
+   <PARAM code="0x1A2C" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Вход 1</PARAM>
+   <PARAM code="0x1A4C" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A58" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A50" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A30" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A44" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A3C" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A34" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A2D" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Вход 2</PARAM>
+   <PARAM code="0x1A4D" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A5A" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A52" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A31" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A46" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A3E" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A36" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A2E" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Вход 3</PARAM>
+   <PARAM code="0x1A4E" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A5C" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A54" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A32" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A48" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A40" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A38" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A2F" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Вход 4</PARAM>
+   <PARAM code="0x1A4F" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A5E" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A56" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A33" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A4A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A42" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A3A" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A6F" name="Изменить состояние" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Дискретные выходы</PARAM>
+   <PARAM code="0x1A6B" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1A6C" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1A6D" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1A6E" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB0" name="Инверсия" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретно-аналоговые входы</PARAM>
+   <PARAM code="0x1A72" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Вход 1</PARAM>
+   <PARAM code="0x1A92" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A9E" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A96" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A76" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A8A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A82" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A7A" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A73" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Вход 2</PARAM>
+   <PARAM code="0x1A93" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1AA0" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A98" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A77" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A8C" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A84" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A7C" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A74" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Вход 3</PARAM>
+   <PARAM code="0x1A94" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1AA2" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A9A" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A78" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A8E" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A86" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A7E" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A75" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Вход 4</PARAM>
+   <PARAM code="0x1A95" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1AA4" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A9C" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A79" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A90" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A88" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A80" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1AB5" name="Изменить состояние" range="Unsigned 8" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Дискретные выходы</PARAM>
+   <PARAM code="0x1AB1" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB2" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB3" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB4" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-220.2">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1A6A" name="Инверсия" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретно-аналоговые входы</PARAM>
+   <PARAM code="0x1A2C" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Вход 1</PARAM>
+   <PARAM code="0x1A4C" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A58" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A50" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A30" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A44" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A3C" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A34" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A2D" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Вход 2</PARAM>
+   <PARAM code="0x1A4D" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A5A" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A52" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A31" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A46" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A3E" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A36" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A2E" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Вход 3</PARAM>
+   <PARAM code="0x1A4E" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A5C" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A54" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A32" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A48" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A40" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A38" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A2F" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Вход 4</PARAM>
+   <PARAM code="0x1A4F" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A5E" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A56" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретный режим</PARAM>
+   <PARAM code="0x1A33" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A4A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A42" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A3A" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A6F" name="Изменить состояние" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Дискретные выходы</PARAM>
+   <PARAM code="0x1A6B" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1A6C" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1A6D" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1A6E" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 1 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB0" name="Инверсия" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретно-аналоговые входы</PARAM>
+   <PARAM code="0x1A72" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Вход 1</PARAM>
+   <PARAM code="0x1A92" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A9E" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A96" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A76" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A8A" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A82" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A7A" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A73" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Вход 2</PARAM>
+   <PARAM code="0x1A93" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1AA0" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A98" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A77" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A8C" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A84" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A7C" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A74" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Вход 3</PARAM>
+   <PARAM code="0x1A94" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1AA2" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A9A" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A78" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A8E" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A86" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A7E" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A75" name="Режим работы" range="Enum 2" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Вход 4</PARAM>
+   <PARAM code="0x1A95" name="Фильтр антидребезга" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1AA4" name="Уровень логического нуля" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A9C" name="Уровень логической единицы" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретный режим</PARAM>
+   <PARAM code="0x1A79" name="Тип датчика" range="Enum 28" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A90" name="Постоянная времени фильтра" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A88" name="Нижняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1A80" name="Верхняя граница измерения" range="Float 32" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Аналоговый режим</PARAM>
+   <PARAM code="0x1AB5" name="Изменить состояние" range="Unsigned 8" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Дискретные выходы</PARAM>
+   <PARAM code="0x1AB1" name="Выход 1" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB2" name="Выход 2" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB3" name="Выход 3" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Безопасное состояние</PARAM>
+   <PARAM code="0x1AB4" name="Выход 4" range="Enum 3" default="—" access="RW" model="ПРМ-24.2">Слот 2 · Безопасное состояние</PARAM>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Модификация ПРМ" default="ПРМ-220.2" device="true">
   <opt value="ПРМ-220.2" name="ПРМ-220.2" data-supply="220"/>
   <opt value="ПРМ-24.2" name="ПРМ-24.2" data-supply="24"/>

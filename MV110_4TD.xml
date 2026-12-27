@@ -7,4 +7,157 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_analogovogo_vvoda_signalov_tenzodatchikov</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_signalov_tenzodatchikov/578">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Исполнение прибора tdev" access="R" scale="—"/>
+  <REGISTER address="0091" name="Частота дискретизации измерительного тракта Set.F" access="RW" scale="—"/>
+  <REGISTER address="0001" name="Скорость обмена bPS" access="check" scale="—"/>
+  <REGISTER address="0002" name="Тип контроля четности слова данных PrtY" access="check" scale="—"/>
+  <REGISTER address="0003" name="Количество стоп-бит в посылке Sbit" access="check" scale="—"/>
+  <REGISTER address="0004" name="Длина сетевого адреса A.Len" access="check" scale="—"/>
+  <REGISTER address="0005" name="Базовый адрес прибора Addr" access="check" scale="от 0 до 2047"/>
+  <REGISTER address="0006" name="Код последней сетевой ошибки n.Err" access="R" scale="—"/>
+  <REGISTER address="0007" name="Задержка ответа от прибора rS.dL" access="check" scale="от 0 до 45 мс"/>
+  <REGISTER address="0008" name="Применение настроек Aply" access="W" scale="0"/>
+  <REGISTER address="0009" name="Состояние канала Ch.St" access="RW" scale="—">0x9: 1 канал</REGISTER>
+  <REGISTER address="000A" name="Состояние канала Ch.St" access="RW" scale="—"> 0xA: 2 канал</REGISTER>
+  <REGISTER address="000B" name="Состояние канала Ch.St" access="RW" scale="—"> 0xB: 3 канал</REGISTER>
+  <REGISTER address="000C" name="Состояние канала Ch.St" access="RW" scale="—"> 0xC: 4 канал</REGISTER>
+  <REGISTER address="000D" name="Учет веса тары Cnt.P" access="RW" scale="—">0xD: 1 канал</REGISTER>
+  <REGISTER address="000E" name="Учет веса тары Cnt.P" access="RW" scale="—"> 0xE: 2 канал</REGISTER>
+  <REGISTER address="000F" name="Учет веса тары Cnt.P" access="RW" scale="—"> 0xF: 3 канал</REGISTER>
+  <REGISTER address="0010" name="Учет веса тары Cnt.P" access="RW" scale="—"> 0x10: 4 канал</REGISTER>
+  <REGISTER address="0011" name="Чувствительность подключенного датчика Sens" access="RW" scale="—">0x11: 1 канал</REGISTER>
+  <REGISTER address="0012" name="Чувствительность подключенного датчика Sens" access="RW" scale="—"> 0x12: 2 канал</REGISTER>
+  <REGISTER address="0013" name="Чувствительность подключенного датчика Sens" access="RW" scale="—"> 0x13: 3 канал</REGISTER>
+  <REGISTER address="0014" name="Чувствительность подключенного датчика Sens" access="RW" scale="—"> 0x14: 4 канал</REGISTER>
+  <REGISTER address="0015" name="Минимальное значение физической величины v.Min" access="RW" scale="—">0x15–0x16 – 1 канал</REGISTER>
+  <REGISTER address="0017" name="Минимальное значение физической величины v.Min" access="RW" scale="—"> 0x17–0x18 – 2 канал</REGISTER>
+  <REGISTER address="0019" name="Минимальное значение физической величины v.Min" access="RW" scale="—"> 0x19–0x1A – 3 канал</REGISTER>
+  <REGISTER address="001B" name="Минимальное значение физической величины v.Min" access="RW" scale="—"> 0x1B–0x1C – 4 канал</REGISTER>
+  <REGISTER address="001D" name="Максимальное значение физической величины v.Max" access="RW" scale="—">0x1D–0x1E – 1 канал</REGISTER>
+  <REGISTER address="001F" name="Максимальное значение физической величины v.Max" access="RW" scale="—"> 0x1F–0x20 – 2 канал</REGISTER>
+  <REGISTER address="0021" name="Максимальное значение физической величины v.Max" access="RW" scale="—"> 0x21–0x22 – 3 канал</REGISTER>
+  <REGISTER address="0023" name="Максимальное значение физической величины v.Max" access="RW" scale="—"> 0x23–0x24 – 4 канал</REGISTER>
+  <REGISTER address="0025" name="Вес тары P.Wgh" access="RW" scale="—">0x25–0x26 – 1 канал</REGISTER>
+  <REGISTER address="0027" name="Вес тары P.Wgh" access="RW" scale="—"> 0x27–0x28 – 2 канал</REGISTER>
+  <REGISTER address="0029" name="Вес тары P.Wgh" access="RW" scale="—"> 0x29–0x2A – 3 канал</REGISTER>
+  <REGISTER address="002B" name="Вес тары P.Wgh" access="RW" scale="—"> 0x2B–0x2C – 4 канал</REGISTER>
+  <REGISTER address="002D" name="Мультипликатор веса тары P.Cnt" access="RW" scale="от 0 до 65535">0x2D – 1 канал</REGISTER>
+  <REGISTER address="002E" name="Мультипликатор веса тары P.Cnt" access="RW" scale="от 0 до 65535"> 0x2E – 2 канал</REGISTER>
+  <REGISTER address="002F" name="Мультипликатор веса тары P.Cnt" access="RW" scale="от 0 до 65535"> 0x2F – 3 канал</REGISTER>
+  <REGISTER address="0030" name="Мультипликатор веса тары P.Cnt" access="RW" scale="от 0 до 65535"> 0x30 – 4 канал</REGISTER>
+  <REGISTER address="0031" name="На весах – тара U.Wgh" access="W" scale="0">0x31 – 1 канал</REGISTER>
+  <REGISTER address="0032" name="На весах – тара U.Wgh" access="W" scale="0"> 0x32 – 2 канал</REGISTER>
+  <REGISTER address="0033" name="На весах – тара U.Wgh" access="W" scale="0"> 0x33 – 3 канал</REGISTER>
+  <REGISTER address="0034" name="На весах – тара U.Wgh" access="W" scale="0"> 0x34 – 4 канал</REGISTER>
+  <REGISTER address="0039" name="Применить внесенные изменения Init" access="W" scale="0"/>
+  <REGISTER address="003A" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" access="W" scale="0">0x3A – 1 канал</REGISTER>
+  <REGISTER address="003B" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" access="W" scale="0"> 0x3B – 2 канал</REGISTER>
+  <REGISTER address="003C" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" access="W" scale="0"> 0x3C – 3 канал</REGISTER>
+  <REGISTER address="003D" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" access="W" scale="0"> 0x3D – 4 канал</REGISTER>
+  <REGISTER address="0090" name="Длина фильтра скользящего среднего MAv.L" access="RW" scale="—"/>
+  <REGISTER address="0093" name="Длина фильтра скользящего среднего MAv.L" access="RW" scale="—"/>
+  <REGISTER address="0094" name="Длина фильтра скользящего среднего MAv.L" access="RW" scale="—"/>
+  <REGISTER address="0095" name="Длина фильтра скользящего среднего MAv.L" access="RW" scale="—"/>
+  <REGISTER address="003E" name="Измеренное значение напряжения, мВ Rd.fV" access="R" scale="Float32">0x3E–0x3F – 1 канал</REGISTER>
+  <REGISTER address="0040" name="Измеренное значение напряжения, мВ Rd.fV" access="R" scale="Float32"> 0x40–0x41 – 2 канал</REGISTER>
+  <REGISTER address="0042" name="Измеренное значение напряжения, мВ Rd.fV" access="R" scale="Float32"> 0x42–0x43 – 3 канал</REGISTER>
+  <REGISTER address="0044" name="Измеренное значение напряжения, мВ Rd.fV" access="R" scale="Float32"> 0x44–0x45 – 4 канал</REGISTER>
+  <REGISTER address="0046" name="Измеренное значение физической величины, ед. Rd.fF" access="R" scale="Float32">0x46–0x47 – 1 канал</REGISTER>
+  <REGISTER address="0048" name="Измеренное значение физической величины, ед. Rd.fF" access="R" scale="Float32"> 0x48–0x49 – 2 канал</REGISTER>
+  <REGISTER address="004A" name="Измеренное значение физической величины, ед. Rd.fF" access="R" scale="Float32"> 0x4A–0x4B – 3 канал</REGISTER>
+  <REGISTER address="004C" name="Измеренное значение физической величины, ед. Rd.fF" access="R" scale="Float32"> 0x4C–0x4D – 4 канал</REGISTER>
+  <REGISTER address="004E" name="Измеренное значение физической величины, % Rd.pF" access="R" scale="Float32">0x4E–0x4F – 1 канал</REGISTER>
+  <REGISTER address="0050" name="Измеренное значение физической величины, % Rd.pF" access="R" scale="Float32"> 0x50–0x51 – 2 канал</REGISTER>
+  <REGISTER address="0052" name="Измеренное значение физической величины, % Rd.pF" access="R" scale="Float32"> 0x52–0x53 – 3 канал</REGISTER>
+  <REGISTER address="0054" name="Измеренное значение физической величины, % Rd.pF" access="R" scale="Float32"> 0x54–0x55 – 4 канал</REGISTER>
+  <REGISTER address="0056" name="Чтение статуса Rd.St" access="R" scale="Int16"/>
+  <REGISTER address="005A" name="Коэффициент смещения «заводской» юстировки zU.Sh" access="W" scale="Int16">0x5A – 1 канал</REGISTER>
+  <REGISTER address="005B" name="Коэффициент смещения «заводской» юстировки zU.Sh" access="W" scale="Int16"> 0x5B – 2 канал</REGISTER>
+  <REGISTER address="005C" name="Коэффициент смещения «заводской» юстировки zU.Sh" access="W" scale="Int16"> 0x5C – 3 канал</REGISTER>
+  <REGISTER address="005D" name="Коэффициент смещения «заводской» юстировки zU.Sh" access="W" scale="Int16"> 0x5D – 4 канал</REGISTER>
+  <REGISTER address="005E" name="Коэффициент масштаба «заводской» юстировки zU.Sc" access="W" scale="Int16">0x5E – 1 канал</REGISTER>
+  <REGISTER address="005F" name="Коэффициент масштаба «заводской» юстировки zU.Sc" access="W" scale="Int16"> 0x5F – 2 канал</REGISTER>
+  <REGISTER address="0060" name="Коэффициент масштаба «заводской» юстировки zU.Sc" access="W" scale="Int16"> 0x60 – 3 канал</REGISTER>
+  <REGISTER address="0061" name="Коэффициент масштаба «заводской» юстировки zU.Sc" access="W" scale="Int16"> 0x61 – 4 канал</REGISTER>
+  <REGISTER address="0062" name="Юстировка минимального значения физической величины zU.Fn" access="W" scale="Float32">МВ110-224.1ТД: 0x62…0x63. МВ110-224.4ТД: 0x62–0x63 – 1 канал</REGISTER>
+  <REGISTER address="0064" name="Юстировка минимального значения физической величины zU.Fn" access="W" scale="Float32"> 0x64–0x65 – 2 канал</REGISTER>
+  <REGISTER address="0068" name="Юстировка минимального значения физической величины zU.Fn" access="W" scale="Float32"> 0x68–0x69 – 4 канал</REGISTER>
+  <REGISTER address="006E" name="Юстировка максимального значения физической величины zU.Fx" access="W" scale="Float32"> 0x6E–0x6F – 2 канал</REGISTER>
+  <REGISTER address="0070" name="Юстировка максимального значения физической величины zU.Fx" access="W" scale="Float32"> 0x70–0x71 – 3 канал</REGISTER>
+  <REGISTER address="0072" name="Юстировка максимального значения физической величины zU.Fx" access="W" scale="Float32"> 0x72–0x73 – 4 канал</REGISTER>
+  <REGISTER address="006A" name="Применить юстировочные коэффициенты U.Apl" access="W" scale="Int16"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/moduli_analogovogo_vvoda_signalov_tenzodatchikov/578">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0091" name="Частота дискретизации измерительного тракта Set.F" range="—" default="—" access="RW"/>
+   <PARAM code="0x0001" name="Скорость обмена bPS" range="—" default="—" access="check"/>
+   <PARAM code="0x0002" name="Тип контроля четности слова данных PrtY" range="—" default="—" access="check"/>
+   <PARAM code="0x0007" name="Задержка ответа от прибора rS.dL" range="от 0 до 45 мс" default="—" access="check"/>
+   <PARAM code="0x0008" name="Применение настроек Aply" range="0" default="—" access="W"/>
+   <PARAM code="0x0009" name="Состояние канала Ch.St" range="—" default="—" access="RW">0x9: 1 канал</PARAM>
+   <PARAM code="0x000A" name="Состояние канала Ch.St" range="—" default="—" access="RW"> 0xA: 2 канал</PARAM>
+   <PARAM code="0x000B" name="Состояние канала Ch.St" range="—" default="—" access="RW"> 0xB: 3 канал</PARAM>
+   <PARAM code="0x000C" name="Состояние канала Ch.St" range="—" default="—" access="RW"> 0xC: 4 канал</PARAM>
+   <PARAM code="0x000D" name="Учет веса тары Cnt.P" range="—" default="—" access="RW">0xD: 1 канал</PARAM>
+   <PARAM code="0x000E" name="Учет веса тары Cnt.P" range="—" default="—" access="RW"> 0xE: 2 канал</PARAM>
+   <PARAM code="0x000F" name="Учет веса тары Cnt.P" range="—" default="—" access="RW"> 0xF: 3 канал</PARAM>
+   <PARAM code="0x0010" name="Учет веса тары Cnt.P" range="—" default="—" access="RW"> 0x10: 4 канал</PARAM>
+   <PARAM code="0x0011" name="Чувствительность подключенного датчика Sens" range="—" default="—" access="RW">0x11: 1 канал</PARAM>
+   <PARAM code="0x0012" name="Чувствительность подключенного датчика Sens" range="—" default="—" access="RW"> 0x12: 2 канал</PARAM>
+   <PARAM code="0x0013" name="Чувствительность подключенного датчика Sens" range="—" default="—" access="RW"> 0x13: 3 канал</PARAM>
+   <PARAM code="0x0014" name="Чувствительность подключенного датчика Sens" range="—" default="—" access="RW"> 0x14: 4 канал</PARAM>
+   <PARAM code="0x0015" name="Минимальное значение физической величины v.Min" range="—" default="—" access="RW">0x15–0x16 – 1 канал</PARAM>
+   <PARAM code="0x0017" name="Минимальное значение физической величины v.Min" range="—" default="—" access="RW"> 0x17–0x18 – 2 канал</PARAM>
+   <PARAM code="0x0019" name="Минимальное значение физической величины v.Min" range="—" default="—" access="RW"> 0x19–0x1A – 3 канал</PARAM>
+   <PARAM code="0x001B" name="Минимальное значение физической величины v.Min" range="—" default="—" access="RW"> 0x1B–0x1C – 4 канал</PARAM>
+   <PARAM code="0x001D" name="Максимальное значение физической величины v.Max" range="—" default="—" access="RW">0x1D–0x1E – 1 канал</PARAM>
+   <PARAM code="0x001F" name="Максимальное значение физической величины v.Max" range="—" default="—" access="RW"> 0x1F–0x20 – 2 канал</PARAM>
+   <PARAM code="0x0021" name="Максимальное значение физической величины v.Max" range="—" default="—" access="RW"> 0x21–0x22 – 3 канал</PARAM>
+   <PARAM code="0x0023" name="Максимальное значение физической величины v.Max" range="—" default="—" access="RW"> 0x23–0x24 – 4 канал</PARAM>
+   <PARAM code="0x0025" name="Вес тары P.Wgh" range="—" default="—" access="RW">0x25–0x26 – 1 канал</PARAM>
+   <PARAM code="0x0027" name="Вес тары P.Wgh" range="—" default="—" access="RW"> 0x27–0x28 – 2 канал</PARAM>
+   <PARAM code="0x0029" name="Вес тары P.Wgh" range="—" default="—" access="RW"> 0x29–0x2A – 3 канал</PARAM>
+   <PARAM code="0x002B" name="Вес тары P.Wgh" range="—" default="—" access="RW"> 0x2B–0x2C – 4 канал</PARAM>
+   <PARAM code="0x002D" name="Мультипликатор веса тары P.Cnt" range="от 0 до 65535" default="—" access="RW">0x2D – 1 канал</PARAM>
+   <PARAM code="0x002E" name="Мультипликатор веса тары P.Cnt" range="от 0 до 65535" default="—" access="RW"> 0x2E – 2 канал</PARAM>
+   <PARAM code="0x002F" name="Мультипликатор веса тары P.Cnt" range="от 0 до 65535" default="—" access="RW"> 0x2F – 3 канал</PARAM>
+   <PARAM code="0x0030" name="Мультипликатор веса тары P.Cnt" range="от 0 до 65535" default="—" access="RW"> 0x30 – 4 канал</PARAM>
+   <PARAM code="0x0031" name="На весах – тара U.Wgh" range="0" default="—" access="W">0x31 – 1 канал</PARAM>
+   <PARAM code="0x0032" name="На весах – тара U.Wgh" range="0" default="—" access="W"> 0x32 – 2 канал</PARAM>
+   <PARAM code="0x0033" name="На весах – тара U.Wgh" range="0" default="—" access="W"> 0x33 – 3 канал</PARAM>
+   <PARAM code="0x0034" name="На весах – тара U.Wgh" range="0" default="—" access="W"> 0x34 – 4 канал</PARAM>
+   <PARAM code="0x0039" name="Применить внесенные изменения Init" range="0" default="—" access="W"/>
+   <PARAM code="0x003A" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" range="0" default="—" access="W">0x3A – 1 канал</PARAM>
+   <PARAM code="0x003B" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" range="0" default="—" access="W"> 0x3B – 2 канал</PARAM>
+   <PARAM code="0x003C" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" range="0" default="—" access="W"> 0x3C – 3 канал</PARAM>
+   <PARAM code="0x003D" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" range="0" default="—" access="W"> 0x3D – 4 канал</PARAM>
+   <PARAM code="0x0090" name="Длина фильтра скользящего среднего MAv.L" range="—" default="—" access="RW"/>
+   <PARAM code="0x0093" name="Длина фильтра скользящего среднего MAv.L" range="—" default="—" access="RW"/>
+   <PARAM code="0x0094" name="Длина фильтра скользящего среднего MAv.L" range="—" default="—" access="RW"/>
+   <PARAM code="0x0095" name="Длина фильтра скользящего среднего MAv.L" range="—" default="—" access="RW"/>
+   <PARAM code="0x005A" name="Коэффициент смещения «заводской» юстировки zU.Sh" range="Int16" default="—" access="W">0x5A – 1 канал</PARAM>
+   <PARAM code="0x005B" name="Коэффициент смещения «заводской» юстировки zU.Sh" range="Int16" default="—" access="W"> 0x5B – 2 канал</PARAM>
+   <PARAM code="0x005C" name="Коэффициент смещения «заводской» юстировки zU.Sh" range="Int16" default="—" access="W"> 0x5C – 3 канал</PARAM>
+   <PARAM code="0x005D" name="Коэффициент смещения «заводской» юстировки zU.Sh" range="Int16" default="—" access="W"> 0x5D – 4 канал</PARAM>
+   <PARAM code="0x005E" name="Коэффициент масштаба «заводской» юстировки zU.Sc" range="Int16" default="—" access="W">0x5E – 1 канал</PARAM>
+   <PARAM code="0x005F" name="Коэффициент масштаба «заводской» юстировки zU.Sc" range="Int16" default="—" access="W"> 0x5F – 2 канал</PARAM>
+   <PARAM code="0x0060" name="Коэффициент масштаба «заводской» юстировки zU.Sc" range="Int16" default="—" access="W"> 0x60 – 3 канал</PARAM>
+   <PARAM code="0x0061" name="Коэффициент масштаба «заводской» юстировки zU.Sc" range="Int16" default="—" access="W"> 0x61 – 4 канал</PARAM>
+   <PARAM code="0x0062" name="Юстировка минимального значения физической величины zU.Fn" range="Float32" default="—" access="W">МВ110-224.1ТД: 0x62…0x63. МВ110-224.4ТД: 0x62–0x63 – 1 канал</PARAM>
+   <PARAM code="0x0064" name="Юстировка минимального значения физической величины zU.Fn" range="Float32" default="—" access="W"> 0x64–0x65 – 2 канал</PARAM>
+   <PARAM code="0x0068" name="Юстировка минимального значения физической величины zU.Fn" range="Float32" default="—" access="W"> 0x68–0x69 – 4 канал</PARAM>
+   <PARAM code="0x006E" name="Юстировка максимального значения физической величины zU.Fx" range="Float32" default="—" access="W"> 0x6E–0x6F – 2 канал</PARAM>
+   <PARAM code="0x0070" name="Юстировка максимального значения физической величины zU.Fx" range="Float32" default="—" access="W"> 0x70–0x71 – 3 канал</PARAM>
+   <PARAM code="0x0072" name="Юстировка максимального значения физической величины zU.Fx" range="Float32" default="—" access="W"> 0x72–0x73 – 4 канал</PARAM>
+   <PARAM code="0x006A" name="Применить юстировочные коэффициенты U.Apl" range="Int16" default="—" access="W"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

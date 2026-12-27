@@ -1,12 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Преобразование протокола Modbus ОВЕН МКОН">
  <TYPE>прибор</TYPE>
- <SNAME>Преобразование протокола Modbus</SNAME>
+ <SNAME>Преобразователь протоколов Modbus</SNAME>
  <FAMILY>МКОН</FAMILY>
  <MARK>МКОН-230</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/mkon</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://docs.owen.ru/product/mkon/579">
+  <NOTE name="Применимость">Регистры настроек преобразователя и карта подключённого ведомого прибора решают разные задачи.</NOTE>
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0606" name="Задержка между пакетами" access="RW" scale="Unsigned 8"/>
+  <REGISTER address="0604" name="Режим порта RS-485" access="RW" scale="Enum 2"/>
+  <REGISTER address="060A" name="Время ожидания ответа" access="RW" scale="Unsigned 16"/>
+  <REGISTER address="03F0" name="R0" access="R" scale="String 256"/>
+  <REGISTER address="0400" name="R1" access="RW" scale="String 256"/>
+  <REGISTER address="0410" name="R2" access="RW" scale="String 256"/>
+  <REGISTER address="0420" name="R3" access="RW" scale="String 256"/>
+  <REGISTER address="0430" name="R4" access="RW" scale="String 256"/>
+  <REGISTER address="0440" name="R5" access="RW" scale="String 256"/>
+  <REGISTER address="0450" name="R6" access="RW" scale="String 256"/>
+  <REGISTER address="0460" name="R7" access="RW" scale="String 256"/>
+  <REGISTER address="0470" name="R8" access="RW" scale="String 256"/>
+  <REGISTER address="0480" name="R9" access="RW" scale="String 256"/>
+  <REGISTER address="0490" name="R10" access="RW" scale="String 256"/>
+  <REGISTER address="04A0" name="R11" access="RW" scale="String 256"/>
+  <REGISTER address="04B0" name="R12" access="RW" scale="String 256"/>
+  <REGISTER address="04C0" name="R13" access="RW" scale="String 256"/>
+  <REGISTER address="04D0" name="R14" access="RW" scale="String 256"/>
+  <REGISTER address="04E0" name="R15" access="RW" scale="String 256"/>
+  <REGISTER address="04F0" name="R16" access="RW" scale="String 256"/>
+  <REGISTER address="0500" name="R17" access="RW" scale="String 256"/>
+  <REGISTER address="0510" name="R18" access="RW" scale="String 256"/>
+  <REGISTER address="0520" name="R19" access="RW" scale="String 256"/>
+  <REGISTER address="0530" name="R20" access="RW" scale="String 256"/>
+  <REGISTER address="0540" name="R21" access="RW" scale="String 256"/>
+  <REGISTER address="0550" name="R22" access="RW" scale="String 256"/>
+  <REGISTER address="0560" name="R23" access="RW" scale="String 256"/>
+  <REGISTER address="0570" name="R24" access="RW" scale="String 256"/>
+  <REGISTER address="0580" name="R25" access="RW" scale="String 256"/>
+  <REGISTER address="0590" name="R26" access="RW" scale="String 256"/>
+  <REGISTER address="05A0" name="R27" access="RW" scale="String 256"/>
+  <REGISTER address="05B0" name="R28" access="RW" scale="String 256"/>
+  <REGISTER address="05C0" name="R29" access="RW" scale="String 256"/>
+  <REGISTER address="05D0" name="R30" access="RW" scale="String 256"/>
+  <REGISTER address="05E0" name="R31" access="RW" scale="String 256"/>
+  <REGISTER address="020E" name="Подтягивающие резисторы" access="RW" scale="Enum 2"/>
+  <REGISTER address="0209" name="Скорость COM-порта" access="RW" scale="Enum 14"/>
+  <REGISTER address="020A" name="Размер данных" access="RW" scale="Enum 2"/>
+  <REGISTER address="020B" name="Количество стоп-бит" access="RW" scale="Enum 2"/>
+  <REGISTER address="020C" name="Контроль четности" access="RW" scale="Enum 3"/>
+  <REGISTER address="020D" name="RSDL" access="RW" scale="Unsigned 8"/>
+  <REGISTER address="020F" name="Идентификатор прибора" access="RW" scale="Unsigned 8"/>
+  <REGISTER address="001A" name="Текущий IP адрес" access="R" scale="Unsigned 32"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="R" scale="Unsigned 32"/>
+  <REGISTER address="001E" name="Текущий IP адрес шлюза" access="R" scale="Unsigned 32"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="Unsigned 32"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="Unsigned 32"/>
+  <REGISTER address="0014" name="Установить IP адрес" access="RW" scale="Unsigned 32"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="RW" scale="Unsigned 32"/>
+  <REGISTER address="0018" name="Установить IP адрес шлюза" access="RW" scale="Unsigned 32"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 3"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/mkon/579">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0606" name="Задержка между пакетами" range="Unsigned 8" default="—" access="RW"/>
+   <PARAM code="0x0604" name="Режим порта RS-485" range="Enum 2" default="—" access="RW"/>
+   <PARAM code="0x060A" name="Время ожидания ответа" range="Unsigned 16" default="—" access="RW"/>
+   <PARAM code="0x0400" name="R1" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0410" name="R2" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0420" name="R3" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0430" name="R4" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0440" name="R5" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0450" name="R6" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0460" name="R7" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0470" name="R8" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0480" name="R9" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0490" name="R10" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x04A0" name="R11" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x04B0" name="R12" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x04C0" name="R13" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x04D0" name="R14" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x04E0" name="R15" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x04F0" name="R16" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0500" name="R17" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0510" name="R18" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0520" name="R19" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0530" name="R20" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0540" name="R21" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0550" name="R22" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0560" name="R23" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0570" name="R24" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0580" name="R25" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x0590" name="R26" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x05A0" name="R27" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x05B0" name="R28" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x05C0" name="R29" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x05D0" name="R30" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x05E0" name="R31" range="String 256" default="—" access="RW"/>
+   <PARAM code="0x020E" name="Подтягивающие резисторы" range="Enum 2" default="—" access="RW"/>
+   <PARAM code="0x0209" name="Скорость COM-порта" range="Enum 14" default="—" access="RW"/>
+   <PARAM code="0x020A" name="Размер данных" range="Enum 2" default="—" access="RW"/>
+   <PARAM code="0x020B" name="Количество стоп-бит" range="Enum 2" default="—" access="RW"/>
+   <PARAM code="0x020C" name="Контроль четности" range="Enum 3" default="—" access="RW"/>
+   <PARAM code="0x020D" name="RSDL" range="Unsigned 8" default="—" access="RW"/>
+   <PARAM code="0x020F" name="Идентификатор прибора" range="Unsigned 8" default="—" access="RW"/>
+   <PARAM code="0x000C" name="DNS сервер 1" range="Unsigned 32" default="—" access="RW"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="Unsigned 32" default="—" access="RW"/>
+   <PARAM code="0x0014" name="Установить IP адрес" range="Unsigned 32" default="—" access="RW"/>
+   <PARAM code="0x0016" name="Установить маску подсети" range="Unsigned 32" default="—" access="RW"/>
+   <PARAM code="0x0018" name="Установить IP адрес шлюза" range="Unsigned 32" default="—" access="RW"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 3" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="МКОН-230">
   <opt value="МКОН-230" name="МКОН-230"/>
   <opt value="МКОН-24" name="МКОН-24"/>

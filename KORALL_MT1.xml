@@ -1,10 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Измерение мутности и содержания взвеси ОВЕН КОРАЛЛ-МТ1">
  <TYPE>прибор</TYPE>
- <SNAME>Измерение мутности и содержания взвеси</SNAME>
+ <SNAME>Датчик мутности</SNAME>
  <FAMILY>КОРАЛЛ-МТ1</FAMILY>
  <MARK>КОРАЛЛ-МТ1</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/korall_mt</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/kr_korall-mt1.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0000" name="Мутность" access="R" scale="Float" page="2"/>
+  <REGISTER address="0004" name="Коэффициент мутности" access="RW" scale="Float · 0.1...9.99" page="2"/>
+  <REGISTER address="0008" name="Отклонение мутности" access="RW" scale="Float · ±80% от полной шкалы, NTU" page="2"/>
+  <REGISTER address="000B" name="Время очистки" access="R" scale="Int" page="2"/>
+  <REGISTER address="0014" name="Команда ручной очистки" access="W" scale="Signed · Записать 66" page="2"/>
+  <REGISTER address="0015" name="Команда автоматической очистки (интервал)" access="W" scale="Signed" page="2"/>
+  <REGISTER address="000C" name="Время отклика" access="RW" scale="Signed · 3...60 с" page="2"/>
+  <REGISTER address="000E" name="Влажность датчика" access="R" scale="Signed · Рекомендуется менее 10" page="2"/>
+  <REGISTER address="0010" name="Скорость датчика (бод)" access="RW" scale="Signed · 0=4800, 1=9600, 2=19200, 3=38400" page="2"/>
+  <REGISTER address="0011" name="Адрес датчика (Slave ID)" access="RW" scale="Signed · 1...200" page="2"/>
+  <REGISTER address="EFD8" name="Серийный №1 (первые 4 цифры)" access="R" scale="Signed" page="2"/>
+  <REGISTER address="EFD9" name="Серийный №2 (средние 4 цифры)" access="R" scale="Signed" page="2"/>
+  <REGISTER address="003C" name="Первый коэффициент (калибровка)" access="RW" scale="Float" page="2"/>
+  <REGISTER address="003E" name="Второй коэффициент (калибровка)" access="RW" scale="Float" page="2"/>
+  <REGISTER address="0042" name="Стандартное значение (точка 1 и 2)" access="RW" scale="Float" page="2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/kr_korall-mt1.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0004" name="Коэффициент мутности" range="Float · 0.1...9.99" default="—" access="RW" page="2"/>
+   <PARAM code="0x0008" name="Отклонение мутности" range="Float · ±80% от полной шкалы, NTU" default="—" access="RW" page="2"/>
+   <PARAM code="0x0014" name="Команда ручной очистки" range="Signed · Записать 66" default="—" access="W" page="2"/>
+   <PARAM code="0x0015" name="Команда автоматической очистки (интервал)" range="Signed" default="—" access="W" page="2"/>
+   <PARAM code="0x000C" name="Время отклика" range="Signed · 3...60 с" default="—" access="RW" page="2"/>
+   <PARAM code="0x0010" name="Скорость датчика (бод)" range="Signed · 0=4800, 1=9600, 2=19200, 3=38400" default="—" access="RW" page="2"/>
+   <PARAM code="0x0011" name="Адрес датчика (Slave ID)" range="Signed · 1...200" default="—" access="RW" page="2"/>
+   <PARAM code="0x003C" name="Первый коэффициент (калибровка)" range="Float" default="—" access="RW" page="2"/>
+   <PARAM code="0x003E" name="Второй коэффициент (калибровка)" range="Float" default="—" access="RW" page="2"/>
+   <PARAM code="0x0042" name="Стандартное значение (точка 1 и 2)" range="Float" default="—" access="RW" page="2"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

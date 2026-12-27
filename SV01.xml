@@ -7,4 +7,55 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/sv01</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/sv01/18">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="001B" name="Сброс счетчика времени и счетчика включений Cnt.R" access="W" scale="unsigned short · 0"/>
+  <REGISTER address="0000" name="Скорость обмена bPS" access="check" scale="unsigned short"/>
+  <REGISTER address="0001" name="Тип контроля четности PrtY" access="check" scale="unsigned short · 0 – нет контроля, 1 – четность, 2 – нечетность"/>
+  <REGISTER address="0002" name="Количество стоп-бит в посылке Sbit" access="check" scale="unsigned short · 0 – 1 бит, 1 – 2 бита"/>
+  <REGISTER address="0003" name="Длина слова данных Len" access="check" scale="unsigned short · 0 – 7 бит, 1 – 8 бит"/>
+  <REGISTER address="0004" name="Длина сетевого адреса, бит A.Len" access="check" scale="unsigned short · 0 – 8 бит, 1 – 11 бит"/>
+  <REGISTER address="0005" name="Базовый адрес прибора Addr" access="check" scale="unsigned short · 1...254 при A.Len = 0; 1...254, 256...2039 при A.Len = 1"/>
+  <REGISTER address="0006" name="Код последней сетевой ошибки n.Err" access="R" scale="unsigned short"/>
+  <REGISTER address="0007" name="Задержка ответа от прибора, мс rS.dL" access="check" scale="unsigned short · 0…255"/>
+  <REGISTER address="0008" name="Применение настроек Aply" access="W" scale="unsigned short. · 0"/>
+  <REGISTER address="0009" name="Режим работы Mode" access="RW" scale="unsigned short · 0 – старт по входу, 1 – старт по питанию"/>
+  <REGISTER address="000A" name="Блокировка кнопки Res.B" access="RW" scale="unsigned short · 0 – блокировать, 1 – разрешить"/>
+  <REGISTER address="000B" name="Блокировка сброса счетчика времени по RS-485 RS.Lo" access="RW" scale="unsigned short · 0 – блокировать, 1 – разрешить"/>
+  <REGISTER address="000C" name="Блокировка изменения уставки с передней панели LoB.U" access="RW" scale="unsigned short · 0 – блокировать, 1 – разрешить"/>
+  <REGISTER address="000D" name="Блокировка изменения уставки по сети RS-485 LoR.U" access="RW" scale="unsigned short · 0 – блокировать, 1 – разрешить"/>
+  <REGISTER address="000E" name="Изменение пароля PaSS" access="W" scale="BCD · 0...9999"/>
+  <REGISTER address="0012" name="Уставка. Минуты U.Min" access="RW" scale="BCD · 0...59"/>
+  <REGISTER address="0013" name="Уставка. Секунды U.SEc" access="RW" scale="BCD · 0...59"/>
+  <REGISTER address="0014" name="Применить внесенные изменения Init" access="W" scale="unsigned short · 0"/>
+  <REGISTER address="0015" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" access="W" scale="unsigned short · 0"/>
+  <REGISTER address="001C" name="Уровень защиты паролем PASLVL" access="RW" scale="unsigned short"/>
+  <REGISTER address="001A" name="Чтение статуса Rd.St" access="check" scale="unsigned short"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/sv01/18">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x001B" name="Сброс счетчика времени и счетчика включений Cnt.R" range="unsigned short · 0" default="—" access="W"/>
+   <PARAM code="0x0000" name="Скорость обмена bPS" range="unsigned short" default="—" access="check"/>
+   <PARAM code="0x0001" name="Тип контроля четности PrtY" range="unsigned short · 0 – нет контроля, 1 – четность, 2 – нечетность" default="—" access="check"/>
+   <PARAM code="0x0003" name="Длина слова данных Len" range="unsigned short · 0 – 7 бит, 1 – 8 бит" default="—" access="check"/>
+   <PARAM code="0x0007" name="Задержка ответа от прибора, мс rS.dL" range="unsigned short · 0…255" default="—" access="check"/>
+   <PARAM code="0x0008" name="Применение настроек Aply" range="unsigned short. · 0" default="—" access="W"/>
+   <PARAM code="0x0009" name="Режим работы Mode" range="unsigned short · 0 – старт по входу, 1 – старт по питанию" default="—" access="RW"/>
+   <PARAM code="0x000A" name="Блокировка кнопки Res.B" range="unsigned short · 0 – блокировать, 1 – разрешить" default="—" access="RW"/>
+   <PARAM code="0x000B" name="Блокировка сброса счетчика времени по RS-485 RS.Lo" range="unsigned short · 0 – блокировать, 1 – разрешить" default="—" access="RW"/>
+   <PARAM code="0x000C" name="Блокировка изменения уставки с передней панели LoB.U" range="unsigned short · 0 – блокировать, 1 – разрешить" default="—" access="RW"/>
+   <PARAM code="0x000D" name="Блокировка изменения уставки по сети RS-485 LoR.U" range="unsigned short · 0 – блокировать, 1 – разрешить" default="—" access="RW"/>
+   <PARAM code="0x000E" name="Изменение пароля PaSS" range="BCD · 0...9999" default="—" access="W"/>
+   <PARAM code="0x0012" name="Уставка. Минуты U.Min" range="BCD · 0...59" default="—" access="RW"/>
+   <PARAM code="0x0013" name="Уставка. Секунды U.SEc" range="BCD · 0...59" default="—" access="RW"/>
+   <PARAM code="0x0014" name="Применить внесенные изменения Init" range="unsigned short · 0" default="—" access="W"/>
+   <PARAM code="0x0015" name="Сброс конфигурационных параметров в значения «по умолчанию» S.Def" range="unsigned short · 0" default="—" access="W"/>
+   <PARAM code="0x001C" name="Уровень защиты паролем PASLVL" range="unsigned short" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

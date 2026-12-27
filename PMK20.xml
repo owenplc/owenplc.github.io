@@ -7,6 +7,23 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pmk20</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_pmk20-rs.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="F000" name="Название прибора" access="check" scale="STRING[8] · PMK20-RS" page="2"/>
+  <REGISTER address="F010" name="Версия ПО" access="check" scale="STRING[8]" page="2"/>
+  <REGISTER address="F084" name="Заводской номер" access="check" scale="STRING[20]" page="2"/>
+  <REGISTER address="1000" name="Состояние прибора" access="check" scale="UC16" page="2"/>
+  <REGISTER address="1001" name="Значение влажности, %RH" access="check" scale="FLOAT32 · 0…95" page="2"/>
+  <REGISTER address="1003" name="Значение температуры, °С" access="check" scale="FLOAT32 · –1…51" page="2"/>
+  <REGISTER address="1005" name="Значение концентрации СО , ppm 2" access="check" scale="FLOAT32 · 0...5000" page="2"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pmk20-rs.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
  <var id="MARK" name="Исполнение" default="ПМК20-RS.0">
   <opt value="ПМК20-RS.0" name="ПМК20-RS.0"/>
   <opt value="ПМК20-RS.0.Д" name="ПМК20-RS.0.Д"/>

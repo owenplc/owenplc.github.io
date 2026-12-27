@@ -7,4 +7,97 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm251</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/trm251/41">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0000" name="Положение десятичной точки в значении результата измерения на Входе 1 (параметр dot )" access="check" scale="Int16 · 0…3"/>
+  <REGISTER address="0003" name="Статус измерения Входа 1 (код исключительной ситуации)" access="check" scale="Int16"/>
+  <REGISTER address="0006" name="Положение десятичной точки в значении результата измерения на Входе 2 (параметр dot )" access="check" scale="Int16 · 0…3"/>
+  <REGISTER address="0009" name="Статус измерения Входа 2 (код исключительной ситуации)" access="check" scale="Int16"/>
+  <REGISTER address="000C" name="Выходная мощность" access="check" scale="Int16 · 0…1000"/>
+  <REGISTER address="000D" name="Мгновенное значение уставки" access="check" scale="Signed Int16"/>
+  <REGISTER address="000E" name="Состояние Устройства сигнализации" access="check" scale="Int16 · 0 или 1"/>
+  <REGISTER address="000F" name="Номер текущей Программы технолога" access="check" scale="Int16 · 0…3"/>
+  <REGISTER address="0010" name="Номер текущего шага Программы технолога" access="check" scale="Int16 · 1…5"/>
+  <REGISTER address="0011" name="Режим работы прибора" access="check" scale="Int16 · 0…7"/>
+  <REGISTER address="0100" name="Масштаб времени (параметр t . SCL )" access="check" scale="—"/>
+  <REGISTER address="0101" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0102" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0103" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0104" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0105" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0106" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0107" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0108" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0109" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="010A" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="010B" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="010C" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="010D" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="010E" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="010F" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0110" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0111" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0112" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0113" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0114" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0115" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0116" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0117" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0118" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0119" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="011A" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="011B" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="011C" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="011D" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="011E" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="011F" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0120" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0121" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0122" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0123" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0124" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0125" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0126" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0127" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0128" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0129" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="012A" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="012B" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="012C" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="012D" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="012E" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="012F" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0130" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0131" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0132" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0133" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0134" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0135" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="0136" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="0137" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="0138" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0139" name="Уставка" access="check" scale="—"/>
+  <REGISTER address="013A" name="Положение десятичной точки уставки" access="check" scale="—"/>
+  <REGISTER address="013B" name="Время роста" access="check" scale="—"/>
+  <REGISTER address="013C" name="Время выдержки" access="check" scale="—"/>
+  <REGISTER address="0140" name="Верхний порог" access="check" scale="Signed Int16"/>
+  <REGISTER address="0141" name="Положение десятичной точки для верхнего порога" access="check" scale="Int16"/>
+  <REGISTER address="0142" name="Нижний порог" access="check" scale="Signed Int16"/>
+  <REGISTER address="0143" name="Положение десятичной точки для нижнего порога" access="check" scale="Int16"/>
+  <REGISTER address="0144" name="Верхний порог" access="check" scale="Signed Int16"/>
+  <REGISTER address="0145" name="Положение десятичной точки для верхнего порога" access="check" scale="Int16"/>
+  <REGISTER address="0146" name="Нижний порог" access="check" scale="Signed Int16"/>
+  <REGISTER address="0147" name="Положение десятичной точки для нижнего порога" access="check" scale="Int16"/>
+  <REGISTER address="0148" name="Верхний порог" access="check" scale="Signed Int16"/>
+  <REGISTER address="0149" name="Положение десятичной точки для верхнего порога" access="check" scale="Int16"/>
+  <REGISTER address="014A" name="Нижний порог" access="check" scale="Signed Int16"/>
+  <REGISTER address="014B" name="Положение десятичной точки для нижнего порога" access="check" scale="Int16"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/trm251/41">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -7,4 +7,327 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/moduli_diskretnogo_vivoda_ethernet</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://owen.ru/downloads/re_mu210_412.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="0110" name="Режим работы выхода DO1" access="RW" scale="UINT 16" page="23"/>
+  <REGISTER address="0111" name="Режим работы выхода DO2" access="RW" scale="UINT 16" page="23"/>
+  <REGISTER address="0112" name="Режим работы выхода DO3" access="RW" scale="UINT 16" page="23"/>
+  <REGISTER address="0113" name="Режим работы выхода DO4" access="RW" scale="UINT 16" page="23"/>
+  <REGISTER address="0114" name="Режим работы выхода DO5" access="RW" scale="UINT 16" page="23"/>
+  <REGISTER address="0115" name="Режим работы выхода DO6" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0116" name="Режим работы выхода DO7" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0117" name="Режим работы выхода DO8" access="RW" scale="UINT 16" page="24"/>
+  <REGISTER address="0118" name="Режим работы выхода DO9" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="0119" name="Режим работы выхода DO10" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="011A" name="Режим работы выхода DO11" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="011B" name="Режим работы выхода DO12" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="011C" name="Режим работы выхода DO13" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="011D" name="Режим работы выхода DO14" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="011E" name="Режим работы выхода DO15" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="011F" name="Режим работы выхода DO16" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="0120" name="Режим работы выхода DO17" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="24"/>
+  <REGISTER address="0121" name="Режим работы выхода DO18" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="25"/>
+  <REGISTER address="0122" name="Режим работы выхода DO19" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="25"/>
+  <REGISTER address="0123" name="Режим работы выхода DO20" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="25"/>
+  <REGISTER address="0124" name="Режим работы выхода DO21" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="25"/>
+  <REGISTER address="0125" name="Режим работы выхода DO22" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="25"/>
+  <REGISTER address="0126" name="Режим работы выхода DO23" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="25"/>
+  <REGISTER address="0127" name="Режим работы выхода DO24" access="RW" scale="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" page="25"/>
+  <REGISTER address="0134" name="Период низкочастотной ШИМ выхода DO1" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="0135" name="Период низкочастотной ШИМ выхода DO2" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="0136" name="Период низкочастотной ШИМ выхода DO3" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="0137" name="Период низкочастотной ШИМ выхода DO4" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="0138" name="Период низкочастотной ШИМ выхода DO5" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="0139" name="Период низкочастотной ШИМ выхода DO6" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="013A" name="Период низкочастотной ШИМ выхода DO7" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="013B" name="Период низкочастотной ШИМ выхода DO8" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="013C" name="Период низкочастотной ШИМ выхода DO9" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="25"/>
+  <REGISTER address="013D" name="Период низкочастотной ШИМ выхода DO10" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="013E" name="Период низкочастотной ШИМ выхода DO11" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="013F" name="Период низкочастотной ШИМ выхода DO12" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0140" name="Период низкочастотной ШИМ выхода DO13" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0141" name="Период низкочастотной ШИМ выхода DO14" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0142" name="Период низкочастотной ШИМ выхода DO15" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0143" name="Период низкочастотной ШИМ выхода DO16" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0144" name="Период низкочастотной ШИМ выхода DO17" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0145" name="Период низкочастотной ШИМ выхода DO18" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0146" name="Период низкочастотной ШИМ выхода DO19" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0147" name="Период низкочастотной ШИМ выхода DO20" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0148" name="Период низкочастотной ШИМ выхода DO21" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0149" name="Период низкочастотной ШИМ выхода DO22" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="014A" name="Период низкочастотной ШИМ выхода DO23" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="014B" name="Период низкочастотной ШИМ выхода DO24" access="RW" scale="UINT 16 · 1000…60000 (миллисекунд)" page="26"/>
+  <REGISTER address="0154" name="Коэффициент заполнения ШИМ выхода DO1" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="26"/>
+  <REGISTER address="0155" name="Коэффициент заполнения ШИМ выхода DO2" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="26"/>
+  <REGISTER address="0156" name="Коэффициент заполнения ШИМ выхода DO3" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="26"/>
+  <REGISTER address="0157" name="Коэффициент заполнения ШИМ выхода DO4" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0158" name="Коэффициент заполнения ШИМ выхода DO5" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0159" name="Коэффициент заполнения ШИМ выхода DO6" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="015A" name="Коэффициент заполнения ШИМ выхода DO7" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="015B" name="Коэффициент заполнения ШИМ выхода DO8" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="015C" name="Коэффициент заполнения ШИМ выхода DO9" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="015D" name="Коэффициент заполнения ШИМ выхода DO10" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="015E" name="Коэффициент заполнения ШИМ выхода DO11" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="015F" name="Коэффициент заполнения ШИМ выхода DO12" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0160" name="Коэффициент заполнения ШИМ выхода DO13" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0161" name="Коэффициент заполнения ШИМ выхода DO14" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0162" name="Коэффициент заполнения ШИМ выхода DO15" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0163" name="Коэффициент заполнения ШИМ выхода DO16" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0164" name="Коэффициент заполнения ШИМ выхода DO17" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0165" name="Коэффициент заполнения ШИМ выхода DO18" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0166" name="Коэффициент заполнения ШИМ выхода DO19" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0167" name="Коэффициент заполнения ШИМ выхода DO20" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0168" name="Коэффициент заполнения ШИМ выхода DO21" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="27"/>
+  <REGISTER address="0169" name="Коэффициент заполнения ШИМ выхода DO22" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="016A" name="Коэффициент заполнения ШИМ выхода DO23" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="016B" name="Коэффициент заполнения ШИМ выхода DO24" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="0174" name="Частота генератора импульсов выхода DO1" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="28"/>
+  <REGISTER address="0175" name="Частота генератора импульсов выхода DO2" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="28"/>
+  <REGISTER address="0176" name="Частота генератора импульсов выхода DO3" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="28"/>
+  <REGISTER address="0194" name="Количество импульсов генератора импульсов выхода DO1" access="RW" scale="UINT 16 · 0…65535 (импульсов)" page="28"/>
+  <REGISTER address="0195" name="Количество импульсов генератора импульсов выхода DO2" access="RW" scale="UINT 16 · 0…65535 (импульсов)" page="28"/>
+  <REGISTER address="0196" name="Количество импульсов генератора импульсов выхода DO3" access="RW" scale="UINT 16 · 0…65535 (импульсов)" page="28"/>
+  <REGISTER address="01D4" name="Битовая маска состояния выходов" access="R" scale="UINT 32 · 0…16777215" page="28"/>
+  <REGISTER address="01D6" name="Битовая маска установки состояния выходов" access="RW" scale="UINT 32 · 0…16777215" page="28"/>
+  <REGISTER address="01DA" name="Безопасное состояние выхода DO1" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="01DB" name="Безопасное состояние выхода DO2" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="01DC" name="Безопасное состояние выхода DO3" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="01DD" name="Безопасное состояние выхода DO4" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="01DE" name="Безопасное состояние выхода DO5" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="01DF" name="Безопасное состояние выхода DO6" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="28"/>
+  <REGISTER address="01E0" name="Безопасное состояние выхода DO7" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E1" name="Безопасное состояние выхода DO8" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E2" name="Безопасное состояние выхода DO9" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E3" name="Безопасное состояние выхода DO10" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E4" name="Безопасное состояние выхода DO11" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E5" name="Безопасное состояние выхода DO12" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E6" name="Безопасное состояние выхода DO13" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E7" name="Безопасное состояние выхода DO14" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E8" name="Безопасное состояние выхода DO15" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01E9" name="Безопасное состояние выхода DO16" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01EA" name="Безопасное состояние выхода DO17" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01EB" name="Безопасное состояние выхода DO18" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01EC" name="Безопасное состояние выхода DO19" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01ED" name="Безопасное состояние выхода DO20" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01EE" name="Безопасное состояние выхода DO21" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01EF" name="Безопасное состояние выхода DO22" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01F0" name="Безопасное состояние выхода DO23" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01F1" name="Безопасное состояние выхода DO24" access="RW" scale="UINT 16 · 0…1000 (0,10 %)" page="29"/>
+  <REGISTER address="01FA" name="Частота высокочастотной ШИМ выхода DO1" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="29"/>
+  <REGISTER address="01FD" name="Частота высокочастотной ШИМ выхода DO4" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="30"/>
+  <REGISTER address="01FE" name="Частота высокочастотной ШИМ выхода DO5" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="30"/>
+  <REGISTER address="01FF" name="Частота высокочастотной ШИМ выхода DO6" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="30"/>
+  <REGISTER address="0200" name="Частота высокочастотной ШИМ выхода DO7" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="30"/>
+  <REGISTER address="0201" name="Частота высокочастотной ШИМ выхода DO8" access="RW" scale="UINT 16 · 1…60000 (Гц)" page="30"/>
+  <REGISTER address="021A" name="Значение счетчика генератора импульсов выхода DO1" access="R" scale="UINT 16 · 1…65535 (импульсов)" page="30"/>
+  <REGISTER address="021B" name="Значение счетчика генератора импульсов выхода DO2" access="R" scale="UINT 16 · 1…65535 (импульсов)" page="30"/>
+  <REGISTER address="021C" name="Значение счетчика генератора импульсов выхода DO3" access="R" scale="UINT 16 · 1…65535 (импульсов)" page="30"/>
+  <REGISTER address="02BC" name="Тайм-аут перехода в безопасное состояние" access="RW" scale="UINT 8 · 0…60 (секунд)" page="30"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования из удаленного облачного сервиса" access="RW" scale="UINT 16 · 0 – заблокировано; 1 – разрешено" page="30"/>
+  <REGISTER address="02BE" name="Управление и запись значений из удаленного облачного сервиса" access="RW" scale="UINT 16 · 0 – заблокировано; 1 – разрешено" page="30"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus из удаленного облачного сервиса" access="RW" scale="UINT 16" page="30"/>
+  <REGISTER address="0321" name="Состояние батареи (напряжение)" access="R" scale="UINT 16 · 0…3300 (мВ)" page="30"/>
+  <REGISTER address="0384" name="Период архивирования" access="RW" scale="UINT 16 · 10…3600 (секунд); заводская настройка – 30" page="30"/>
+  <REGISTER address="0385" name="Количество архивов" access="RW" scale="UINT 16 · 10…300" page="30"/>
+  <REGISTER address="0386" name="Размер архива" access="RW" scale="UINT 16 · 200…2048" page="30"/>
+  <REGISTER address="0387" name="Последний индекс архива" access="R" scale="UINT 16 · 0…65535" page="31"/>
+  <REGISTER address="F07B" name="Время в миллисекундах" access="R" scale="UINT 32" page="31"/>
+  <REGISTER address="F07D" name="Новое время" access="RW" scale="UINT 32 · Дата/Время в секундах с 1 января 2000 г." page="31"/>
+  <REGISTER address="F07F" name="Записать новое время" access="RW" scale="UINT 16 · 0 – не записывать; 1 – записать" page="31"/>
+  <REGISTER address="F080" name="Время и дата (UTC)" access="R" scale="UINT 32 · Дата/Время в секундах с 1 января 2000 г." page="31"/>
+  <REGISTER address="F082" name="Часовой пояс" access="RW" scale="INT 16" page="31"/>
+  <REGISTER address="F100" name="MAC адрес" access="R" scale="UINT 48" page="31"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="UINT 32" page="31"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="UINT 32" page="31"/>
+  <REGISTER address="0014" name="Установить IP-адрес" access="RW" scale="UINT 32" page="31"/>
+  <REGISTER address="0016" name="Установить маску подсети" access="RW" scale="UINT 32" page="31"/>
+  <REGISTER address="0018" name="Установить IP-адрес шлюза" access="RW" scale="UINT 32" page="31"/>
+  <REGISTER address="001A" name="Текущий IP-адрес" access="R" scale="UNT 32" page="31"/>
+  <REGISTER address="001C" name="Текущая маска подсети" access="R" scale="UINT 32" page="31"/>
+  <REGISTER address="001E" name="Текущий IP-адрес шлюза" access="R" scale="UINT 32" page="31"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="UINT 16 · 0 – полный запрет; 1 – только чтение; 2 – только запись" page="31"/>
+  <REGISTER address="0023" name="Подключение к «OwenCloud»" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="31"/>
+  <REGISTER address="0024" name="Статус подключения к «OwenCloud»" access="RW" scale="UINT 16" page="31"/>
+  <REGISTER address="1600" name="Включение/ Отключение NTP" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="31"/>
+  <REGISTER address="1601" name="Пул NTP серверов" access="RW" scale="STRING 256" page="31"/>
+  <REGISTER address="1641" name="NTP сервер 1" access="RW" scale="UINT 32" page="31"/>
+  <REGISTER address="1645" name="Период синхронизации NTP" access="RW" scale="UINT 16 · 5…65535 с" page="31"/>
+  <REGISTER address="1646" name="Статус NTP" access="RW" scale="UINT 16 · 0 – отключено; 1 – подключено; 2 – ошибка соединения" page="31"/>
+  <REGISTER address="1700" name="Подключение к брокеру MQTT" access="R" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="31"/>
+  <REGISTER address="1728" name="Логин MQTT" access="RW" scale="STRING 256" page="31"/>
+  <REGISTER address="1748" name="Пароль MQTT" access="RW" scale="STRING 256" page="31"/>
+  <REGISTER address="1708" name="Имя устройства MQTT" access="RW" scale="STRING 256" page="32"/>
+  <REGISTER address="1769" name="Адрес брокера MQTT" access="RW" scale="STRING 256" page="32"/>
+  <REGISTER address="1703" name="Порт MQTT" access="RW" scale="UINT 16 · 0…65535" page="32"/>
+  <REGISTER address="1707" name="Хранение последнего сообщения MQTT" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="32"/>
+  <REGISTER address="1704" name="Интервал публикации MQTT" access="RW" scale="UINT 16 · 5…600 с" page="32"/>
+  <REGISTER address="1705" name="Качество обслуживания MQTT" access="RW" scale="UINT 16 · 0 – QoS0; 1 – QoS1; 2 – QoS2" page="32"/>
+  <REGISTER address="1768" name="Интервал Keep Alive MQTT" access="RW" scale="UINT 16 · 0…600 с" page="32"/>
+  <REGISTER address="1789" name="Статус MQTT" access="R" scale="UINT 16 · 0 – отключено; 1 – опрос; 2 – синхронизировано" page="32"/>
+  <REGISTER address="178A" name="Включить (MQTTstatus)" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="32"/>
+  <REGISTER address="1400" name="Включение/ Отключение SNMP" access="RW" scale="UINT 16 · 0 – выкл.; 1 – вкл." page="32"/>
+  <REGISTER address="1771" name="Сообщество для чтения SNMP" access="RW" scale="STRING 256" page="32"/>
+  <REGISTER address="1781" name="Сообщество для записи SNMP" access="RW" scale="STRING 256" page="32"/>
+  <REGISTER address="1401" name="IP адрес для ловушки SNMP" access="RW" scale="UINT 32" page="32"/>
+  <REGISTER address="1403" name="Номер порта для ловушки" access="RW" scale="UINT 16 · 0…65535" page="32"/>
+  <REGISTER address="1404" name="Версия SNMP" access="RW" scale="UINT 16 · 0 – SNMPv1; 1 – SNMPv2" page="32"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_mu210_412.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+   <PARAM code="TCP" name="Одновременные соединения, не более" range="4" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0110" name="Режим работы выхода DO1" range="UINT 16" default="—" access="RW" page="23"/>
+   <PARAM code="0x0111" name="Режим работы выхода DO2" range="UINT 16" default="—" access="RW" page="23"/>
+   <PARAM code="0x0112" name="Режим работы выхода DO3" range="UINT 16" default="—" access="RW" page="23"/>
+   <PARAM code="0x0113" name="Режим работы выхода DO4" range="UINT 16" default="—" access="RW" page="23"/>
+   <PARAM code="0x0114" name="Режим работы выхода DO5" range="UINT 16" default="—" access="RW" page="23"/>
+   <PARAM code="0x0115" name="Режим работы выхода DO6" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0116" name="Режим работы выхода DO7" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0117" name="Режим работы выхода DO8" range="UINT 16" default="—" access="RW" page="24"/>
+   <PARAM code="0x0118" name="Режим работы выхода DO9" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x0119" name="Режим работы выхода DO10" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x011A" name="Режим работы выхода DO11" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x011B" name="Режим работы выхода DO12" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x011C" name="Режим работы выхода DO13" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x011D" name="Режим работы выхода DO14" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x011E" name="Режим работы выхода DO15" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x011F" name="Режим работы выхода DO16" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x0120" name="Режим работы выхода DO17" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="24"/>
+   <PARAM code="0x0121" name="Режим работы выхода DO18" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="25"/>
+   <PARAM code="0x0122" name="Режим работы выхода DO19" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="25"/>
+   <PARAM code="0x0123" name="Режим работы выхода DO20" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="25"/>
+   <PARAM code="0x0124" name="Режим работы выхода DO21" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="25"/>
+   <PARAM code="0x0125" name="Режим работы выхода DO22" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="25"/>
+   <PARAM code="0x0126" name="Режим работы выхода DO23" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="25"/>
+   <PARAM code="0x0127" name="Режим работы выхода DO24" range="UINT 16 · 0 – переключение логического сигнала; 1 – ШИМ низкочастотная" default="—" access="RW" page="25"/>
+   <PARAM code="0x0134" name="Период низкочастотной ШИМ выхода DO1" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x0135" name="Период низкочастотной ШИМ выхода DO2" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x0136" name="Период низкочастотной ШИМ выхода DO3" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x0137" name="Период низкочастотной ШИМ выхода DO4" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x0138" name="Период низкочастотной ШИМ выхода DO5" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x0139" name="Период низкочастотной ШИМ выхода DO6" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x013A" name="Период низкочастотной ШИМ выхода DO7" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x013B" name="Период низкочастотной ШИМ выхода DO8" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x013C" name="Период низкочастотной ШИМ выхода DO9" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="25"/>
+   <PARAM code="0x013D" name="Период низкочастотной ШИМ выхода DO10" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x013E" name="Период низкочастотной ШИМ выхода DO11" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x013F" name="Период низкочастотной ШИМ выхода DO12" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0140" name="Период низкочастотной ШИМ выхода DO13" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0141" name="Период низкочастотной ШИМ выхода DO14" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0142" name="Период низкочастотной ШИМ выхода DO15" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0143" name="Период низкочастотной ШИМ выхода DO16" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0144" name="Период низкочастотной ШИМ выхода DO17" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0145" name="Период низкочастотной ШИМ выхода DO18" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0146" name="Период низкочастотной ШИМ выхода DO19" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0147" name="Период низкочастотной ШИМ выхода DO20" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0148" name="Период низкочастотной ШИМ выхода DO21" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0149" name="Период низкочастотной ШИМ выхода DO22" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x014A" name="Период низкочастотной ШИМ выхода DO23" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x014B" name="Период низкочастотной ШИМ выхода DO24" range="UINT 16 · 1000…60000 (миллисекунд)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0154" name="Коэффициент заполнения ШИМ выхода DO1" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0155" name="Коэффициент заполнения ШИМ выхода DO2" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0156" name="Коэффициент заполнения ШИМ выхода DO3" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="26"/>
+   <PARAM code="0x0157" name="Коэффициент заполнения ШИМ выхода DO4" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0158" name="Коэффициент заполнения ШИМ выхода DO5" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0159" name="Коэффициент заполнения ШИМ выхода DO6" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x015A" name="Коэффициент заполнения ШИМ выхода DO7" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x015B" name="Коэффициент заполнения ШИМ выхода DO8" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x015C" name="Коэффициент заполнения ШИМ выхода DO9" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x015D" name="Коэффициент заполнения ШИМ выхода DO10" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x015E" name="Коэффициент заполнения ШИМ выхода DO11" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x015F" name="Коэффициент заполнения ШИМ выхода DO12" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0160" name="Коэффициент заполнения ШИМ выхода DO13" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0161" name="Коэффициент заполнения ШИМ выхода DO14" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0162" name="Коэффициент заполнения ШИМ выхода DO15" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0163" name="Коэффициент заполнения ШИМ выхода DO16" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0164" name="Коэффициент заполнения ШИМ выхода DO17" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0165" name="Коэффициент заполнения ШИМ выхода DO18" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0166" name="Коэффициент заполнения ШИМ выхода DO19" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0167" name="Коэффициент заполнения ШИМ выхода DO20" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0168" name="Коэффициент заполнения ШИМ выхода DO21" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="27"/>
+   <PARAM code="0x0169" name="Коэффициент заполнения ШИМ выхода DO22" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x016A" name="Коэффициент заполнения ШИМ выхода DO23" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x016B" name="Коэффициент заполнения ШИМ выхода DO24" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0174" name="Частота генератора импульсов выхода DO1" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0175" name="Частота генератора импульсов выхода DO2" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0176" name="Частота генератора импульсов выхода DO3" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0194" name="Количество импульсов генератора импульсов выхода DO1" range="UINT 16 · 0…65535 (импульсов)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0195" name="Количество импульсов генератора импульсов выхода DO2" range="UINT 16 · 0…65535 (импульсов)" default="—" access="RW" page="28"/>
+   <PARAM code="0x0196" name="Количество импульсов генератора импульсов выхода DO3" range="UINT 16 · 0…65535 (импульсов)" default="—" access="RW" page="28"/>
+   <PARAM code="0x01D6" name="Битовая маска установки состояния выходов" range="UINT 32 · 0…16777215" default="—" access="RW" page="28"/>
+   <PARAM code="0x01DA" name="Безопасное состояние выхода DO1" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x01DB" name="Безопасное состояние выхода DO2" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x01DC" name="Безопасное состояние выхода DO3" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x01DD" name="Безопасное состояние выхода DO4" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x01DE" name="Безопасное состояние выхода DO5" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x01DF" name="Безопасное состояние выхода DO6" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="28"/>
+   <PARAM code="0x01E0" name="Безопасное состояние выхода DO7" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E1" name="Безопасное состояние выхода DO8" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E2" name="Безопасное состояние выхода DO9" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E3" name="Безопасное состояние выхода DO10" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E4" name="Безопасное состояние выхода DO11" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E5" name="Безопасное состояние выхода DO12" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E6" name="Безопасное состояние выхода DO13" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E7" name="Безопасное состояние выхода DO14" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E8" name="Безопасное состояние выхода DO15" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01E9" name="Безопасное состояние выхода DO16" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01EA" name="Безопасное состояние выхода DO17" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01EB" name="Безопасное состояние выхода DO18" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01EC" name="Безопасное состояние выхода DO19" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01ED" name="Безопасное состояние выхода DO20" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01EE" name="Безопасное состояние выхода DO21" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01EF" name="Безопасное состояние выхода DO22" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01F0" name="Безопасное состояние выхода DO23" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01F1" name="Безопасное состояние выхода DO24" range="UINT 16 · 0…1000 (0,10 %)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01FA" name="Частота высокочастотной ШИМ выхода DO1" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="29"/>
+   <PARAM code="0x01FD" name="Частота высокочастотной ШИМ выхода DO4" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="30"/>
+   <PARAM code="0x01FE" name="Частота высокочастотной ШИМ выхода DO5" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="30"/>
+   <PARAM code="0x01FF" name="Частота высокочастотной ШИМ выхода DO6" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="30"/>
+   <PARAM code="0x0200" name="Частота высокочастотной ШИМ выхода DO7" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="30"/>
+   <PARAM code="0x0201" name="Частота высокочастотной ШИМ выхода DO8" range="UINT 16 · 1…60000 (Гц)" default="—" access="RW" page="30"/>
+   <PARAM code="0x02BC" name="Тайм-аут перехода в безопасное состояние" range="UINT 8 · 0…60 (секунд)" default="—" access="RW" page="30"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования из удаленного облачного сервиса" range="UINT 16 · 0 – заблокировано; 1 – разрешено" default="—" access="RW" page="30"/>
+   <PARAM code="0x02BE" name="Управление и запись значений из удаленного облачного сервиса" range="UINT 16 · 0 – заблокировано; 1 – разрешено" default="—" access="RW" page="30"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus из удаленного облачного сервиса" range="UINT 16" default="—" access="RW" page="30"/>
+   <PARAM code="0x0384" name="Период архивирования" range="UINT 16 · 10…3600 (секунд); заводская настройка – 30" default="—" access="RW" page="30"/>
+   <PARAM code="0x0385" name="Количество архивов" range="UINT 16 · 10…300" default="—" access="RW" page="30"/>
+   <PARAM code="0x0386" name="Размер архива" range="UINT 16 · 200…2048" default="—" access="RW" page="30"/>
+   <PARAM code="0xF07D" name="Новое время" range="UINT 32 · Дата/Время в секундах с 1 января 2000 г." default="—" access="RW" page="31"/>
+   <PARAM code="0xF07F" name="Записать новое время" range="UINT 16 · 0 – не записывать; 1 – записать" default="—" access="RW" page="31"/>
+   <PARAM code="0xF082" name="Часовой пояс" range="INT 16" default="—" access="RW" page="31"/>
+   <PARAM code="0x000C" name="DNS сервер 1" range="UINT 32" default="—" access="RW" page="31"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="UINT 32" default="—" access="RW" page="31"/>
+   <PARAM code="0x0014" name="Установить IP-адрес" range="UINT 32" default="—" access="RW" page="31"/>
+   <PARAM code="0x0016" name="Установить маску подсети" range="UINT 32" default="—" access="RW" page="31"/>
+   <PARAM code="0x0018" name="Установить IP-адрес шлюза" range="UINT 32" default="—" access="RW" page="31"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="UINT 16 · 0 – полный запрет; 1 – только чтение; 2 – только запись" default="—" access="RW" page="31"/>
+   <PARAM code="0x0023" name="Подключение к «OwenCloud»" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="31"/>
+   <PARAM code="0x0024" name="Статус подключения к «OwenCloud»" range="UINT 16" default="—" access="RW" page="31"/>
+   <PARAM code="0x1600" name="Включение/ Отключение NTP" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="31"/>
+   <PARAM code="0x1601" name="Пул NTP серверов" range="STRING 256" default="—" access="RW" page="31"/>
+   <PARAM code="0x1641" name="NTP сервер 1" range="UINT 32" default="—" access="RW" page="31"/>
+   <PARAM code="0x1645" name="Период синхронизации NTP" range="UINT 16 · 5…65535 с" default="—" access="RW" page="31"/>
+   <PARAM code="0x1646" name="Статус NTP" range="UINT 16 · 0 – отключено; 1 – подключено; 2 – ошибка соединения" default="—" access="RW" page="31"/>
+   <PARAM code="0x1728" name="Логин MQTT" range="STRING 256" default="—" access="RW" page="31"/>
+   <PARAM code="0x1748" name="Пароль MQTT" range="STRING 256" default="—" access="RW" page="31"/>
+   <PARAM code="0x1708" name="Имя устройства MQTT" range="STRING 256" default="—" access="RW" page="32"/>
+   <PARAM code="0x1769" name="Адрес брокера MQTT" range="STRING 256" default="—" access="RW" page="32"/>
+   <PARAM code="0x1703" name="Порт MQTT" range="UINT 16 · 0…65535" default="—" access="RW" page="32"/>
+   <PARAM code="0x1707" name="Хранение последнего сообщения MQTT" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="32"/>
+   <PARAM code="0x1704" name="Интервал публикации MQTT" range="UINT 16 · 5…600 с" default="—" access="RW" page="32"/>
+   <PARAM code="0x1705" name="Качество обслуживания MQTT" range="UINT 16 · 0 – QoS0; 1 – QoS1; 2 – QoS2" default="—" access="RW" page="32"/>
+   <PARAM code="0x1768" name="Интервал Keep Alive MQTT" range="UINT 16 · 0…600 с" default="—" access="RW" page="32"/>
+   <PARAM code="0x178A" name="Включить (MQTTstatus)" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="32"/>
+   <PARAM code="0x1400" name="Включение/ Отключение SNMP" range="UINT 16 · 0 – выкл.; 1 – вкл." default="—" access="RW" page="32"/>
+   <PARAM code="0x1771" name="Сообщество для чтения SNMP" range="STRING 256" default="—" access="RW" page="32"/>
+   <PARAM code="0x1781" name="Сообщество для записи SNMP" range="STRING 256" default="—" access="RW" page="32"/>
+   <PARAM code="0x1401" name="IP адрес для ловушки SNMP" range="UINT 32" default="—" access="RW" page="32"/>
+   <PARAM code="0x1403" name="Номер порта для ловушки" range="UINT 16 · 0…65535" default="—" access="RW" page="32"/>
+   <PARAM code="0x1404" name="Версия SNMP" range="UINT 16 · 0 – SNMPv1; 1 – SNMPv2" default="—" access="RW" page="32"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

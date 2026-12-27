@@ -7,4 +7,15 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/npt_3spe</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="SPE" source="https://owen.ru/uploads/619/kr_npt-3.00.1.spe_1-ru-163233-1.1.pdf">
+  <NOTE name="USB Type-C">Для настройки по USB Type-C предусмотрен Modbus RTU. Сетевой интерфейс прибора указан отдельно.</NOTE>
+  <NOTE name="Карта регистров">Поддержка протокола подтверждена. Адреса регистров этого исполнения в библиотеке пока не проверены.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/uploads/619/kr_npt-3.00.1.spe_1-ru-163233-1.1.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="SPE" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+   <PARAM code="Функции" name="Коды функций Modbus в HEX" range="03, 06, 10" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

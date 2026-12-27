@@ -1,10 +1,474 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Настраиваемая автоматика вентиляции ОВЕН АЙРА360">
  <TYPE>прибор</TYPE>
- <SNAME>Настраиваемая автоматика вентиляции</SNAME>
+ <SNAME>Контроллер вентиляции</SNAME>
  <FAMILY>АЙРА360</FAMILY>
  <MARK>АЙРА360-24.01</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/ayra360</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII / TCP" interface="RS-485, Ethernet" source="https://owen.ru/downloads/re_ajra360.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="4173" name="Текущая уставка Тприт" access="R" scale="Float 32" page="66"/>
+  <REGISTER address="4175" name="Текущая уставка Тобр" access="R" scale="Float 32" page="66"/>
+  <REGISTER address="4177" name="Текущая аварийная уставка Тобр" access="R" scale="Float 32" page="66"/>
+  <REGISTER address="4179" name="Текущая уставка Тобр догрева" access="R" scale="Float 32" page="66"/>
+  <REGISTER address="417B" name="Текущая аварийная уставка Тобр догрева" access="R" scale="Float 32" page="66"/>
+  <REGISTER address="4172" name="Статус вентуставноки" access="R" scale="Enum 9" page="66"/>
+  <REGISTER address="418C" name="Команда запуска/остановки вентсистемы" access="RW" scale="Enum 2 · 0 – Стоп 1 – Пуск" page="66"/>
+  <REGISTER address="418D" name="Команда сброса аварий" access="RW" scale="Enum 2 · 0 ——— 1 – Сбросить" page="66"/>
+  <REGISTER address="4142" name="Аналоговый вход. Температура приточного воздуха (Тприт)" access="R" scale="Float 32" page="66"/>
+  <REGISTER address="4144" name="Аналоговый вход. Температура воздуха в помещении (Тпом)" access="R" scale="Float 32" page="66"/>
+  <REGISTER address="4146" name="Аналоговый вход. Температура наружного воздуха (Тнар)" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4148" name="Аналоговый вход. Температура обратной воды (Тобр)" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="414A" name="Аналоговый вход. Перепад давления на фильтре (PDS фильтр)" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="414C" name="Аналоговый вход. Температура приточного воздуха после догрева (Тпри догрев)" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="414E" name="Аналоговый вход. Температура обратной воды догрева (Тобр догрев)" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4150" name="Аналоговый вход. Влажность" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4152" name="Аналоговый вход. Перепад давления на рекуператоре (PDS Рекуператор)" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4154" name="Аналоговый вход. Температура уходящего воздуха (Твых)" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="415A" name="Аналоговый выход. Положение клапана водяного калорифера" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="415C" name="Аналоговый выход. Мощность первой ступени электрического калорифера" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="415E" name="Аналоговый выход. Положение клапана водяного калорифера догрева" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4160" name="Аналоговый выход. Положение клапана водяного охладителя" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4162" name="Аналоговый выход. Мощность фреонового охладителя" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4164" name="Аналоговый выход. Скорость вентилятора" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4166" name="Аналоговый выход. Производительность рекуператора" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="4168" name="Аналоговый выход. Производительность рециркуляции" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="416A" name="Аналоговый выход. Производительность увлажнителя" access="R" scale="Float 32" page="67"/>
+  <REGISTER address="413C" name="Битовая маска дискретных входов 1" access="R" scale="Unsigned 16" page="67"/>
+  <REGISTER address="413D" name="Битовая маска дискретных входов 2" access="R" scale="Unsigned 16" page="68"/>
+  <REGISTER address="413E" name="Битовая маска дискретных выходов 1" access="R" scale="Unsigned 16" page="68"/>
+  <REGISTER address="413F" name="Битовая маска дискретных выходов 2" access="R" scale="Unsigned 16" page="69"/>
+  <REGISTER address="4140" name="Битовая маска дискретных выходов 3" access="R" scale="Unsigned 16" page="70"/>
+  <REGISTER address="416E" name="Битовая маска аварий 1" access="R" scale="Unsigned 16" page="70"/>
+  <REGISTER address="416F" name="Битовая маска аварий 2" access="R" scale="Unsigned 16" page="71"/>
+  <REGISTER address="4170" name="Битовая маска аварий 3" access="R" scale="Unsigned 16" page="72"/>
+  <REGISTER address="4182" name="Время наработки приточного вентилятора" access="R" scale="Unsigned 16" page="73"/>
+  <REGISTER address="4183" name="Время наработки второго приточного вентилятора" access="R" scale="Unsigned 16" page="73"/>
+  <REGISTER address="4184" name="Время наработки вытяжного вентилятора" access="R" scale="Unsigned 16" page="73"/>
+  <REGISTER address="4185" name="Время наработки насоса в контуре теплообменника" access="R" scale="Unsigned 16" page="73"/>
+  <REGISTER address="4186" name="Время наработки насоса в контуре теплообменника догрева" access="R" scale="Unsigned 16" page="73"/>
+  <REGISTER address="4187" name="Сброс времени наработки" access="RW" scale="Enum 7" page="73"/>
+  <REGISTER address="4000" name="Наличие кнопки запуска" access="RW" scale="Enum 2 · 0 – нет 1 – есть (по умолчанию)" page="73"/>
+  <REGISTER address="4001" name="Контроль фильтра" access="RW" scale="Enum 3" page="73"/>
+  <REGISTER address="4002" name="Тип системы" access="RW" scale="Enum 3 · 0- Приточная (по умолчанию) 1- Вытяжная 2- Приточно-вытяжная" page="73"/>
+  <REGISTER address="4003" name="Использовать Тнар" access="RW" scale="Enum 2 · 0- Нет 1- Да (по умолчанию)" page="73"/>
+  <REGISTER address="4004" name="Использовать Тпом" access="RW" scale="Enum 2 · 0- Нет 1- Да (по умолчанию)" page="73"/>
+  <REGISTER address="4005" name="Обогрев" access="RW" scale="Enum 3 · 0- Отсутствует 1- Периметральный 2- ТЭН (по умолчанию)" page="73"/>
+  <REGISTER address="4006" name="Открытие. Управление" access="RW" scale="Enum 2 · 0- Нет 1- Да, индивидуальное (по умолчанию)" page="73"/>
+  <REGISTER address="4007" name="Открытие. Наличие концевиков" access="RW" scale="Enum 2 · 0- Нет 1- Есть (по умолчанию)" page="73"/>
+  <REGISTER address="4008" name="Тип нагревателя" access="RW" scale="Enum 3 · 0- Отсутствует 1- Водяной (по умолчанию) 2- Электрический" page="73"/>
+  <REGISTER address="4009" name="Водяной. Тип управления" access="RW" scale="Enum 2 · 0- Дискретное 1- Аналоговое (по умолчанию)" page="73"/>
+  <REGISTER address="400A" name="Электрический. Тип управления первой ступенью" access="RW" scale="Enum 2 · 0- Аналоговое (по умолчанию) 1- ШИМ" page="74"/>
+  <REGISTER address="400B" name="Электрический. Количество ступеней" access="RW" scale="Unsigned 16 · 1..12" page="74"/>
+  <REGISTER address="400C" name="Тип нагревателя" access="RW" scale="Enum 3 · 0- Отсутствует (по умолчанию) 1- Водяной 2- Электрический" page="74"/>
+  <REGISTER address="400D" name="Водяной. Тип управления" access="RW" scale="Enum 2 · 0- Дискретное 1- Аналоговое (по умолчанию)" page="74"/>
+  <REGISTER address="400E" name="Тип охладителя" access="RW" scale="Enum 3 · 0- Отсутствует (по умолчанию) 1- Водяной 2- Фреоновый" page="74"/>
+  <REGISTER address="400F" name="Водяное. Тип управления" access="RW" scale="Enum 2 · 0- Дискретное 1- Аналоговое (по умолчанию)" page="74"/>
+  <REGISTER address="4010" name="Фреоновое. Тип управления" access="RW" scale="Enum 3 · 0- Плавное 1- 1 ступень (по умолчанию) 2- 2 ступени" page="74"/>
+  <REGISTER address="4019" name="Режим работы" access="RW" scale="Enum 2 · 0 – Охлаждение (по умолчанию) 1 - Осушение" page="74"/>
+  <REGISTER address="4011" name="Наличие увлажнителя" access="RW" scale="Enum 3 · 0- Отсутствует (по умолчанию) 1- Дискретный 2 - Аналоговый" page="74"/>
+  <REGISTER address="4012" name="Наличие резерва на притоке" access="RW" scale="Enum 2 · 0- Нет (по умолчанию) 1- Есть" page="74"/>
+  <REGISTER address="4013" name="Управление скоростью" access="RW" scale="Enum 3 · 0- Отсутствует (по умолчанию) 1- Аналоговое 2- Дискретное" page="74"/>
+  <REGISTER address="4014" name="Количество дискретных скоростей" access="RW" scale="Unsigned 16 · 2...4" page="74"/>
+  <REGISTER address="4015" name="Тип рекуператора" access="RW" scale="Enum 4" page="74"/>
+  <REGISTER address="4016" name="Определение обмерзания" access="RW" scale="Enum 3" page="74"/>
+  <REGISTER address="4017" name="Количество ступеней преднагрева" access="RW" scale="Unsigned 16 · 0...3" page="74"/>
+  <REGISTER address="4018" name="Наличие рециркуляции" access="RW" scale="Enum 2 · 0- Нет (по умолчанию) 1- Есть" page="75"/>
+  <REGISTER address="4024" name="Входы. Корректировка измеренного значения Тприт" access="RW" scale="Float 32 · -100..100" page="75"/>
+  <REGISTER address="4026" name="Входы. Корректировка измеренного значения Тпом" access="RW" scale="Float 32 · -100..100" page="75"/>
+  <REGISTER address="4028" name="Входы. Корректировка измеренного значения Тнар" access="RW" scale="Float 32 · -100..100" page="75"/>
+  <REGISTER address="402A" name="Входы. Корректировка измеренного значения Тобр" access="RW" scale="Float 32 · -100..100" page="75"/>
+  <REGISTER address="402C" name="Входы. Корректировка измеренного значения Тприт (Догрев)" access="RW" scale="Float 32 · -100..100" page="75"/>
+  <REGISTER address="402E" name="Входы. Корректировка измеренного значения Тобр (Догрев)" access="RW" scale="Float 32 · -100..100" page="75"/>
+  <REGISTER address="4030" name="Входы. Корректировка измеренного значения Твых" access="RW" scale="Float 32 · -100..100" page="75"/>
+  <REGISTER address="4032" name="Выходы. Напряжение при &quot;Нагрев КЗР&quot;=0% (0, 0.5, 2 В)" access="RW" scale="Float 32 · 0..2" page="75"/>
+  <REGISTER address="4034" name="Выходы. Напряжение при &quot;Догрев КЗР&quot;=0% (0, 0.5, 2 В)" access="RW" scale="Float 32 · 0..2" page="75"/>
+  <REGISTER address="4036" name="Выходы. Напряжение при &quot;Охлаждение КЗР&quot;=0% (0, 0.5, 2 В)" access="RW" scale="Float 32 · 0..2" page="75"/>
+  <REGISTER address="4039" name="Выходы. Минимальное время хода задвижки &quot;Нагрев КЗР&quot;, в секундах" access="RW" scale="Float 32 · 0,1..60" page="75"/>
+  <REGISTER address="403C" name="Выходы. Минимальное время хода задвижки &quot;Догрев КЗР&quot;, в секундах" access="RW" scale="Float 32 · 0,1..60" page="75"/>
+  <REGISTER address="403F" name="Выходы. Минимальное время хода задвижки &quot;Охлаждение КЗР&quot;, в секундах" access="RW" scale="Float 32 · 0,1..60" page="75"/>
+  <REGISTER address="4038" name="Выходы. Полное время хода задвижки &quot;Нагрев КЗР&quot;, в секундах" access="RW" scale="Unsigned 16 · 1..600" page="75"/>
+  <REGISTER address="403B" name="Выходы. Полное время хода задвижки &quot;Догрев КЗР&quot;, в секундах" access="RW" scale="Unsigned 16 · 1..600" page="75"/>
+  <REGISTER address="403E" name="Выходы. Полное время хода задвижки &quot;Охлаждение КЗР&quot;, в секундах" access="RW" scale="Unsigned 16 · 1..600" page="75"/>
+  <REGISTER address="4041" name="Выходы. Период ШИМ, в секундах" access="RW" scale="Unsigned 16 · 1..60" page="75"/>
+  <REGISTER address="405B" name="Включить недельные таймеры" access="RW" scale="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" page="75"/>
+  <REGISTER address="405C" name="Выставить дни работы" access="RW" scale="Enum 5" page="75"/>
+  <REGISTER address="405D" name="Время включения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="75"/>
+  <REGISTER address="405E" name="Время включения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="75"/>
+  <REGISTER address="405F" name="Время выключения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="75"/>
+  <REGISTER address="4060" name="Время выключения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="75"/>
+  <REGISTER address="4061" name="Включить недельные таймеры" access="RW" scale="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" page="76"/>
+  <REGISTER address="4062" name="Выставить дни работы" access="RW" scale="Enum 5" page="76"/>
+  <REGISTER address="4063" name="Время включения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="76"/>
+  <REGISTER address="4064" name="Время включения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="76"/>
+  <REGISTER address="4065" name="Время выключения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="76"/>
+  <REGISTER address="4066" name="Время выключения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="76"/>
+  <REGISTER address="4067" name="Включить недельные таймеры" access="RW" scale="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" page="76"/>
+  <REGISTER address="4068" name="Выставить дни работы" access="RW" scale="Enum 5" page="76"/>
+  <REGISTER address="4069" name="Время включения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="76"/>
+  <REGISTER address="406A" name="Время включения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="76"/>
+  <REGISTER address="406B" name="Время выключения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="76"/>
+  <REGISTER address="406C" name="Время выключения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="76"/>
+  <REGISTER address="406D" name="Включить недельные таймеры" access="RW" scale="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" page="76"/>
+  <REGISTER address="406E" name="Выставить дни работы" access="RW" scale="Enum 5" page="76"/>
+  <REGISTER address="406F" name="Время включения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="76"/>
+  <REGISTER address="4070" name="Время включения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="76"/>
+  <REGISTER address="4071" name="Время выключения вентустановки, часы" access="RW" scale="Unsigned 16 · 0..23" page="76"/>
+  <REGISTER address="4072" name="Время выключения вентустановки, минуты" access="RW" scale="Unsigned 16 · 0..59" page="76"/>
+  <REGISTER address="4073" name="Функция изменения уставки Тприт в ночное время суток" access="RW" scale="Enum 2 · 0- Отключена (по умолчанию) 1- Включена" page="76"/>
+  <REGISTER address="4074" name="Время наступления &quot;ночи&quot;, часы" access="RW" scale="Unsigned 16 · 0..23" page="76"/>
+  <REGISTER address="4075" name="Время наступления &quot;ночи&quot;, минуты" access="RW" scale="Unsigned 16 · 0..59" page="77"/>
+  <REGISTER address="4076" name="Время наступления &quot;дня&quot;, часы" access="RW" scale="Unsigned 16 · 0..23" page="77"/>
+  <REGISTER address="4077" name="Время наступления &quot;дня&quot;, минуты" access="RW" scale="Unsigned 16 · 0..59" page="77"/>
+  <REGISTER address="4078" name="Способ определения сезона" access="RW" scale="Enum 2 · 0- По Тнар (по умолчанию) 1- Ручной" page="77"/>
+  <REGISTER address="4079" name="Задать сезон вручную (текущий сезон)" access="RW" scale="Enum 2 · 0- Лето 1- Зима (по умолчанию)" page="77"/>
+  <REGISTER address="407A" name="Порог Тнар, соответствующий смене сезона с &quot;Лето&quot; на &quot;Зима&quot;" access="RW" scale="Unsigned 16 · 0..99" page="77"/>
+  <REGISTER address="404D" name="Уставка Тприт" access="RW" scale="Float 32 · 0..99" page="77"/>
+  <REGISTER address="404F" name="Зона нечувствительности Тприт" access="RW" scale="Float 32 · 0..9" page="77"/>
+  <REGISTER address="4051" name="Уставка Тприт в ночной время суток" access="RW" scale="Float 32 · 0..99" page="77"/>
+  <REGISTER address="4053" name="Уставка Тпом" access="RW" scale="Float 32 · 0..99" page="77"/>
+  <REGISTER address="4055" name="Уставка Тприт (Догрев)" access="RW" scale="Float 32 · 0..99" page="77"/>
+  <REGISTER address="4057" name="Зона нечувствительности Тприт (Догрев)" access="RW" scale="Float 32 · 0..9" page="77"/>
+  <REGISTER address="4059" name="Уставка влажности, в %" access="RW" scale="Float 32 · 30..80" page="77"/>
+  <REGISTER address="404C" name="Порог засорения фильтра, %" access="RW" scale="Unsigned 16 · 10..100" page="77"/>
+  <REGISTER address="4083" name="Время прогрева клапана, в секундах" access="RW" scale="Unsigned 16 · 0..900" page="77"/>
+  <REGISTER address="4084" name="Время открытия клапана, в секундах" access="RW" scale="Unsigned 16 · 0..900" page="77"/>
+  <REGISTER address="4085" name="Время задержки перед закрытием воздушного клапана, в секундах" access="RW" scale="Unsigned 16 · 0..900" page="77"/>
+  <REGISTER address="4088" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="Float 32 · 0..9999" page="77"/>
+  <REGISTER address="408A" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="Unsigned 16 · 0..9999" page="77"/>
+  <REGISTER address="408B" name="Уставка падения температуры приточного воздуха" access="RW" scale="Unsigned 16 · 0..200" page="77"/>
+  <REGISTER address="408C" name="Длительность падения уставки приточного воздуха, в секундах" access="RW" scale="Unsigned 16 · 2..600" page="77"/>
+  <REGISTER address="408D" name="Длительность прогрева калорифера перед стартом, в секундах" access="RW" scale="Unsigned 16 · 0..6000" page="77"/>
+  <REGISTER address="408E" name="Длительность прогрева калорифера в дежурном режиме, в секундах" access="RW" scale="Unsigned 16 · 0..6000" page="77"/>
+  <REGISTER address="408F" name="Максимально допустимая длительность прогрева калорифера, в минутах" access="RW" scale="Unsigned 16 · 1..1200" page="77"/>
+  <REGISTER address="4090" name="Длительность прогрева калорифера после аварии по угрозе замерзания, в секундах" access="RW" scale="Unsigned 16 · 0..6000" page="77"/>
+  <REGISTER address="4091" name="Время мониторинга трех перезапусков на прогрев калорифера, в минутах (0- функция отключена)" access="RW" scale="Unsigned 16 · 0..6000" page="77"/>
+  <REGISTER address="4092" name="Реакция прибора на 3 аварии по замерзанию" access="RW" scale="Enum 2 · 0- Дежурный режим (по умолчанию) 1- Открыть КЗР" page="78"/>
+  <REGISTER address="4093" name="Время простоя насоса до прогона, в днях" access="RW" scale="Unsigned 16 · 1..300" page="78"/>
+  <REGISTER address="4094" name="Время прогона насоса, в секундах (0- функция прогона отключена)" access="RW" scale="Unsigned 16 · 0..300" page="78"/>
+  <REGISTER address="4096" name="Температура наружного воздуха, точка №1" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="4098" name="Температура наружного воздуха, точка №2" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="409A" name="Температура наружного воздуха, точка №3" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="409C" name="Температура наружного воздуха, точка №4" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="409E" name="Температура обратной воды, точка №1" access="RW" scale="Float 32 · 0..150" page="78"/>
+  <REGISTER address="40A0" name="Температура обратной воды, точка №2" access="RW" scale="Float 32 · 0..150" page="78"/>
+  <REGISTER address="40A2" name="Температура обратной воды, точка №3" access="RW" scale="Float 32 · 0..150" page="78"/>
+  <REGISTER address="40A4" name="Температура обратной воды, точка №4" access="RW" scale="Float 32 · 0..150" page="78"/>
+  <REGISTER address="40A8" name="Коэффициент влияния перегрева обратной воды на уставку температуры приточного воздуха" access="RW" scale="Float 32 · 0..9" page="78"/>
+  <REGISTER address="40A6" name="Рабочая температура обратной воды" access="RW" scale="Float 32 · 0..150" page="78"/>
+  <REGISTER address="4095" name="Количество точек графика" access="RW" scale="Unsigned 16 · 2..4" page="78"/>
+  <REGISTER address="40AA" name="Допустимое отклонение температуры обратной воды" access="RW" scale="Unsigned 16 · 0..20" page="78"/>
+  <REGISTER address="40BC" name="Аварийная температура обратной воды" access="RW" scale="Float 32 · 0..100" page="78"/>
+  <REGISTER address="40AC" name="Температура наружного воздуха, точка №1" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="40AE" name="Температура наружного воздуха, точка №2" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="40B0" name="Температура наружного воздуха, точка №3" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="40B2" name="Температура наружного воздуха, точка №4" access="RW" scale="Float 32 · -60..60" page="78"/>
+  <REGISTER address="40B4" name="Температура обратной воды, точка №1" access="RW" scale="Float 32 · 0..100" page="78"/>
+  <REGISTER address="40B6" name="Температура обратной воды, точка №2" access="RW" scale="Float 32 · 0..100" page="78"/>
+  <REGISTER address="40B8" name="Температура обратной воды, точка №3" access="RW" scale="Float 32 · 0..100" page="78"/>
+  <REGISTER address="40BA" name="Температура обратной воды, точка №4" access="RW" scale="Float 32 · 0..100" page="78"/>
+  <REGISTER address="40AB" name="Количество точек графика" access="RW" scale="Unsigned 16 · 2..4" page="78"/>
+  <REGISTER address="40BE" name="Время продува электрического нагревателя после выключения, в секундах" access="RW" scale="Unsigned 16 · 0...6000" page="78"/>
+  <REGISTER address="40BF" name="Максимально допустимая температура приточного воздуха" access="RW" scale="Unsigned 16 · 0..200" page="78"/>
+  <REGISTER address="40CE" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="Float 32 · 0..9999" page="78"/>
+  <REGISTER address="40D0" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="Unsigned 16 · 0..9999" page="79"/>
+  <REGISTER address="40D1" name="Уставка падения температуры приточного воздуха" access="RW" scale="Unsigned 16 · 0..200" page="79"/>
+  <REGISTER address="40D3" name="Рабочая температура обратной воды" access="RW" scale="Float 32 · 0..150" page="79"/>
+  <REGISTER address="40D2" name="Длительность падения уставки приточного воздуха, в секундах" access="RW" scale="Unsigned 16 · 2..600" page="79"/>
+  <REGISTER address="40D5" name="Длительность прогрева калорифера перед стартом, в секундах" access="RW" scale="Unsigned 16 · 0..6000" page="79"/>
+  <REGISTER address="40D6" name="Длительность прогрева калорифера в дежурном режиме, в секундах" access="RW" scale="Unsigned 16 · 0..6000" page="79"/>
+  <REGISTER address="40D7" name="Максимально допустимая длительность прогрева калорифера, в минутах" access="RW" scale="Unsigned 16 · 1..1200" page="79"/>
+  <REGISTER address="40D8" name="Длительность прогрева калорифера после аварии по угрозе замерзания, в секундах" access="RW" scale="Unsigned 16 · 0..6000" page="79"/>
+  <REGISTER address="40D9" name="Аварийная температура обратной воды" access="RW" scale="Float 32 · 0..100" page="79"/>
+  <REGISTER address="40DB" name="Время продува электрического нагревателя после выключения, в секундах" access="RW" scale="Unsigned 16 · 0..6000" page="79"/>
+  <REGISTER address="40DC" name="Максимально допустимая температура приточного воздуха" access="RW" scale="Unsigned 16 · 0..200" page="79"/>
+  <REGISTER address="40E2" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="Float 32 · 0..9999" page="79"/>
+  <REGISTER address="40E4" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="Unsigned 16 · 0..9999" page="79"/>
+  <REGISTER address="40E5" name="Фреоновое. Мощность включения 1й ступени" access="RW" scale="Unsigned 16 · 0..100" page="79"/>
+  <REGISTER address="40E6" name="Фреоновое. Мощность включения 2й ступени" access="RW" scale="Unsigned 16 · 0..100" page="79"/>
+  <REGISTER address="40E7" name="Фреоновое. Способ сброса аварии «ККБ»" access="RW" scale="Enum 2 · 0- Ручной (по умолчанию) 1- Авто" page="79"/>
+  <REGISTER address="40EC" name="Время задержки запуска приточного вентилятора после подачи команы на открытие ВК, в секундах" access="RW" scale="Unsigned 16 · 0..900" page="79"/>
+  <REGISTER address="40ED" name="Время задержки запуска вытяжного вентилятора после подачи команы на открытие ВК, в секундах" access="RW" scale="Unsigned 16 · 0..900" page="79"/>
+  <REGISTER address="40EF" name="Время остановки вентилятора, в секундах (0- функция контроля остановки отключена)" access="RW" scale="Unsigned 16 · 0..600" page="79"/>
+  <REGISTER address="40EE" name="Время разгона вентилятора, в секундах" access="RW" scale="Unsigned 16 · 2..600" page="79"/>
+  <REGISTER address="40F0" name="Время фильтрации сигнала PDS, в секундах" access="RW" scale="Unsigned 16 · 0..60" page="79"/>
+  <REGISTER address="40F1" name="Режим работы Вп1" access="RW" scale="Enum 3 · 0- Отключен 1- Основной (по умолчанию) 2- Резерв" page="79"/>
+  <REGISTER address="40F2" name="Режим работы Вп2" access="RW" scale="Enum 3 · 0- Отключен 1- Основной 2- Резерв (по умолчанию)" page="79"/>
+  <REGISTER address="40F3" name="Время открытия клапанов ВКп В1 и ВКп В2, в секундах (0- контроль отключен)" access="RW" scale="Unsigned 16 · 0..900" page="79"/>
+  <REGISTER address="40F4" name="Время, по истечении которого вентиляторы будут сменять друг друга, в часах" access="RW" scale="Unsigned 16 · 1..240" page="79"/>
+  <REGISTER address="40F5" name="Функция снижения скорости вентилятора при нехватке мощности нагревателя" access="RW" scale="Enum 2 · 0- Отключена (по умолчанию) 1- Включена" page="80"/>
+  <REGISTER address="40F6" name="Период снижения скорости вентилятора, в минутах" access="RW" scale="Unsigned 16 · 1..99" page="80"/>
+  <REGISTER address="40F7" name="Нижний порог значения скорости, %" access="RW" scale="Unsigned 16 · 10..100" page="80"/>
+  <REGISTER address="40F8" name="Шаг снижения скорости, %" access="RW" scale="Unsigned 16 · 1..10" page="80"/>
+  <REGISTER address="40F9" name="Режим задания скорости вентилятора" access="RW" scale="Enum 2 · 0- По сменам 1- Вручную (по умолчанию)" page="80"/>
+  <REGISTER address="40FA" name="Скорость вентилятора при ручном режиме управления, %" access="RW" scale="Unsigned 16 · 25..100" page="80"/>
+  <REGISTER address="40FB" name="Скорость вентилятора во время работы Смены 1, %" access="RW" scale="Unsigned 16 · 25..100" page="80"/>
+  <REGISTER address="40FC" name="Скорость вентилятора во время работы Смены 2, %" access="RW" scale="Unsigned 16 · 25..100" page="80"/>
+  <REGISTER address="40FD" name="Скорость вентилятора во время работы Смены 3, %" access="RW" scale="Unsigned 16 · 25..100" page="80"/>
+  <REGISTER address="40FE" name="Скорость вентилятора во время работы Смены 4, %" access="RW" scale="Unsigned 16 · 25..100" page="80"/>
+  <REGISTER address="410A" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="Float 32 · 0..9999" page="80"/>
+  <REGISTER address="410C" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="Unsigned 16 · 10..9999" page="80"/>
+  <REGISTER address="410D" name="Минимальная производительность рекуператора, %" access="RW" scale="Unsigned 16 · 0..100" page="80"/>
+  <REGISTER address="410E" name="Максимальная производительность рекуператора, %" access="RW" scale="Unsigned 16 · 0..100" page="80"/>
+  <REGISTER address="410F" name="Определение целесообразности рекуперации" access="RW" scale="Enum 2" page="80"/>
+  <REGISTER address="4112" name="Пороговое значение Твых" access="RW" scale="Float 32 · 1..20" page="80"/>
+  <REGISTER address="4116" name="Пропорциональный коэффициент ПИ-регулятора ограничителя" access="RW" scale="Float 32 · 0..999" page="80"/>
+  <REGISTER address="4114" name="Пороговое значение PDS, в %" access="RW" scale="Float 32 · 0..50" page="80"/>
+  <REGISTER address="4110" name="Реакция на обмерзание" access="RW" scale="Enum 4" page="80"/>
+  <REGISTER address="4111" name="Максимальное время размораживания рекуператора, в минутах" access="RW" scale="Unsigned 16 · 0..9999" page="80"/>
+  <REGISTER address="4118" name="Время интегрирования ПИ-регулятора ограничителя, в секундах" access="RW" scale="Unsigned 16 · 10..9999" page="80"/>
+  <REGISTER address="4119" name="Порог включения преднагрева Ст1" access="RW" scale="Float 32 · -60..60" page="80"/>
+  <REGISTER address="411B" name="Порог включения преднагрева Ст2" access="RW" scale="Float 32 · -60..60" page="80"/>
+  <REGISTER address="411D" name="Порог включения преднагрева Ст3" access="RW" scale="Float 32 · -60..60" page="80"/>
+  <REGISTER address="4128" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="Float 32 · 0..9999" page="81"/>
+  <REGISTER address="412A" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="Unsigned 16 · 10..9999" page="81"/>
+  <REGISTER address="412B" name="Минимальный процент открытия клапанов притока/вытяжки" access="RW" scale="Unsigned 16 · 20..90" page="81"/>
+  <REGISTER address="412C" name="Очередь включения рециркуляции" access="RW" scale="Enum 2 · 0- В первую 1- Во вторую (по умолчанию)" page="81"/>
+  <REGISTER address="4132" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="Float 32 · 0..9999" page="81"/>
+  <REGISTER address="4134" name="Время интегрирования ПИ-регулятора, в секундах" access="RW" scale="Unsigned 16 · 10..9999" page="81"/>
+  <REGISTER address="F07B" name="Время в миллисек" access="R" scale="Unsigned 32" page="81"/>
+  <REGISTER address="F071" name="Время и дата (UTC)" access="RW" scale="Date time 32" page="81"/>
+  <REGISTER address="F073" name="Часовой пояс" access="RW" scale="Enum 38" page="82"/>
+  <REGISTER address="F075" name="Секунды" access="R" scale="Unsigned 8" page="82"/>
+  <REGISTER address="F076" name="Минуты" access="R" scale="Unsigned 8" page="82"/>
+  <REGISTER address="F077" name="Часы" access="R" scale="Unsigned 8" page="82"/>
+  <REGISTER address="F078" name="Дни" access="R" scale="Unsigned 8" page="82"/>
+  <REGISTER address="F079" name="Месяцы" access="R" scale="Unsigned 8" page="82"/>
+  <REGISTER address="F07A" name="Годы" access="R" scale="Unsigned 16" page="82"/>
+  <REGISTER address="F074" name="День недели" access="R" scale="Enum 8" page="83"/>
+  <REGISTER address="F110" name="МАС адрес" access="R" scale="String 144" page="83"/>
+  <REGISTER address="0014" name="IP адрес" access="RW" scale="Unsigned 32" page="83"/>
+  <REGISTER address="0016" name="Маска подсети" access="RW" scale="Unsigned 32" page="83"/>
+  <REGISTER address="0018" name="IP адрес шлюза" access="RW" scale="Unsigned 32" page="83"/>
+  <REGISTER address="000C" name="DNS сервер 1" access="RW" scale="Unsigned 32" page="83"/>
+  <REGISTER address="000E" name="DNS сервер 2" access="RW" scale="Unsigned 32" page="83"/>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 2 · 0 – Выкл 1 – Вкл" page="83"/>
+  <REGISTER address="0021" name="Применить сейчас" access="RW" scale="Enum 2 · 0 – Нет 1 – Да" page="83"/>
+  <REGISTER address="0022" name="Статус подключения" access="R" scale="Enum 4" page="83"/>
+  <REGISTER address="0321" name="Напряжение" access="R" scale="Unsigned 16" page="83"/>
+  <REGISTER address="0320" name="Пороговое значение" access="R" scale="Unsigned 16" page="83"/>
+  <REGISTER address="0322" name="Состояние" access="R" scale="word · 0 – Норма 1 – Разряжена" page="83"/>
+  <REGISTER address="F0B8" name="Период обновления информации" access="RW" scale="Unsigned 8" page="83"/>
+  <REGISTER address="F0B4" name="Статус" access="R" scale="Unsigned 32" page="83"/>
+  <REGISTER address="1770" name="ПРМ Слот 1. Название модуля" access="R" scale="String 128" page="83"/>
+  <REGISTER address="1780" name="ПРМ Слот 1. Версия ПО модуля" access="R" scale="String 64" page="83"/>
+  <REGISTER address="1790" name="ПРМ Слот 2. Название модуля" access="R" scale="String 128" page="83"/>
+  <REGISTER address="17A0" name="ПРМ Слот 2. Версия ПО модуля" access="R" scale="String 64" page="83"/>
+  <REGISTER address="F0BA" name="Ошибки" access="R" scale="Unsigned 16" page="83"/>
+  <REGISTER address="F0BB" name="Предупреждения" access="R" scale="Unsigned 16" page="83"/>
+  <REGISTER address="0FAE" name="Вход 1" access="R" scale="Enum 11" page="84"/>
+  <REGISTER address="0FAF" name="Вход 2" access="R" scale="Enum 11" page="84"/>
+  <REGISTER address="0FB0" name="Вход 3" access="R" scale="Enum 11" page="84"/>
+  <REGISTER address="0FB1" name="Вход 4" access="R" scale="Enum 11" page="85"/>
+  <REGISTER address="0FA2" name="Вход 1" access="R" scale="Float 32" page="85"/>
+  <REGISTER address="0FA4" name="Вход 2" access="R" scale="Float 32" page="85"/>
+  <REGISTER address="0FA6" name="Вход 3" access="R" scale="Float 32" page="85"/>
+  <REGISTER address="0FA8" name="Вход 4" access="R" scale="Float 32" page="85"/>
+  <REGISTER address="1836" name="Статус" access="R" scale="Enum 2 · 0 – 0 1 – 1" page="85"/>
+  <REGISTER address="1837" name="Состояние подключения" access="R" scale="Enum 6" page="85"/>
+  <REGISTER address="1826" name="Дискретные входы. Состояние" access="R" scale="Unsigned 8" page="85"/>
+  <REGISTER address="1A70" name="Статус" access="R" scale="Enum 2 · 0 – 0 1 – 1" page="85"/>
+  <REGISTER address="1A71" name="Состояние подключения" access="R" scale="Enum 6" page="85"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_ajra360.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485, Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII / TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x418C" name="Команда запуска/остановки вентсистемы" range="Enum 2 · 0 – Стоп 1 – Пуск" default="—" access="RW" page="66"/>
+   <PARAM code="0x418D" name="Команда сброса аварий" range="Enum 2 · 0 ——— 1 – Сбросить" default="—" access="RW" page="66"/>
+   <PARAM code="0x4187" name="Сброс времени наработки" range="Enum 7" default="—" access="RW" page="73"/>
+   <PARAM code="0x4000" name="Наличие кнопки запуска" range="Enum 2 · 0 – нет 1 – есть (по умолчанию)" default="—" access="RW" page="73"/>
+   <PARAM code="0x4001" name="Контроль фильтра" range="Enum 3" default="—" access="RW" page="73"/>
+   <PARAM code="0x4002" name="Тип системы" range="Enum 3 · 0- Приточная (по умолчанию) 1- Вытяжная 2- Приточно-вытяжная" default="—" access="RW" page="73"/>
+   <PARAM code="0x4003" name="Использовать Тнар" range="Enum 2 · 0- Нет 1- Да (по умолчанию)" default="—" access="RW" page="73"/>
+   <PARAM code="0x4004" name="Использовать Тпом" range="Enum 2 · 0- Нет 1- Да (по умолчанию)" default="—" access="RW" page="73"/>
+   <PARAM code="0x4005" name="Обогрев" range="Enum 3 · 0- Отсутствует 1- Периметральный 2- ТЭН (по умолчанию)" default="—" access="RW" page="73"/>
+   <PARAM code="0x4006" name="Открытие. Управление" range="Enum 2 · 0- Нет 1- Да, индивидуальное (по умолчанию)" default="—" access="RW" page="73"/>
+   <PARAM code="0x4007" name="Открытие. Наличие концевиков" range="Enum 2 · 0- Нет 1- Есть (по умолчанию)" default="—" access="RW" page="73"/>
+   <PARAM code="0x4008" name="Тип нагревателя" range="Enum 3 · 0- Отсутствует 1- Водяной (по умолчанию) 2- Электрический" default="—" access="RW" page="73"/>
+   <PARAM code="0x4009" name="Водяной. Тип управления" range="Enum 2 · 0- Дискретное 1- Аналоговое (по умолчанию)" default="—" access="RW" page="73"/>
+   <PARAM code="0x400A" name="Электрический. Тип управления первой ступенью" range="Enum 2 · 0- Аналоговое (по умолчанию) 1- ШИМ" default="—" access="RW" page="74"/>
+   <PARAM code="0x400B" name="Электрический. Количество ступеней" range="Unsigned 16 · 1..12" default="—" access="RW" page="74"/>
+   <PARAM code="0x400C" name="Тип нагревателя" range="Enum 3 · 0- Отсутствует (по умолчанию) 1- Водяной 2- Электрический" default="—" access="RW" page="74"/>
+   <PARAM code="0x400D" name="Водяной. Тип управления" range="Enum 2 · 0- Дискретное 1- Аналоговое (по умолчанию)" default="—" access="RW" page="74"/>
+   <PARAM code="0x400E" name="Тип охладителя" range="Enum 3 · 0- Отсутствует (по умолчанию) 1- Водяной 2- Фреоновый" default="—" access="RW" page="74"/>
+   <PARAM code="0x400F" name="Водяное. Тип управления" range="Enum 2 · 0- Дискретное 1- Аналоговое (по умолчанию)" default="—" access="RW" page="74"/>
+   <PARAM code="0x4010" name="Фреоновое. Тип управления" range="Enum 3 · 0- Плавное 1- 1 ступень (по умолчанию) 2- 2 ступени" default="—" access="RW" page="74"/>
+   <PARAM code="0x4019" name="Режим работы" range="Enum 2 · 0 – Охлаждение (по умолчанию) 1 - Осушение" default="—" access="RW" page="74"/>
+   <PARAM code="0x4011" name="Наличие увлажнителя" range="Enum 3 · 0- Отсутствует (по умолчанию) 1- Дискретный 2 - Аналоговый" default="—" access="RW" page="74"/>
+   <PARAM code="0x4012" name="Наличие резерва на притоке" range="Enum 2 · 0- Нет (по умолчанию) 1- Есть" default="—" access="RW" page="74"/>
+   <PARAM code="0x4013" name="Управление скоростью" range="Enum 3 · 0- Отсутствует (по умолчанию) 1- Аналоговое 2- Дискретное" default="—" access="RW" page="74"/>
+   <PARAM code="0x4014" name="Количество дискретных скоростей" range="Unsigned 16 · 2...4" default="—" access="RW" page="74"/>
+   <PARAM code="0x4015" name="Тип рекуператора" range="Enum 4" default="—" access="RW" page="74"/>
+   <PARAM code="0x4016" name="Определение обмерзания" range="Enum 3" default="—" access="RW" page="74"/>
+   <PARAM code="0x4017" name="Количество ступеней преднагрева" range="Unsigned 16 · 0...3" default="—" access="RW" page="74"/>
+   <PARAM code="0x4018" name="Наличие рециркуляции" range="Enum 2 · 0- Нет (по умолчанию) 1- Есть" default="—" access="RW" page="75"/>
+   <PARAM code="0x4024" name="Входы. Корректировка измеренного значения Тприт" range="Float 32 · -100..100" default="—" access="RW" page="75"/>
+   <PARAM code="0x4026" name="Входы. Корректировка измеренного значения Тпом" range="Float 32 · -100..100" default="—" access="RW" page="75"/>
+   <PARAM code="0x4028" name="Входы. Корректировка измеренного значения Тнар" range="Float 32 · -100..100" default="—" access="RW" page="75"/>
+   <PARAM code="0x402A" name="Входы. Корректировка измеренного значения Тобр" range="Float 32 · -100..100" default="—" access="RW" page="75"/>
+   <PARAM code="0x402C" name="Входы. Корректировка измеренного значения Тприт (Догрев)" range="Float 32 · -100..100" default="—" access="RW" page="75"/>
+   <PARAM code="0x402E" name="Входы. Корректировка измеренного значения Тобр (Догрев)" range="Float 32 · -100..100" default="—" access="RW" page="75"/>
+   <PARAM code="0x4030" name="Входы. Корректировка измеренного значения Твых" range="Float 32 · -100..100" default="—" access="RW" page="75"/>
+   <PARAM code="0x4032" name="Выходы. Напряжение при &quot;Нагрев КЗР&quot;=0% (0, 0.5, 2 В)" range="Float 32 · 0..2" default="—" access="RW" page="75"/>
+   <PARAM code="0x4034" name="Выходы. Напряжение при &quot;Догрев КЗР&quot;=0% (0, 0.5, 2 В)" range="Float 32 · 0..2" default="—" access="RW" page="75"/>
+   <PARAM code="0x4036" name="Выходы. Напряжение при &quot;Охлаждение КЗР&quot;=0% (0, 0.5, 2 В)" range="Float 32 · 0..2" default="—" access="RW" page="75"/>
+   <PARAM code="0x4039" name="Выходы. Минимальное время хода задвижки &quot;Нагрев КЗР&quot;, в секундах" range="Float 32 · 0,1..60" default="—" access="RW" page="75"/>
+   <PARAM code="0x403C" name="Выходы. Минимальное время хода задвижки &quot;Догрев КЗР&quot;, в секундах" range="Float 32 · 0,1..60" default="—" access="RW" page="75"/>
+   <PARAM code="0x403F" name="Выходы. Минимальное время хода задвижки &quot;Охлаждение КЗР&quot;, в секундах" range="Float 32 · 0,1..60" default="—" access="RW" page="75"/>
+   <PARAM code="0x4038" name="Выходы. Полное время хода задвижки &quot;Нагрев КЗР&quot;, в секундах" range="Unsigned 16 · 1..600" default="—" access="RW" page="75"/>
+   <PARAM code="0x403B" name="Выходы. Полное время хода задвижки &quot;Догрев КЗР&quot;, в секундах" range="Unsigned 16 · 1..600" default="—" access="RW" page="75"/>
+   <PARAM code="0x403E" name="Выходы. Полное время хода задвижки &quot;Охлаждение КЗР&quot;, в секундах" range="Unsigned 16 · 1..600" default="—" access="RW" page="75"/>
+   <PARAM code="0x4041" name="Выходы. Период ШИМ, в секундах" range="Unsigned 16 · 1..60" default="—" access="RW" page="75"/>
+   <PARAM code="0x405B" name="Включить недельные таймеры" range="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" default="—" access="RW" page="75"/>
+   <PARAM code="0x405C" name="Выставить дни работы" range="Enum 5" default="—" access="RW" page="75"/>
+   <PARAM code="0x405D" name="Время включения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="75"/>
+   <PARAM code="0x405E" name="Время включения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="75"/>
+   <PARAM code="0x405F" name="Время выключения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="75"/>
+   <PARAM code="0x4060" name="Время выключения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="75"/>
+   <PARAM code="0x4061" name="Включить недельные таймеры" range="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" default="—" access="RW" page="76"/>
+   <PARAM code="0x4062" name="Выставить дни работы" range="Enum 5" default="—" access="RW" page="76"/>
+   <PARAM code="0x4063" name="Время включения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="76"/>
+   <PARAM code="0x4064" name="Время включения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="76"/>
+   <PARAM code="0x4065" name="Время выключения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="76"/>
+   <PARAM code="0x4066" name="Время выключения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="76"/>
+   <PARAM code="0x4067" name="Включить недельные таймеры" range="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" default="—" access="RW" page="76"/>
+   <PARAM code="0x4068" name="Выставить дни работы" range="Enum 5" default="—" access="RW" page="76"/>
+   <PARAM code="0x4069" name="Время включения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="76"/>
+   <PARAM code="0x406A" name="Время включения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="76"/>
+   <PARAM code="0x406B" name="Время выключения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="76"/>
+   <PARAM code="0x406C" name="Время выключения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="76"/>
+   <PARAM code="0x406D" name="Включить недельные таймеры" range="Enum 2 · 0- Отключен (по умолчанию) 1- Включен" default="—" access="RW" page="76"/>
+   <PARAM code="0x406E" name="Выставить дни работы" range="Enum 5" default="—" access="RW" page="76"/>
+   <PARAM code="0x406F" name="Время включения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="76"/>
+   <PARAM code="0x4070" name="Время включения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="76"/>
+   <PARAM code="0x4071" name="Время выключения вентустановки, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="76"/>
+   <PARAM code="0x4072" name="Время выключения вентустановки, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="76"/>
+   <PARAM code="0x4073" name="Функция изменения уставки Тприт в ночное время суток" range="Enum 2 · 0- Отключена (по умолчанию) 1- Включена" default="—" access="RW" page="76"/>
+   <PARAM code="0x4074" name="Время наступления &quot;ночи&quot;, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="76"/>
+   <PARAM code="0x4075" name="Время наступления &quot;ночи&quot;, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="77"/>
+   <PARAM code="0x4076" name="Время наступления &quot;дня&quot;, часы" range="Unsigned 16 · 0..23" default="—" access="RW" page="77"/>
+   <PARAM code="0x4077" name="Время наступления &quot;дня&quot;, минуты" range="Unsigned 16 · 0..59" default="—" access="RW" page="77"/>
+   <PARAM code="0x4078" name="Способ определения сезона" range="Enum 2 · 0- По Тнар (по умолчанию) 1- Ручной" default="—" access="RW" page="77"/>
+   <PARAM code="0x4079" name="Задать сезон вручную (текущий сезон)" range="Enum 2 · 0- Лето 1- Зима (по умолчанию)" default="—" access="RW" page="77"/>
+   <PARAM code="0x407A" name="Порог Тнар, соответствующий смене сезона с &quot;Лето&quot; на &quot;Зима&quot;" range="Unsigned 16 · 0..99" default="—" access="RW" page="77"/>
+   <PARAM code="0x404D" name="Уставка Тприт" range="Float 32 · 0..99" default="—" access="RW" page="77"/>
+   <PARAM code="0x404F" name="Зона нечувствительности Тприт" range="Float 32 · 0..9" default="—" access="RW" page="77"/>
+   <PARAM code="0x4051" name="Уставка Тприт в ночной время суток" range="Float 32 · 0..99" default="—" access="RW" page="77"/>
+   <PARAM code="0x4053" name="Уставка Тпом" range="Float 32 · 0..99" default="—" access="RW" page="77"/>
+   <PARAM code="0x4055" name="Уставка Тприт (Догрев)" range="Float 32 · 0..99" default="—" access="RW" page="77"/>
+   <PARAM code="0x4057" name="Зона нечувствительности Тприт (Догрев)" range="Float 32 · 0..9" default="—" access="RW" page="77"/>
+   <PARAM code="0x4059" name="Уставка влажности, в %" range="Float 32 · 30..80" default="—" access="RW" page="77"/>
+   <PARAM code="0x404C" name="Порог засорения фильтра, %" range="Unsigned 16 · 10..100" default="—" access="RW" page="77"/>
+   <PARAM code="0x4083" name="Время прогрева клапана, в секундах" range="Unsigned 16 · 0..900" default="—" access="RW" page="77"/>
+   <PARAM code="0x4084" name="Время открытия клапана, в секундах" range="Unsigned 16 · 0..900" default="—" access="RW" page="77"/>
+   <PARAM code="0x4085" name="Время задержки перед закрытием воздушного клапана, в секундах" range="Unsigned 16 · 0..900" default="—" access="RW" page="77"/>
+   <PARAM code="0x4088" name="Пропорциональный коэффициент ПИ-регулятора" range="Float 32 · 0..9999" default="—" access="RW" page="77"/>
+   <PARAM code="0x408A" name="Время интегрирования ПИ-регулятора, в секундах" range="Unsigned 16 · 0..9999" default="—" access="RW" page="77"/>
+   <PARAM code="0x408B" name="Уставка падения температуры приточного воздуха" range="Unsigned 16 · 0..200" default="—" access="RW" page="77"/>
+   <PARAM code="0x408C" name="Длительность падения уставки приточного воздуха, в секундах" range="Unsigned 16 · 2..600" default="—" access="RW" page="77"/>
+   <PARAM code="0x408D" name="Длительность прогрева калорифера перед стартом, в секундах" range="Unsigned 16 · 0..6000" default="—" access="RW" page="77"/>
+   <PARAM code="0x408E" name="Длительность прогрева калорифера в дежурном режиме, в секундах" range="Unsigned 16 · 0..6000" default="—" access="RW" page="77"/>
+   <PARAM code="0x408F" name="Максимально допустимая длительность прогрева калорифера, в минутах" range="Unsigned 16 · 1..1200" default="—" access="RW" page="77"/>
+   <PARAM code="0x4090" name="Длительность прогрева калорифера после аварии по угрозе замерзания, в секундах" range="Unsigned 16 · 0..6000" default="—" access="RW" page="77"/>
+   <PARAM code="0x4091" name="Время мониторинга трех перезапусков на прогрев калорифера, в минутах (0- функция отключена)" range="Unsigned 16 · 0..6000" default="—" access="RW" page="77"/>
+   <PARAM code="0x4092" name="Реакция прибора на 3 аварии по замерзанию" range="Enum 2 · 0- Дежурный режим (по умолчанию) 1- Открыть КЗР" default="—" access="RW" page="78"/>
+   <PARAM code="0x4093" name="Время простоя насоса до прогона, в днях" range="Unsigned 16 · 1..300" default="—" access="RW" page="78"/>
+   <PARAM code="0x4094" name="Время прогона насоса, в секундах (0- функция прогона отключена)" range="Unsigned 16 · 0..300" default="—" access="RW" page="78"/>
+   <PARAM code="0x4096" name="Температура наружного воздуха, точка №1" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x4098" name="Температура наружного воздуха, точка №2" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x409A" name="Температура наружного воздуха, точка №3" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x409C" name="Температура наружного воздуха, точка №4" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x409E" name="Температура обратной воды, точка №1" range="Float 32 · 0..150" default="—" access="RW" page="78"/>
+   <PARAM code="0x40A0" name="Температура обратной воды, точка №2" range="Float 32 · 0..150" default="—" access="RW" page="78"/>
+   <PARAM code="0x40A2" name="Температура обратной воды, точка №3" range="Float 32 · 0..150" default="—" access="RW" page="78"/>
+   <PARAM code="0x40A4" name="Температура обратной воды, точка №4" range="Float 32 · 0..150" default="—" access="RW" page="78"/>
+   <PARAM code="0x40A8" name="Коэффициент влияния перегрева обратной воды на уставку температуры приточного воздуха" range="Float 32 · 0..9" default="—" access="RW" page="78"/>
+   <PARAM code="0x40A6" name="Рабочая температура обратной воды" range="Float 32 · 0..150" default="—" access="RW" page="78"/>
+   <PARAM code="0x4095" name="Количество точек графика" range="Unsigned 16 · 2..4" default="—" access="RW" page="78"/>
+   <PARAM code="0x40AA" name="Допустимое отклонение температуры обратной воды" range="Unsigned 16 · 0..20" default="—" access="RW" page="78"/>
+   <PARAM code="0x40BC" name="Аварийная температура обратной воды" range="Float 32 · 0..100" default="—" access="RW" page="78"/>
+   <PARAM code="0x40AC" name="Температура наружного воздуха, точка №1" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x40AE" name="Температура наружного воздуха, точка №2" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x40B0" name="Температура наружного воздуха, точка №3" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x40B2" name="Температура наружного воздуха, точка №4" range="Float 32 · -60..60" default="—" access="RW" page="78"/>
+   <PARAM code="0x40B4" name="Температура обратной воды, точка №1" range="Float 32 · 0..100" default="—" access="RW" page="78"/>
+   <PARAM code="0x40B6" name="Температура обратной воды, точка №2" range="Float 32 · 0..100" default="—" access="RW" page="78"/>
+   <PARAM code="0x40B8" name="Температура обратной воды, точка №3" range="Float 32 · 0..100" default="—" access="RW" page="78"/>
+   <PARAM code="0x40BA" name="Температура обратной воды, точка №4" range="Float 32 · 0..100" default="—" access="RW" page="78"/>
+   <PARAM code="0x40AB" name="Количество точек графика" range="Unsigned 16 · 2..4" default="—" access="RW" page="78"/>
+   <PARAM code="0x40BE" name="Время продува электрического нагревателя после выключения, в секундах" range="Unsigned 16 · 0...6000" default="—" access="RW" page="78"/>
+   <PARAM code="0x40BF" name="Максимально допустимая температура приточного воздуха" range="Unsigned 16 · 0..200" default="—" access="RW" page="78"/>
+   <PARAM code="0x40CE" name="Пропорциональный коэффициент ПИ-регулятора" range="Float 32 · 0..9999" default="—" access="RW" page="78"/>
+   <PARAM code="0x40D0" name="Время интегрирования ПИ-регулятора, в секундах" range="Unsigned 16 · 0..9999" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D1" name="Уставка падения температуры приточного воздуха" range="Unsigned 16 · 0..200" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D3" name="Рабочая температура обратной воды" range="Float 32 · 0..150" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D2" name="Длительность падения уставки приточного воздуха, в секундах" range="Unsigned 16 · 2..600" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D5" name="Длительность прогрева калорифера перед стартом, в секундах" range="Unsigned 16 · 0..6000" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D6" name="Длительность прогрева калорифера в дежурном режиме, в секундах" range="Unsigned 16 · 0..6000" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D7" name="Максимально допустимая длительность прогрева калорифера, в минутах" range="Unsigned 16 · 1..1200" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D8" name="Длительность прогрева калорифера после аварии по угрозе замерзания, в секундах" range="Unsigned 16 · 0..6000" default="—" access="RW" page="79"/>
+   <PARAM code="0x40D9" name="Аварийная температура обратной воды" range="Float 32 · 0..100" default="—" access="RW" page="79"/>
+   <PARAM code="0x40DB" name="Время продува электрического нагревателя после выключения, в секундах" range="Unsigned 16 · 0..6000" default="—" access="RW" page="79"/>
+   <PARAM code="0x40DC" name="Максимально допустимая температура приточного воздуха" range="Unsigned 16 · 0..200" default="—" access="RW" page="79"/>
+   <PARAM code="0x40E2" name="Пропорциональный коэффициент ПИ-регулятора" range="Float 32 · 0..9999" default="—" access="RW" page="79"/>
+   <PARAM code="0x40E4" name="Время интегрирования ПИ-регулятора, в секундах" range="Unsigned 16 · 0..9999" default="—" access="RW" page="79"/>
+   <PARAM code="0x40E5" name="Фреоновое. Мощность включения 1й ступени" range="Unsigned 16 · 0..100" default="—" access="RW" page="79"/>
+   <PARAM code="0x40E6" name="Фреоновое. Мощность включения 2й ступени" range="Unsigned 16 · 0..100" default="—" access="RW" page="79"/>
+   <PARAM code="0x40E7" name="Фреоновое. Способ сброса аварии «ККБ»" range="Enum 2 · 0- Ручной (по умолчанию) 1- Авто" default="—" access="RW" page="79"/>
+   <PARAM code="0x40EC" name="Время задержки запуска приточного вентилятора после подачи команы на открытие ВК, в секундах" range="Unsigned 16 · 0..900" default="—" access="RW" page="79"/>
+   <PARAM code="0x40ED" name="Время задержки запуска вытяжного вентилятора после подачи команы на открытие ВК, в секундах" range="Unsigned 16 · 0..900" default="—" access="RW" page="79"/>
+   <PARAM code="0x40EF" name="Время остановки вентилятора, в секундах (0- функция контроля остановки отключена)" range="Unsigned 16 · 0..600" default="—" access="RW" page="79"/>
+   <PARAM code="0x40EE" name="Время разгона вентилятора, в секундах" range="Unsigned 16 · 2..600" default="—" access="RW" page="79"/>
+   <PARAM code="0x40F0" name="Время фильтрации сигнала PDS, в секундах" range="Unsigned 16 · 0..60" default="—" access="RW" page="79"/>
+   <PARAM code="0x40F1" name="Режим работы Вп1" range="Enum 3 · 0- Отключен 1- Основной (по умолчанию) 2- Резерв" default="—" access="RW" page="79"/>
+   <PARAM code="0x40F2" name="Режим работы Вп2" range="Enum 3 · 0- Отключен 1- Основной 2- Резерв (по умолчанию)" default="—" access="RW" page="79"/>
+   <PARAM code="0x40F3" name="Время открытия клапанов ВКп В1 и ВКп В2, в секундах (0- контроль отключен)" range="Unsigned 16 · 0..900" default="—" access="RW" page="79"/>
+   <PARAM code="0x40F4" name="Время, по истечении которого вентиляторы будут сменять друг друга, в часах" range="Unsigned 16 · 1..240" default="—" access="RW" page="79"/>
+   <PARAM code="0x40F5" name="Функция снижения скорости вентилятора при нехватке мощности нагревателя" range="Enum 2 · 0- Отключена (по умолчанию) 1- Включена" default="—" access="RW" page="80"/>
+   <PARAM code="0x40F6" name="Период снижения скорости вентилятора, в минутах" range="Unsigned 16 · 1..99" default="—" access="RW" page="80"/>
+   <PARAM code="0x40F7" name="Нижний порог значения скорости, %" range="Unsigned 16 · 10..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x40F8" name="Шаг снижения скорости, %" range="Unsigned 16 · 1..10" default="—" access="RW" page="80"/>
+   <PARAM code="0x40F9" name="Режим задания скорости вентилятора" range="Enum 2 · 0- По сменам 1- Вручную (по умолчанию)" default="—" access="RW" page="80"/>
+   <PARAM code="0x40FA" name="Скорость вентилятора при ручном режиме управления, %" range="Unsigned 16 · 25..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x40FB" name="Скорость вентилятора во время работы Смены 1, %" range="Unsigned 16 · 25..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x40FC" name="Скорость вентилятора во время работы Смены 2, %" range="Unsigned 16 · 25..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x40FD" name="Скорость вентилятора во время работы Смены 3, %" range="Unsigned 16 · 25..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x40FE" name="Скорость вентилятора во время работы Смены 4, %" range="Unsigned 16 · 25..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x410A" name="Пропорциональный коэффициент ПИ-регулятора" range="Float 32 · 0..9999" default="—" access="RW" page="80"/>
+   <PARAM code="0x410C" name="Время интегрирования ПИ-регулятора, в секундах" range="Unsigned 16 · 10..9999" default="—" access="RW" page="80"/>
+   <PARAM code="0x410D" name="Минимальная производительность рекуператора, %" range="Unsigned 16 · 0..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x410E" name="Максимальная производительность рекуператора, %" range="Unsigned 16 · 0..100" default="—" access="RW" page="80"/>
+   <PARAM code="0x410F" name="Определение целесообразности рекуперации" range="Enum 2" default="—" access="RW" page="80"/>
+   <PARAM code="0x4112" name="Пороговое значение Твых" range="Float 32 · 1..20" default="—" access="RW" page="80"/>
+   <PARAM code="0x4116" name="Пропорциональный коэффициент ПИ-регулятора ограничителя" range="Float 32 · 0..999" default="—" access="RW" page="80"/>
+   <PARAM code="0x4114" name="Пороговое значение PDS, в %" range="Float 32 · 0..50" default="—" access="RW" page="80"/>
+   <PARAM code="0x4110" name="Реакция на обмерзание" range="Enum 4" default="—" access="RW" page="80"/>
+   <PARAM code="0x4111" name="Максимальное время размораживания рекуператора, в минутах" range="Unsigned 16 · 0..9999" default="—" access="RW" page="80"/>
+   <PARAM code="0x4118" name="Время интегрирования ПИ-регулятора ограничителя, в секундах" range="Unsigned 16 · 10..9999" default="—" access="RW" page="80"/>
+   <PARAM code="0x4119" name="Порог включения преднагрева Ст1" range="Float 32 · -60..60" default="—" access="RW" page="80"/>
+   <PARAM code="0x411B" name="Порог включения преднагрева Ст2" range="Float 32 · -60..60" default="—" access="RW" page="80"/>
+   <PARAM code="0x411D" name="Порог включения преднагрева Ст3" range="Float 32 · -60..60" default="—" access="RW" page="80"/>
+   <PARAM code="0x4128" name="Пропорциональный коэффициент ПИ-регулятора" range="Float 32 · 0..9999" default="—" access="RW" page="81"/>
+   <PARAM code="0x412A" name="Время интегрирования ПИ-регулятора, в секундах" range="Unsigned 16 · 10..9999" default="—" access="RW" page="81"/>
+   <PARAM code="0x412B" name="Минимальный процент открытия клапанов притока/вытяжки" range="Unsigned 16 · 20..90" default="—" access="RW" page="81"/>
+   <PARAM code="0x412C" name="Очередь включения рециркуляции" range="Enum 2 · 0- В первую 1- Во вторую (по умолчанию)" default="—" access="RW" page="81"/>
+   <PARAM code="0x4132" name="Пропорциональный коэффициент ПИ-регулятора" range="Float 32 · 0..9999" default="—" access="RW" page="81"/>
+   <PARAM code="0x4134" name="Время интегрирования ПИ-регулятора, в секундах" range="Unsigned 16 · 10..9999" default="—" access="RW" page="81"/>
+   <PARAM code="0xF071" name="Время и дата (UTC)" range="Date time 32" default="—" access="RW" page="81"/>
+   <PARAM code="0xF073" name="Часовой пояс" range="Enum 38" default="—" access="RW" page="82"/>
+   <PARAM code="0x0014" name="IP адрес" range="Unsigned 32" default="—" access="RW" page="83"/>
+   <PARAM code="0x0016" name="Маска подсети" range="Unsigned 32" default="—" access="RW" page="83"/>
+   <PARAM code="0x0018" name="IP адрес шлюза" range="Unsigned 32" default="—" access="RW" page="83"/>
+   <PARAM code="0x000C" name="DNS сервер 1" range="Unsigned 32" default="—" access="RW" page="83"/>
+   <PARAM code="0x000E" name="DNS сервер 2" range="Unsigned 32" default="—" access="RW" page="83"/>
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 2 · 0 – Выкл 1 – Вкл" default="—" access="RW" page="83"/>
+   <PARAM code="0x0021" name="Применить сейчас" range="Enum 2 · 0 – Нет 1 – Да" default="—" access="RW" page="83"/>
+   <PARAM code="0xF0B8" name="Период обновления информации" range="Unsigned 8" default="—" access="RW" page="83"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

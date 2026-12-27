@@ -1,10 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <El Name="Управление вентиляцией ОВЕН ТРМ33">
  <TYPE>прибор</TYPE>
- <SNAME>Управление вентиляцией</SNAME>
+ <SNAME>Контроллер вентиляции</SNAME>
  <FAMILY>ТРМ33</FAMILY>
  <MARK>ТРМ33</MARK>
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm33</SOURCE>
+ <PROTOCOL name="Modbus" interface="RS-485" source="https://owen.ru/downloads/re_trm33_shh7.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Права доступа">Если права для отдельного регистра не подтверждены, в таблице указано «Уточнить доступ».</NOTE>
+  <REGISTER address="0145" name="Причина последнего старта программы прибора exit" access="R" scale="—" page="48"/>
+  <REGISTER address="039B" name="Код последней сетевой ошибки n.Err" access="R" scale="—" page="48"/>
+  <REGISTER address="03AF" name="Скорость обмена BPS" access="RW" scale="Word 16" page="49"/>
+  <REGISTER address="03B0" name="Тип контроля четности PrtY" access="RW" scale="Word 16" page="49"/>
+  <REGISTER address="03B1" name="Количество стоп-бит Sbit" access="RW" scale="Word 16" page="49"/>
+  <REGISTER address="03B5" name="Задержка передачи квитанции rS.dL" access="RW" scale="Word 16" page="49"/>
+  <REGISTER address="03B2" name="Адрес прибора Addr" access="RW" scale="Word 16" page="49"/>
+  <REGISTER address="0478" name="Запись изменений в EEPROM и перестройка UART Aply" access="W" scale="Word 16" page="49"/>
+  <REGISTER address="0000" name="Параметры группы U PrmU" access="check" scale="—" page="49"/>
+  <REGISTER address="0100" name="Параметры группы P PrmP" access="check" scale="—" page="49"/>
+  <REGISTER address="0200" name="Параметры группы F PrmF" access="check" scale="—" page="49"/>
+  <REGISTER address="0300" name="Параметры группы A PrmA" access="check" scale="—" page="49"/>
+  <REGISTER address="B8DF" name="Измеренное значение температуры PV" access="R" scale="—" page="49"/>
+  <REGISTER address="0D1C" name="Числовое значение сдвига (∆max). ShFt" access="R" scale="—" page="50"/>
+  <REGISTER address="1190" name="Значение температуры пр-иточного воздуха (Тавар). t.AL" access="R" scale="—" page="50"/>
+  <REGISTER address="D0F3" name="Уставка по приточному воздуху. Air" access="R" scale="—" page="50"/>
+  <REGISTER address="2E50" name="Разрешенная величина снижения температуры обратной воды. t.dn" access="check" scale="—" page="50"/>
+  <REGISTER address="02BC" name="Числовое значение сдвига (∆max). ShFt" access="check" scale="—" page="50"/>
+  <REGISTER address="02C0" name="Значение температуры пр-иточного воздуха (Тавар). t.AL" access="check" scale="—" page="50"/>
+  <REGISTER address="02C4" name="Уставка по приточному воздуху. Air" access="check" scale="—" page="50"/>
+  <REGISTER address="02C8" name="Разрешенная величина снижения температуры обратной воды. t.dn" access="check" scale="—" page="50"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_trm33_shh7.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x03AF" name="Скорость обмена BPS" range="Word 16" default="—" access="RW" page="49"/>
+   <PARAM code="0x03B0" name="Тип контроля четности PrtY" range="Word 16" default="—" access="RW" page="49"/>
+   <PARAM code="0x03B1" name="Количество стоп-бит Sbit" range="Word 16" default="—" access="RW" page="49"/>
+   <PARAM code="0x03B5" name="Задержка передачи квитанции rS.dL" range="Word 16" default="—" access="RW" page="49"/>
+   <PARAM code="0x03B2" name="Адрес прибора Addr" range="Word 16" default="—" access="RW" page="49"/>
+   <PARAM code="0x0478" name="Запись изменений в EEPROM и перестройка UART Aply" range="Word 16" default="—" access="W" page="49"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

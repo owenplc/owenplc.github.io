@@ -7,4 +7,193 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/pbr4a</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_pbr4a.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="02F2" name="Адрес Slave ID, интерфейсный порт RS-485 (1)1)" access="RW" scale="UINT8" page="53"/>
+  <REGISTER address="02F8" name="Скорость, интерфейсный порт RS-485 (2)1)" access="RW" scale="Enum 6" page="53"/>
+  <REGISTER address="02F9" name="Размер данных, интерфейсный порт RS-485 (2)1)" access="RW" scale="Enum 2 · Биты: 0 – 8 бит 1 – 7 бит" page="53"/>
+  <REGISTER address="02FA" name="Контроль чётности, интерфейсный порт RS-485 (2)1)" access="RW" scale="Enum 3 · 0 – Нет 1 – Чет 2 – Нечет" page="53"/>
+  <REGISTER address="02FB" name="Кол. стоп-битов, интерфейсный порт RS-485 (2)1)" access="RW" scale="Enum 2 · 0 – 1 стоп 1 – 2 стопа" page="53"/>
+  <REGISTER address="02FC" name="Адрес Slave ID, интерфейсный порт RS-485 (2)1)" access="RW" scale="UINT8" page="53"/>
+  <REGISTER address="02BC" name="Таймаут перехода в безопасное состояние" access="RW" scale="UINT8" page="53"/>
+  <REGISTER address="2711" name="Режим работы" access="RW" scale="Enum 2 · 0 – Авто 1 – Отладка" page="53"/>
+  <REGISTER address="2712" name="Аварии" access="R" scale="UINT32" page="54"/>
+  <REGISTER address="2714" name="Сброс аварий" access="RW" scale="Enum 2 · 0 – Откл. 1 – Вкл." page="54"/>
+  <REGISTER address="2715" name="Безопасное состояние" access="RW" scale="Enum 3 · Безопасное положение арматуры: 0 – Открыто 1 – Закрыто" page="54"/>
+  <REGISTER address="2716" name="Управление задвижкой" access="RW" scale="Enum 3 · 0 – Стоп 1 – Вниз 2 – Вверх" page="54"/>
+  <REGISTER address="2717" name="Управление задвижкой (0...100%)" access="RW" scale="FLOAT32" page="54"/>
+  <REGISTER address="2719" name="Состояние задвижки" access="R" scale="Enum 5" page="55"/>
+  <REGISTER address="271A" name="Положение задвижки" access="R" scale="UINT8 · Величина закрытия арматуры, %" page="55"/>
+  <REGISTER address="271B" name="Температура микроконтроллера" access="R" scale="INT8 · Показания встроенного датчика температуры микроконтроллера, °C" page="55"/>
+  <REGISTER address="04FD" name="Частота сети" access="R" scale="FLOAT32" page="55"/>
+  <REGISTER address="04CF" name="RMS фазного напряжения L1 3)" access="R" scale="FLOAT32 · RMS фазного напряжения L1, В" page="55"/>
+  <REGISTER address="04D1" name="RMS фазного тока L1 3)" access="R" scale="FLOAT32 · RMS фазного тока L1, А" page="55"/>
+  <REGISTER address="04D3" name="Активная мощность L1 3)" access="R" scale="FLOAT32 · Активная мощность в фазе L1, кВт" page="55"/>
+  <REGISTER address="04D5" name="Реактивная мощность L1 3)" access="R" scale="FLOAT32 · Реактивная мощность в фазе L1, квар" page="55"/>
+  <REGISTER address="04D7" name="Полная мощность L1 3)" access="R" scale="FLOAT32 · Полная мощность в фазе L1, ВА" page="55"/>
+  <REGISTER address="04D9" name="Коэффициент мощности L1 3)" access="R" scale="FLOAT32 · Коэффициент мощности в фазе L1" page="55"/>
+  <REGISTER address="04E7" name="RMS фазного напряжения L2 3)" access="R" scale="FLOAT32 · RMS фазного напряжения L2, В" page="55"/>
+  <REGISTER address="04E9" name="RMS фазного тока L2 3)" access="R" scale="FLOAT32 · RMS фазного тока L2, А" page="55"/>
+  <REGISTER address="04EB" name="Активная мощность L2 3)" access="R" scale="FLOAT32 · Активная мощность в фазе L2, кВт" page="55"/>
+  <REGISTER address="04ED" name="Реактивная мощность L2 3)" access="R" scale="FLOAT32 · Реактивная мощность в фазе L2, квар" page="55"/>
+  <REGISTER address="04EF" name="Полная мощность L2 3)" access="R" scale="FLOAT32 · Полная мощность в фазе L2, кВА" page="55"/>
+  <REGISTER address="04F1" name="Коэффициент мощности L2 3)" access="R" scale="FLOAT32 · Коэффициент мощности в фазе L2" page="55"/>
+  <REGISTER address="04FF" name="RMS фазного напряжения L33" access="R" scale="FLOAT32 · RMS фазного напряжения L3, В" page="55"/>
+  <REGISTER address="0501" name="RMS фазного тока L33" access="R" scale="FLOAT32 · RMS фазного тока L3, А" page="55"/>
+  <REGISTER address="0503" name="Активная мощность L3 3)" access="R" scale="FLOAT32 · Активная мощность в фазе L3, кВт" page="56"/>
+  <REGISTER address="0505" name="Реактивная мощность L3 3)" access="R" scale="FLOAT32 · Реактивная мощность в фазе L3, квар" page="56"/>
+  <REGISTER address="0507" name="Полная мощность L3 3)" access="R" scale="FLOAT32 · Полная мощность в фазе L3, кВА" page="56"/>
+  <REGISTER address="0509" name="Коэффициент мощности L3 3)" access="R" scale="FLOAT32 · Коэффициент мощности в фазе L3" page="56"/>
+  <REGISTER address="2742" name="Тест DO" access="RW" scale="UINT8" page="56"/>
+  <REGISTER address="272B" name="Вход управления" access="RW" scale="Enum 3 · 0 – DI 1 – RS (/\ / \/) 2 – RS (0 –100%)" page="56"/>
+  <REGISTER address="272C" name="Датчик положения" access="RW" scale="Enum 2 · Тип датчика положения: 0 – КВ 1 – Без датчиков" page="56"/>
+  <REGISTER address="272D" name="Безопасное положение" access="RW" scale="Enum 2 · Безопасное положение арматуры: 0 – Открыто 1 – Закрыто" page="56"/>
+  <REGISTER address="271F" name="Номинальное значение напряжения U сети" access="RW" scale="Enum 3 · 0 – 1х230 B 1 – 3х400 B 2 – 3х230 B" page="56"/>
+  <REGISTER address="2720" name="Несимметрия U 3)" access="RW" scale="UINT8 · Допустимая несимметрия напряжений питающей сети, %" page="56"/>
+  <REGISTER address="271D" name="Положительное отклонение U сети" access="RW" scale="UINT8" page="56"/>
+  <REGISTER address="271E" name="Отрицательное отклонение U сети" access="RW" scale="UINT8" page="56"/>
+  <REGISTER address="2721" name="Отклонение f сети" access="RW" scale="FLOAT32" page="56"/>
+  <REGISTER address="2729" name="Чередование фаз" access="RW" scale="Enum 2 · 0 – Прямое 1 – Обратное" page="56"/>
+  <REGISTER address="2723" name="Номинальный ток двигателя" access="RW" scale="FLOAT32" page="56"/>
+  <REGISTER address="2725" name="Токовая отсечка" access="RW" scale="FLOAT32" page="57"/>
+  <REGISTER address="2727" name="Несимметрия I" access="RW" scale="UINT8 · Допустимая несимметрия токов нагрузки, %" page="57"/>
+  <REGISTER address="274A" name="Время хода" access="RW" scale="UINT16" page="57"/>
+  <REGISTER address="274B" name="Калибровка хода" access="RW" scale="Enum 2 · 0 – Откл. 1 – Вкл." page="57"/>
+  <REGISTER address="27D8" name="Состояние дожима" access="RW" scale="Enum 2 · 0 – Откл. 1 – Вкл. всегда" page="57"/>
+  <REGISTER address="27D9" name="Критерий на закрытие" access="RW" scale="Enum 2 · 0 – По току 1 – По МВ" page="57"/>
+  <REGISTER address="27DA" name="Уставка тока дожима" access="RW" scale="FLOAT32" page="57"/>
+  <REGISTER address="27DC" name="Дожим без КВЗ" access="RW" scale="Enum 2 · 0 - Выкл. 1 - Вкл." page="57"/>
+  <REGISTER address="27DD" name="Зона дожатия" access="RW" scale="UINT8" page="57"/>
+  <REGISTER address="27DE" name="Режим дожатия" access="RW" scale="Enum 2 · 0 - В обоих положениях 1 - При закрытии" page="57"/>
+  <REGISTER address="289F" name="Состояние DI1 – DI6" access="R" scale="UINT8 · Биты: 0 – DI1 1 – DI2 2 – DI3 3 – DI4 4 – DI5 5 – DI6" page="57"/>
+  <REGISTER address="283C" name="Функция DI1" access="RW" scale="Enum 14" page="58"/>
+  <REGISTER address="283D" name="Функция DI2" access="RW" scale="Enum 14" page="58"/>
+  <REGISTER address="283E" name="Функция DI3" access="RW" scale="Enum 14" page="59"/>
+  <REGISTER address="283F" name="Функция DI4" access="RW" scale="Enum 14" page="59"/>
+  <REGISTER address="2841" name="Функция DI6" access="RW" scale="Enum 14" page="60"/>
+  <REGISTER address="286E" name="Активный уровень DI1" access="RW" scale="Enum 2 · 0 – Высокий 1 – Низкий" page="60"/>
+  <REGISTER address="286F" name="Активный уровень DI2" access="RW" scale="Enum 2 · 0 – Высокий 1 – Низкий" page="60"/>
+  <REGISTER address="2870" name="Активный уровень DI3" access="RW" scale="Enum 2 · 0 – Высокий 1 – Низкий" page="61"/>
+  <REGISTER address="2871" name="Активный уровень DI4" access="RW" scale="Enum 2 · 0 – Высокий 1 – Низкий" page="61"/>
+  <REGISTER address="2872" name="Активный уровень DI5" access="RW" scale="Enum 2 · 0 – Высокий 1 – Низкий" page="61"/>
+  <REGISTER address="2873" name="Активный уровень DI6" access="RW" scale="Enum 2 · 0 – Высокий 1 – Низкий" page="61"/>
+  <REGISTER address="2753" name="Максимальная токовая защита" access="RW" scale="Enum 2 · Отключение аварии МТЗ: 0 – Откл. 1 – Вкл." page="61"/>
+  <REGISTER address="2754" name="Аварийный стоп" access="RW" scale="Enum 2 · Отключение аварии Аварийный стоп: 0 – Откл. 1 – Вкл." page="61"/>
+  <REGISTER address="2755" name="Обрыв питающей фазы L1 3)" access="RW" scale="Enum 2" page="61"/>
+  <REGISTER address="2756" name="Обрыв питающей фазы L2 3)" access="RW" scale="Enum 2" page="61"/>
+  <REGISTER address="2757" name="Обрыв питающей фазы L3 3)" access="RW" scale="Enum 2" page="61"/>
+  <REGISTER address="2758" name="Перенапряжение" access="RW" scale="Enum 2 · Отключение аварии по перенапряжению: 0 – Откл. 1 – Вкл." page="61"/>
+  <REGISTER address="2759" name="Низкое напряжение" access="RW" scale="Enum 2 · Отключение аварии по низкому напряжению: 0 – Откл. 1 – Вкл." page="61"/>
+  <REGISTER address="275A" name="Отклонение частоты" access="RW" scale="Enum 2 · Отключение аварии по отклонению частоты: 0 – Откл. 1 – Вкл." page="62"/>
+  <REGISTER address="275B" name="Несимметрия напряжений 3)" access="RW" scale="Enum 2" page="62"/>
+  <REGISTER address="275C" name="Несимметрия токов" access="RW" scale="Enum 2 · Отключение аварии по несимметрии токов: 0 – Откл. 1 – Вкл." page="62"/>
+  <REGISTER address="275E" name="Перегрев двигателя" access="RW" scale="Enum 2 · Отключение аварии по перегреву двигателя: 0 – Откл. 1 – Вкл." page="62"/>
+  <REGISTER address="2762" name="Нагрузка отсутствует" access="RW" scale="Enum 2 · Отключение аварии по отсутствию нагрузки: 0 – Откл. 1 – Вкл." page="62"/>
+  <REGISTER address="2763" name="Ошибка позиционирования" access="RW" scale="Enum 2" page="62"/>
+  <REGISTER address="2764" name="Заклинивание" access="RW" scale="Enum 2" page="62"/>
+  <REGISTER address="2776" name="Задержка открытия КВО" access="RW" scale="UINT8" page="62"/>
+  <REGISTER address="2777" name="Задержка открытия КВЗ" access="RW" scale="UINT8" page="62"/>
+  <REGISTER address="2778" name="Инверсия индикации положения" access="RW" scale="Enum 2 · 0 – Откл. 1 – Вкл." page="62"/>
+  <REGISTER address="277A" name="Инверсия управления" access="RW" scale="Enum 2 · 0 – Откл. 1 – Вкл." page="62"/>
+  <REGISTER address="277B" name="Задержка отключения по несим. U 3)" access="RW" scale="UINT32" page="62"/>
+  <REGISTER address="277D" name="Задержка отключения по несим. I" access="RW" scale="UINT32" page="63"/>
+  <REGISTER address="277F" name="Зона возврата МВ" access="RW" scale="UINT8" page="63"/>
+  <REGISTER address="2780" name="Время разгона двигателя" access="RW" scale="UINT32" page="63"/>
+  <REGISTER address="2782" name="Задержка срабатывания МТЗ" access="RW" scale="UINT32" page="63"/>
+  <REGISTER address="2734" name="Всего пусков" access="R" scale="UINT32" page="63"/>
+  <REGISTER address="2736" name="Пусков за час" access="RW" scale="UINT16" page="63"/>
+  <REGISTER address="2737" name="Время работы, c" access="RW" scale="UINT32" page="63"/>
+  <REGISTER address="2739" name="Время работы, ч" access="R" scale="UINT32" page="63"/>
+  <REGISTER address="273B" name="Сброс статистики" access="RW" scale="Enum 2 · 0 – Откл. 1 – Вкл." page="63"/>
+  <REGISTER address="F000" name="Имя устройства" access="R" scale="UINT256 · Строка символов (CP1251)" page="63"/>
+  <REGISTER address="F010" name="Версия ПО" access="R" scale="UINT256 · Строка символов (CP1251)" page="63"/>
+  <REGISTER address="F020" name="Название платформы" access="R" scale="UINT256 · Строка символов (CP1251)" page="63"/>
+  <REGISTER address="F030" name="Версия платформы" access="R" scale="UINT256 · Строка символов (CP1251)" page="63"/>
+  <REGISTER address="F040" name="Версия аппаратного обеспечения" access="R" scale="UINT128 · Строка символов (CP1251)" page="63"/>
+  <REGISTER address="F084" name="Заводской номер" access="R" scale="UINT256 · Строка символов (CP1251)" page="63"/>
+  <REGISTER address="07D1" name="Событие 1 5)" access="R" scale="String128" page="63"/>
+  <REGISTER address="07D9" name="Код события 1 5)" access="R" scale="UINT16" page="64"/>
+  <REGISTER address="07DA" name="Значение 1 5)" access="R" scale="FLOAT" page="64"/>
+  <REGISTER address="07DC" name="Время 1 Минуты:Секунды 5)" access="R" scale="UINT16" page="64"/>
+  <REGISTER address="07DD" name="Время 1 День:Час 5)" access="R" scale="UINT16" page="64"/>
+  <REGISTER address="07DE" name="Время 1 Год:Месяц 5)" access="R" scale="UINT16" page="64"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_pbr4a.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x02F2" name="Адрес Slave ID, интерфейсный порт RS-485 (1)1)" range="UINT8" default="—" access="RW" page="53"/>
+   <PARAM code="0x02F8" name="Скорость, интерфейсный порт RS-485 (2)1)" range="Enum 6" default="—" access="RW" page="53"/>
+   <PARAM code="0x02F9" name="Размер данных, интерфейсный порт RS-485 (2)1)" range="Enum 2 · Биты: 0 – 8 бит 1 – 7 бит" default="—" access="RW" page="53"/>
+   <PARAM code="0x02FA" name="Контроль чётности, интерфейсный порт RS-485 (2)1)" range="Enum 3 · 0 – Нет 1 – Чет 2 – Нечет" default="—" access="RW" page="53"/>
+   <PARAM code="0x02FB" name="Кол. стоп-битов, интерфейсный порт RS-485 (2)1)" range="Enum 2 · 0 – 1 стоп 1 – 2 стопа" default="—" access="RW" page="53"/>
+   <PARAM code="0x02FC" name="Адрес Slave ID, интерфейсный порт RS-485 (2)1)" range="UINT8" default="—" access="RW" page="53"/>
+   <PARAM code="0x02BC" name="Таймаут перехода в безопасное состояние" range="UINT8" default="—" access="RW" page="53"/>
+   <PARAM code="0x2711" name="Режим работы" range="Enum 2 · 0 – Авто 1 – Отладка" default="—" access="RW" page="53"/>
+   <PARAM code="0x2714" name="Сброс аварий" range="Enum 2 · 0 – Откл. 1 – Вкл." default="—" access="RW" page="54"/>
+   <PARAM code="0x2715" name="Безопасное состояние" range="Enum 3 · Безопасное положение арматуры: 0 – Открыто 1 – Закрыто" default="—" access="RW" page="54"/>
+   <PARAM code="0x2716" name="Управление задвижкой" range="Enum 3 · 0 – Стоп 1 – Вниз 2 – Вверх" default="—" access="RW" page="54"/>
+   <PARAM code="0x2717" name="Управление задвижкой (0...100%)" range="FLOAT32" default="—" access="RW" page="54"/>
+   <PARAM code="0x2742" name="Тест DO" range="UINT8" default="—" access="RW" page="56"/>
+   <PARAM code="0x272B" name="Вход управления" range="Enum 3 · 0 – DI 1 – RS (/\ / \/) 2 – RS (0 –100%)" default="—" access="RW" page="56"/>
+   <PARAM code="0x272C" name="Датчик положения" range="Enum 2 · Тип датчика положения: 0 – КВ 1 – Без датчиков" default="—" access="RW" page="56"/>
+   <PARAM code="0x272D" name="Безопасное положение" range="Enum 2 · Безопасное положение арматуры: 0 – Открыто 1 – Закрыто" default="—" access="RW" page="56"/>
+   <PARAM code="0x271F" name="Номинальное значение напряжения U сети" range="Enum 3 · 0 – 1х230 B 1 – 3х400 B 2 – 3х230 B" default="—" access="RW" page="56"/>
+   <PARAM code="0x2720" name="Несимметрия U 3)" range="UINT8 · Допустимая несимметрия напряжений питающей сети, %" default="—" access="RW" page="56"/>
+   <PARAM code="0x271D" name="Положительное отклонение U сети" range="UINT8" default="—" access="RW" page="56"/>
+   <PARAM code="0x271E" name="Отрицательное отклонение U сети" range="UINT8" default="—" access="RW" page="56"/>
+   <PARAM code="0x2721" name="Отклонение f сети" range="FLOAT32" default="—" access="RW" page="56"/>
+   <PARAM code="0x2729" name="Чередование фаз" range="Enum 2 · 0 – Прямое 1 – Обратное" default="—" access="RW" page="56"/>
+   <PARAM code="0x2723" name="Номинальный ток двигателя" range="FLOAT32" default="—" access="RW" page="56"/>
+   <PARAM code="0x2725" name="Токовая отсечка" range="FLOAT32" default="—" access="RW" page="57"/>
+   <PARAM code="0x2727" name="Несимметрия I" range="UINT8 · Допустимая несимметрия токов нагрузки, %" default="—" access="RW" page="57"/>
+   <PARAM code="0x274A" name="Время хода" range="UINT16" default="—" access="RW" page="57"/>
+   <PARAM code="0x274B" name="Калибровка хода" range="Enum 2 · 0 – Откл. 1 – Вкл." default="—" access="RW" page="57"/>
+   <PARAM code="0x27D8" name="Состояние дожима" range="Enum 2 · 0 – Откл. 1 – Вкл. всегда" default="—" access="RW" page="57"/>
+   <PARAM code="0x27D9" name="Критерий на закрытие" range="Enum 2 · 0 – По току 1 – По МВ" default="—" access="RW" page="57"/>
+   <PARAM code="0x27DA" name="Уставка тока дожима" range="FLOAT32" default="—" access="RW" page="57"/>
+   <PARAM code="0x27DC" name="Дожим без КВЗ" range="Enum 2 · 0 - Выкл. 1 - Вкл." default="—" access="RW" page="57"/>
+   <PARAM code="0x27DD" name="Зона дожатия" range="UINT8" default="—" access="RW" page="57"/>
+   <PARAM code="0x27DE" name="Режим дожатия" range="Enum 2 · 0 - В обоих положениях 1 - При закрытии" default="—" access="RW" page="57"/>
+   <PARAM code="0x283C" name="Функция DI1" range="Enum 14" default="—" access="RW" page="58"/>
+   <PARAM code="0x283D" name="Функция DI2" range="Enum 14" default="—" access="RW" page="58"/>
+   <PARAM code="0x283E" name="Функция DI3" range="Enum 14" default="—" access="RW" page="59"/>
+   <PARAM code="0x283F" name="Функция DI4" range="Enum 14" default="—" access="RW" page="59"/>
+   <PARAM code="0x2841" name="Функция DI6" range="Enum 14" default="—" access="RW" page="60"/>
+   <PARAM code="0x286E" name="Активный уровень DI1" range="Enum 2 · 0 – Высокий 1 – Низкий" default="—" access="RW" page="60"/>
+   <PARAM code="0x286F" name="Активный уровень DI2" range="Enum 2 · 0 – Высокий 1 – Низкий" default="—" access="RW" page="60"/>
+   <PARAM code="0x2870" name="Активный уровень DI3" range="Enum 2 · 0 – Высокий 1 – Низкий" default="—" access="RW" page="61"/>
+   <PARAM code="0x2871" name="Активный уровень DI4" range="Enum 2 · 0 – Высокий 1 – Низкий" default="—" access="RW" page="61"/>
+   <PARAM code="0x2872" name="Активный уровень DI5" range="Enum 2 · 0 – Высокий 1 – Низкий" default="—" access="RW" page="61"/>
+   <PARAM code="0x2873" name="Активный уровень DI6" range="Enum 2 · 0 – Высокий 1 – Низкий" default="—" access="RW" page="61"/>
+   <PARAM code="0x2753" name="Максимальная токовая защита" range="Enum 2 · Отключение аварии МТЗ: 0 – Откл. 1 – Вкл." default="—" access="RW" page="61"/>
+   <PARAM code="0x2754" name="Аварийный стоп" range="Enum 2 · Отключение аварии Аварийный стоп: 0 – Откл. 1 – Вкл." default="—" access="RW" page="61"/>
+   <PARAM code="0x2755" name="Обрыв питающей фазы L1 3)" range="Enum 2" default="—" access="RW" page="61"/>
+   <PARAM code="0x2756" name="Обрыв питающей фазы L2 3)" range="Enum 2" default="—" access="RW" page="61"/>
+   <PARAM code="0x2757" name="Обрыв питающей фазы L3 3)" range="Enum 2" default="—" access="RW" page="61"/>
+   <PARAM code="0x2758" name="Перенапряжение" range="Enum 2 · Отключение аварии по перенапряжению: 0 – Откл. 1 – Вкл." default="—" access="RW" page="61"/>
+   <PARAM code="0x2759" name="Низкое напряжение" range="Enum 2 · Отключение аварии по низкому напряжению: 0 – Откл. 1 – Вкл." default="—" access="RW" page="61"/>
+   <PARAM code="0x275A" name="Отклонение частоты" range="Enum 2 · Отключение аварии по отклонению частоты: 0 – Откл. 1 – Вкл." default="—" access="RW" page="62"/>
+   <PARAM code="0x275B" name="Несимметрия напряжений 3)" range="Enum 2" default="—" access="RW" page="62"/>
+   <PARAM code="0x275C" name="Несимметрия токов" range="Enum 2 · Отключение аварии по несимметрии токов: 0 – Откл. 1 – Вкл." default="—" access="RW" page="62"/>
+   <PARAM code="0x275E" name="Перегрев двигателя" range="Enum 2 · Отключение аварии по перегреву двигателя: 0 – Откл. 1 – Вкл." default="—" access="RW" page="62"/>
+   <PARAM code="0x2762" name="Нагрузка отсутствует" range="Enum 2 · Отключение аварии по отсутствию нагрузки: 0 – Откл. 1 – Вкл." default="—" access="RW" page="62"/>
+   <PARAM code="0x2763" name="Ошибка позиционирования" range="Enum 2" default="—" access="RW" page="62"/>
+   <PARAM code="0x2764" name="Заклинивание" range="Enum 2" default="—" access="RW" page="62"/>
+   <PARAM code="0x2776" name="Задержка открытия КВО" range="UINT8" default="—" access="RW" page="62"/>
+   <PARAM code="0x2777" name="Задержка открытия КВЗ" range="UINT8" default="—" access="RW" page="62"/>
+   <PARAM code="0x2778" name="Инверсия индикации положения" range="Enum 2 · 0 – Откл. 1 – Вкл." default="—" access="RW" page="62"/>
+   <PARAM code="0x277A" name="Инверсия управления" range="Enum 2 · 0 – Откл. 1 – Вкл." default="—" access="RW" page="62"/>
+   <PARAM code="0x277B" name="Задержка отключения по несим. U 3)" range="UINT32" default="—" access="RW" page="62"/>
+   <PARAM code="0x277D" name="Задержка отключения по несим. I" range="UINT32" default="—" access="RW" page="63"/>
+   <PARAM code="0x277F" name="Зона возврата МВ" range="UINT8" default="—" access="RW" page="63"/>
+   <PARAM code="0x2780" name="Время разгона двигателя" range="UINT32" default="—" access="RW" page="63"/>
+   <PARAM code="0x2782" name="Задержка срабатывания МТЗ" range="UINT32" default="—" access="RW" page="63"/>
+   <PARAM code="0x2736" name="Пусков за час" range="UINT16" default="—" access="RW" page="63"/>
+   <PARAM code="0x2737" name="Время работы, c" range="UINT32" default="—" access="RW" page="63"/>
+   <PARAM code="0x273B" name="Сброс статистики" range="Enum 2 · 0 – Откл. 1 – Вкл." default="—" access="RW" page="63"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

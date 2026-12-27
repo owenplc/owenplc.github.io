@@ -7,4 +7,54 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/zu120k</SOURCE>
+ <PROTOCOL name="Modbus TCP" interface="Ethernet" source="https://owen.ru/downloads/re_zu120k.pdf">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0020" name="Режим DHCP" access="RW" scale="Enum 3 · 0 – Выкл; 1 – Вкл; 2 – Разовая установка кнопкой." page="29"/>
+  <REGISTER address="0023" name="Подключение к OwenCloud" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="29"/>
+  <REGISTER address="0024" name="Статус подключения к OwenCloud" access="RW" scale="Enum 5" page="29"/>
+  <REGISTER address="02BD" name="Разрешение конфигурирования" access="RW" scale="Enum 2 · 0 – Заблокировано; 1 – Разрешено." page="29"/>
+  <REGISTER address="02BE" name="Управление и запись значений" access="RW" scale="Enum 2 · 0 – Заблокировано; 1 – Разрешено." page="29"/>
+  <REGISTER address="02BF" name="Доступ к регистрам Modbus" access="RW" scale="Enum 4" page="29"/>
+  <REGISTER address="0663" name="Настройка выходного тока" access="RW" scale="Float 32 · 0,01…1,0...6,0 А" page="30"/>
+  <REGISTER address="0654" name="Настройка выходного напряжения" access="RW" scale="Float 32 · 15,0…28,8...29,4 В" page="30"/>
+  <REGISTER address="0660" name="Режим ЗУ" access="RW" scale="Enum 4 · 0 – Выкл.; 1 – Авто; 2 – Пользовательский; 3 – Стенд." page="30"/>
+  <REGISTER address="0662" name="Режим восстановления АКБ" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Авто." page="30"/>
+  <REGISTER address="0651" name="Дискретный выход" access="RW" scale="Enum 3 · 0 – Выкл.; 1 – Вкл.; 2 – Авто." page="31"/>
+  <REGISTER address="065C" name="Тип АКБ" access="RW" scale="Enum 11" page="31"/>
+  <REGISTER address="0665" name="TC" access="RW" scale="Enum 2 · 0 – Выкл.; 1 – Вкл." page="31"/>
+  <REGISTER address="0658" name="Время старта" access="RW" scale="Unsigned 16 · 0…3600 с" page="32"/>
+  <REGISTER address="0659" name="Время перезапуска" access="RW" scale="Unsigned 16 · 1...3...30 с" page="32"/>
+  <REGISTER address="064B" name="Напряжение батареи" access="R" scale="Float 32" page="32"/>
+  <REGISTER address="0642" name="Ток" access="R" scale="Float 32 · 0…15 А" page="32"/>
+  <REGISTER address="0644" name="Мощность" access="R" scale="Float 32 · 0…300 Вт" page="32"/>
+  <REGISTER address="0646" name="Потребление" access="R" scale="Unsigned 32" page="32"/>
+  <REGISTER address="064D" name="Сопротивление TC" access="R" scale="Float 32" page="32"/>
+  <REGISTER address="0648" name="Температура АКБ" access="R" scale="Float 32 · – °C" page="32"/>
+  <REGISTER address="064F" name="Tемпература прибора" access="R" scale="Float 32 · – °C" page="32"/>
+  <REGISTER address="065E" name="Время заряда" access="R" scale="Unsigned 32" page="33"/>
+  <REGISTER address="064A" name="Статус" access="R" scale="Enum 16" page="33"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_zu120k.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="Ethernet" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus TCP" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0020" name="Режим DHCP" range="Enum 3 · 0 – Выкл; 1 – Вкл; 2 – Разовая установка кнопкой." default="—" access="RW" page="29"/>
+   <PARAM code="0x0023" name="Подключение к OwenCloud" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="29"/>
+   <PARAM code="0x0024" name="Статус подключения к OwenCloud" range="Enum 5" default="—" access="RW" page="29"/>
+   <PARAM code="0x02BD" name="Разрешение конфигурирования" range="Enum 2 · 0 – Заблокировано; 1 – Разрешено." default="—" access="RW" page="29"/>
+   <PARAM code="0x02BE" name="Управление и запись значений" range="Enum 2 · 0 – Заблокировано; 1 – Разрешено." default="—" access="RW" page="29"/>
+   <PARAM code="0x02BF" name="Доступ к регистрам Modbus" range="Enum 4" default="—" access="RW" page="29"/>
+   <PARAM code="0x0663" name="Настройка выходного тока" range="Float 32 · 0,01…1,0...6,0 А" default="—" access="RW" page="30"/>
+   <PARAM code="0x0654" name="Настройка выходного напряжения" range="Float 32 · 15,0…28,8...29,4 В" default="—" access="RW" page="30"/>
+   <PARAM code="0x0660" name="Режим ЗУ" range="Enum 4 · 0 – Выкл.; 1 – Авто; 2 – Пользовательский; 3 – Стенд." default="—" access="RW" page="30"/>
+   <PARAM code="0x0662" name="Режим восстановления АКБ" range="Enum 2 · 0 – Выкл.; 1 – Авто." default="—" access="RW" page="30"/>
+   <PARAM code="0x0651" name="Дискретный выход" range="Enum 3 · 0 – Выкл.; 1 – Вкл.; 2 – Авто." default="—" access="RW" page="31"/>
+   <PARAM code="0x065C" name="Тип АКБ" range="Enum 11" default="—" access="RW" page="31"/>
+   <PARAM code="0x0665" name="TC" range="Enum 2 · 0 – Выкл.; 1 – Вкл." default="—" access="RW" page="31"/>
+   <PARAM code="0x0658" name="Время старта" range="Unsigned 16 · 0…3600 с" default="—" access="RW" page="32"/>
+   <PARAM code="0x0659" name="Время перезапуска" range="Unsigned 16 · 1...3...30 с" default="—" access="RW" page="32"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

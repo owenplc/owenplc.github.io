@@ -7,4 +7,33 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/ipp120</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/ipp120/75">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <REGISTER address="0200" name="Сетевые переменные" access="RW" scale="int16 (03, 04, 06, 10) · HEX 0200 – 02FF"/>
+  <REGISTER address="0400" name="Секунды" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0401" name="Минуты" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0402" name="Часы" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0403" name="Число" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0404" name="Месяц" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0405" name="Год" access="RW" scale="int16 (03, 04, 06, 10)"/>
+  <REGISTER address="0406" name="День недели" access="R" scale="int16 (03, 04)"/>
+  <REGISTER address="0407" name="Неделя в месяце" access="R" scale="int16 (03, 04)"/>
+  <REGISTER address="0408" name="Неделя в году" access="R" scale="int16 (03, 04)"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/ipp120/75">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master / Slave" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0200" name="Сетевые переменные" range="int16 (03, 04, 06, 10) · HEX 0200 – 02FF" default="—" access="RW"/>
+   <PARAM code="0x0400" name="Секунды" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0401" name="Минуты" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0402" name="Часы" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0403" name="Число" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0404" name="Месяц" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+   <PARAM code="0x0405" name="Год" range="int16 (03, 04, 06, 10)" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

@@ -7,4 +7,67 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/trm1033</SOURCE>
+ <PROTOCOL name="Modbus RTU / ASCII" interface="RS-485" source="https://docs.owen.ru/product/trm1033/46">
+  <NOTE name="Адресация">В таблице указан начальный адрес в HEX. Учитывайте исполнение, версию ПО, тип данных и длину значения. Для настройки сверяйтесь с руководством ОВЕН.</NOTE>
+  <NOTE name="Проверка адресов">Строки с несовпадающими адресами или неоднозначным назначением исключены. Подробнее в отчёте проверки.</NOTE>
+  <REGISTER address="0204" name="Температура наружного воздуха" access="R" scale="float · от –50 до +200 °С"/>
+  <REGISTER address="0206" name="Температура приточного воздуха" access="R" scale="float · от –50 до +200 °С"/>
+  <REGISTER address="0208" name="Температура обратной воды" access="R" scale="float · от –50 до +200 °С"/>
+  <REGISTER address="020A" name="Температура воздуха в помещении" access="R" scale="float · от –50 до +200 °С"/>
+  <REGISTER address="020C" name="Влажность приточного воздуха" access="R" scale="float · 0...100 %"/>
+  <REGISTER address="0216" name="Режим работы прибора" access="R" scale="word"/>
+  <REGISTER address="0217" name="Битовая маска текущего состояния системы" access="R" scale="word"/>
+  <REGISTER address="0200" name="Битовая маска №1 состояния дискретных входов" access="R" scale="word"/>
+  <REGISTER address="0201" name="Битовая маска №2 состояния дискретных входов" access="R" scale="word"/>
+  <REGISTER address="0202" name="Битовая маска №1 состояния дискретных выходов" access="R" scale="word"/>
+  <REGISTER address="0203" name="Битовая маска №2 состояния дискретных выходов" access="R" scale="word"/>
+  <REGISTER address="0234" name="Время прогрева воздушного клапана с помощью ТЭН" access="RW" scale="word · 0...900 с"/>
+  <REGISTER address="0239" name="Время падения уставки температуры приточного воздуха" access="RW" scale="word · 2...600 с"/>
+  <REGISTER address="0222" name="Уставка температуры приточного воздуха" access="RW" scale="float · 0...99 °С"/>
+  <REGISTER address="0224" name="Уставка температуры приточного воздуха в ночное время" access="RW" scale="float · 0...99 °С"/>
+  <REGISTER address="0226" name="Уставка температуры воздуха в помещении" access="RW" scale="float · 0...99 °С"/>
+  <REGISTER address="022A" name="Уставка температуры наружного воздуха для смены сезона Зима-Лето" access="RW" scale="float · 0...100 °С"/>
+  <REGISTER address="023C" name="Уставка влажности приточного воздуха" access="RW" scale="float · 0…100 %"/>
+  <REGISTER address="0228" name="Текущая уставка температуры обратной воды" access="R" scale="float · 0...150 °C"/>
+  <REGISTER address="022C" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="float · 0...9999"/>
+  <REGISTER address="022E" name="Время интегрирования ПИ-регулятора" access="RW" scale="float · 0...9999 с"/>
+  <REGISTER address="0237" name="Время прогрева калорифера перед запуском системы" access="RW" scale="word · 0...6000 с"/>
+  <REGISTER address="0238" name="Время прогрева калорифера в дежурном режиме" access="RW" scale="word · 0...6000 с"/>
+  <REGISTER address="0230" name="Пропорциональный коэффициент ПИ-регулятора" access="RW" scale="float · 0...9999"/>
+  <REGISTER address="0232" name="Время интегрирования ПИ-регулятора" access="RW" scale="float · 0...9999 с"/>
+  <REGISTER address="0218" name="Состояние приточного вентилятора (вентилятора №1)" access="R" scale="word"/>
+  <REGISTER address="0219" name="Состояние приточного вентилятора №2" access="R" scale="word"/>
+  <REGISTER address="021C" name="Текущая производительность вентилятора" access="R" scale="float · 0, 30…100 %"/>
+  <REGISTER address="021B" name="Режим управления скоростью вентилятора" access="RW" scale="word · 0 – не исп., 1 – по расписанию, 2 – вручную"/>
+  <REGISTER address="021F" name="Скорость вентилятора при ручном режиме управления" access="RW" scale="word · 30…100 % с шагом 10%"/>
+  <REGISTER address="021E" name="Время реакции на нехватку мощности нагревателя" access="RW" scale="word · 1…99 мин"/>
+  <REGISTER address="0235" name="Время задержки запуска вентилятора после подачи команды на открытие ВКп" access="RW" scale="word · 0...900 c"/>
+  <REGISTER address="0236" name="Время продува ТЭН после их отключения" access="RW" scale="word · 0...6000 c"/>
+ </PROTOCOL>
+ <PARAMETERS source="https://docs.owen.ru/product/trm1033/46">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU / ASCII" default="—" access="—"/>
+  </GROUP>
+  <GROUP id="REG" name="Параметры прибора">
+   <PARAM code="0x0234" name="Время прогрева воздушного клапана с помощью ТЭН" range="word · 0...900 с" default="—" access="RW"/>
+   <PARAM code="0x0239" name="Время падения уставки температуры приточного воздуха" range="word · 2...600 с" default="—" access="RW"/>
+   <PARAM code="0x0222" name="Уставка температуры приточного воздуха" range="float · 0...99 °С" default="—" access="RW"/>
+   <PARAM code="0x0224" name="Уставка температуры приточного воздуха в ночное время" range="float · 0...99 °С" default="—" access="RW"/>
+   <PARAM code="0x0226" name="Уставка температуры воздуха в помещении" range="float · 0...99 °С" default="—" access="RW"/>
+   <PARAM code="0x022A" name="Уставка температуры наружного воздуха для смены сезона Зима-Лето" range="float · 0...100 °С" default="—" access="RW"/>
+   <PARAM code="0x023C" name="Уставка влажности приточного воздуха" range="float · 0…100 %" default="—" access="RW"/>
+   <PARAM code="0x022C" name="Пропорциональный коэффициент ПИ-регулятора" range="float · 0...9999" default="—" access="RW"/>
+   <PARAM code="0x022E" name="Время интегрирования ПИ-регулятора" range="float · 0...9999 с" default="—" access="RW"/>
+   <PARAM code="0x0237" name="Время прогрева калорифера перед запуском системы" range="word · 0...6000 с" default="—" access="RW"/>
+   <PARAM code="0x0238" name="Время прогрева калорифера в дежурном режиме" range="word · 0...6000 с" default="—" access="RW"/>
+   <PARAM code="0x0230" name="Пропорциональный коэффициент ПИ-регулятора" range="float · 0...9999" default="—" access="RW"/>
+   <PARAM code="0x0232" name="Время интегрирования ПИ-регулятора" range="float · 0...9999 с" default="—" access="RW"/>
+   <PARAM code="0x021B" name="Режим управления скоростью вентилятора" range="word · 0 – не исп., 1 – по расписанию, 2 – вручную" default="—" access="RW"/>
+   <PARAM code="0x021F" name="Скорость вентилятора при ручном режиме управления" range="word · 30…100 % с шагом 10%" default="—" access="RW"/>
+   <PARAM code="0x021E" name="Время реакции на нехватку мощности нагревателя" range="word · 1…99 мин" default="—" access="RW"/>
+   <PARAM code="0x0235" name="Время задержки запуска вентилятора после подачи команды на открытие ВКп" range="word · 0...900 c" default="—" access="RW"/>
+   <PARAM code="0x0236" name="Время продува ТЭН после их отключения" range="word · 0...6000 c" default="—" access="RW"/>
+  </GROUP>
+ </PARAMETERS>
 </El>

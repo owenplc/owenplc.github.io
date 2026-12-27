@@ -7,4 +7,14 @@
  <MAKER>ОВЕН</MAKER>
  <UNIT>шт</UNIT>
  <SOURCE>https://owen.ru/product/vpu43</SOURCE>
+ <PROTOCOL name="Modbus RTU" interface="RS-485" source="https://owen.ru/downloads/re_vpu43.pdf">
+  <NOTE name="Применимость">Панель работает ведущим устройством. Адреса опроса определяются подключённым контроллером.</NOTE>
+ </PROTOCOL>
+ <PARAMETERS source="https://owen.ru/downloads/re_vpu43.pdf">
+  <GROUP id="NET" name="Обмен данными">
+   <PARAM code="Порт" name="Интерфейс" range="RS-485" default="—" access="—"/>
+   <PARAM code="Протокол" name="Протокол обмена" range="Modbus RTU" default="—" access="—"/>
+   <PARAM code="Режим" name="Роль в сети" range="Master" default="—" access="—"/>
+  </GROUP>
+ </PARAMETERS>
 </El>
