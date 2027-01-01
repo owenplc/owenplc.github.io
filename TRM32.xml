@@ -66,13 +66,6 @@
   <REGISTER address="02C2" name="Уставка «Максимальная температура обратной воды»" access="check" scale="—" page="52"/>
   <REGISTER address="02C6" name="Уставка «Температура отопления»" access="check" scale="—" page="52"/>
   <REGISTER address="02CA" name="Уставка «Температура ГВС»" access="check" scale="—" page="52"/>
-  <REGISTER address="0080" name="Температура наружного воздуха" access="check" scale="—" page="52"/>
-  <REGISTER address="0082" name="Температура обратной воды" access="check" scale="—" page="52"/>
-  <REGISTER address="0084" name="Температура отопления" access="check" scale="—" page="52"/>
-  <REGISTER address="0086" name="Температура ГВС" access="check" scale="—" page="52"/>
-  <REGISTER address="0088" name="Рассчитанная уставка температуры обратной воды отопления" access="check" scale="—" page="52"/>
-  <REGISTER address="008A" name="Рассчитанная уставка отопления" access="check" scale="—" page="52"/>
-  <REGISTER address="008C" name="Уставка температуры горячего водоснабжения" access="check" scale="—" page="52"/>
  </PROTOCOL>
  <PARAMETERS source="https://owen.ru/downloads/re_trm32_shh7.pdf">
   <GROUP id="NET" name="Обмен данными">

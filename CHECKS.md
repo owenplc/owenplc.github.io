@@ -1,27 +1,41 @@
 # Проверка элементов ОВЕН
 
-В каталоге 334 позиции и 352 XML. [Перечень по файлам](#files) содержит результаты для каждой карточки. Сверка выполнена в Chrome с опубликованными скриптами и блоками [pravtru](https://pravtru.github.io/Blok.htm).
+В каталоге 334 позиции и 364 XML. [Перечень по файлам](#files) содержит результаты для каждой карточки. Сверка выполнена в Chrome с опубликованными скриптами и блоками [pravtru](https://pravtru.github.io/Blok.htm).
 
 ## Схемы и спецификации
 
 | Проверка | Результат |
 |---|---|
-| Схемы | 99 позиций, 109 XML, 134 вида. Из них 82 SA, 35 SP, 16 SV и 1 PL. |
-| Без графики | 235 позиций. Вместе с отдельными файлами серий без графики таких XML 243. |
-| Исполнения | 852 варианта по файлам. Для XML без выбора марки проверен один вариант. ALIAS не переключает схему. |
-| Компоновки | 924 проверки с учётом переключения компоновок, 434 отрисовки SVG. Исходная геометрия доступна в [PLC110_220_30RM.xml](PLC110_220_30RM.xml), [MV210_101.xml](MV210_101.xml), [MV110_8A_Mix.xml](MV110_8A_Mix.xml), [MU110_6U.xml](MU110_6U.xml). |
-| Общая спецификация | Для всех 352 XML проверены позиция, наименование с характеристиками PRM, марка, изготовитель, единица измерения и количество. |
-| Угловая спецификация | Для 35 XML с видом SP проверена строка на листе. В остальных 317 XML проверен отдельный образец. Он не добавляется на лист. |
+| Схемы | 105 позиций, 125 XML, 163 вида. Из них 88 SA, 52 SP, 22 SV и 1 PL. |
+| Без графики | 229 позиций. Вместе с отдельными файлами серий без графики таких XML 239. |
+| Исполнения | 864 варианта по файлам. Для XML без выбора марки проверен один вариант. ALIAS не переключает схему. |
+| Компоновки | 954 проверки с учётом переключения компоновок, 482 отрисовки SVG. Исходная геометрия доступна в [PLC110_220_30RL.xml](PLC110_220_30RL.xml), [PLC110_220_30RM.xml](PLC110_220_30RM.xml), [MV210_101.xml](MV210_101.xml), [MV110_8A_Mix.xml](MV110_8A_Mix.xml), [MU110_6U.xml](MU110_6U.xml), [TRM138.xml](TRM138.xml), [MV110_32DN.xml](MV110_32DN.xml), [TRM32_Sh4_01_RS.xml](TRM32_Sh4_01_RS.xml), [MU110_8R.xml](MU110_8R.xml), [SP310_R.xml](SP310_R.xml). |
+| Общая спецификация | Для всех 364 XML проверены позиция, наименование с характеристиками PRM, марка, изготовитель, единица измерения и количество. |
+| Угловая спецификация | Для 52 XML с видом SP проверена строка на листе. В остальных 312 XML проверен отдельный образец. Он не добавляется на лист. |
 
 В просмотрщике подставлялись позиция X12 и количество 3. Сравнивались строки с выбранной маркой и значениями XML. Проверены состав видов, раскрытие блоков и переменных, непустая область рисунка, границы viewBox с допуском 0,6 единицы и сохранение номеров клемм при смене компоновки. Для ПР205 отдельно проверены режимы auto и «все», а также выбор 1, 16, 38 со связанными клеммами 2, 15, 39. Ошибок в итоговом прогоне не обнаружено.
 
-Проверка отображения и заполнения полей не устанавливает соответствие каждого вывода конкретной ревизии оборудования. Печатный выпуск из проектного генератора и обмен с физическими приборами не проверялись.
+Для [ПДУ-1.1](PDU_1_1.xml) проверены три вида. В комплекте с ПЛК110 проверены DI2, DI4, подключение S/S, один и два датчика и суммирование длин кабелей в обеих спецификациях.
+
+[ПДУ-И](PDU_I.xml) и [ИТП-11](ITP_11.xml) проверены в одной петле 4–20 мА. Для обоих приборов сверены знаки полярности и порядок выводов. В PDGen проверены три номера датчика, цепи питания и сигнала, угловой перечень и общая спецификация.
+
+У [ТРМ138-И](TRM138.xml) проверены 29 клемм в трёх компоновках. В PDGen при выборе от одного до трёх [ДТС045-100П](DTS045_100P_B3_80_MG.xml) и одного [ПД100](PD100_DI_06_I11.xml) на схеме остаются 9, 12 или 15 клемм. Проверены цепи датчиков, шунт между 37 и 38, перемычка 38–58 и метраж кабелей в обеих спецификациях.
+
+Для [МВ110-32ДН](MV110_32DN.xml) проверены два исполнения и три компоновки с одинаковым набором из 19 выводов. В PDGen проверены цепи 27–39, питание модуля и групп SS1–SS3, три ответвления и обе спецификации.
+
+Для [ПЛК110-220.30.Р-L](PLC110_220_30RL.xml) проверены 46 рабочих клемм во всех трёх компоновках. В схеме контроля давления PDGen проверены входы DI3–DI7, привязка пяти манометров и порядок кабелей Т28–Т32.
+
+Для [МУ110-224.8Р](MU110_8R.xml) сверены 24 клеммы в трёх компоновках и обозначения восьми реле по [таблице 5.2 ОВЕН](https://owen.ru/uploads/444/re_mu110-224.8k_r__1-ru-32750-1.26.pdf#page=15). В PDGen проверены обе схемы управления насосами, состав оборудования ЩА и отдельный учёт аппаратов ВРУ.
+
+У [ТРМ32-Щ4.01.RS](TRM32_Sh4_01_RS.xml) во всех трёх компоновках проверены 16 выводов. В PDGen сверены номера цепей и жил Т22–Т25, учёт М1 по ТМ и длины материалов при изменении параметров.
+
+Дополнительно проверены оба порта ПЛК110-24.60.К-М и 20 выводов МВ110-24.8АС. В PDGen проверены два варианта схемы их связи и обе спецификации. Для ДТС045Л и НПТ-2 проверены четыре цепи до границы щита, позиции T1, T51, T99 и количество обоих приборов в двух спецификациях. Проверка отображения и заполнения полей не устанавливает соответствие каждого вывода конкретной ревизии оборудования. Обмен с физическими приборами не проверялся.
 
 ## Справочник Modbus
 
-Разделы PROTOCOL и PARAMETERS есть у 172 позиций в 178 XML, включая шесть ПРМ, доступных через головное устройство. Адреса приведены для 143 позиций в 145 XML. В этих файлах 20 833 строки с начальным адресом в HEX, включая адресуемые параметры ПЧВ. Учтены отдельные исполнения, листы СПОТ и повторные вхождения в разных файлах.
+Разделы PROTOCOL и PARAMETERS есть у 172 позиций в 183 XML, включая шесть ПРМ, доступных через головное устройство. Адреса приведены для 143 позиций в 147 XML. В этих файлах 20 841 строка с начальным адресом в HEX, включая адресуемые параметры ПЧВ. Учтены отдельные исполнения, листы СПОТ и повторные вхождения в разных файлах.
 
-Карты частичные. Не раскрыты все битовые поля, формулы адресов и диапазоны. Сравнение HEX с DEC выполнялось только для строк с двумя числовыми представлениями. Для 3 212 строк REGISTER с режимом check права доступа не подтверждены. В исходных ПЧВ1 и ПЧВ3 сохранены 32 строки без адресов с отметкой check="true". Они исключены из подсчёта.
+Карты частичные. Не раскрыты все битовые поля, формулы адресов и диапазоны. Сравнение HEX с DEC выполнялось только для строк с двумя числовыми представлениями. Для 3 205 строк REGISTER с режимом check права доступа не подтверждены. В исходных ПЧВ1 и ПЧВ3 сохранены 32 строки без адресов с отметкой check="true". Они исключены из подсчёта.
 
 ### Где данные зависят от исполнения
 
@@ -32,7 +46,7 @@
 
 ### 33 XML с параметрами связи без таблицы адресов
 
-- Для программируемых устройств, панелей и устройств передачи данных состав переменных зависит от проекта, платы или подключённого оборудования. [PLC210_PL.xml](PLC210_PL.xml), [PLC210_MS4.xml](PLC210_MS4.xml), [PLC210.xml](PLC210.xml), [PLC210_4G.xml](PLC210_4G.xml), [PLC210_KR.xml](PLC210_KR.xml), [PLC200.xml](PLC200.xml), [PLC110_ALTA.xml](PLC110_ALTA.xml), [PLC110_M02.xml](PLC110_M02.xml), [PLC110_220_30RM.xml](PLC110_220_30RM.xml), [PLC160_M02.xml](PLC160_M02.xml), [SPK210.xml](SPK210.xml), [SPK1xx_M01.xml](SPK1xx_M01.xml), [PR_IP485.xml](PR_IP485.xml), [SP210.xml](SP210.xml), [SP3xx.xml](SP3xx.xml), [SP315_R1.xml](SP315_R1.xml), [VP110.xml](VP110.xml), [IP320.xml](IP320.xml), [VPU43.xml](VPU43.xml), [RG10.xml](RG10.xml), [PIE2.xml](PIE2.xml), [PM210.xml](PM210.xml), [PE210_Series.xml](PE210_Series.xml), [PE210.xml](PE210.xml), [PV210.xml](PV210.xml).
+- Для программируемых устройств, панелей и устройств передачи данных состав переменных зависит от проекта, платы или подключённого оборудования. [PLC210_PL.xml](PLC210_PL.xml), [PLC210_MS4.xml](PLC210_MS4.xml), [PLC210.xml](PLC210.xml), [PLC210_4G.xml](PLC210_4G.xml), [PLC210_KR.xml](PLC210_KR.xml), [PLC200.xml](PLC200.xml), [PLC110_ALTA.xml](PLC110_ALTA.xml), [PLC110_M02.xml](PLC110_M02.xml), [PLC110_220_30RL.xml](PLC110_220_30RL.xml), [PLC110_220_30RM.xml](PLC110_220_30RM.xml), [PLC160_M02.xml](PLC160_M02.xml), [SPK210.xml](SPK210.xml), [SPK1xx_M01.xml](SPK1xx_M01.xml), [PR_IP485.xml](PR_IP485.xml), [SP210.xml](SP210.xml), [SP3xx.xml](SP3xx.xml), [SP310_R.xml](SP310_R.xml), [SP315_R1.xml](SP315_R1.xml), [VP110.xml](VP110.xml), [IP320.xml](IP320.xml), [VPU43.xml](VPU43.xml), [RG10.xml](RG10.xml), [PIE2.xml](PIE2.xml), [PM210.xml](PM210.xml), [PE210_Series.xml](PE210_Series.xml), [PE210.xml](PE210.xml), [PV210.xml](PV210.xml).
 - Для следующих файлов карта требует дополнительной проверки по исполнению или документации. [MV110_8AC.xml](MV110_8AC.xml), [TRM501.xml](TRM501.xml), [TRM51.xml](TRM51.xml), [KMU1.xml](KMU1.xml), [TsEM100.xml](TsEM100.xml), [PD100I_SPE.xml](PD100I_SPE.xml), [EMRO1.xml](EMRO1.xml), [NPT_3_SPE.xml](NPT_3_SPE.xml).
 
 ### Расхождения в исходных данных
@@ -173,7 +187,9 @@
 | [PLC200.xml](PLC200.xml) | — | 4 | Образец | Проверена | [Связь](https://owen.ru/product/plk200/specifications) |
 | [PLC110_ALTA.xml](PLC110_ALTA.xml) | — | 1 | Образец | Проверена | [Связь](https://owen.ru/product/plk110_alta/specifications) |
 | [PLC110_M02.xml](PLC110_M02.xml) | — | 24 | Образец | Проверена | [Связь](https://owen.ru/product/plk110_m02/specifications) |
+| [PLC110_220_30RL.xml](PLC110_220_30RL.xml) | SP | 1 | Лист SP | Проверена | [Связь](https://owen.ru/product/plk110_m02/specifications) |
 | [PLC110_220_30RM.xml](PLC110_220_30RM.xml) | SP | 3 | Лист SP | Проверена | [Связь](https://owen.ru/product/plk110_m02/specifications) |
+| [PLC110_24_60KM.xml](PLC110_24_60KM.xml) | SP | 3 | Лист SP | Проверена | [Связь](https://owen.ru/product/plk110_m02/specifications) |
 | [PLC160_M02.xml](PLC160_M02.xml) | — | 6 | Образец | Проверена | [Связь](https://owen.ru/product/plk160/specifications) |
 | [SPK210.xml](SPK210.xml) | — | 3 | Образец | Проверена | [Связь](https://owen.ru/product/spk210/specifications) |
 | [SPK1xx_M01.xml](SPK1xx_M01.xml) | SP, SV | 2 | Лист SP | Проверена | [Связь](https://owen.ru/product/spk1xx/specifications) |
@@ -195,6 +211,7 @@
 | [IPP120.xml](IPP120.xml) | — | 1 | Образец | Проверена | [10](https://docs.owen.ru/product/ipp120/75) |
 | [SP210.xml](SP210.xml) | — | 6 | Образец | Проверена | [Связь](https://owen.ru/product/sp210/specifications) |
 | [SP3xx.xml](SP3xx.xml) | — | 5 | Образец | Проверена | [Связь](https://owen.ru/downloads/re_sp3xx.pdf) |
+| [SP310_R.xml](SP310_R.xml) | SP | 1 | Лист SP | Проверена | [Связь](https://docs.owen.ru/product/sp3xx/384/76901) |
 | [SP315_R1.xml](SP315_R1.xml) | SV | 1 | Образец | Проверена | [Связь](https://owen.ru/downloads/re_sp3xx.pdf) |
 | [VP110.xml](VP110.xml) | — | 1 | Образец | Проверена | [Связь](https://docs.owen.ru/product/vp110/580) |
 | [IP320.xml](IP320.xml) | — | 1 | Образец | Проверена | [Связь](https://owen.ru/downloads/re_ip320.pdf) |
@@ -221,19 +238,20 @@
 | [MV110_8A_Mix.xml](MV110_8A_Mix.xml) | SP | 3 | Лист SP | Проверена | [116](https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_universal_nimi_vhodami_s_interfejsom_rs_485/538) |
 | [MV110_2AS.xml](MV110_2AS.xml) | — | 1 | Образец | Проверена | [8](https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485/452) |
 | [MV110_8AC_Series.xml](MV110_8AC_Series.xml) | — | 2 | Образец | Проверена | [8](https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485/459) |
+| [MV110_24_8AC.xml](MV110_24_8AC.xml) | SP | 3 | Лист SP | Проверена | [8](https://docs.owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485/459) |
 | [MV110_8AC.xml](MV110_8AC.xml) | SV | 1 | Образец | Проверена | [Связь](https://owen.ru/product/moduli_analogovogo_vvoda_s_bistrimi_vhodami_s_interfejsom_rs_485) |
 | [MV110_1TD.xml](MV110_1TD.xml) | — | 1 | Образец | Проверена | [33](https://docs.owen.ru/product/moduli_analogovogo_vvoda_signalov_tenzodatchikov/578) |
 | [MV110_4TD.xml](MV110_4TD.xml) | — | 1 | Образец | Проверена | [79](https://docs.owen.ru/product/moduli_analogovogo_vvoda_signalov_tenzodatchikov/578) |
 | [MV110_8DF.xml](MV110_8DF.xml) | — | 1 | Образец | Проверена | [19](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/456) |
 | [MV110_16D.xml](MV110_16D.xml) | — | 1 | Образец | Проверена | [42](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/450) |
 | [MV110_16DN.xml](MV110_16DN.xml) | — | 1 | Образец | Проверена | [42](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/450) |
-| [MV110_32DN.xml](MV110_32DN.xml) | — | 2 | Образец | Проверена | [74](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/560) |
-| [Modul_MK110.xml](Modul_MK110.xml) | SP | 1 | Лист SP | Проверена | [32](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485/600) |
+| [MV110_32DN.xml](MV110_32DN.xml) | SP | 2 | Лист SP | Проверена | [74](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/560) |
+| [Modul_MK110.xml](Modul_MK110.xml) | SP, SV | 1 | Лист SP | Проверена | [32](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485/600) |
 | [MK110_4K_4R.xml](MK110_4K_4R.xml) | — | 1 | Образец | Проверена | [13](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485/461) |
 | [MK110_8D_4R.xml](MK110_8D_4R.xml) | — | 1 | Образец | Проверена | [40](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485/466) |
 | [MK110_8DN_4R.xml](MK110_8DN_4R.xml) | — | 1 | Образец | Проверена | [40](https://docs.owen.ru/product/moduli_diskretnogo_vvoda_vivoda_s_interfejsom_rs_485/466) |
 | [MU110_8K.xml](MU110_8K.xml) | — | 1 | Образец | Проверена | [35](https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/468) |
-| [MU110_8R.xml](MU110_8R.xml) | — | 1 | Образец | Проверена | [35](https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/468) |
+| [MU110_8R.xml](MU110_8R.xml) | SP | 1 | Лист SP | Проверена | [35](https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/468) |
 | [MU110_16K.xml](MU110_16K.xml) | — | 1 | Образец | Проверена | [59](https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/463) |
 | [MU110_16R.xml](MU110_16R.xml) | — | 1 | Образец | Проверена | [59](https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/463) |
 | [MU110_32R.xml](MU110_32R.xml) | — | 2 | Образец | Проверена | [107](https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/469) |
@@ -245,7 +263,7 @@
 | [ME110_3M.xml](ME110_3M.xml) | — | 1 | Образец | Проверена | [29](https://docs.owen.ru/product/moduli_izmereniya_parametrov_elektricheskoj_seti/576) |
 | [ITP_17.xml](ITP_17.xml) | — | 1 | Образец | Проверена | — |
 | [ITP_15.xml](ITP_15.xml) | — | 1 | Образец | Проверена | — |
-| [ITP_11.xml](ITP_11.xml) | — | 1 | Образец | Проверена | — |
+| [ITP_11.xml](ITP_11.xml) | SP | 1 | Лист SP | Проверена | — |
 | [IDTs1.xml](IDTs1.xml) | — | 1 | Образец | Проверена | — |
 | [2TRM0.xml](2TRM0.xml) | — | 1 | Образец | Проверена | [68](https://docs.owen.ru/product/2trm0/901/55389) |
 | [UKT38.xml](UKT38.xml) | — | 1 | Образец | Проверена | — |
@@ -256,7 +274,7 @@
 | [TVR1.xml](TVR1.xml) | — | 1 | Образец | Проверена | [89](https://owen.ru/downloads/re_tvr1.pdf) |
 | [TRM136.xml](TRM136.xml) | — | 1 | Образец | Проверена | [52](https://docs.owen.ru/product/trm136/28) |
 | [TRM136_M02.xml](TRM136_M02.xml) | — | 1 | Образец | Проверена | [510](https://owen.ru/downloads/re_trm136_s_usb.pdf) |
-| [TRM138.xml](TRM138.xml) | — | 1 | Образец | Проверена | [14](https://docs.owen.ru/product/trm138/29) |
+| [TRM138.xml](TRM138.xml) | SP | 1 | Лист SP | Проверена | [14](https://docs.owen.ru/product/trm138/29) |
 | [TRM138_M02.xml](TRM138_M02.xml) | — | 1 | Образец | Проверена | [682](https://owen.ru/downloads/re_trm138_s_usb.pdf) |
 | [TRM138V.xml](TRM138V.xml) | — | 1 | Образец | Проверена | [670](https://owen.ru/downloads/re_trm138v_new.pdf) |
 | [4TRM1_TR.xml](4TRM1_TR.xml) | — | 1 | Образец | Проверена | [111](https://owen.ru/downloads/re_4trm1-tr.pdf) |
@@ -285,7 +303,8 @@
 | [TRM1032M.xml](TRM1032M.xml) | — | 1 | Образец | Проверена | [60](https://owen.ru/downloads/re_trm1032m_x1.pdf) |
 | [TRM32M.xml](TRM32M.xml) | — | 1 | Образец | Проверена | [131](https://owen.ru/downloads/re_trm32m.pdf) |
 | [TRM1032.xml](TRM1032.xml) | — | 1 | Образец | Проверена | [49](https://docs.owen.ru/product/trm1032/524) |
-| [TRM32.xml](TRM32.xml) | — | 1 | Образец | Проверена | [62](https://owen.ru/downloads/re_trm32_shh7.pdf) |
+| [TRM32.xml](TRM32.xml) | — | 1 | Образец | Проверена | [55](https://owen.ru/downloads/re_trm32_shh7.pdf) |
+| [TRM32_Sh4_01_RS.xml](TRM32_Sh4_01_RS.xml) | SP | 1 | Лист SP | Проверена | [7](https://owen.ru/downloads/re_trm32_shh7.pdf#page=52) |
 | [SPOT.xml](SPOT.xml) | — | 4 | Образец | Проверена | [1893](https://owen.ru/product/spot/documentation) |
 | [KTR_121.xml](KTR_121.xml) | — | 18 | Образец | Проверена | [57](https://owen.ru/downloads/re_ktr-121.01.10_m02.pdf) |
 | [MG1.xml](MG1.xml) | — | 2 | Образец | Проверена | — |
@@ -386,6 +405,9 @@
 | [DTSxx4.xml](DTSxx4.xml) | SA | 1 | Образец | Проверена | — |
 | [DTSxx5.xml](DTSxx5.xml) | SA | 1 | Образец | Проверена | — |
 | [DTS045.xml](DTS045.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
+| [DTS045_100P_B3_80_MG.xml](DTS045_100P_B3_80_MG.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
+| [DTS045L_100P_B2_120.xml](DTS045L_100P_B2_120.xml) | SA, SP | 1 | Лист SP | Проверена | — |
+| [DTS335_50M_B3_120_MG.xml](DTS335_50M_B3_120_MG.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [DTSxx2.xml](DTSxx2.xml) | SA | 1 | Образец | Проверена | — |
 | [DTSxx3.xml](DTSxx3.xml) | SA | 1 | Образец | Проверена | — |
 | [DTSxx5M_I.xml](DTSxx5M_I.xml) | SA | 1 | Образец | Проверена | — |
@@ -413,6 +435,7 @@
 | [DTPxx5E_I_Exia.xml](DTPxx5E_I_Exia.xml) | SA | 1 | Образец | Проверена | — |
 | [DTPxx5D_I_Exd.xml](DTPxx5D_I_Exd.xml) | SA | 1 | Образец | Проверена | — |
 | [DTS3xxx.xml](DTS3xxx.xml) | SA | 1 | Образец | Проверена | — |
+| [DTS3005_50M_B3.xml](DTS3005_50M_B3.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [DTS3xx2_I.xml](DTS3xx2_I.xml) | SA | 1 | Образец | Проверена | — |
 | [DTS3xxx_I.xml](DTS3xxx_I.xml) | SA | 1 | Образец | Проверена | — |
 | [KDTS.xml](KDTS.xml) | — | 1 | Образец | Проверена | — |
@@ -429,6 +452,7 @@
 | [PD100_3x1.xml](PD100_3x1.xml) | SA | 1 | Образец | Проверена | — |
 | [PD100_DI.xml](PD100_DI.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [PD100_1x1.xml](PD100_1x1.xml) | SA | 1 | Образец | Проверена | — |
+| [PD100_DI_06_I11.xml](PD100_DI_06_I11.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [PD100I_1x1.xml](PD100I_1x1.xml) | SA | 1 | Образец | Проверена | — |
 | [Pd1.xml](Pd1.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [PD100I_DI.xml](PD100I_DI.xml) | SP, SV | 1 | Лист SP | Проверена | — |
@@ -460,7 +484,7 @@
 | [RD55_DD.xml](RD55_DD.xml) | — | 8 | Образец | Проверена | — |
 | [RD55.xml](RD55.xml) | SA, SP, SV, PL | 1 | Лист SP | Проверена | — |
 | [RD55_DI.xml](RD55_DI.xml) | SA | 6 | Образец | Проверена | — |
-| [PDU_I.xml](PDU_I.xml) | SA | 1 | Образец | Проверена | — |
+| [PDU_I.xml](PDU_I.xml) | SA, SP | 1 | Лист SP | Проверена | — |
 | [PDU_I_1000.xml](PDU_I_1000.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [PDU_I_Exd.xml](PDU_I_Exd.xml) | SA | 1 | Образец | Проверена | — |
 | [PDU_RS.xml](PDU_RS.xml) | SA | 1 | Образец | Проверена | [18](https://owen.ru/downloads/re_pdu-rs.pdf) |
@@ -468,6 +492,7 @@
 | [DU31.xml](DU31.xml) | SA | 1 | Образец | Проверена | [23](https://docs.owen.ru/product/du31-emkostnoj-urovnemer-dla-tazelyh-uslovij/1163/84612) |
 | [DU31_SPE.xml](DU31_SPE.xml) | SA | 1 | Образец | Проверена | [13](https://owen.ru/uploads/629/re_duz1_1-ru-124032-1.7.pdf) |
 | [PDU.xml](PDU.xml) | SA | 1 | Образец | Проверена | — |
+| [PDU_1_1.xml](PDU_1_1.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [PDU_N.xml](PDU_N.xml) | SA | 1 | Образец | Проверена | — |
 | [PDU_2N.xml](PDU_2N.xml) | SA, SP, SV | 1 | Лист SP | Проверена | — |
 | [PDU_P.xml](PDU_P.xml) | SA | 1 | Образец | Проверена | — |
@@ -494,6 +519,7 @@
 | [NPT_1K.xml](NPT_1K.xml) | — | 1 | Образец | Проверена | — |
 | [NPT_1M.xml](NPT_1M.xml) | — | 1 | Образец | Проверена | — |
 | [NPT_2.xml](NPT_2.xml) | — | 1 | Образец | Проверена | — |
+| [NPT_2_32_1_2.xml](NPT_2_32_1_2.xml) | SP | 1 | Лист SP | Проверена | — |
 | [NPT_3.xml](NPT_3.xml) | — | 1 | Образец | Проверена | — |
 | [NPT_3_Ex.xml](NPT_3_Ex.xml) | — | 1 | Образец | Проверена | — |
 | [NPT_5.xml](NPT_5.xml) | — | 1 | Образец | Проверена | — |
